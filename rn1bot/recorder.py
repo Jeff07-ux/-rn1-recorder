@@ -42,6 +42,7 @@ from __future__ import annotations
 import asyncio
 import gzip
 import json
+import os
 import signal
 import threading
 import time
@@ -62,7 +63,8 @@ from .paths import DATA, STATE, TARGET_WALLET
 
 WS_URL = "wss://ws-subscriptions-clob.polymarket.com/ws/market"
 REC_DIR = DATA / "recorder"
-SHARD_TOKENS = 200          # tokens per websocket connection
+SHARD_TOKENS = int(os.getenv("RN1_SHARD_TOKENS", "200"))   # tokens per websocket connection
+WS_MAX_QUEUE = int(os.getenv("RN1_WS_MAX_QUEUE", "16"))    # frames buffered before websockets stops reading the socket
 PING_S = 10.0               # the market channel expects a text PING about every 10 s
 REFRESH_S = 600.0
 RN1_POLL_S = 3.0
@@ -332,6 +334,7 @@ class Stats:
     last_msg_rt: float = 0.0
     lag_sum: float = 0.0
     lag_n: int = 0
+    shard_lag: dict = field(default_factory=dict)   # shard label -> [lag sum, n] for the current minute
     rn1_fills: int = 0
     errors: dict = field(default_factory=dict)
 
@@ -359,9 +362,11 @@ class Recorder:
         import websockets
         backoff = 1.0
         toks = sorted(tokens)
+        label = f"{len(toks)}t-{toks[0][-4:] if toks else '0'}"
         while not self.stopping.is_set():
             try:
-                async with websockets.connect(WS_URL, ping_interval=None, max_size=None, open_timeout=20) as ws:
+                async with websockets.connect(WS_URL, ping_interval=None, max_size=None, open_timeout=20,
+                                              max_queue=WS_MAX_QUEUE) as ws:
                     await ws.send(json.dumps({"assets_ids": toks, "type": "market"}))
                     backoff = 1.0
                     last_ping = time.monotonic()
@@ -389,8 +394,12 @@ class Recorder:
                             ts = x.get("timestamp")
                             if ts:
                                 try:
-                                    self.stats.lag_sum += rt - int(ts) / 1000.0
+                                    lg = rt - int(ts) / 1000.0
+                                    self.stats.lag_sum += lg
                                     self.stats.lag_n += 1
+                                    sl = self.stats.shard_lag.setdefault(label, [0.0, 0])
+                                    sl[0] += lg
+                                    sl[1] += 1
                                 except (TypeError, ValueError):
                                     pass
                         self.stats.last_msg_rt = rt
@@ -508,13 +517,16 @@ class Recorder:
             disk = sum(p.stat().st_size for p in self.book.root.glob("*/*_book_*.parquet"))
             rec = {"rt": time.time(), "event": "minute", "msgs": s.msgs - last_msgs, "book_rows": rows,
                    "dropped_far_levels": drop, "book_disk_mb": round(disk / 1e6, 1), "shards": len(self.shards),
-                   "reconnects": s.reconnects, "rn1_fills": s.rn1_fills, "avg_lag_s": lag, "errors": s.errors}
+                   "reconnects": s.reconnects, "rn1_fills": s.rn1_fills, "avg_lag_s": lag, "errors": s.errors,
+                   "shard_lag_s": {k: round(v[0] / v[1], 2) for k, v in s.shard_lag.items() if v[1]}}
             self.w.write("health", rec)
             print(f"[{_now()}] {rec['msgs']} msg/min, {rows} rows kept, {drop} far levels dropped, "
                   f"book on disk {rec['book_disk_mb']} MB, shards {rec['shards']}, "
-                  f"reconnects {s.reconnects}, rn1 fills {s.rn1_fills}, lag {lag if lag is None else round(lag, 2)}s", flush=True)
+                  f"reconnects {s.reconnects}, rn1 fills {s.rn1_fills}, lag {lag if lag is None else round(lag, 2)}s "
+                  f"(by shard: {' '.join(f'{v}' for v in rec['shard_lag_s'].values())})", flush=True)
             last_msgs, last_rows, last_drop = s.msgs, self.book.rows, self.book.dropped
             s.lag_sum = s.lag_n = 0
+            s.shard_lag = {}
             if self.stop_at and time.time() >= self.stop_at:
                 self.stopping.set()
 
