@@ -1,0 +1,82 @@
+name: record-rewards
+
+# Read-only Polymarket order-book recorder, liquidity-reward markets (mode rewards). Places no orders and uses no secrets.
+# One job is capped at 6 hours, so each run starts the next one shortly before it
+# ends (overlap of a few minutes, no gap) until `chain` reaches 0.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hours to record in this run (max about 5.6)"
+        default: "5.5"
+      chain:
+        description: "Further runs to start after this one (4 = about 27 h in total)"
+        default: "4"
+      max_markets:
+        description: "Markets with the biggest liquidity-reward pools"
+        default: "300"
+      shard_tokens:
+        description: "Tokens per websocket connection (smaller = more connections)"
+        default: "50"
+      max_queue:
+        description: "Websocket frames buffered before reading pauses"
+        default: "1024"
+
+permissions:
+  contents: write  # hourly uploads to GitHub Releases
+  actions: write   # needed to start the next run in the chain
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          allow-prereleases: true
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Record (and start the next run near the end)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours }}
+          CHAIN: ${{ inputs.chain }}
+          MAXM: ${{ inputs.max_markets }}
+          RN1_SHARD_TOKENS: ${{ inputs.shard_tokens }}
+          RN1_WS_MAX_QUEUE: ${{ inputs.max_queue }}
+          REC_TAG_PREFIX: rwd
+        run: |
+          if [ "$CHAIN" -gt 0 ]; then
+            lead=$(python -c "print(max(60, int(float('$HOURS') * 3600) - 300))")
+            ( sleep "$lead" && gh workflow run record-rewards.yml --ref "$GITHUB_REF_NAME" \
+                -f hours="$HOURS" -f chain=$((CHAIN - 1)) -f max_markets="$MAXM" \
+                -f shard_tokens="$RN1_SHARD_TOKENS" -f max_queue="$RN1_WS_MAX_QUEUE" \
+              && echo "next run started" ) &
+          fi
+          ( while sleep 600; do python upload_hours.py; done ) &
+          python record.py --mode rewards --max-markets "$MAXM" --hours "$HOURS"
+
+      - name: Upload last hours to the release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REC_TAG_PREFIX: rwd
+        run: python upload_hours.py --all
+
+      - name: Upload recording
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rwd-${{ github.run_id }}-chain${{ inputs.chain }}
+          path: |
+            data/recorder/
+            data/state/recorder_errors.jsonl
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30

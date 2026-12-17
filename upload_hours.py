@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path("data/recorder")
 DONE = Path("data/state/uploaded_hours.txt")
 RUN = os.environ.get("GITHUB_RUN_ID", "local")
+PREFIX = os.environ.get("REC_TAG_PREFIX", "rec")
 
 
 def sh(*args: str) -> int:
@@ -40,15 +41,15 @@ def main(include_current: bool) -> None:
         if not include_current and (key >= cur or (key == prev and now.minute < 2)):
             continue
         day = key[:8]
-        out = Path(f"rec_{key}_{RUN}.tar")
+        out = Path(f"{PREFIX}_{key}_{RUN}.tar")
         with tarfile.open(out, "w") as t:
             for f in sorted(hours[key]):
                 t.add(f, arcname=f"recorder/{f.parent.name}/{f.name}")
             if (ROOT / "assets.jsonl").exists():
                 t.add(ROOT / "assets.jsonl", arcname=f"recorder/assets_{RUN}.jsonl")
-        tag = f"rec-{day}"
+        tag = f"{PREFIX}-{day}"
         if sh("gh", "release", "view", tag) != 0:
-            sh("gh", "release", "create", tag, "--title", f"Recordings {day}",
+            sh("gh", "release", "create", tag, "--title", f"Recordings {day} ({PREFIX})",
                "--notes", "Hourly order-book recordings (tar of parquet + jsonl.gz).")
         rc = sh("gh", "release", "upload", tag, str(out), "--clobber")
         print(f"[{datetime.now(timezone.utc):%H:%M:%S}] upload {out.name} ({out.stat().st_size / 1e6:.1f} MB): "

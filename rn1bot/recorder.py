@@ -316,6 +316,38 @@ def select_markets(http: Http, now: float, horizon_h: float, lookback_h: float, 
     return rows[:max_markets]
 
 
+CLOB_API = "https://clob.polymarket.com"
+
+
+def select_reward_markets(http: Http, now: float, max_markets: int, pages: int = 3) -> list[dict]:
+    """Markets with an active liquidity-reward pool (CLOB /rewards/markets/multi), biggest pool first.
+    Used by mode "rewards" to study reward farming; sports games have almost no pools."""
+    day = datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%d")
+    rows, cur = [], None
+    for _ in range(pages):
+        p = {"page_size": 500, "order_by": "rate_per_day", "position": "DESC"}
+        if cur:
+            p["next_cursor"] = cur
+        body = http.get(CLOB_API + "/rewards/markets/multi", p, limiter="gamma")
+        for m in body.get("data") or []:
+            cfg = [c for c in (m.get("rewards_config") or []) if not c.get("end_date") or c["end_date"] >= day]
+            rate = sum(float(c.get("rate_per_day") or 0) for c in cfg)
+            toks = [t.get("token_id") for t in (m.get("tokens") or [])]
+            if rate <= 0 or len(toks) != 2:
+                continue
+            rows.append({"condition_id": (m.get("condition_id") or "").lower(), "tokens": toks,
+                         "question": m.get("question"), "slug": m.get("market_slug"), "event_slug": m.get("event_slug"),
+                         "series": None, "sports_market_type": None, "game_start": None,
+                         "rewards_max_spread": m.get("rewards_max_spread"), "rewards_min_size": m.get("rewards_min_size"),
+                         "rate_per_day": rate, "end_date": m.get("end_date"), "volume24h": float(m.get("volume_24hr") or 0),
+                         "spread": m.get("spread")})
+        cur = body.get("next_cursor")
+        if not cur or cur == "LTE=":
+            break
+    rows.sort(key=lambda r: -r["rate_per_day"])
+    return rows[:max_markets]
+
+
 def plan_shards(current: list[set[str]], wanted: set[str], size: int = SHARD_TOKENS) -> tuple[list[int], list[set[str]]]:
     """Return (indexes of shards to close, new shards to open). A shard closes only when none
     of its tokens are wanted any more; new tokens go into new shards of at most `size`."""
@@ -341,8 +373,10 @@ class Stats:
 
 class Recorder:
     def __init__(self, max_markets: int = 150, horizon_h: float = 12.0, lookback_h: float = 6.0,
-                 hours: float | None = None, root: Path = REC_DIR, odds_source=None, window: float = 0.10):
+                 hours: float | None = None, root: Path = REC_DIR, odds_source=None, window: float = 0.10,
+                 mode: str = "sports"):
         self.max_markets, self.horizon_h, self.lookback_h = max_markets, horizon_h, lookback_h
+        self.mode = mode
         self.stop_at = time.time() + hours * 3600 if hours else None
         self.w = HourlyWriter(root)
         self.book = BookWriter(root, window)
@@ -433,12 +467,17 @@ class Recorder:
     async def _refresh_loop(self) -> None:
         while not self.stopping.is_set():
             try:
-                rows = await asyncio.to_thread(select_markets, self.http, time.time(), self.horizon_h,
-                                               self.lookback_h, self.max_markets)
+                if self.mode == "rewards":
+                    rows = await asyncio.to_thread(select_reward_markets, self.http, time.time(), self.max_markets)
+                else:
+                    rows = await asyncio.to_thread(select_markets, self.http, time.time(), self.horizon_h,
+                                                   self.lookback_h, self.max_markets)
                 rt = time.time()
                 for r in rows:
                     self.w.write("markets", {"rt": rt, **r})
-                wanted = {t for r in rows for t in r["tokens"]} | self._rn1_wanted(rt)
+                wanted = {t for r in rows for t in r["tokens"]}
+                if self.mode != "rewards":
+                    wanted |= self._rn1_wanted(rt)
                 self._reshard(wanted)
                 self.w.write("health", {"rt": rt, "event": "refresh", "markets": len(rows),
                                         "tokens": len(wanted), "shards": len(self.shards)})
@@ -507,7 +546,7 @@ class Recorder:
             await self._sleep(60)
             self.w.flush()
             self.book.flush()
-            if self.rn1_pending:
+            if self.rn1_pending and self.mode != "rewards":
                 self.rn1_pending = False
                 have = set().union(*self.shards) if self.shards else set()
                 self._reshard(have | self._rn1_wanted(time.time()))
@@ -563,8 +602,8 @@ def _now() -> str:
 
 
 def main(max_markets: int = 150, horizon_h: float = 12.0, lookback_h: float = 6.0, hours: float | None = None,
-         window: float = 0.10) -> None:
-    rec = Recorder(max_markets, horizon_h, lookback_h, hours, window=window)
+         window: float = 0.10, mode: str = "sports") -> None:
+    rec = Recorder(max_markets, horizon_h, lookback_h, hours, window=window, mode=mode)
     try:
         asyncio.run(rec.run())
     except KeyboardInterrupt:
