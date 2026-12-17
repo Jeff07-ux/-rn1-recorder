@@ -18,3 +18,11 @@ To run it locally:
 pip install -r requirements.txt
 python record.py --max-markets 200 --hours 1
 ```
+
+## Downloading data during a run
+
+Every 10 minutes, each finished hour is uploaded to the GitHub Release `rec-<YYYYMMDD>` as `rec_<YYYYMMDD>_<HH>_<run id>.tar`. The last hours are uploaded when the run ends. Downloads need no login:
+
+```
+https://github.com/Jeff07-ux/-rn1-recorder/releases/download/rec-<YYYYMMDD>/rec_<YYYYMMDD>_<HH>_<run id>.tar
+```

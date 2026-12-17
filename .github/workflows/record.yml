@@ -24,7 +24,7 @@ on:
         default: "1024"
 
 permissions:
-  contents: read
+  contents: write  # hourly uploads to GitHub Releases
   actions: write   # needed to start the next run in the chain
 
 jobs:
@@ -58,7 +58,14 @@ jobs:
                 -f shard_tokens="$RN1_SHARD_TOKENS" -f max_queue="$RN1_WS_MAX_QUEUE" \
               && echo "next run started" ) &
           fi
+          ( while sleep 600; do python upload_hours.py; done ) &
           python record.py --max-markets "$MAXM" --hours "$HOURS"
+
+      - name: Upload last hours to the release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python upload_hours.py --all
 
       - name: Upload recording
         if: always()
