@@ -79,6 +79,7 @@ class Order:
     left: float
     ahead: float
     active_at: int
+    dead_at: int = 0          # cancel requested: the order can still fill until this time (latency)
 
 
 @dataclass
@@ -95,6 +96,8 @@ class MarketState:
     next_decide: int = 0
     pulled_until: int = 0
     last_mid: float = float("nan")
+    pend_bid: object = None   # order that replaces a cancelling one once the cancel lands
+    pend_ask: object = None
     mids: deque = field(default_factory=deque)     # (t, mid) at decisions, for the news filter
     final_mid: float = float("nan")   # last valid mid seen (the book can empty out when a game ends)
     fills: list = field(default_factory=list)      # (t, side, price, size)
@@ -272,10 +275,28 @@ def simulate(rec: dict, prm: Params, init: dict | None = None) -> tuple[pd.DataF
         bb, ba = s.best()
         fills_log.append((tid, t, side, cost, q, (bb + ba) / 2 if bb < ba else np.nan))
 
+    def set_side(s: MarketState, side: str, t: int, new) -> None:
+        """Replace or cancel our order on one side. A live order is not removed at once: the cancel
+        reaches the exchange latency_ms later, and until then the order can still be filled."""
+        o = getattr(s, side)
+        live = o is not None and o.ahead == o.ahead and o.left > 0
+        if not live:
+            setattr(s, side, new)
+            setattr(s, "pend_" + side, None)
+            return
+        if not o.dead_at:
+            o.dead_at = t + prm.latency_ms
+        setattr(s, "pend_" + side, new)
+
+    def current(s: MarketState, side: str):
+        o = getattr(s, side)
+        return getattr(s, "pend_" + side) if o is not None and o.dead_at else o
+
     def decide(s: MarketState, tid: str, t: int) -> None:
         bb, ba = s.best()
         if not (bb < ba):
-            s.bid = s.ask = None
+            set_side(s, "bid", t, None)
+            set_side(s, "ask", t, None)
             return
         mid = (bb + ba) / 2
         tk = tick_of[tid]
@@ -292,13 +313,15 @@ def simulate(rec: dict, prm: Params, init: dict | None = None) -> tuple[pd.DataF
                 e = ev_of[tid]
                 event_pull[e] = max(event_pull[e], t + prm.news_cool_ms)
         if prm.min_hours_to_end and end_of[tid] - t / 1000 < prm.min_hours_to_end * 3600:
-            s.bid = s.ask = None
+            set_side(s, "bid", t, None)
+            set_side(s, "ask", t, None)
             return
         gs = gs_of[tid]
         live = bool(gs and t / 1000 >= gs)
         off = (prm.in_game_only and not live) or (prm.pre_game_only and live)
         if off or t < s.pulled_until or t < event_pull[ev_of[tid]]:
-            s.bid = s.ask = None
+            set_side(s, "bid", t, None)
+            set_side(s, "ask", t, None)
             return
         net = s.yes - s.no
         tb = round(bb - prm.ticks_back * tk - (prm.skew_ticks * tk if net > 0 else 0), 4)
@@ -306,11 +329,11 @@ def simulate(rec: dict, prm: Params, init: dict | None = None) -> tuple[pd.DataF
         want_bid = net < prm.inv_cap and tb > 0
         want_ask = -net < prm.inv_cap and ta < 1
         for side, want, px, book_side in (("bid", want_bid, tb, s.bids), ("ask", want_ask, ta, s.asks)):
-            o = getattr(s, side)
+            o = current(s, side)
             if not want:
-                setattr(s, side, None)
+                set_side(s, side, t, None)
             elif o is None or o.left <= 0 or abs(o.price - px) > 1e-9:
-                setattr(s, side, Order(px, size_of[tid], float("nan"), t + prm.latency_ms))
+                set_side(s, side, t, Order(px, size_of[tid], float("nan"), t + prm.latency_ms))
 
     ts_a, tok_a = ev["ts_ms"].to_numpy(), ev["token_id"].to_numpy()
     kind_a, side_a = ev["kind"].to_numpy(), ev["side"].to_numpy()
@@ -319,6 +342,11 @@ def simulate(rec: dict, prm: Params, init: dict | None = None) -> tuple[pd.DataF
     for i in range(len(ts_a)):
         tid, t = tok_a[i], int(ts_a[i])
         s = st[tid]
+        for side in ("bid", "ask"):                # cancels that have reached the exchange
+            o = getattr(s, side)
+            if o is not None and o.dead_at and t >= o.dead_at:
+                setattr(s, side, getattr(s, "pend_" + side))
+                setattr(s, "pend_" + side, None)
         # activate pending orders (join the back of the queue)
         for o, lv in ((s.bid, s.bids), (s.ask, s.asks)):
             if o is not None and o.ahead != o.ahead and t >= o.active_at:
