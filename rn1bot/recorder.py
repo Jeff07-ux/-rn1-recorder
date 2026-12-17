@@ -1,0 +1,561 @@
+"""Order-book recorder (read only; places no orders).
+
+Records, lossless and timestamped on receipt, so later research and the maker-fill
+simulator can replay them:
+
+  book       Polymarket CLOB market channel (wss .../ws/market), stored compactly in parquet
+             parts (<HH>_book_<n>.parquet, one row per price level event):
+               kind 0 = price_change delta, 1 = level of a `book` snapshot, 2 = last trade
+               tok  = integer id (data/recorder/assets.jsonl maps it to the token id)
+               side 0 = bid / BUY, 1 = ask / SELL; price, size; best_bid, best_ask; seq; ts_ms
+             Deltas farther than `window` from the midpoint (best_bid+best_ask)/2 are dropped
+             (default 0.10); snapshots keep every level. The raw format repeats long ids in
+             every message (about 840 bytes per level change, about 29 GB/day for 150 markets).
+             Replay note: a level outside the window may be stale until the next snapshot,
+             which the server sends on (re)connect and after trades.
+  markets    Gamma metadata of every selected market at each refresh: tokens, game start,
+             sportsMarketType, negRisk, rewardsMaxSpread / rewardsMinSize, order minimum, tick.
+  rn1        RN1's own fills (Data API /v2/trades) and MERGEs (/v2/activity), polled, so its
+             quotes can be compared with the book state at the time.
+  odds       Sharp-odds snapshots. Disabled unless an odds source is configured (needs a paid
+             key); the stream and hook exist so it can be added without changing the format.
+  health     One line a minute: messages, bytes, shards, reconnects, lag.
+
+Other files: data/recorder/<YYYYMMDD>/<HH>_<stream>.jsonl.gz, one JSON object per line with
+`rt` = receive time (unix seconds, float). Hourly rotation; each file is a sequence of gzip
+members flushed every FLUSH_S seconds, so a crash loses at most that much.
+
+Market selection (refreshed every REFRESH_S): active, not closed sports markets whose game
+starts between now - lookback_h and now + horizon_h, ranked by 24h volume, capped at
+max_markets, plus the tokens RN1 filled in the last 3 hours (at most 300; added once a
+minute in batches). A market stays recorded
+after kickoff and after the final whistle until it closes, so the post-whistle window is in
+the data.
+
+Disk: about 2.8 MB/min (about 4 GB/day) for 150 top-volume markets at window 0.10, measured
+2026-12-17. Size max_markets to the free disk; a VPS is the intended home.
+
+Usage: python -m rn1bot record [--max-markets 150] [--horizon-h 12] [--lookback-h 6] [--hours N]
+"""
+from __future__ import annotations
+
+import asyncio
+import gzip
+import json
+import signal
+import threading
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+try:
+    import orjson
+    _loads = orjson.loads
+except ImportError:  # pragma: no cover
+    _loads = json.loads
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from .http import DATA_API, GAMMA_API, Http
+from .paths import DATA, STATE, TARGET_WALLET
+
+WS_URL = "wss://ws-subscriptions-clob.polymarket.com/ws/market"
+REC_DIR = DATA / "recorder"
+SHARD_TOKENS = 200          # tokens per websocket connection
+PING_S = 10.0               # the market channel expects a text PING about every 10 s
+REFRESH_S = 600.0
+RN1_POLL_S = 3.0
+FLUSH_S = 30.0
+STREAMS = ("book", "markets", "rn1", "odds", "health")
+BOOK_FLUSH_S = 300.0
+BOOK_FLUSH_ROWS = 1_000_000
+BOOK_COLS = ("rt", "ts_ms", "tok", "kind", "side", "price", "size", "best_bid", "best_ask", "seq")
+
+
+# ---------------------------------------------------------------- storage
+
+class HourlyWriter:
+    """Append JSON lines to <root>/<day>/<HH>_<stream>.jsonl.gz, rotating every UTC hour."""
+
+    def __init__(self, root: Path, clock=time.time):
+        self.root = root
+        self.clock = clock
+        self.files: dict[str, tuple[str, gzip.GzipFile]] = {}
+        self.counts = {s: 0 for s in STREAMS}
+        self.bytes = 0
+
+    def _path(self, stream: str, t: float) -> tuple[str, Path]:
+        dt = datetime.fromtimestamp(t, timezone.utc)
+        key = dt.strftime("%Y%m%d%H")
+        return key, self.root / dt.strftime("%Y%m%d") / f"{dt:%H}_{stream}.jsonl.gz"
+
+    def write(self, stream: str, obj: dict) -> None:
+        t = obj.get("rt") or self.clock()
+        key, path = self._path(stream, t)
+        cur = self.files.get(stream)
+        if cur is None or cur[0] != key:
+            if cur:
+                cur[1].close()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            self.files[stream] = (key, gzip.open(path, "ab", compresslevel=6))
+            cur = self.files[stream]
+        line = (json.dumps(obj, separators=(",", ":")) + "\n").encode()
+        cur[1].write(line)
+        self.counts[stream] += 1
+        self.bytes += len(line)
+
+    def flush(self) -> None:
+        # close and reopen = a complete gzip member on disk; readers can read up to here
+        for stream, (key, f) in list(self.files.items()):
+            path = Path(f.name)
+            f.close()
+            self.files[stream] = (key, gzip.open(path, "ab", compresslevel=6))
+
+    def close(self) -> None:
+        for _, f in self.files.values():
+            f.close()
+        self.files.clear()
+
+
+class BookWriter:
+    """Columnar parquet parts for the order-book stream; flushed every BOOK_FLUSH_S or
+    BOOK_FLUSH_ROWS rows, rotating by UTC hour of the first buffered row."""
+
+    def __init__(self, root: Path, window: float = 0.10):
+        self.root, self.window = root, window
+        self.buf = {c: [] for c in BOOK_COLS}
+        self.part = 0
+        self.rows = 0
+        self.dropped = 0
+        self.last_flush = time.time()
+        self.assets_path = root / "assets.jsonl"
+        self.ids: dict[str, int] = {}
+        if self.assets_path.exists():
+            for line in self.assets_path.read_text(encoding="utf8").splitlines():
+                try:
+                    a = json.loads(line)
+                    self.ids[a["token_id"]] = a["tok"]
+                except (ValueError, KeyError):
+                    pass
+
+    def tok(self, token_id: str) -> int:
+        i = self.ids.get(token_id)
+        if i is None:
+            i = len(self.ids)
+            self.ids[token_id] = i
+            self.root.mkdir(parents=True, exist_ok=True)
+            with open(self.assets_path, "a", encoding="utf8") as f:
+                f.write(json.dumps({"tok": i, "token_id": token_id}) + "\n")
+        return i
+
+    def _add(self, rt, ts, tok, kind, side, price, size, bb, ba, seq) -> None:
+        b = self.buf
+        b["rt"].append(rt); b["ts_ms"].append(ts); b["tok"].append(tok); b["kind"].append(kind)  # noqa: E702
+        b["side"].append(side); b["price"].append(price); b["size"].append(size)  # noqa: E702
+        b["best_bid"].append(bb); b["best_ask"].append(ba); b["seq"].append(seq)  # noqa: E702
+        self.rows += 1
+
+    @staticmethod
+    def _f(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return float("nan")
+
+    @staticmethod
+    def _i(v, default=-1):
+        try:
+            return int(v)
+        except (TypeError, ValueError):
+            return default
+
+    def add(self, rt: float, x: dict) -> None:
+        f, i = self._f, self._i
+        et = x.get("event_type")
+        ts = i(x.get("timestamp"))
+        if et == "price_change":
+            for pc in x.get("price_changes") or []:
+                bb, ba, p = f(pc.get("best_bid")), f(pc.get("best_ask")), f(pc.get("price"))
+                if self.window and bb == bb and ba == ba and abs(p - (bb + ba) / 2) > self.window:
+                    self.dropped += 1
+                    continue
+                self._add(rt, ts, self.tok(pc.get("asset_id", "")), 0, 0 if pc.get("side") == "BUY" else 1,
+                          p, f(pc.get("size")), bb, ba, i(pc.get("seq")))
+        elif et == "book":
+            t = self.tok(x.get("asset_id", ""))
+            for side, key in ((0, "bids"), (1, "asks")):
+                for lv in x.get(key) or []:
+                    self._add(rt, ts, t, 1, side, f(lv.get("price")), f(lv.get("size")), float("nan"), float("nan"), -1)
+        elif et == "last_trade_price":
+            self._add(rt, ts, self.tok(x.get("asset_id", "")), 2, 0 if x.get("side") == "BUY" else 1,
+                      f(x.get("price")), f(x.get("size")), float("nan"), float("nan"), -1)
+        if self.rows - self._flushed_rows() >= BOOK_FLUSH_ROWS or time.time() - self.last_flush >= BOOK_FLUSH_S:
+            self.flush()
+
+    def _flushed_rows(self) -> int:
+        return self.rows - len(self.buf["rt"])
+
+    def flush(self, wait: bool = False) -> None:
+        """Swap the buffer and write it in a background thread (the event loop keeps reading)."""
+        self.last_flush = time.time()
+        if not self.buf["rt"]:
+            if wait and getattr(self, "_thread", None):
+                self._thread.join()
+            return
+        buf, self.buf = self.buf, {c: [] for c in BOOK_COLS}
+        prev = getattr(self, "_thread", None)
+        if prev:
+            prev.join()          # one write at a time keeps part numbers in order
+        self._thread = threading.Thread(target=self._write, args=(buf,), daemon=False)
+        self._thread.start()
+        if wait:
+            self._thread.join()
+
+    def _write(self, buf: dict) -> None:
+        t0 = buf["rt"][0]
+        dt = datetime.fromtimestamp(t0, timezone.utc)
+        d = self.root / dt.strftime("%Y%m%d")
+        d.mkdir(parents=True, exist_ok=True)
+        tbl = pa.table({
+            "rt": pa.array(buf["rt"], pa.float64()), "ts_ms": pa.array(buf["ts_ms"], pa.int64()),
+            "tok": pa.array(buf["tok"], pa.int32()), "kind": pa.array(buf["kind"], pa.int8()),
+            "side": pa.array(buf["side"], pa.int8()), "price": pa.array(buf["price"], pa.float32()),
+            "size": pa.array(buf["size"], pa.float64()), "best_bid": pa.array(buf["best_bid"], pa.float32()),
+            "best_ask": pa.array(buf["best_ask"], pa.float32()), "seq": pa.array(buf["seq"], pa.int64())})
+        while True:
+            path = d / f"{dt:%H}_book_{self.part:05d}.parquet"
+            self.part += 1
+            if not path.exists():
+                break
+        tmp = path.with_suffix(".tmp")
+        pq.write_table(tbl, tmp, compression="zstd")
+        tmp.replace(path)
+
+
+def read_book(day: str, root: Path = REC_DIR):
+    """All book rows of one UTC day as a pyarrow Table (parts concatenated in time order)."""
+    parts = sorted((root / day).glob("*_book_*.parquet"))
+    return pa.concat_tables([pq.read_table(p) for p in parts]) if parts else None
+
+
+def iter_stream(day: str, stream: str, root: Path = REC_DIR):
+    """Replay helper: yield records of one stream for one UTC day (YYYYMMDD), hour by hour."""
+    for p in sorted((root / day).glob(f"*_{stream}.jsonl.gz")):
+        with gzip.open(p, "rt", encoding="utf8") as f:
+            for line in f:
+                try:
+                    yield json.loads(line)
+                except json.JSONDecodeError:
+                    return  # truncated tail of a file still being written
+
+
+# ---------------------------------------------------------------- market selection
+
+def _jl(v):
+    if isinstance(v, str):
+        try:
+            return json.loads(v)
+        except ValueError:
+            return None
+    return v
+
+
+def _ts(v) -> float | None:
+    if not v:
+        return None
+    s = str(v).replace(" ", "T").replace("Z", "+00:00")
+    if s.endswith("+00"):
+        s += ":00"
+    try:
+        return datetime.fromisoformat(s).timestamp()
+    except ValueError:
+        return None
+
+
+def market_row(m: dict) -> dict | None:
+    toks = _jl(m.get("clobTokenIds"))
+    if not toks or len(toks) != 2:
+        return None
+    ev = (m.get("events") or [{}])[0]
+    return {
+        "condition_id": (m.get("conditionId") or "").lower(), "tokens": toks, "question": m.get("question"),
+        "slug": m.get("slug"), "event_slug": ev.get("slug"), "series": ev.get("seriesSlug"),
+        "sports_market_type": m.get("sportsMarketType"), "game_start": _ts(m.get("gameStartTime")),
+        "neg_risk": bool(m.get("negRisk")), "order_min_size": m.get("orderMinSize"),
+        "tick": m.get("orderPriceMinTickSize"), "rewards_max_spread": m.get("rewardsMaxSpread"),
+        "rewards_min_size": m.get("rewardsMinSize"), "fees_enabled": m.get("feesEnabled"),
+        "volume24h": float(m.get("volume24hr") or 0), "best_bid": m.get("bestBid"), "best_ask": m.get("bestAsk"),
+    }
+
+
+def select_markets(http: Http, now: float, horizon_h: float, lookback_h: float, max_markets: int) -> list[dict]:
+    """Active sports markets with a game start inside [now - lookback, now + horizon].
+    For sports, Gamma's endDate is the scheduled start, so it is used as the server filter."""
+    lo = datetime.fromtimestamp(now - lookback_h * 3600, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    hi = datetime.fromtimestamp(now + horizon_h * 3600, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows, cur = [], None
+    for _ in range(400):  # hard stop: 40k markets
+        p = {"active": "true", "closed": "false", "limit": 100, "end_date_min": lo, "end_date_max": hi}
+        if cur:
+            p["after_cursor"] = cur
+        body = http.get(GAMMA_API + "/markets/keyset", p, limiter="gamma")
+        mk = body.get("markets") or []
+        for m in mk:
+            if not m.get("sportsMarketType") or not m.get("enableOrderBook", True):
+                continue
+            r = market_row(m)
+            if r and r["game_start"] and now - lookback_h * 3600 <= r["game_start"] <= now + horizon_h * 3600:
+                rows.append(r)
+        cur = body.get("next_cursor")
+        if not mk or not cur or len(mk) < 100:
+            break
+    rows.sort(key=lambda r: -r["volume24h"])
+    return rows[:max_markets]
+
+
+def plan_shards(current: list[set[str]], wanted: set[str], size: int = SHARD_TOKENS) -> tuple[list[int], list[set[str]]]:
+    """Return (indexes of shards to close, new shards to open). A shard closes only when none
+    of its tokens are wanted any more; new tokens go into new shards of at most `size`."""
+    close = [i for i, s in enumerate(current) if not (s & wanted)]
+    have = set().union(*current) if current else set()
+    new = sorted(wanted - have)
+    return close, [set(new[i:i + size]) for i in range(0, len(new), size)]
+
+
+# ---------------------------------------------------------------- recorder
+
+@dataclass
+class Stats:
+    msgs: int = 0
+    reconnects: int = 0
+    last_msg_rt: float = 0.0
+    lag_sum: float = 0.0
+    lag_n: int = 0
+    rn1_fills: int = 0
+    errors: dict = field(default_factory=dict)
+
+
+class Recorder:
+    def __init__(self, max_markets: int = 150, horizon_h: float = 12.0, lookback_h: float = 6.0,
+                 hours: float | None = None, root: Path = REC_DIR, odds_source=None, window: float = 0.10):
+        self.max_markets, self.horizon_h, self.lookback_h = max_markets, horizon_h, lookback_h
+        self.stop_at = time.time() + hours * 3600 if hours else None
+        self.w = HourlyWriter(root)
+        self.book = BookWriter(root, window)
+        self.http = Http(error_log=STATE / "recorder_errors.jsonl")
+        self.stats = Stats()
+        self.shards: list[set[str]] = []
+        self.tasks: list[asyncio.Task] = []
+        self.rn1_tokens: dict[str, float] = {}     # token -> last RN1 fill time (receive)
+        self.rn1_pending = False
+        self.rn1_seen: dict[str, float] = {}
+        self.rn1_watermark = time.time() - 120
+        self.odds_source = odds_source
+        self.stopping = asyncio.Event()
+
+    # ------------------------------------------------ websocket shard
+    async def _shard(self, tokens: set[str]) -> None:
+        import websockets
+        backoff = 1.0
+        toks = sorted(tokens)
+        while not self.stopping.is_set():
+            try:
+                async with websockets.connect(WS_URL, ping_interval=None, max_size=None, open_timeout=20) as ws:
+                    await ws.send(json.dumps({"assets_ids": toks, "type": "market"}))
+                    backoff = 1.0
+                    last_ping = time.monotonic()
+                    while not self.stopping.is_set():
+                        try:
+                            msg = await asyncio.wait_for(ws.recv(), timeout=PING_S)
+                        except asyncio.TimeoutError:
+                            msg = None
+                        if time.monotonic() - last_ping >= PING_S:
+                            await ws.send("PING")
+                            last_ping = time.monotonic()
+                        if msg is None or msg == "PONG":
+                            continue
+                        rt = time.time()
+                        try:
+                            data = _loads(msg)
+                        except ValueError:
+                            self.w.write("health", {"rt": rt, "event": "unparsed", "raw": msg[:500]})
+                            continue
+                        for x in data if isinstance(data, list) else [data]:
+                            if x.get("event_type") == "tick_size_change":
+                                self.w.write("markets", {"rt": rt, "event": "tick_size_change", **x})
+                            self.book.add(rt, x)
+                            self.stats.msgs += 1
+                            ts = x.get("timestamp")
+                            if ts:
+                                try:
+                                    self.stats.lag_sum += rt - int(ts) / 1000.0
+                                    self.stats.lag_n += 1
+                                except (TypeError, ValueError):
+                                    pass
+                        self.stats.last_msg_rt = rt
+            except asyncio.CancelledError:
+                return
+            except Exception as e:  # noqa: BLE001 - reconnect on any socket failure
+                k = type(e).__name__
+                self.stats.errors[k] = self.stats.errors.get(k, 0) + 1
+                self.stats.reconnects += 1
+                self.w.write("health", {"rt": time.time(), "event": "ws_error", "error": str(e)[:300], "tokens": len(toks)})
+            await asyncio.sleep(min(backoff, 30))
+            backoff *= 2
+
+    def _rn1_wanted(self, now: float, keep_s: float = 3 * 3600, cap: int = 300) -> set[str]:
+        """Tokens RN1 filled in the last `keep_s`, most recent first, at most `cap`."""
+        recent = sorted(((t, ts) for t, ts in self.rn1_tokens.items() if now - ts <= keep_s), key=lambda x: -x[1])
+        self.rn1_tokens = dict(recent)
+        return {t for t, _ in recent[:cap]}
+
+    def _reshard(self, wanted: set[str]) -> None:
+        close, new = plan_shards(self.shards, wanted)
+        for i in sorted(close, reverse=True):
+            self.tasks[i].cancel()
+            del self.tasks[i]
+            del self.shards[i]
+        for s in new:
+            self.shards.append(s)
+            self.tasks.append(asyncio.create_task(self._shard(s)))
+
+    # ------------------------------------------------ periodic jobs
+    async def _refresh_loop(self) -> None:
+        while not self.stopping.is_set():
+            try:
+                rows = await asyncio.to_thread(select_markets, self.http, time.time(), self.horizon_h,
+                                               self.lookback_h, self.max_markets)
+                rt = time.time()
+                for r in rows:
+                    self.w.write("markets", {"rt": rt, **r})
+                wanted = {t for r in rows for t in r["tokens"]} | self._rn1_wanted(rt)
+                self._reshard(wanted)
+                self.w.write("health", {"rt": rt, "event": "refresh", "markets": len(rows),
+                                        "tokens": len(wanted), "shards": len(self.shards)})
+                print(f"[{_now()}] refresh: {len(rows)} markets, {len(wanted)} tokens, {len(self.shards)} shards", flush=True)
+            except Exception as e:  # noqa: BLE001
+                self.w.write("health", {"rt": time.time(), "event": "refresh_error", "error": str(e)[:300]})
+                print(f"[{_now()}] refresh error: {e}", flush=True)
+            await self._sleep(REFRESH_S)
+
+    def _poll_rn1(self) -> list[dict]:
+        # Fixed 15-minute lookback: the Data API can publish fills late and out of order,
+        # so a watermark-based start would skip them. Duplicates are removed by key.
+        start = int(time.time() - 900)
+        out = []
+        for path, kind, extra in (("/v2/trades", "TRADE", {"taker_only": "false", "limit": 200}),
+                                  ("/v2/activity", "MERGE", {"type": "MERGE", "limit": 100})):
+            for page in self.http.paginate(DATA_API + path, {"user": TARGET_WALLET, "start": start, **extra},
+                                           "trades" if kind == "TRADE" else "activity", max_pages=5,
+                                           stop=lambda pg: bool(pg) and max(r["timestamp"] for r in pg) < start):
+                out += [dict(r, _kind=kind) for r in page if r.get("timestamp", 0) >= start]
+        return out
+
+    async def _rn1_loop(self) -> None:
+        while not self.stopping.is_set():
+            try:
+                rows = await asyncio.to_thread(self._poll_rn1)
+                rt = time.time()
+                new_tokens = set()
+                for r in rows:
+                    k = "|".join(str(r.get(x)) for x in ("_kind", "transaction_hash", "token_id", "condition_id",
+                                                         "side", "size", "price", "timestamp"))
+                    if k in self.rn1_seen:
+                        continue
+                    self.rn1_seen[k] = rt
+                    self.w.write("rn1", {"rt": rt, **r})
+                    self.stats.rn1_fills += 1
+                    if r.get("token_id"):
+                        if r["token_id"] not in self.rn1_tokens:
+                            new_tokens.add(r["token_id"])
+                        self.rn1_tokens[r["token_id"]] = rt
+                    self.rn1_watermark = max(self.rn1_watermark, float(r["timestamp"]))
+                cutoff = rt - 7200
+                self.rn1_seen = {k: v for k, v in self.rn1_seen.items() if v > cutoff}
+                if new_tokens:
+                    self.rn1_pending = True   # applied once a minute by the health loop (batched shards)
+            except Exception as e:  # noqa: BLE001
+                self.w.write("health", {"rt": time.time(), "event": "rn1_error", "error": str(e)[:300]})
+            await self._sleep(RN1_POLL_S)
+
+    async def _odds_loop(self) -> None:
+        if self.odds_source is None:
+            self.w.write("health", {"rt": time.time(), "event": "odds_disabled",
+                                    "note": "no sharp-odds source configured (needs a paid odds API key)"})
+            return
+        while not self.stopping.is_set():
+            try:
+                for snap in await asyncio.to_thread(self.odds_source.fetch):
+                    self.w.write("odds", {"rt": time.time(), **snap})
+            except Exception as e:  # noqa: BLE001
+                self.w.write("health", {"rt": time.time(), "event": "odds_error", "error": str(e)[:300]})
+            await self._sleep(getattr(self.odds_source, "interval_s", 30))
+
+    async def _health_loop(self) -> None:
+        last_msgs, last_bytes, last_rows, last_drop = 0, 0, 0, 0
+        while not self.stopping.is_set():
+            await self._sleep(60)
+            self.w.flush()
+            self.book.flush()
+            if self.rn1_pending:
+                self.rn1_pending = False
+                have = set().union(*self.shards) if self.shards else set()
+                self._reshard(have | self._rn1_wanted(time.time()))
+            s = self.stats
+            lag = s.lag_sum / s.lag_n if s.lag_n else None
+            rows, drop = self.book.rows - last_rows, self.book.dropped - last_drop
+            disk = sum(p.stat().st_size for p in self.book.root.glob("*/*_book_*.parquet"))
+            rec = {"rt": time.time(), "event": "minute", "msgs": s.msgs - last_msgs, "book_rows": rows,
+                   "dropped_far_levels": drop, "book_disk_mb": round(disk / 1e6, 1), "shards": len(self.shards),
+                   "reconnects": s.reconnects, "rn1_fills": s.rn1_fills, "avg_lag_s": lag, "errors": s.errors}
+            self.w.write("health", rec)
+            print(f"[{_now()}] {rec['msgs']} msg/min, {rows} rows kept, {drop} far levels dropped, "
+                  f"book on disk {rec['book_disk_mb']} MB, shards {rec['shards']}, "
+                  f"reconnects {s.reconnects}, rn1 fills {s.rn1_fills}, lag {lag if lag is None else round(lag, 2)}s", flush=True)
+            last_msgs, last_rows, last_drop = s.msgs, self.book.rows, self.book.dropped
+            s.lag_sum = s.lag_n = 0
+            if self.stop_at and time.time() >= self.stop_at:
+                self.stopping.set()
+
+    async def _sleep(self, s: float) -> None:
+        try:
+            await asyncio.wait_for(self.stopping.wait(), timeout=s)
+        except asyncio.TimeoutError:
+            pass
+
+    async def run(self) -> None:
+        loop = asyncio.get_running_loop()
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                loop.add_signal_handler(sig, self.stopping.set)
+            except (NotImplementedError, RuntimeError):
+                pass  # Windows: KeyboardInterrupt ends asyncio.run instead
+        self.w.write("health", {"rt": time.time(), "event": "start", "max_markets": self.max_markets,
+                                "horizon_h": self.horizon_h, "lookback_h": self.lookback_h})
+        jobs = [asyncio.create_task(j()) for j in (self._refresh_loop, self._rn1_loop, self._odds_loop, self._health_loop)]
+        try:
+            await self.stopping.wait()
+        finally:
+            for t in jobs + self.tasks:
+                t.cancel()
+            await asyncio.gather(*jobs, *self.tasks, return_exceptions=True)
+            self.w.write("health", {"rt": time.time(), "event": "stop", "msgs": self.stats.msgs})
+            self.book.flush(wait=True)
+            self.w.close()
+            print(f"[{_now()}] recorder stopped: {self.stats.msgs:,} messages", flush=True)
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).strftime("%H:%M:%S")
+
+
+def main(max_markets: int = 150, horizon_h: float = 12.0, lookback_h: float = 6.0, hours: float | None = None,
+         window: float = 0.10) -> None:
+    rec = Recorder(max_markets, horizon_h, lookback_h, hours, window=window)
+    try:
+        asyncio.run(rec.run())
+    except KeyboardInterrupt:
+        rec.book.flush(wait=True)
+        rec.w.close()
+        print("recorder interrupted", flush=True)

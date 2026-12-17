@@ -1,0 +1,4 @@
+requests>=2.32
+websockets>=15
+orjson>=3.10
+pyarrow>=20

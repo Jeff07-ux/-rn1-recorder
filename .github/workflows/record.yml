@@ -1,0 +1,64 @@
+name: record
+
+# Read-only Polymarket order-book recorder. Places no orders and uses no secrets.
+# One job is capped at 6 hours, so each run starts the next one shortly before it
+# ends (overlap of a few minutes, no gap) until `chain` reaches 0.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hours to record in this run (max about 5.6)"
+        default: "5.5"
+      chain:
+        description: "Further runs to start after this one (4 = about 27 h in total)"
+        default: "4"
+      max_markets:
+        description: "Markets selected by 24h volume (RN1's own recent markets are added on top)"
+        default: "200"
+
+permissions:
+  contents: read
+  actions: write   # needed to start the next run in the chain
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          allow-prereleases: true
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Record (and start the next run near the end)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours }}
+          CHAIN: ${{ inputs.chain }}
+          MAXM: ${{ inputs.max_markets }}
+        run: |
+          if [ "$CHAIN" -gt 0 ]; then
+            lead=$(python -c "print(max(60, int(float('$HOURS') * 3600) - 300))")
+            ( sleep "$lead" && gh workflow run record.yml --ref "$GITHUB_REF_NAME" \
+                -f hours="$HOURS" -f chain=$((CHAIN - 1)) -f max_markets="$MAXM" \
+              && echo "next run started" ) &
+          fi
+          python record.py --max-markets "$MAXM" --hours "$HOURS"
+
+      - name: Upload recording
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rec-${{ github.run_id }}-chain${{ inputs.chain }}
+          path: |
+            data/recorder/
+            data/state/recorder_errors.jsonl
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
