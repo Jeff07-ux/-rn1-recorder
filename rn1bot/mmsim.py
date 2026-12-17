@@ -1,0 +1,601 @@
+"""Two-sided maker simulator on the recorded order book (an RN1-style quoter plus improvements).
+
+The bot quotes one market (condition) through its first token's book. The YES and NO books mirror
+each other, so a NO bid at q is the first token's ask at 1 - q:
+  - bid order: buys YES at the first token's best bid
+  - ask order: buys NO, shown as an ask on the first token at 1 - (NO price)
+A completed YES + NO pair is merged at once for $1.
+
+Queue model (per resting order):
+  - A new order becomes active `latency_ms` after the decision and joins the back of the queue:
+    shares ahead = the level size at that moment.
+  - When the level at our price shrinks by d, the part matched by trade prints within 1.5 s
+    (on the first token at our price, or on the second token at 1 - our price) is trading; it
+    first consumes the shares ahead of us, then fills us. The rest is cancellations, which remove
+    shares ahead of us in proportion to their share of the level.
+  - If the level disappears through trading, the rest of our order is filled.
+  Our virtual orders are not in the recorded book, so they never move the market (an optimistic
+  assumption at large size, irrelevant at 5-50 shares).
+
+Strategy (one decision per market every `decide_ms`):
+  - target bid = best bid, target ask = best ask (join the best on both sides, like RN1);
+    `ticks_back` moves both away from the best by whole ticks.
+  - an order whose price differs from its target is cancelled and re-placed (back of the queue).
+  - inventory cap: stop bidding the side whose unpaired shares exceed `inv_cap`.
+  - skew: with unpaired inventory, the heavy side quotes `skew_ticks` lower.
+  - burst guard: when `burst_n` or more distinct markets of the same event print trades within
+    `burst_ms`, pull every quote in that event for `pull_ms`.
+  - jump guard: when the mid moves `jump_c` cents or more against the previous decision, pull
+    quotes in that market for `pull_ms`.
+
+Accounting: cash spent on fills; pairs merged at $1; leftover inventory marked at the final mid.
+Maker rebate estimate: `rebate_bps` of filled notional (RN1 received about 0.19% of its maker
+volume; set 0 to ignore). Mark-outs: mid 10 s and 60 s after each fill.
+"""
+from __future__ import annotations
+
+import bisect
+from collections import defaultdict, deque
+from dataclasses import dataclass, field, replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .bookfills import load
+from .paths import REPORTS
+
+TRADE_WIN_MS = 1500
+
+
+@dataclass(frozen=True)
+class Params:
+    name: str = "rn1_clone"
+    size: float = 20.0
+    ticks_back: int = 0
+    latency_ms: int = 300
+    decide_ms: int = 1000
+    inv_cap: float = 200.0
+    skew_ticks: int = 0
+    burst_n: int = 0              # 0 = off
+    burst_ms: int = 2000
+    jump_c: float = 0.0           # 0 = off
+    pull_ms: int = 15000
+    in_game_only: bool = False
+    pre_game_only: bool = False
+    rebate_bps: float = 19.0
+    cancel_model: str = "prorata"  # cancels ahead of us: "prorata" (share of the level) or "back" (all behind us)
+    trade_win_ms: int = 1500       # a level decrease is matched to prints within this window
+    news_move_c: float = 0.0       # news filter (0 = off): a mid move of this many cents within news_window_ms
+    news_window_ms: int = 300000   # in any market of an event pulls the whole event for news_cool_ms
+    news_cool_ms: int = 1800000
+    min_hours_to_end: float = 0.0  # skip markets that end within this many hours (known in advance)
+    rewards: bool = False         # score our resting orders for liquidity rewards once a minute (hh:mm:30)
+
+
+@dataclass
+class Order:
+    price: float
+    left: float
+    ahead: float
+    active_at: int
+
+
+@dataclass
+class MarketState:
+    bids: dict = field(default_factory=dict)
+    asks: dict = field(default_factory=dict)
+    bid: Order | None = None
+    ask: Order | None = None
+    yes: float = 0.0
+    no: float = 0.0
+    cash: float = 0.0
+    pairs: float = 0.0
+    notional: float = 0.0
+    next_decide: int = 0
+    pulled_until: int = 0
+    last_mid: float = float("nan")
+    mids: deque = field(default_factory=deque)     # (t, mid) at decisions, for the news filter
+    final_mid: float = float("nan")   # last valid mid seen (the book can empty out when a game ends)
+    fills: list = field(default_factory=list)      # (t, side, price, size)
+    next_sample: int = 0
+    rw: float = 0.0           # reward $ earned (central), optimistic, pessimistic
+    rw_opt: float = 0.0
+    rw_pes: float = 0.0
+    minutes: int = 0          # minutes sampled
+    minutes_scored: int = 0   # minutes where we had a qualifying order
+
+    def best(self):
+        bb = max(self.bids) if self.bids else np.nan
+        ba = min(self.asks) if self.asks else np.nan
+        return bb, ba
+
+
+def _prints(book: pd.DataFrame, comp: dict, tokens: set) -> dict:
+    """first-token id -> {price on the first token's book: sorted [(ts, size)]} from both tokens' prints."""
+    tr = book[book["kind"] == 2]
+    out: dict = defaultdict(lambda: defaultdict(list))
+    for tid, t, p, s in zip(tr["token_id"], tr["ts_ms"], tr["price"], tr["size"]):
+        if tid in tokens:
+            out[tid][round(float(p), 4)].append([int(t), float(s)])
+        elif comp.get(tid) in tokens:
+            out[comp[tid]][round(1 - float(p), 4)].append([int(t), float(s)])
+    for d in out.values():
+        for v in d.values():
+            v.sort()
+    return out
+
+
+def _take(pr: dict, price: float, t: int, want: float, win: int = TRADE_WIN_MS) -> float:
+    """Consume up to `want` shares of not-yet-used print volume at `price` within +-win ms of t.
+    Each print is used once, so one trade cannot explain several level decreases."""
+    arr = pr.get(round(price, 4))
+    if not arr or want <= 0:
+        return 0.0
+    i = bisect.bisect_left(arr, [t - win, -1.0])
+    got = 0.0
+    while i < len(arr) and arr[i][0] <= t + win and got < want:
+        use = min(arr[i][1], want - got)
+        arr[i][1] -= use
+        got += use
+        i += 1
+    return got
+
+
+def _consume(o: Order | None, level_before: float, d: float, traded: float, cancel_model: str = "prorata") -> float:
+    """Apply a level decrease d (traded part = `traded`, rest = cancellations) to our order; returns shares filled.
+    FIFO: trades eat the shares ahead of us first. Our order is virtual, so an emptied level does not fill us."""
+    if o is None or d <= 0:
+        return 0.0
+    trade = min(d, traded)
+    cancel = d - trade
+    if cancel > 0 and level_before > 0 and cancel_model == "prorata":
+        o.ahead = max(0.0, o.ahead - cancel * o.ahead / level_before)
+    filled = 0.0
+    if trade > 0:
+        if trade > o.ahead:
+            filled = min(o.left, trade - o.ahead)
+            o.ahead = 0.0
+        else:
+            o.ahead -= trade
+    o.ahead = min(o.ahead, max(0.0, level_before - d))      # never more ahead of us than the level holds
+    o.left -= filled
+    return filled
+
+
+def reward_score(bids: dict, asks: dict, v_c: float, min_size: float, our_bid, our_ask):
+    """Liquidity-reward score of one minute, from the recorded book (others) and our resting orders.
+    our_bid / our_ask: (price, size) on the first token's book or None. Returns (us, others central,
+    others optimistic, others pessimistic) or None when the book has no qualifying two-sided midpoint.
+    Same formula as rewards._sample: S = ((v - s)/v)^2 x size, Qmin with c = 3 inside 0.10-0.90."""
+    from .rewards import C
+    bq = [p for p, z in bids.items() if z >= min_size]
+    aq = [p for p, z in asks.items() if z >= min_size]
+    if our_bid and our_bid[1] >= min_size:
+        bq.append(our_bid[0])
+    if our_ask and our_ask[1] >= min_size:
+        aq.append(our_ask[0])
+    if not bq or not aq or max(bq) >= min(aq):
+        return None
+    mid = (max(bq) + min(aq)) / 2
+
+    def sc(d):
+        return ((v_c - d) / v_c) ** 2 if d < v_c else 0.0
+
+    q1 = sum(sc((mid - p) * 100) * z for p, z in bids.items() if z >= min_size)
+    q2 = sum(sc((p - mid) * 100) * z for p, z in asks.items() if z >= min_size)
+    inside = 0.10 <= mid <= 0.90
+
+    def qmin(a, b):
+        return max(min(a, b), max(a, b) / C) if inside else min(a, b)
+
+    s1 = sc((mid - our_bid[0]) * 100) * our_bid[1] if our_bid and our_bid[1] >= min_size else 0.0
+    s2 = sc((our_ask[0] - mid) * 100) * our_ask[1] if our_ask and our_ask[1] >= min_size else 0.0
+    return qmin(s1, s2), qmin(q1, q2), max(q1, q2) / C, q1 + q2
+
+
+def simulate(rec: dict, prm: Params, init: dict | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """init: first-token id -> (yes shares, no shares, mid) carried in from the previous window. The carried
+    inventory is booked at that mid, so pnl_mark is the mark-to-market PnL of this window only."""
+    book, comp, meta = rec["book"], rec["comp"], rec["meta"]
+    firsts = {m["tokens"][0]: m for m in meta.values() if m.get("tokens")}
+    have = set(book["token_id"].dropna().unique()) & set(firsts)
+    prints = _prints(book, comp, have)
+    ev = book[book["token_id"].isin(have) & (book["kind"] != 2)]
+    # prints mapped onto the first token's price scale, as extra events (kind 2) in the same stream
+    tr = book[book["kind"] == 2]
+    on_first = tr["token_id"].isin(have)
+    on_comp = tr["token_id"].map(comp).isin(have) & ~on_first
+    pf = tr[on_first].copy()
+    pc = tr[on_comp].copy()
+    pc["token_id"] = pc["token_id"].map(comp)
+    pc["price"] = 1 - pc["price"].astype(float)
+    ev = pd.concat([ev, pf, pc]).sort_values(["ts_ms", "kind"], kind="stable")
+    st = {tid: MarketState() for tid in have}
+    for tid, (y, n, m0) in (init or {}).items():
+        if tid in st and m0 == m0:
+            st[tid].yes, st[tid].no = float(y), float(n)
+            st[tid].cash = -(y * m0 + n * (1 - m0))
+            st[tid].final_mid = m0
+    ev_of = {tid: firsts[tid].get("event_slug") or tid for tid in have}
+    tick_of = {tid: float(firsts[tid].get("tick") or 0.01) for tid in have}
+    gs_of = {tid: firsts[tid].get("game_start") for tid in have}
+    rate_of = {tid: float(firsts[tid].get("rate_per_day") or 0) for tid in have}
+    vmax_of = {tid: float(firsts[tid].get("rewards_max_spread") or 0) for tid in have}
+    mins_of = {tid: float(firsts[tid].get("rewards_min_size") or 0) for tid in have}
+    end_of = {tid: pd.to_datetime(firsts[tid].get("end_date"), utc=True, errors="coerce") for tid in have}
+    end_of = {k: (v.timestamp() if v is not pd.NaT and v == v else float("inf")) for k, v in end_of.items()}
+    size_of = {tid: max(prm.size, mins_of[tid]) if prm.rewards else prm.size for tid in have}
+    # burst detection: per event, recent (ts, token) prints
+    event_prints = defaultdict(list)
+    for tid in have:
+        for arr in prints.get(tid, {}).values():
+            for t, _ in arr:
+                event_prints[ev_of[tid]].append((t, tid))
+    for v in event_prints.values():
+        v.sort()
+    event_pull: dict = defaultdict(int)
+    burst_ptr: dict = defaultdict(int)
+    burst_win: dict = defaultdict(deque)
+    snap_key = {}
+    fills_log = []
+
+    def check_burst(e: str, t: int) -> None:
+        if not prm.burst_n:
+            return
+        arr, i, w = event_prints[e], burst_ptr[e], burst_win[e]
+        while i < len(arr) and arr[i][0] <= t:
+            w.append(arr[i])
+            i += 1
+        burst_ptr[e] = i
+        while w and w[0][0] < t - prm.burst_ms:
+            w.popleft()
+        if len({x[1] for x in w}) >= prm.burst_n:
+            event_pull[e] = t + prm.pull_ms
+
+    def fill(s: MarketState, tid: str, t: int, side: str, price: float, q: float) -> None:
+        if q <= 0:
+            return
+        cost = price if side == "yes" else 1 - price
+        s.cash -= cost * q
+        s.notional += cost * q
+        if side == "yes":
+            s.yes += q
+        else:
+            s.no += q
+        m = min(s.yes, s.no)
+        if m > 0:
+            s.yes -= m
+            s.no -= m
+            s.cash += m
+            s.pairs += m
+        bb, ba = s.best()
+        fills_log.append((tid, t, side, cost, q, (bb + ba) / 2 if bb < ba else np.nan))
+
+    def decide(s: MarketState, tid: str, t: int) -> None:
+        bb, ba = s.best()
+        if not (bb < ba):
+            s.bid = s.ask = None
+            return
+        mid = (bb + ba) / 2
+        tk = tick_of[tid]
+        if prm.jump_c and s.last_mid == s.last_mid and abs(mid - s.last_mid) * 100 >= prm.jump_c:
+            s.pulled_until = t + prm.pull_ms
+        s.last_mid = mid
+        if prm.news_move_c:
+            s.mids.append((t, mid))
+            while s.mids and s.mids[0][0] < t - prm.news_window_ms:
+                s.mids.popleft()
+            lo = min(m for _, m in s.mids)
+            hi = max(m for _, m in s.mids)
+            if (hi - lo) * 100 >= prm.news_move_c:
+                e = ev_of[tid]
+                event_pull[e] = max(event_pull[e], t + prm.news_cool_ms)
+        if prm.min_hours_to_end and end_of[tid] - t / 1000 < prm.min_hours_to_end * 3600:
+            s.bid = s.ask = None
+            return
+        gs = gs_of[tid]
+        live = bool(gs and t / 1000 >= gs)
+        off = (prm.in_game_only and not live) or (prm.pre_game_only and live)
+        if off or t < s.pulled_until or t < event_pull[ev_of[tid]]:
+            s.bid = s.ask = None
+            return
+        net = s.yes - s.no
+        tb = round(bb - prm.ticks_back * tk - (prm.skew_ticks * tk if net > 0 else 0), 4)
+        ta = round(ba + prm.ticks_back * tk + (prm.skew_ticks * tk if net < 0 else 0), 4)
+        want_bid = net < prm.inv_cap and tb > 0
+        want_ask = -net < prm.inv_cap and ta < 1
+        for side, want, px, book_side in (("bid", want_bid, tb, s.bids), ("ask", want_ask, ta, s.asks)):
+            o = getattr(s, side)
+            if not want:
+                setattr(s, side, None)
+            elif o is None or o.left <= 0 or abs(o.price - px) > 1e-9:
+                setattr(s, side, Order(px, size_of[tid], float("nan"), t + prm.latency_ms))
+
+    ts_a, tok_a = ev["ts_ms"].to_numpy(), ev["token_id"].to_numpy()
+    kind_a, side_a = ev["kind"].to_numpy(), ev["side"].to_numpy()
+    px_a = np.round(ev["price"].to_numpy().astype(float), 4)
+    sz_a, rt_a = ev["size"].to_numpy(), ev["rt"].to_numpy()
+    for i in range(len(ts_a)):
+        tid, t = tok_a[i], int(ts_a[i])
+        s = st[tid]
+        # activate pending orders (join the back of the queue)
+        for o, lv in ((s.bid, s.bids), (s.ask, s.asks)):
+            if o is not None and o.ahead != o.ahead and t >= o.active_at:
+                o.ahead = lv.get(o.price, 0.0)
+        if prm.rewards and rate_of[tid] > 0 and vmax_of[tid] > 0:
+            if not s.next_sample:
+                s.next_sample = (t // 60000 + 1) * 60000 + 30000
+            while t >= s.next_sample:             # the book is unchanged since the last event: score it now
+                s.minutes += 1
+                live = lambda o: (o.price, o.left) if o is not None and o.ahead == o.ahead and o.left > 0 else None
+                r = reward_score(s.bids, s.asks, vmax_of[tid], mins_of[tid], live(s.bid), live(s.ask))
+                if r and r[0] > 0:
+                    us, cen, opt, pes = r
+                    per_min = rate_of[tid] / 1440
+                    s.rw += per_min * us / (us + cen)
+                    s.rw_opt += per_min * us / (us + opt) if us + opt > 0 else 0
+                    s.rw_pes += per_min * us / (us + pes)
+                    s.minutes_scored += 1
+                s.next_sample += 60000
+        k = kind_a[i]
+        if k == 2:
+            # a print through our price while our order stands alone in front of the recorded best:
+            # in reality the taker would have hit us first
+            p, q = px_a[i], float(sz_a[i])
+            bb, ba = s.best()
+            o = s.bid
+            if o is not None and o.ahead == o.ahead and o.left > 0 and (bb != bb or o.price > bb + 1e-9) and p <= o.price + 1e-9:
+                f = _take(prints.get(tid, {}), p, t, o.left, 0)   # unused volume of this print only
+                o.left -= f
+                fill(s, tid, t, "yes", o.price, f)
+            o = s.ask
+            if o is not None and o.ahead == o.ahead and o.left > 0 and (ba != ba or o.price < ba - 1e-9) and p >= o.price - 1e-9:
+                f = _take(prints.get(tid, {}), p, t, o.left, 0)
+                o.left -= f
+                fill(s, tid, t, "no", o.price, f)
+            check_burst(ev_of[tid], t)
+            continue
+        if k == 1:
+            key = (ts_a[i], rt_a[i])
+            if snap_key.get(tid) != key:
+                s.bids.clear()
+                s.asks.clear()
+                snap_key[tid] = key
+            (s.bids if side_a[i] == 0 else s.asks)[px_a[i]] = sz_a[i]
+        else:
+            snap_key[tid] = None
+            lv = s.bids if side_a[i] == 0 else s.asks
+            p, new = px_a[i], float(sz_a[i])
+            before = lv.get(p, 0.0)
+            if new > 0:
+                lv[p] = new
+            else:
+                lv.pop(p, None)
+            d = before - new
+            o = s.bid if side_a[i] == 0 else s.ask
+            if d > 0 and o is not None and o.ahead == o.ahead and abs(o.price - p) < 1e-9:
+                q = _consume(o, before, d, _take(prints.get(tid, {}), p, t, d, prm.trade_win_ms), prm.cancel_model)
+                fill(s, tid, t, "yes" if side_a[i] == 0 else "no", p, q)
+        bb, ba = s.best()
+        if bb < ba:
+            s.final_mid = (bb + ba) / 2
+        check_burst(ev_of[tid], t)
+        if t >= s.next_decide:
+            decide(s, tid, t)
+            s.next_decide = t + prm.decide_ms
+    # results per market
+    rows = []
+    for tid, s in st.items():
+        mid = s.final_mid
+        mark = s.yes * mid + s.no * (1 - mid) if mid == mid else 0.0
+        rows.append({"token": tid, "question": firsts[tid].get("question"), "type": firsts[tid].get("sports_market_type"),
+                     "event": ev_of[tid], "notional": s.notional, "pairs": s.pairs, "left_yes": s.yes, "left_no": s.no,
+                     "cash": s.cash, "mark": mark, "pnl_mark": s.cash + mark,
+                     "rebate": s.notional * prm.rebate_bps / 1e4,
+                     "rate_per_day": rate_of[tid], "reward": s.rw, "reward_opt": s.rw_opt, "reward_pes": s.rw_pes,
+                     "minutes": s.minutes, "minutes_scored": s.minutes_scored, "final_mid": s.final_mid,
+                     "capital": size_of[tid] * 1.0})
+    res = pd.DataFrame(rows)
+    fl = pd.DataFrame(fills_log, columns=["token", "t", "side", "cost", "size", "mid_at_fill"])
+    if not fl.empty:
+        fl = _markouts(fl, book, have)
+    return res, fl
+
+
+def _markouts(fl: pd.DataFrame, book: pd.DataFrame, have: set) -> pd.DataFrame:
+    """Mid of the first token 10 s and 60 s after each fill (from the server best bid/ask on deltas)."""
+    d = book[book["token_id"].isin(set(fl.token)) & (book["kind"] == 0)][["token_id", "ts_ms", "best_bid", "best_ask"]]
+    d = d[(d.best_bid > 0) & (d.best_ask > d.best_bid)]
+    mids = {k: (g.ts_ms.to_numpy(), ((g.best_bid + g.best_ask) / 2).to_numpy()) for k, g in d.groupby("token_id")}
+    for h in (10, 60):
+        out = []
+        for tok, t in zip(fl.token, fl.t):
+            ts, m = mids.get(tok, (np.array([]), np.array([])))
+            j = np.searchsorted(ts, t + h * 1000, side="right") - 1
+            out.append(m[j] if 0 <= j < len(ts) and ts[j] > t else np.nan)
+        fl[f"mid_{h}"] = out
+        # value change per share of what we bought: YES rises with mid, NO falls
+        fl[f"mo_{h}_c"] = np.where(fl.side == "yes", fl[f"mid_{h}"] - fl.cost, (1 - fl[f"mid_{h}"]) - fl.cost) * 100
+    return fl
+
+
+VARIANTS = [
+    Params("rn1_clone"),
+    Params("burst_guard", burst_n=3),
+    Params("jump_guard", jump_c=2.0),
+    Params("both_guards", burst_n=3, jump_c=2.0),
+    Params("both_guards_skew", burst_n=3, jump_c=2.0, skew_ticks=1),
+    Params("one_tick_back", ticks_back=1),
+    Params("both_guards_1back", burst_n=3, jump_c=2.0, ticks_back=1),
+    Params("pre_game_only", pre_game_only=True),
+    Params("slow_1s_latency", latency_ms=1000),
+    Params("combo", burst_n=3, skew_ticks=1, inv_cap=60),
+    Params("combo_pre_game", burst_n=3, skew_ticks=1, inv_cap=60, pre_game_only=True),
+]
+
+
+def run(root: Path | str, variants=None, out: Path | str | None = None) -> pd.DataFrame:
+    root = Path(root)
+    rec = load(root)
+    hours = (rec["book"]["rt"].max() - rec["book"]["rt"].min()) / 3600
+    summ = []
+    for prm in variants or VARIANTS:
+        res, fl = simulate(rec, prm)
+        n = len(fl)
+        summ.append({
+            "variant": prm.name, "fills": n, "notional": res.notional.sum(), "pairs": res.pairs.sum(),
+            "pnl_mark": res.pnl_mark.sum(), "rebate_est": res.rebate.sum(),
+            "net": res.pnl_mark.sum() + res.rebate.sum(),
+            "left_usd": float((res.left_yes + res.left_no).sum()),
+            "mo10_c": float((fl.mo_10_c * fl["size"]).sum() / fl["size"].sum()) if n else np.nan,
+            "mo60_c": float((fl.mo_60_c * fl["size"]).sum() / fl["size"].sum()) if n else np.nan,
+            "markets_traded": int((res.notional > 0).sum())})
+        print(f"{prm.name}: {n} fills, notional ${res.notional.sum():,.0f}, net ${summ[-1]['net']:,.2f}", flush=True)
+    df = pd.DataFrame(summ)
+    out = Path(out) if out else REPORTS / f"MMSIM_{root.parent.name}.md"
+    L = ["# Maker simulator: RN1-style quoting and improvements", "",
+         f"- **Recording:** `{root}`, {hours:.2f} h, {rec['book']['token_id'].nunique()} tokens",
+         f"- **Defaults:** {Params().size:g} shares per side, latency {Params().latency_ms} ms, one decision per market per second, inventory cap {Params().inv_cap:g} shares, maker rebate estimate {Params().rebate_bps:g} bps of notional.",
+         "- **PnL marked at the final mid** (no resolutions yet). `net` = cash + inventory at mid + rebate estimate.",
+         "- **Mark-outs** are cents per share, size-weighted, 10 s and 60 s after the fill. Negative means losses to informed traders.",
+         "- **Method:** `rn1bot/mmsim.py` docstring.", "",
+         "| Variant | Fills | Notional $ | Pairs | PnL at mid $ | Rebate est $ | Net $ | Net per hour $ | Mark-out 10 s | Mark-out 60 s | Markets |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in df.itertuples():
+        L.append(f"| {r.variant} | {r.fills:,} | {r.notional:,.0f} | {r.pairs:,.0f} | {r.pnl_mark:,.2f} | {r.rebate_est:,.2f} | "
+                 f"{r.net:,.2f} | {r.net / hours if hours else float('nan'):,.2f} | {r.mo10_c:+.2f} | {r.mo60_c:+.2f} | {r.markets_traded} |")
+    out.write_text("\n".join(L), encoding="utf-8")
+    print(f"report {out}")
+    return df
+
+
+def validate(root: Path | str, prm: Params = Params()) -> dict:
+    """Compare the simulator's fills with RN1's real fills in the same markets and hour."""
+    from .bookfills import dedupe_fills
+    rec = load(root)
+    res, fl = simulate(rec, prm)
+    rn = dedupe_fills(rec["fills"])
+    comp = rec["comp"]
+    firsts = {m["tokens"][0] for m in rec["meta"].values() if m.get("tokens")}
+    rn["first"] = rn.token_id.map(lambda t: t if t in firsts else comp.get(t))
+    t0, t1 = rec["book"]["rt"].min(), rec["book"]["rt"].max()
+    rn = rn[(rn.timestamp >= t0) & (rn.timestamp <= t1) & rn["first"].isin(set(res.token))]
+    a = fl.groupby("token").size() if not fl.empty else pd.Series(dtype=float)
+    b = rn.groupby("first").size()
+    j = pd.concat([a.rename("sim"), b.rename("rn1")], axis=1).fillna(0)
+    both = j[(j.sim > 0) | (j.rn1 > 0)]
+    return {"markets_sim_or_rn1": len(both), "markets_both": int(((both.sim > 0) & (both.rn1 > 0)).sum()),
+            "rn1_markets_where_sim_also_filled_pct": float(((both.sim > 0) & (both.rn1 > 0)).sum() / max(1, (both.rn1 > 0).sum()) * 100),
+            "corr_fill_counts": float(both.sim.corr(both.rn1)) if len(both) > 2 else np.nan,
+            "sim_fills": int(len(fl)), "rn1_fills": int(len(rn))}
+
+
+REWARD_VARIANTS = [
+    Params("rw_best", size=100, rewards=True, rebate_bps=0, inv_cap=300),
+    Params("rw_1back", size=100, ticks_back=1, rewards=True, rebate_bps=0, inv_cap=300),
+    Params("rw_2back", size=100, ticks_back=2, rewards=True, rebate_bps=0, inv_cap=300),
+    Params("rw_1back_jump", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000, rewards=True, rebate_bps=0, inv_cap=300),
+    Params("rw_1back_skew_cap", size=100, ticks_back=1, skew_ticks=1, inv_cap=200, rewards=True, rebate_bps=0),
+    Params("rw_1back_jump_news", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000, news_move_c=3.0,
+           min_hours_to_end=48, rewards=True, rebate_bps=0, inv_cap=300),
+    Params("rw_1back_jump_news_tight", size=100, ticks_back=1, jump_c=1.0, pull_ms=120000, news_move_c=2.0,
+           news_cool_ms=3600000, min_hours_to_end=48, rewards=True, rebate_bps=0, inv_cap=300),
+    Params("rw_best_jump_news", size=100, jump_c=1.0, pull_ms=120000, news_move_c=2.0, news_cool_ms=3600000,
+           min_hours_to_end=48, rewards=True, rebate_bps=0, inv_cap=300),
+]
+
+
+def run_rewards(root: Path | str, variants=None, out: Path | str | None = None) -> pd.DataFrame:
+    """Reward farming stage 2: rewards earned by our actual resting orders minus what the fills cost."""
+    root = Path(root)
+    rec = load(root)
+    hours = (rec["book"]["rt"].max() - rec["book"]["rt"].min()) / 3600
+    summ, per = [], {}
+    for prm in variants or REWARD_VARIANTS:
+        res, fl = simulate(rec, prm)
+        res = res[res.rate_per_day > 0]
+        per[prm.name] = res
+        n = len(fl)
+        fill_pnl = res.pnl_mark.sum()
+        summ.append({"variant": prm.name, "markets": len(res), "fills": n, "notional": res.notional.sum(),
+                     "reward": res.reward.sum(), "reward_opt": res.reward_opt.sum(), "reward_pes": res.reward_pes.sum(),
+                     "fill_pnl": fill_pnl, "net": fill_pnl + res.reward.sum(), "net_pes": fill_pnl + res.reward_pes.sum(),
+                     "left_shares": float((res.left_yes + res.left_no).sum()),
+                     "mo60_c": float((fl.mo_60_c * fl["size"]).sum() / fl["size"].sum()) if n else np.nan,
+                     "scored_pct": float(res.minutes_scored.sum() / max(1, res.minutes.sum()) * 100)})
+        print(f"{prm.name}: reward ${res.reward.sum():.2f}, fills {n}, fill PnL ${fill_pnl:.2f}", flush=True)
+    df = pd.DataFrame(summ)
+    out = Path(out) if out else REPORTS / f"REWARDS2_{root.parent.name}.md"
+    d = 24 / hours if hours else float("nan")
+    L = ["# Reward farming stage 2: rewards minus the cost of fills", "",
+         f"- **Recording:** `{root}`, {hours:.2f} h, {df.markets.max() if len(df) else 0} pooled markets.",
+         "- **Quote:** 100 shares (or the market's min size, if larger) on both sides, re-placed every second. Same queue/fill model as `rn1bot/mmsim.py`.",
+         "- **Reward:** our real resting orders are scored once a minute with the official formula, against everyone else in the book.",
+         "- **Fill PnL:** cash spent plus inventory marked at the last mid. Pairs are merged at $1. Leftover inventory is marked, not held to resolution.",
+         "- **Per-day columns** scale this window to 24 h. That is only valid if the window is typical.", "",
+         "| Variant | Fills | Notional $ | Reward $ (pes / opt) | Fill PnL $ | Net $ | Net per day $ | Net per day, pessimistic $ | Mark-out 60 s (c) | Minutes scored % | Leftover shares |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in df.itertuples():
+        L.append(f"| {r.variant} | {r.fills:,} | {r.notional:,.0f} | {r.reward:,.2f} ({r.reward_pes:,.2f} / {r.reward_opt:,.2f}) | "
+                 f"{r.fill_pnl:,.2f} | {r.net:,.2f} | {r.net * d:,.0f} | {r.net_pes * d:,.0f} | {r.mo60_c:+.2f} | {r.scored_pct:.0f} | {r.left_shares:,.0f} |")
+    best = df.sort_values("net", ascending=False).iloc[0].variant if len(df) else None
+    if best:
+        b = per[best].assign(net=lambda x: x.reward + x.pnl_mark).sort_values("net", ascending=False)
+        L += ["", f"## Markets, best variant ({best})", "",
+              "| Market | Pool $/day | Reward $ | Fill PnL $ | Net $ | Fills notional $ | Leftover shares |", "|---|---|---|---|---|---|---|"]
+        for r in pd.concat([b.head(12), b.tail(8)]).itertuples():
+            L.append(f"| {str(r.question)[:70]} | {r.rate_per_day:,.0f} | {r.reward:,.2f} | {r.pnl_mark:,.2f} | {r.net:,.2f} | {r.notional:,.0f} | {r.left_yes + r.left_no:,.0f} |")
+        per[best].to_parquet(out.with_suffix(".parquet"))
+    out.write_text("\n".join(L), encoding="utf-8")
+    print(f"report {out}")
+    return df
+
+
+def calibrate(root: Path | str, out: Path | str | None = None) -> pd.DataFrame:
+    """Check the queue/fill model against RN1's real fills in the same recording.
+
+    For the markets where RN1 filled, compares taker volume captured: shares filled / print volume
+    (both tokens, mapped onto the first token). RN1 rests bigger orders than our 20 shares, so its
+    capture is an upper reference, not a target to hit exactly. Also counts fill events per market-hour."""
+    from .bookfills import dedupe_fills
+    root = Path(root)
+    rec = load(root)
+    book, comp = rec["book"], rec["comp"]
+    firsts = {m["tokens"][0] for m in rec["meta"].values() if m.get("tokens")}
+    t0, t1 = book["rt"].min(), book["rt"].max()
+    hours = (t1 - t0) / 3600
+    rn = dedupe_fills(rec["fills"])
+    rn = rn[(rn.timestamp >= t0) & (rn.timestamp <= t1)].copy()
+    rn["first"] = rn.token_id.map(lambda x: x if x in firsts else comp.get(x))
+    rn = rn[rn["first"].isin(set(book.token_id.unique()))]
+    rn_markets = set(rn["first"])
+    tr = book[book.kind == 2].copy()
+    tr["first"] = tr.token_id.map(lambda x: x if x in firsts else comp.get(x))
+    vol = tr[tr["first"].isin(rn_markets)].groupby("first")["size"].sum()
+    both = tr.groupby("first").token_id.nunique()
+    rows = [{"model": "RN1 (real)", "fills": len(rn), "shares": rn["size"].sum(), "usd": (rn["size"] * rn.price).sum()}]
+    for name, prm in [("sim, prorata cancels (default)", Params()), ("sim, cancels behind us (pessimistic)", Params(cancel_model="back")),
+                      ("sim, 500 ms trade window", Params(trade_win_ms=500))]:
+        _, fl = simulate(rec, prm)
+        f = fl[fl.token.isin(rn_markets)]
+        rows.append({"model": name, "fills": len(f), "shares": f["size"].sum(), "usd": (f["size"] * f.cost).sum(),
+                     "fills_all_markets": len(fl), "usd_all_markets": (fl["size"] * fl.cost).sum()})
+        print(name, len(fl), flush=True)
+    df = pd.DataFrame(rows)
+    df["capture_pct"] = df.shares / vol.sum() * 100
+    df["fills_per_market_hour"] = df.fills / max(1, len(rn_markets)) / hours
+    out = Path(out) if out else REPORTS / f"MMSIM_CALIBRATION_{root.parent.name}.md"
+    L = ["# Queue-model calibration against RN1's real fills", "",
+         f"- **Recording:** `{root}`, {hours:.2f} h. RN1 filled in {len(rn_markets)} of the recorded markets.",
+         f"- **Print volume in those markets** (both tokens): {vol.sum():,.0f} shares. Tokens with prints on both sides of the pair: {(both == 2).mean() * 100:.0f}%.",
+         "- **Capture** = shares filled / print volume in RN1's markets. RN1 rests far more than 20 shares, so its capture is a ceiling for our 20-share bot.", "",
+         "| Model | Fills (RN1 markets) | Shares | $ | Capture % | Fills per market-hour | Fills, all markets | $, all markets |",
+         "|---|---|---|---|---|---|---|---|"]
+    for r in df.itertuples():
+        L.append(f"| {r.model} | {r.fills:,} | {r.shares:,.0f} | {r.usd:,.0f} | {r.capture_pct:.2f} | {r.fills_per_market_hour:.1f} | "
+                 f"{'' if r.fills_all_markets != r.fills_all_markets else f'{r.fills_all_markets:,.0f}'} | "
+                 f"{'' if r.usd_all_markets != r.usd_all_markets else f'{r.usd_all_markets:,.0f}'} |")
+    out.write_text("\n".join(L), encoding="utf-8")
+    print(f"report {out}")
+    return df

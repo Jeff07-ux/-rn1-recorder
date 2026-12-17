@@ -26,3 +26,7 @@ Every 10 minutes, each finished hour is uploaded to the GitHub Release `rec-<YYY
 ```
 https://github.com/Jeff07-ux/-rn1-recorder/releases/download/rec-<YYYYMMDD>/rec_<YYYYMMDD>_<HH>_<run id>.tar
 ```
+
+## Paper trading: rewards bot
+
+`.github/workflows/paper-rewards.yml` runs every hour at :25. It downloads the newly finished hours of the rewards recorder, replays them with a frozen quoting strategy (virtual orders only: calibrated queue fill model plus the official liquidity-reward formula), and commits `paper/ledger.csv`, `paper/markets.csv`, `paper/state.json` and `paper/SCORECARD.md`. No real orders are placed and no secrets are used.
