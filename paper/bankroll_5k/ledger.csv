@@ -1,0 +1,3 @@
+hour,run,hours_covered,markets,fills,notional,reward,reward_pes,reward_opt,fill_pnl,net,net_pes,mo60_c,inventory_usd,open_positions,capital_bids
+20261217/17,50087079896,1.001,33,72,1690.32,42.0711,23.5113,53.383,-34.3433,7.7279,-10.832,-0.652,740.54,12,3900.0
+20261217/18,50087079896,1.001,32,94,1202.29,43.9101,21.7951,55.152,-60.57,-16.6599,-38.775,-1.758,1023.52,21,3600.0
