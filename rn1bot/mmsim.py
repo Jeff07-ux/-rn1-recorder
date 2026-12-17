@@ -197,12 +197,14 @@ def reward_score(bids: dict, asks: dict, v_c: float, min_size: float, our_bid, o
     return qmin(s1, s2), qmin(q1, q2), max(q1, q2) / C, q1 + q2
 
 
-def simulate(rec: dict, prm: Params, init: dict | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """init: first-token id -> (yes shares, no shares, mid) carried in from the previous window. The carried
     inventory is booked at that mid, so pnl_mark is the mark-to-market PnL of this window only."""
     book, comp, meta = rec["book"], rec["comp"], rec["meta"]
     firsts = {m["tokens"][0]: m for m in meta.values() if m.get("tokens")}
     have = set(book["token_id"].dropna().unique()) & set(firsts)
+    if tokens is not None:                     # quote only these markets (first-token ids)
+        have &= set(tokens)
     prints = _prints(book, comp, have)
     ev = book[book["token_id"].isin(have) & (book["kind"] != 2)]
     # prints mapped onto the first token's price scale, as extra events (kind 2) in the same stream
