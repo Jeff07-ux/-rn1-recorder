@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_small_exitguard`. Size 5 shares a side (or the ma
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/00.
 
 ## Since start
-- **Hours replayed:** 7 (6.1 h of data).
-- **Reward:** $36.69 (pessimistic $15.91, optimistic $45.58).
-- **Fill PnL** (marked to mid): $-24.04 on 262 fills, $2,046 traded.
-- **Net:** $12.66, pessimistic $-8.12. That is about $50 per day (pessimistic $-32).
-- **Hours with a positive net:** 4 of 7.
+- **Hours replayed:** 8 (7.1 h of data).
+- **Reward:** $42.58 (pessimistic $18.23, optimistic $52.12).
+- **Fill PnL** (marked to mid): $-28.02 on 279 fills, $2,136 traded.
+- **Net:** $14.56, pessimistic $-9.80. That is about $49 per day (pessimistic $-33).
+- **Hours with a positive net:** 5 of 8.
 
-- **Open inventory now:** $121.66 across 9 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $300, fixed (profits not reinvested). Net since start = +4.22% (pessimistic -2.71%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $305 of bids.
+- **Open inventory now:** $188.50 across 10 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $300, fixed (profits not reinvested). Net since start = +4.85% (pessimistic -3.27%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $275 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 7 (6.1 h of data).
-- **Reward:** $36.69 (pessimistic $15.91, optimistic $45.58).
-- **Fill PnL** (marked to mid): $-24.04 on 262 fills, $2,046 traded.
-- **Net:** $12.66, pessimistic $-8.12. That is about $50 per day (pessimistic $-32).
-- **Hours with a positive net:** 4 of 7.
+- **Hours replayed:** 8 (7.1 h of data).
+- **Reward:** $42.58 (pessimistic $18.23, optimistic $52.12).
+- **Fill PnL** (marked to mid): $-28.02 on 279 fills, $2,136 traded.
+- **Net:** $14.56, pessimistic $-9.80. That is about $49 per day (pessimistic $-33).
+- **Hours with a positive net:** 5 of 8.
 
 ## By hour
 
@@ -31,6 +31,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/03 | 14 | 72 | 8.37 | -15.23 | -6.87 | -11.39 | -0.47 | 101 |
 | 20261218/04 | 11 | 70 | 7.67 | -15.89 | -8.22 | -12.39 | -2.20 | 132 |
 | 20261218/05 | 8 | 18 | 9.05 | -2.27 | 6.78 | 0.96 | -1.08 | 122 |
+| 20261218/06 | 8 | 17 | 5.89 | -3.99 | 1.90 | -1.67 | -2.48 | 188 |
 
 ## Worst and best markets since start
 
@@ -38,17 +39,17 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Will the highest temperature in Tokyo be 17°C on December 18? | 2.01 | -6.94 | -4.93 |
 | Will the highest temperature in Hong Kong be 21°C on December 18? | 0.58 | -4.56 | -3.99 |
+| Will the highest temperature in Shanghai be 9°C on December 18? | 1.69 | -5.54 | -3.85 |
 | Shipping targeted in Hormuz on December 18, 2026? | 1.01 | -1.80 | -0.79 |
+| Will the highest temperature in Singapore be 32°C on December 18? | 0.12 | -0.42 | -0.30 |
 | Will "The Murder of JonBenét Ramsey: Limited Series" be the top US Netflix show  | 0.02 | 0.00 | 0.02 |
 | Will "Avengers: Doomsday" score at least 39 on the Rotten Tomatoes Tomatometer? | 0.04 | 0.00 | 0.04 |
 | Will "Avengers: Doomsday" score at least 42 on the Rotten Tomatoes Tomatometer? | 0.05 | 0.00 | 0.05 |
-| Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 0.07 | 0.00 | 0.07 |
-| Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | 0.09 | 0.00 | 0.09 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.51 | 0.00 | 0.51 |
 | Will the highest temperature in Busan be 9°C on December 18? | 3.97 | -3.39 | 0.58 |
-| Will the highest temperature in Shanghai be 9°C on December 18? | 1.45 | -0.69 | 0.76 |
 | Will the highest temperature in Wellington be 20°C on December 18? | 0.80 | 0.00 | 0.80 |
-| Will "Zero A.D." gross at least $3M on its 2nd weekend? | 1.59 | -0.40 | 1.19 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 4.10 | -2.40 | 1.69 |
-| Will Spider-Man die in Avengers: Doomsday? | 9.63 | -7.18 | 2.45 |
+| Will "Zero A.D." gross at least $3M on its 2nd weekend? | 1.71 | -0.35 | 1.36 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 6.07 | -2.91 | 3.16 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 1.79 | 1.99 | 3.78 |
-| Will Loki die in Avengers: Doomsday? | 7.22 | 1.35 | 8.57 |
+| Will Spider-Man die in Avengers: Doomsday? | 11.61 | -5.49 | 6.12 |
+| Will Loki die in Avengers: Doomsday? | 8.25 | 1.40 | 9.65 |
