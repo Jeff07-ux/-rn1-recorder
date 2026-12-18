@@ -59,7 +59,12 @@ jobs:
                 -f shard_tokens="$RN1_SHARD_TOKENS" -f max_queue="$RN1_WS_MAX_QUEUE" \
               && echo "next run started" ) &
           fi
-          ( while sleep 600; do python upload_hours.py; done ) &
+          # After each newly uploaded hour, start the paper-trading replay (works with the computer off).
+          ( while sleep 600; do
+              if python upload_hours.py | tee /dev/stderr | grep -q " upload "; then
+                gh workflow run paper-rewards.yml --ref "$GITHUB_REF_NAME" || true
+              fi
+            done ) &
           python record.py --mode rewards --max-markets "$MAXM" --hours "$HOURS"
 
       - name: Upload last hours to the release
