@@ -42,6 +42,7 @@ from __future__ import annotations
 import bisect
 import gzip
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -73,14 +74,15 @@ def _jsonl(paths) -> list[dict]:
     return out
 
 
-def load(root: Path, only: str | None = None) -> dict:
+def load(root: Path, only: str | None = None, book_files: list[Path] | None = None) -> dict:
     """Read one recording (one recorder run: its token ids are only valid with its assets file).
-    only = "YYYYMMDD/HH" restricts the book and markets to one hour."""
+    only = "YYYYMMDD/HH" restricts the book and markets to one hour.
+    book_files, if given, replaces the book file list (markets are then read from every hour)."""
     root = Path(root)
     pat = f"{only.split('/')[0]}/{only.split('/')[1]}_" if only else "*/*_"
     assets = _jsonl(sorted(root.glob("assets*.jsonl")))
     tok2id = {a["tok"]: a["token_id"] for a in assets}
-    files = sorted(root.glob(pat + "book_*.parquet"))
+    files = sorted(book_files) if book_files is not None else sorted(root.glob(pat + "book_*.parquet"))
     if not files:
         raise SystemExit(f"no book files under {root}")
     book = pd.concat([pq.read_table(f).to_pandas() for f in files], ignore_index=True)
@@ -277,9 +279,14 @@ def _q(s: pd.Series, fmt="{:.2f}") -> str:
             f"p10 {fmt.format(s.quantile(.1))}, p90 {fmt.format(s.quantile(.9))} (n={len(s)})")
 
 
+def _book_stats(book: pd.DataFrame) -> dict:
+    return {"t0": book["rt"].min(), "t1": book["rt"].max(), "rows": len(book),
+            "tokens": set(book["token_id"].dropna().unique())}
+
+
 def report(df: pd.DataFrame, rec: dict, root: Path) -> str:
-    book = rec["book"]
-    t0, t1 = book["rt"].min(), book["rt"].max()
+    bs = rec.get("book_stats") or _book_stats(rec["book"])
+    t0, t1 = bs["t0"], bs["t1"]
     fmt = lambda t: pd.Timestamp(t, unit="s", tz="UTC").strftime("%Y-%m-%d %H:%M")
     lags = [h["avg_lag_s"] for h in rec["health"] if h.get("event") == "minute" and h.get("avg_lag_s") is not None]
     rec_n = max([h.get("reconnects", 0) for h in rec["health"]] or [0])
@@ -287,7 +294,7 @@ def report(df: pd.DataFrame, rec: dict, root: Path) -> str:
          "",
          f"- **Recording:** `{root}`",
          f"- **Window:** {fmt(t0)} to {fmt(t1)} UTC ({(t1 - t0) / 3600:.2f} h)",
-         f"- **Book data:** {len(book):,} rows, {book['token_id'].nunique()} tokens",
+         f"- **Book data:** {bs['rows']:,} rows, {len(bs['tokens'])} tokens",
          f"- **Receive lag:** median {np.median(lags):.2f} s, max {max(lags):.1f} s; reconnects {rec_n}"
          if lags else "- **Receive lag:** n/a",
          ""]
@@ -362,9 +369,71 @@ def analyze(root: Path | str = DATA / "recorder", out: Path | str | None = None)
     return df
 
 
+HOUR_PREV_FILES = 2    # book files (minutes) of the previous hour loaded to warm up the book
+HOUR_NEXT_FILES = 6    # book files of the next hour loaded so 300 s mark-outs near the hour end resolve
+
+
+def analyze_hourly(root: Path | str, out: Path | str | None = None) -> pd.DataFrame:
+    """Like analyze, but one hour at a time, so memory stays near one hour of book data.
+    Each pass loads the hour plus a few minutes either side and measures only the fills inside it."""
+    import gc
+    root = Path(root)
+    by_hour: dict[str, list[Path]] = defaultdict(list)
+    for f in root.glob("*/*_book_*.parquet"):
+        if re.match(r"\d{8}$", f.parent.name):
+            by_hour[f"{f.parent.name}/{f.name[:2]}"].append(f)
+    keys = sorted(by_hour)
+    if not keys:
+        raise SystemExit(f"no book files under {root}")
+    parts, health, rows, toks, t0, t1 = [], [], 0, set(), np.inf, -np.inf
+    for i, key in enumerate(keys):
+        files = sorted(by_hour[key])
+        if i > 0:
+            files = sorted(by_hour[keys[i - 1]])[-HOUR_PREV_FILES:] + files
+        if i + 1 < len(keys):
+            files += sorted(by_hour[keys[i + 1]])[:HOUR_NEXT_FILES]
+        rec = load(root, book_files=files)
+        h0 = pd.Timestamp(key.replace("/", " ") + ":00", tz="UTC").timestamp()
+        f = rec["fills"]
+        if not f.empty:
+            rec["fills"] = f[(f["timestamp"] >= h0) & (f["timestamp"] < h0 + 3600)]
+        df = measure(rec)
+        own = rec["book"][(rec["book"]["rt"] >= h0) & (rec["book"]["rt"] < h0 + 3600)]
+        rows += len(own); toks |= set(own["token_id"].dropna().unique())
+        if len(own):
+            t0, t1 = min(t0, own["rt"].min()), max(t1, own["rt"].max())
+        health = rec["health"]
+        print(f"bookfills {key}: {len(df)} fills ({len(files)} book files)", flush=True)
+        if not df.empty:
+            parts.append(df)
+        del rec, own, f
+        gc.collect()
+    df = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    summary = {"book_stats": {"t0": t0, "t1": t1, "rows": rows, "tokens": toks}, "health": health}
+    out = Path(out) if out else REPORTS / "RECORDER_ANALYSIS.md"
+    out.write_text(report(df, summary, root), encoding="utf-8")
+    if not df.empty:
+        df.to_parquet(out.with_suffix(".parquet"), index=False)
+    print(f"{len(df)} fills analysed; report {out}")
+    return df
+
+
 # ------------------------------------------------------------------ fetching hourly recordings
 REPO = "Jeff07-ux/-rn1-recorder"
 GH_DIR = DATA / "recorder_gh"
+
+
+def _merge_assets(f: Path, old_lines: list[str]) -> None:
+    """Rewrite assets file f as the union of its current lines and old_lines, keyed by tok."""
+    rows = {}
+    for line in old_lines + (f.read_text().splitlines() if f.exists() else []):
+        if line.strip():
+            a = json.loads(line)
+            prev = rows.get(a["tok"])
+            if prev is not None and prev["token_id"] != a["token_id"]:
+                raise ValueError(f"{f}: tok {a['tok']} maps to two token ids")
+            rows[a["tok"]] = a
+    f.write_text("".join(json.dumps(a) + "\n" for a in sorted(rows.values(), key=lambda a: a["tok"])))
 
 
 def fetch(repo: str = REPO, dest: Path = GH_DIR, prefix: str = "rec") -> list[Path]:
@@ -396,8 +465,14 @@ def fetch(repo: str = REPO, dest: Path = GH_DIR, prefix: str = "rec") -> list[Pa
                 with open(tmp, "wb") as f:
                     for chunk in r.iter_content(1 << 20):
                         f.write(chunk)
+            # Each hourly tar carries a snapshot of the run's growing assets file. Tars can be
+            # extracted out of order (an older hour fetched later), so merge the token maps
+            # instead of letting an older snapshot overwrite a newer one.
+            before = {f: f.read_text().splitlines() for f in (dest / run).glob("**/assets*.jsonl")}
             with tarfile.open(tmp) as t:
                 t.extractall(dest / run, filter="data")
+            for f, old in before.items():
+                _merge_assets(f, old)
             tmp.unlink()
             seen.add(name)
             seen_f.write_text("\n".join(sorted(seen)))

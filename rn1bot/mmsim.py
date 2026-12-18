@@ -57,6 +57,10 @@ class Params:
     decide_ms: int = 1000
     inv_cap: float = 200.0
     skew_ticks: int = 0
+    exit_ticks: int = 0           # with unpaired inventory, the side that pairs it off quotes this many ticks closer
+    guard_usd: float = 0.0        # > 0: exit_ticks / stop_add act only while account inventory (unpaired, at mid)
+                                  # is above this; they switch off again below half of it
+    stop_add: bool = False        # while the guard is on, cancel the quote that would add to a market's unpaired side
     burst_n: int = 0              # 0 = off
     burst_ms: int = 2000
     jump_c: float = 0.0           # 0 = off
@@ -240,6 +244,10 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
     for v in event_prints.values():
         v.sort()
     event_pull: dict = defaultdict(int)
+    # account inventory (unpaired shares at the last mid), kept incrementally for the inventory guard
+    inv_val = {tid: (st[tid].yes * st[tid].final_mid + st[tid].no * (1 - st[tid].final_mid))
+               if st[tid].final_mid == st[tid].final_mid else 0.0 for tid in have}
+    guard = {"tot": float(sum(inv_val.values())), "on": False}
     burst_ptr: dict = defaultdict(int)
     burst_win: dict = defaultdict(deque)
     snap_key = {}
@@ -326,10 +334,27 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
             set_side(s, "ask", t, None)
             return
         net = s.yes - s.no
-        tb = round(bb - prm.ticks_back * tk - (prm.skew_ticks * tk if net > 0 else 0), 4)
-        ta = round(ba + prm.ticks_back * tk + (prm.skew_ticks * tk if net < 0 else 0), 4)
+        v = s.yes * mid + s.no * (1 - mid)
+        guard["tot"] += v - inv_val[tid]
+        inv_val[tid] = v
+        if prm.guard_usd:
+            if guard["tot"] > prm.guard_usd:
+                guard["on"] = True
+            elif guard["tot"] < prm.guard_usd / 2:
+                guard["on"] = False
+        active = guard["on"] if prm.guard_usd else True
+        ex = prm.exit_ticks if active else 0
+        tb = round(bb - prm.ticks_back * tk - (prm.skew_ticks * tk if net > 0 else 0)
+                   + (ex * tk if net <= -1 else 0), 4)
+        ta = round(ba + prm.ticks_back * tk + (prm.skew_ticks * tk if net < 0 else 0)
+                   - (ex * tk if net >= 1 else 0), 4)
+        if ex:                                 # the exit quote may reach the best but never cross the book
+            tb, ta = min(tb, round(ba - tk, 4)), max(ta, round(bb + tk, 4))
         want_bid = net < prm.inv_cap and tb > 0
         want_ask = -net < prm.inv_cap and ta < 1
+        if prm.stop_add and prm.guard_usd and guard["on"]:
+            want_bid = want_bid and net < 1    # bid buys YES: adds when YES is already unpaired
+            want_ask = want_ask and net > -1   # ask buys NO: adds when NO is already unpaired
         for side, want, px, book_side in (("bid", want_bid, tb, s.bids), ("ask", want_ask, ta, s.asks)):
             o = current(s, side)
             if not want:

@@ -23,6 +23,7 @@ Run: python -m rn1bot paper-rewards [--fetch]
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 import os
 import re
 from pathlib import Path
@@ -42,6 +43,34 @@ REC_DIR = Path(os.getenv("PAPER_REC_DIR", GH_DIR / "rewards"))
 PAPER_PARAMS = Params("paper_rw_1back_jump", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
                       rewards=True, rebate_bps=0, inv_cap=300)
 
+BANKROLL = float(os.getenv("PAPER_BANKROLL", "5000"))
+GUARD_USD = 0.2 * BANKROLL     # inventory guard: on above 20% of the bankroll, off below 10%
+
+# Research variants, picked with PAPER_VARIANT (default: the frozen strategy above). Use a separate PAPER_DIR.
+VARIANTS = {
+    "base": PAPER_PARAMS,
+    "exit1": Params("paper_rw_1back_jump_exit1", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                    rewards=True, rebate_bps=0, inv_cap=300, exit_ticks=1),
+    "exit1_cap150": Params("paper_rw_1back_jump_exit1_cap150", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                           rewards=True, rebate_bps=0, inv_cap=150, exit_ticks=1),
+    "exit_guard": Params("paper_rw_1back_jump_exitguard", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                         rewards=True, rebate_bps=0, inv_cap=300, exit_ticks=1, guard_usd=GUARD_USD),
+    "stop_add": Params("paper_rw_1back_jump_stopadd", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                       rewards=True, rebate_bps=0, inv_cap=300, stop_add=True, guard_usd=GUARD_USD),
+    # small bankroll: the market's minimum size (at least 5 shares), the base strategy otherwise
+    "small": Params("paper_rw_1back_jump_small", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                    rewards=True, rebate_bps=0, inv_cap=300),
+    "small_exit_guard": Params("paper_rw_1back_jump_small_exitguard", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                               rewards=True, rebate_bps=0, inv_cap=300, exit_ticks=1, guard_usd=GUARD_USD),
+    "small_stop_add": Params("paper_rw_1back_jump_small_stopadd", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                             rewards=True, rebate_bps=0, inv_cap=300, stop_add=True, guard_usd=GUARD_USD),
+}
+# Market choice for the small variants: skip markets whose reward minimum is above this many shares,
+# and put at most this share of the bankroll into one event.
+SMALL_MAX_MIN_SIZE = 100.0
+SMALL_EVENT_CAP = 0.25
+PAPER_PARAMS = VARIANTS[os.getenv("PAPER_VARIANT", "base")]
+
 
 def _hours(rec_dir: Path) -> list[tuple[str, Path, str]]:
     """(sort key, run dir, 'YYYYMMDD/HH') for every recorded hour, oldest first."""
@@ -54,7 +83,6 @@ def _hours(rec_dir: Path) -> list[tuple[str, Path, str]]:
     return sorted(out)
 
 
-BANKROLL = float(os.getenv("PAPER_BANKROLL", "5000"))
 BANK_DIR = PAPER_DIR / f"bankroll_{BANKROLL / 1000:g}k"
 
 
@@ -116,7 +144,7 @@ def scorecard(d: Path = PAPER_DIR) -> Path:
                 f"- **Hours with a positive net:** {(d.net > 0).sum()} of {len(d)}."]
 
     L = [f"# Paper trading: rewards bot, {'bankroll $' + format(BANKROLL, ',.0f') if bank else 'all pooled markets'} (forward test)", "",
-         f"Strategy (frozen): `{PAPER_PARAMS.name}`. Size {PAPER_PARAMS.size:g} shares a side, {PAPER_PARAMS.ticks_back} tick behind the best, "
+         f"Strategy{' (frozen)' if PAPER_PARAMS.name == 'paper_rw_1back_jump' else ''}: `{PAPER_PARAMS.name}`. Size {PAPER_PARAMS.size:g} shares a side (or the market's minimum, if larger), {('exit quote 1 tick closer while inventory is above $' + format(PAPER_PARAMS.guard_usd, ',.0f') + ', ') if PAPER_PARAMS.guard_usd and PAPER_PARAMS.exit_ticks else ''}{PAPER_PARAMS.ticks_back} tick behind the best, "
          f"quotes pulled {PAPER_PARAMS.pull_ms // 1000} s after a {PAPER_PARAMS.jump_c:g}c mid jump, inventory cap {PAPER_PARAMS.inv_cap:g} shares.",
          f"No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started {st.get('started')}.", "",
          "## Since start", *block(led), "",
@@ -148,13 +176,33 @@ def _ranking(res: pd.DataFrame) -> dict:
     return {t: {"y": float(rw / cap), "capital": float(cap)} for t, rw, cap in zip(r.token, r.reward, r.capital)}
 
 
-def _pick(rank: dict, budget: float) -> set:
-    out, used = set(), 0.0
+def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | None = None) -> set:
+    """Best reward per $ first, as many markets as the budget holds. The ranking's capital is at the
+    all-pools size (100 shares); for a smaller size (the small variants, given meta) it is scaled to
+    max(size, min) / max(100, min), markets with a large minimum are skipped and each event is capped."""
+    prm = prm or PAPER_PARAMS
+    small = meta is not None and prm.size < 100
+    out, used, per_event = set(), 0.0, defaultdict(float)
     for t, v in sorted(rank.items(), key=lambda kv: -kv[1]["y"]):
-        if v["y"] <= 0 or used + v["capital"] > budget:
+        cap = v["capital"]
+        ev = None
+        if small:
+            m = meta.get(t)
+            if m is None:
+                continue
+            mins = float(m.get("rewards_min_size") or 0)
+            if mins > SMALL_MAX_MIN_SIZE:
+                continue
+            cap *= max(prm.size, mins) / max(100.0, mins)
+            ev = m.get("event_slug") or t
+            if per_event[ev] + cap > SMALL_EVENT_CAP * BANKROLL:
+                continue
+        if v["y"] <= 0 or used + cap > budget:
             continue
         out.add(t)
-        used += v["capital"]
+        used += cap
+        if ev is not None:
+            per_event[ev] += cap
     return out
 
 
@@ -187,17 +235,42 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
         fetch(dest=REC_DIR, prefix="rwd")
     done = set(state["done"])
     new = 0
+    # Ranking history: the market ranking after each hour, saved so a research variant can replay the
+    # bankroll account alone with the same market choice (PAPER_RANK_FROM = the PAPER_DIR of a full run).
+    hist_f = PAPER_DIR / "ranking_hist.json"
+    hist = json.loads(hist_f.read_text()) if hist_f.exists() else {}
+    rank_from = os.getenv("PAPER_RANK_FROM")
+    src = json.loads((Path(rank_from) / "ranking_hist.json").read_text()) if rank_from else None
     for sk, root, key in _hours(REC_DIR):
         tag = f"{root.parent.name}:{key}"
         if tag in done:
             continue
-        rec = load(root, only=key)
-        if start_after and sk[:10] <= start_after:     # used to choose the strategy: not part of the forward test
+        warm = start_after and sk[:10] <= start_after
+        if src is not None and tag not in src:
+            if not warm:                                  # the full run has not reached this hour yet
+                print(f"paper: {tag} not yet ranked by PAPER_RANK_FROM; stopping here", flush=True)
+                break
+            state["done"].append(tag)                     # before the forward start: nothing to replay
+            bstate["done"].append(tag)
+            continue
+        if src is not None:                               # bankroll account only, ranking taken from the full run
+            if not warm:
+                rec = load(root, only=key)
+                if rank:
+                    pick = _pick(rank, BANKROLL - _inv_usd(bstate), rec["meta"])
+                    brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick)
+                    _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
+            state["done"].append(tag)
+            bstate["done"].append(tag)
+            rank = src[tag]
+        elif warm:                                        # used to choose the strategy: not part of the forward test
+            rec = load(root, only=key)
             res, _ = simulate(rec, PAPER_PARAMS)
             rank = _ranking(res)
             state["done"].append(tag)
             bstate["done"].append(tag)
         else:
+            rec = load(root, only=key)
             row, res = step(rec, root, key, state)
             state["done"].append(tag)
             _book(PAPER_DIR, state, row, key, "all")
@@ -208,6 +281,8 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                 _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
             if res is not None and len(res):
                 rank = _ranking(res)
+        hist[tag] = rank
+        hist_f.write_text(json.dumps(hist))
         rank_f.write_text(json.dumps(rank))
         (PAPER_DIR / "state.json").write_text(json.dumps(state))
         (BANK_DIR / "state.json").write_text(json.dumps(bstate))
