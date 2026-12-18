@@ -43,6 +43,7 @@ import asyncio
 import gzip
 import json
 import os
+import re
 import signal
 import threading
 import time
@@ -348,6 +349,23 @@ def select_reward_markets(http: Http, now: float, max_markets: int, pages: int =
     return rows[:max_markets]
 
 
+# Mode "rewards_tail" (2026-12-18): the pools below the top TAIL_SKIP by rate, at least TAIL_MIN_RATE a day,
+# without live-data markets, to test whether quiet long-tail pools pay better per $ than the big ones.
+TAIL_SKIP = 300
+TAIL_MIN_RATE = 10.0
+TAIL_LIVE = re.compile(r"views|temperature|°|tweet|posts|box office|opening weekend|gross|rotten tomatoes|bitcoin|"
+                       r"ethereum|solana|\bxrp\b|\bbtc\b|\beth\b|fdv|market cap|price of|close above|close at|stock|"
+                       r"s&p|nasdaq|streams|followers|subscribers|rainfall|precipitation|earthquake|fear & greed|"
+                       r"mrbeast|say |mention|earnings|home value|cpi|inflation|unemployment|gdp", re.I)
+
+
+def select_reward_tail(http: Http, now: float, max_markets: int) -> list[dict]:
+    rows = select_reward_markets(http, now, 10_000, pages=12)[TAIL_SKIP:]
+    rows = [r for r in rows if r["rate_per_day"] >= TAIL_MIN_RATE
+            and not TAIL_LIVE.search(f"{r.get('question') or ''} {r.get('event_slug') or ''}")]
+    return rows[:max_markets]
+
+
 def plan_shards(current: list[set[str]], wanted: set[str], size: int = SHARD_TOKENS) -> tuple[list[int], list[set[str]]]:
     """Return (indexes of shards to close, new shards to open). A shard closes only when none
     of its tokens are wanted any more; new tokens go into new shards of at most `size`."""
@@ -469,6 +487,8 @@ class Recorder:
             try:
                 if self.mode == "rewards":
                     rows = await asyncio.to_thread(select_reward_markets, self.http, time.time(), self.max_markets)
+                elif self.mode == "rewards_tail":
+                    rows = await asyncio.to_thread(select_reward_tail, self.http, time.time(), self.max_markets)
                 else:
                     rows = await asyncio.to_thread(select_markets, self.http, time.time(), self.horizon_h,
                                                    self.lookback_h, self.max_markets)
@@ -476,7 +496,7 @@ class Recorder:
                 for r in rows:
                     self.w.write("markets", {"rt": rt, **r})
                 wanted = {t for r in rows for t in r["tokens"]}
-                if self.mode != "rewards":
+                if self.mode == "sports":
                     wanted |= self._rn1_wanted(rt)
                 self._reshard(wanted)
                 self.w.write("health", {"rt": rt, "event": "refresh", "markets": len(rows),
@@ -546,7 +566,7 @@ class Recorder:
             await self._sleep(60)
             self.w.flush()
             self.book.flush()
-            if self.rn1_pending and self.mode != "rewards":
+            if self.rn1_pending and self.mode == "sports":
                 self.rn1_pending = False
                 have = set().union(*self.shards) if self.shards else set()
                 self._reshard(have | self._rn1_wanted(time.time()))
