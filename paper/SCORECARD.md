@@ -4,21 +4,21 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 22 (19.2 h of data).
-- **Reward:** $1,426.12 (pessimistic $658.11, optimistic $1,945.17).
-- **Fill PnL** (marked to mid): $-523.69 on 2,040 fills, $38,658 traded.
-- **Net:** $902.43, pessimistic $134.42. That is about $1,126 per day (pessimistic $168).
-- **Hours with a positive net:** 15 of 22.
+- **Hours replayed:** 27 (24.2 h of data).
+- **Reward:** $1,839.53 (pessimistic $849.16, optimistic $2,509.92).
+- **Fill PnL** (marked to mid): $-620.79 on 2,821 fills, $50,451 traded.
+- **Net:** $1,218.74, pessimistic $228.37. That is about $1,208 per day (pessimistic $226).
+- **Hours with a positive net:** 19 of 27.
 
-- **Open inventory now:** $13,839.90 across 281 tokens. Its marks are included in the fill PnL.
-- **Resting bids:** about $47,900 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $17,833.69 across 350 tokens. Its marks are included in the fill PnL.
+- **Resting bids:** about $55,500 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 22 (19.2 h of data).
-- **Reward:** $1,426.12 (pessimistic $658.11, optimistic $1,945.17).
-- **Fill PnL** (marked to mid): $-523.69 on 2,040 fills, $38,658 traded.
-- **Net:** $902.43, pessimistic $134.42. That is about $1,126 per day (pessimistic $168).
-- **Hours with a positive net:** 15 of 22.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $1,606.35 (pessimistic $736.47, optimistic $2,199.35).
+- **Fill PnL** (marked to mid): $-331.16 on 2,434 fills, $43,907 traded.
+- **Net:** $1,275.19, pessimistic $405.31. That is about $1,443 per day (pessimistic $459).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
@@ -46,24 +46,29 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/09 | 349 | 129 | 79.56 | -39.59 | 39.97 | -4.69 | -2.12 | 13,144 |
 | 20261218/10 | 357 | 144 | 71.36 | 7.78 | 79.14 | 41.49 | -1.47 | 13,525 |
 | 20261218/11 | 371 | 126 | 94.84 | -90.23 | 4.61 | -42.96 | -1.45 | 13,840 |
+| 20261218/12 | 352 | 97 | 80.76 | -2.09 | 78.66 | 35.61 | -0.74 | 14,600 |
+| 20261218/13 | 378 | 165 | 74.48 | -56.08 | 18.40 | -23.28 | -0.93 | 14,816 |
+| 20261218/14 | 384 | 137 | 83.10 | -98.67 | -15.57 | -59.40 | -2.94 | 15,325 |
+| 20261218/15 | 379 | 150 | 76.96 | 60.38 | 137.34 | 96.96 | -3.24 | 15,769 |
+| 20261218/16 | 393 | 232 | 98.13 | -0.65 | 97.48 | 44.07 | -2.71 | 17,834 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 28.03 | -139.59 | -111.57 |
+| Will the highest temperature in Guangzhou be 13°C on December 19? | 1.46 | -77.60 | -76.14 |
 | Will the highest temperature in Shanghai be 10°C on December 18? | 7.09 | -70.88 | -63.79 |
-| Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 1.59 | -46.67 | -45.08 |
-| Will the highest temperature in Paris be 11°C on December 18? | 1.52 | -43.63 | -42.11 |
-| Will 96+ senators vote to override Trump's veto of Epstein Files Transparency Ac | 4.16 | -44.50 | -40.34 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 3.40 | -43.49 | -40.09 |
-| Will the highest temperature in Shenzhen be 20°C on December 18? | 2.22 | -30.69 | -28.46 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 18.25 | 6.98 | 25.22 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 300m and 340m? | 9.97 | 23.30 | 33.27 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m? | 5.61 | 35.14 | 40.76 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 28.35 | 23.81 | 52.16 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 58.52 | 13.61 | 72.14 |
-| Will Loki die in Avengers: Doomsday? | 39.91 | 41.87 | 81.78 |
+| Will the highest temperature in Paris be 11°C on December 18? | 2.78 | -66.38 | -63.60 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 33.39 | -91.71 | -58.33 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 19.19 | -76.57 | -57.38 |
+| Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 8.64 | -63.16 | -54.52 |
+| Will UMich Consumer Sentiment be between 56.0 and 58.9 in December? | 4.69 | -55.65 | -50.96 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 76.37 | -7.09 | 69.28 |
+| Will Elon Musk post 320-339 tweets from December 11 to December 18, 2026? | 2.70 | 72.58 | 75.28 |
+| Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 8.40 | 78.91 | 87.31 |
+| Will the highest temperature in Shenzhen be 17°C on December 19? | 1.65 | 99.09 | 100.75 |
+| Will Loki die in Avengers: Doomsday? | 49.58 | 57.08 | 106.66 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 62.56 | 66.87 | 129.43 |
 | Spread: 49ers (-9.5) | 23.98 | 117.47 | 141.45 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
