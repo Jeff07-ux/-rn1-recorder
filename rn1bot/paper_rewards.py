@@ -99,6 +99,8 @@ def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, toke
     """Replay one hour for one account, update its inventory in state; returns (ledger row, per-market result)."""
     init = {t: tuple(v) for t, v in state["pos"].items()}
     res, fl = simulate(rec, PAPER_PARAMS, init=init, tokens=None if tokens is None else set(tokens) | set(init))
+    if res.empty:                  # an hour with no quotable market (e.g. a few minutes at a recorder restart)
+        return None, res
     res = res[(res.rate_per_day > 0) | res.token.isin(set(init))]
     if res.empty:
         return None, res
