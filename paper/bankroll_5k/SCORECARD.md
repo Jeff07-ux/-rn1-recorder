@@ -4,21 +4,21 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 9 (8.1 h of data).
-- **Reward:** $276.44 (pessimistic $131.31, optimistic $370.66).
-- **Fill PnL** (marked to mid): $-127.32 on 381 fills, $7,576 traded.
-- **Net:** $149.12, pessimistic $3.99. That is about $443 per day (pessimistic $12).
-- **Hours with a positive net:** 7 of 9.
+- **Hours replayed:** 12 (10.2 h of data).
+- **Reward:** $334.34 (pessimistic $158.93, optimistic $450.49).
+- **Fill PnL** (marked to mid): $-156.53 on 432 fills, $8,464 traded.
+- **Net:** $177.81, pessimistic $2.40. That is about $420 per day (pessimistic $6).
+- **Hours with a positive net:** 9 of 12.
 
-- **Open inventory now:** $2,312.72 across 41 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +2.98% (pessimistic +0.08%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 30 markets with about $3,500 of bids.
+- **Open inventory now:** $2,057.71 across 48 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +3.56% (pessimistic +0.05%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 42 markets with about $4,700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 9 (8.1 h of data).
-- **Reward:** $276.44 (pessimistic $131.31, optimistic $370.66).
-- **Fill PnL** (marked to mid): $-127.32 on 381 fills, $7,576 traded.
-- **Net:** $149.12, pessimistic $3.99. That is about $443 per day (pessimistic $12).
-- **Hours with a positive net:** 7 of 9.
+- **Hours replayed:** 12 (10.2 h of data).
+- **Reward:** $334.34 (pessimistic $158.93, optimistic $450.49).
+- **Fill PnL** (marked to mid): $-156.53 on 432 fills, $8,464 traded.
+- **Net:** $177.81, pessimistic $2.40. That is about $420 per day (pessimistic $6).
+- **Hours with a positive net:** 9 of 12.
 
 ## By hour
 
@@ -33,24 +33,27 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261217/22 | 30 | 50 | 25.70 | -35.25 | -9.55 | -23.47 | -2.54 | 1,940 |
 | 20261217/23 | 35 | 23 | 24.51 | 19.69 | 44.20 | 30.86 | -1.86 | 1,931 |
 | 20261218/00 | 30 | 31 | 24.77 | -5.93 | 18.84 | 4.74 | -0.55 | 2,313 |
+| 20261218/01 | 35 | 22 | 24.95 | 5.79 | 30.75 | 17.72 | -1.85 | 2,266 |
+| 20261218/02 | 30 | 5 | 6.51 | -21.86 | -15.35 | -18.84 | -3.27 | 2,118 |
+| 20261218/02 | 42 | 24 | 26.44 | -13.14 | 13.30 | -0.47 | -1.51 | 2,058 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 9.80 | -51.08 | -41.28 |
+| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 11.51 | -50.68 | -39.17 |
+| Will Spider-Man die in Avengers: Doomsday? | 7.49 | -37.55 | -30.07 |
 | Will OpenAI be the best AI lab on the Vals Science Index at the end of December  | 0.57 | -16.50 | -15.93 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 300m and 340m? | 9.05 | -23.19 | -14.14 |
+| Will Alice Huang be federally charged by December 31, 2026? | 5.02 | -19.63 | -14.61 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 300m and 340m? | 9.69 | -20.62 | -10.92 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 10.00 | -19.42 | -9.41 |
 | Will 90+ senators vote to override Trump's veto of Epstein Files Transparency Ac | 3.34 | -11.48 | -8.14 |
-| Will Alice Huang be federally charged by December 31, 2026? | 4.08 | -10.48 | -6.40 |
 | Will the Bank of England increase the Bank Rate by 25 bps at the February meetin | 0.44 | -6.50 | -6.06 |
-| Will "Zero A.D." gross at least $3M on its 2nd weekend? | 4.97 | -9.67 | -4.71 |
-| Will Professor X die in Avengers: Doomsday? | 4.22 | -8.53 | -4.31 |
-| Howard Lutnick out as Secretary of Commerce by March 31, 2027? | 3.06 | 7.60 | 10.66 |
-| Will Alice Huang be federally charged by March 31, 2027? | 5.67 | 5.00 | 10.67 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 7.36 | 3.51 | 10.87 |
-| Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 0.55 | 14.06 | 14.60 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 7.02 | 8.78 | 15.80 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 15.75 | 5.26 | 21.01 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 12.46 | -1.06 | 11.40 |
+| Will Alice Huang be federally charged by March 31, 2027? | 7.22 | 5.50 | 12.72 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 8.71 | 4.52 | 13.23 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 11.28 | 3.83 | 15.11 |
+| Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 1.00 | 19.13 | 20.13 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m? | 2.50 | 18.68 | 21.18 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 14.77 | 20.37 | 35.14 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 22.13 | 3.35 | 25.48 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 17.10 | 24.50 | 41.60 |
