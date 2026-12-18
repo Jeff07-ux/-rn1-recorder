@@ -4,20 +4,20 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 33 (29.3 h of data).
-- **Reward:** $913.28 (pessimistic $449.95, optimistic $1,193.45).
-- **Fill PnL** (marked to mid): $-383.73 on 1,480 fills, $25,352 traded.
-- **Net:** $529.56, pessimistic $66.22. That is about $434 per day (pessimistic $54).
-- **Hours with a positive net:** 22 of 33.
+- **Hours replayed:** 34 (30.3 h of data).
+- **Reward:** $940.43 (pessimistic $465.13, optimistic $1,228.84).
+- **Fill PnL** (marked to mid): $-380.24 on 1,509 fills, $25,835 traded.
+- **Net:** $560.19, pessimistic $84.88. That is about $444 per day (pessimistic $67).
+- **Hours with a positive net:** 23 of 34.
 
-- **Open inventory now:** $3,047.75 across 78 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.59% (pessimistic +1.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 37 markets with about $3,900 of bids.
+- **Open inventory now:** $2,900.54 across 80 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.20% (pessimistic +1.70%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 31 markets with about $3,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $636.84 (pessimistic $318.64, optimistic $822.79).
-- **Fill PnL** (marked to mid): $-256.41 on 1,099 fills, $17,776 traded.
-- **Net:** $380.43, pessimistic $62.23. That is about $431 per day (pessimistic $70).
+- **Reward:** $639.04 (pessimistic $321.89, optimistic $822.85).
+- **Fill PnL** (marked to mid): $-258.72 on 1,106 fills, $17,863 traded.
+- **Net:** $380.32, pessimistic $63.17. That is about $431 per day (pessimistic $72).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
@@ -57,12 +57,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/19 | 35 | 35 | 28.35 | -39.45 | -11.11 | -24.58 | +0.13 | 2,645 |
 | 20261218/20 | 37 | 58 | 25.51 | 5.65 | 31.16 | 17.85 | -1.85 | 2,909 |
 | 20261218/21 | 37 | 53 | 26.93 | -139.41 | -112.48 | -125.98 | -1.41 | 3,048 |
+| 20261218/22 | 31 | 29 | 27.15 | 3.49 | 30.63 | 18.66 | +0.30 | 2,901 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 34.64 | -121.15 | -86.51 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 35.82 | -126.93 | -91.12 |
 | Will MrBeast's next video get between 70 and 80 million views on week 1? | 19.19 | -74.76 | -55.57 |
 | Will the highest temperature in Paris be 11°C on December 18? | 1.58 | -54.57 | -52.99 |
 | Will the highest temperature in New York City be between 48-49°F on December 18? | 0.85 | -42.62 | -41.77 |
@@ -72,9 +73,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the highest temperature in Helsinki be 1°C on December 18? | 0.00 | -18.73 | -18.73 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m? | 7.53 | 34.74 | 42.26 |
 | Will the highest temperature in Miami be between 74-75°F on December 18? | 2.72 | 43.76 | 46.48 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 30.26 | 20.49 | 50.75 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 30.91 | 19.87 | 50.78 |
 | Will Loki die in Avengers: Doomsday? | 50.98 | 0.87 | 51.85 |
-| Will Spider-Man die in Avengers: Doomsday? | 45.23 | 36.50 | 81.73 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 74.79 | 18.05 | 92.84 |
+| Will Spider-Man die in Avengers: Doomsday? | 45.37 | 47.01 | 92.39 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 4.93 | 90.87 | 95.80 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 93.87 | 8.89 | 102.76 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 95.26 | 12.24 | 107.50 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 81.19 | 28.87 | 110.06 |
