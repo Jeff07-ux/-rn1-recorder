@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_small_exitguard`. Size 5 shares a side (or the ma
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/00.
 
 ## Since start
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $27.64 (pessimistic $12.68, optimistic $36.90).
-- **Fill PnL** (marked to mid): $-21.77 on 244 fills, $1,887 traded.
-- **Net:** $5.87, pessimistic $-9.09. That is about $28 per day (pessimistic $-43).
-- **Hours with a positive net:** 3 of 6.
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $36.69 (pessimistic $15.91, optimistic $45.58).
+- **Fill PnL** (marked to mid): $-24.04 on 262 fills, $2,046 traded.
+- **Net:** $12.66, pessimistic $-8.12. That is about $50 per day (pessimistic $-32).
+- **Hours with a positive net:** 4 of 7.
 
-- **Open inventory now:** $131.60 across 9 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $300, fixed (profits not reinvested). Net since start = +1.96% (pessimistic -3.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $365 of bids.
+- **Open inventory now:** $121.66 across 9 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $300, fixed (profits not reinvested). Net since start = +4.22% (pessimistic -2.71%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $305 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $27.64 (pessimistic $12.68, optimistic $36.90).
-- **Fill PnL** (marked to mid): $-21.77 on 244 fills, $1,887 traded.
-- **Net:** $5.87, pessimistic $-9.09. That is about $28 per day (pessimistic $-43).
-- **Hours with a positive net:** 3 of 6.
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $36.69 (pessimistic $15.91, optimistic $45.58).
+- **Fill PnL** (marked to mid): $-24.04 on 262 fills, $2,046 traded.
+- **Net:** $12.66, pessimistic $-8.12. That is about $50 per day (pessimistic $-32).
+- **Hours with a positive net:** 4 of 7.
 
 ## By hour
 
@@ -30,24 +30,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/02 | 8 | 55 | 5.01 | 7.14 | 12.15 | 9.71 | -0.48 | 32 |
 | 20261218/03 | 14 | 72 | 8.37 | -15.23 | -6.87 | -11.39 | -0.47 | 101 |
 | 20261218/04 | 11 | 70 | 7.67 | -15.89 | -8.22 | -12.39 | -2.20 | 132 |
+| 20261218/05 | 8 | 18 | 9.05 | -2.27 | 6.78 | 0.96 | -1.08 | 122 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the highest temperature in Tokyo be 17°C on December 18? | 1.06 | -6.21 | -5.15 |
+| Will the highest temperature in Tokyo be 17°C on December 18? | 2.01 | -6.94 | -4.93 |
 | Will the highest temperature in Hong Kong be 21°C on December 18? | 0.58 | -4.56 | -3.99 |
-| Will the highest temperature in Busan be 9°C on December 18? | 1.36 | -3.23 | -1.87 |
 | Shipping targeted in Hormuz on December 18, 2026? | 1.01 | -1.80 | -0.79 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 2.81 | -3.60 | -0.79 |
-| Will the highest temperature in Shanghai be 9°C on December 18? | 1.33 | -1.95 | -0.62 |
 | Will "The Murder of JonBenét Ramsey: Limited Series" be the top US Netflix show  | 0.02 | 0.00 | 0.02 |
 | Will "Avengers: Doomsday" score at least 39 on the Rotten Tomatoes Tomatometer? | 0.04 | 0.00 | 0.04 |
-| Will Yuji Kuroiwa win the 2027 Kanagawa gubernatorial election? | 0.21 | 0.00 | 0.21 |
-| Will the next governing coalition of New Zealand include National + ACT + NZF? | 0.39 | 0.00 | 0.39 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.51 | 0.00 | 0.51 |
+| Will "Avengers: Doomsday" score at least 42 on the Rotten Tomatoes Tomatometer? | 0.05 | 0.00 | 0.05 |
+| Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 0.07 | 0.00 | 0.07 |
+| Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | 0.09 | 0.00 | 0.09 |
+| Will the highest temperature in Busan be 9°C on December 18? | 3.97 | -3.39 | 0.58 |
+| Will the highest temperature in Shanghai be 9°C on December 18? | 1.45 | -0.69 | 0.76 |
 | Will the highest temperature in Wellington be 20°C on December 18? | 0.80 | 0.00 | 0.80 |
-| Will "Zero A.D." gross at least $3M on its 2nd weekend? | 1.51 | -0.40 | 1.11 |
-| Will Spider-Man die in Avengers: Doomsday? | 7.00 | -3.63 | 3.37 |
+| Will "Zero A.D." gross at least $3M on its 2nd weekend? | 1.59 | -0.40 | 1.19 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 4.10 | -2.40 | 1.69 |
+| Will Spider-Man die in Avengers: Doomsday? | 9.63 | -7.18 | 2.45 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 1.79 | 1.99 | 3.78 |
-| Will Loki die in Avengers: Doomsday? | 5.94 | 1.62 | 7.56 |
+| Will Loki die in Avengers: Doomsday? | 7.22 | 1.35 | 8.57 |
