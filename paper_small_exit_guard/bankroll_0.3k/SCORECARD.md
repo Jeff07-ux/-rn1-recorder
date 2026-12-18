@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_small_exitguard`. Size 5 shares a side (or the ma
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/00.
 
 ## Since start
-- **Hours replayed:** 20 (18.1 h of data).
-- **Reward:** $124.29 (pessimistic $60.57, optimistic $151.35).
-- **Fill PnL** (marked to mid): $-85.05 on 645 fills, $7,702 traded.
-- **Net:** $39.24, pessimistic $-24.48. That is about $52 per day (pessimistic $-32).
-- **Hours with a positive net:** 12 of 20.
+- **Hours replayed:** 22 (19.2 h of data).
+- **Reward:** $130.72 (pessimistic $63.21, optimistic $161.04).
+- **Fill PnL** (marked to mid): $-115.83 on 690 fills, $8,715 traded.
+- **Net:** $14.89, pessimistic $-52.62. That is about $19 per day (pessimistic $-66).
+- **Hours with a positive net:** 12 of 22.
 
-- **Open inventory now:** $202.62 across 15 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $300, fixed (profits not reinvested). Net since start = +13.08% (pessimistic -8.16%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $285 of bids.
+- **Open inventory now:** $191.85 across 16 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $300, fixed (profits not reinvested). Net since start = +4.96% (pessimistic -17.54%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $370 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 20 (18.1 h of data).
-- **Reward:** $124.29 (pessimistic $60.57, optimistic $151.35).
-- **Fill PnL** (marked to mid): $-85.05 on 645 fills, $7,702 traded.
-- **Net:** $39.24, pessimistic $-24.48. That is about $52 per day (pessimistic $-32).
-- **Hours with a positive net:** 12 of 20.
+- **Hours replayed:** 22 (19.2 h of data).
+- **Reward:** $130.72 (pessimistic $63.21, optimistic $161.04).
+- **Fill PnL** (marked to mid): $-115.83 on 690 fills, $8,715 traded.
+- **Net:** $14.89, pessimistic $-52.62. That is about $19 per day (pessimistic $-66).
+- **Hours with a positive net:** 12 of 22.
 
 ## By hour
 
@@ -44,24 +44,26 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/15 | 8 | 52 | 8.74 | -17.38 | -8.64 | -11.74 | -0.20 | 245 |
 | 20261218/16 | 4 | 21 | 2.06 | -0.31 | 1.75 | 0.71 | -1.25 | 179 |
 | 20261218/17 | 7 | 19 | 7.52 | -7.46 | 0.07 | -2.35 | -3.25 | 203 |
+| 20261218/18 | 9 | 21 | 3.28 | -16.47 | -13.19 | -15.13 | -0.29 | 175 |
+| 20261218/18 | 10 | 24 | 3.16 | -14.31 | -11.16 | -13.01 | -3.06 | 192 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 13.62 | -22.07 | -8.46 |
+| Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 0.55 | -23.54 | -22.98 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 14.20 | -22.92 | -8.72 |
 | Will "Avengers: Doomsday" score at least 43 on the Rotten Tomatoes Tomatometer? | 4.20 | -11.98 | -7.77 |
 | Will the highest temperature in Helsinki be 1°C on December 18? | 0.00 | -6.18 | -6.18 |
-| Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 0.43 | -5.55 | -5.13 |
 | Will the highest temperature in Tokyo be 17°C on December 18? | 2.01 | -6.94 | -4.93 |
 | Will the highest temperature in Hong Kong be 21°C on December 18? | 0.58 | -4.56 | -3.99 |
+| Will the highest temperature in New York City be between 48-49°F on December 18? | 0.16 | -0.90 | -0.74 |
 | Will the highest temperature in Singapore be 32°C on December 18? | 0.20 | -0.94 | -0.74 |
-| Shipping targeted in Hormuz on December 18, 2026? | 1.44 | -2.00 | -0.56 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.06 | 0.00 | 1.06 |
 | Will "Zero A.D." gross at least $3M on its 2nd weekend? | 1.82 | -0.40 | 1.42 |
-| Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 4.68 | -1.85 | 2.82 |
+| Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 5.35 | -1.85 | 3.50 |
 | Will the highest temperature in Shanghai be 9°C on December 18? | 1.86 | 2.59 | 4.45 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 6.05 | -0.86 | 5.19 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 7.68 | 1.84 | 9.52 |
-| Will Spider-Man die in Avengers: Doomsday? | 30.48 | -17.85 | 12.63 |
-| Will Loki die in Avengers: Doomsday? | 39.39 | -4.90 | 34.49 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 8.46 | 2.69 | 11.14 |
+| Will Spider-Man die in Avengers: Doomsday? | 31.76 | -18.29 | 13.46 |
+| Will Loki die in Avengers: Doomsday? | 41.01 | -16.35 | 24.65 |
