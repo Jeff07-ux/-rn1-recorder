@@ -4,21 +4,21 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 21 (18.2 h of data).
-- **Reward:** $1,331.27 (pessimistic $610.84, optimistic $1,818.04).
-- **Fill PnL** (marked to mid): $-433.46 on 1,914 fills, $36,672 traded.
-- **Net:** $897.81, pessimistic $177.37. That is about $1,181 per day (pessimistic $233).
-- **Hours with a positive net:** 14 of 21.
+- **Hours replayed:** 22 (19.2 h of data).
+- **Reward:** $1,426.12 (pessimistic $658.11, optimistic $1,945.17).
+- **Fill PnL** (marked to mid): $-523.69 on 2,040 fills, $38,658 traded.
+- **Net:** $902.43, pessimistic $134.42. That is about $1,126 per day (pessimistic $168).
+- **Hours with a positive net:** 15 of 22.
 
-- **Open inventory now:** $13,525.04 across 268 tokens. Its marks are included in the fill PnL.
-- **Resting bids:** about $46,900 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $13,839.90 across 281 tokens. Its marks are included in the fill PnL.
+- **Resting bids:** about $47,900 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 21 (18.2 h of data).
-- **Reward:** $1,331.27 (pessimistic $610.84, optimistic $1,818.04).
-- **Fill PnL** (marked to mid): $-433.46 on 1,914 fills, $36,672 traded.
-- **Net:** $897.81, pessimistic $177.37. That is about $1,181 per day (pessimistic $233).
-- **Hours with a positive net:** 14 of 21.
+- **Hours replayed:** 22 (19.2 h of data).
+- **Reward:** $1,426.12 (pessimistic $658.11, optimistic $1,945.17).
+- **Fill PnL** (marked to mid): $-523.69 on 2,040 fills, $38,658 traded.
+- **Net:** $902.43, pessimistic $134.42. That is about $1,126 per day (pessimistic $168).
+- **Hours with a positive net:** 15 of 22.
 
 ## By hour
 
@@ -45,24 +45,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/08 | 352 | 101 | 75.33 | -18.90 | 56.44 | 15.16 | -1.48 | 12,300 |
 | 20261218/09 | 349 | 129 | 79.56 | -39.59 | 39.97 | -4.69 | -2.12 | 13,144 |
 | 20261218/10 | 357 | 144 | 71.36 | 7.78 | 79.14 | 41.49 | -1.47 | 13,525 |
+| 20261218/11 | 371 | 126 | 94.84 | -90.23 | 4.61 | -42.96 | -1.45 | 13,840 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 25.02 | -140.26 | -115.24 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 28.03 | -139.59 | -111.57 |
 | Will the highest temperature in Shanghai be 10°C on December 18? | 7.09 | -70.88 | -63.79 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 2.48 | -44.50 | -42.02 |
+| Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 1.59 | -46.67 | -45.08 |
+| Will the highest temperature in Paris be 11°C on December 18? | 1.52 | -43.63 | -42.11 |
 | Will 96+ senators vote to override Trump's veto of Epstein Files Transparency Ac | 4.16 | -44.50 | -40.34 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 3.40 | -43.49 | -40.09 |
 | Will the highest temperature in Shenzhen be 20°C on December 18? | 2.22 | -30.69 | -28.46 |
-| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 29.59 | -57.93 | -28.34 |
-| Will the average Ornn B200 rental price in March 2027 be above $8.00? | 1.01 | -25.00 | -23.99 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 16.25 | 7.31 | 23.55 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 18.25 | 6.98 | 25.22 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 300m and 340m? | 9.97 | 23.30 | 33.27 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m? | 4.50 | 31.94 | 36.44 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 27.91 | 22.98 | 50.89 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 57.97 | -0.57 | 57.40 |
-| Will Loki die in Avengers: Doomsday? | 37.94 | 41.69 | 79.63 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m? | 5.61 | 35.14 | 40.76 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 28.35 | 23.81 | 52.16 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 58.52 | 13.61 | 72.14 |
+| Will Loki die in Avengers: Doomsday? | 39.91 | 41.87 | 81.78 |
 | Spread: 49ers (-9.5) | 23.98 | 117.47 | 141.45 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
