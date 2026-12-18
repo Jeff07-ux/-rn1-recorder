@@ -35,30 +35,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
-      # Two research accounts, forward-tested from hour 2026-12-17 24:00 UTC. They trade the markets the
-      # base run above ranked (PAPER_RANK_FROM=paper), so they must run after it.
-      - name: Replay variant exit_guard ($5k)
-        continue-on-error: true
-        env:
-          PAPER_DIR: paper_exit_guard
-          PAPER_VARIANT: exit_guard
-          PAPER_BANKROLL: "5000"
-          PAPER_RANK_FROM: paper
-          PAPER_START_AFTER: "2026121723"
-          GITHUB_TOKEN: ${{ github.token }}
-          RN1_ROOT: ${{ github.workspace }}
-        run: python paper_rewards.py
-      - name: Replay variant small_exit_guard ($300)
-        continue-on-error: true
-        env:
-          PAPER_DIR: paper_small_exit_guard
-          PAPER_VARIANT: small_exit_guard
-          PAPER_BANKROLL: "300"
-          PAPER_RANK_FROM: paper
-          PAPER_START_AFTER: "2026121723"
-          GITHUB_TOKEN: ${{ github.token }}
-          RN1_ROOT: ${{ github.workspace }}
-        run: python paper_rewards.py
+      # The exit_guard ($5k) and small_exit_guard ($300) research accounts were stopped on 2026-12-18 at
+      # about 19:45 UTC: both lost money under pessimistic assumptions. Their folders keep their history.
       # Third research account (2026-12-18): event cap $300, cluster cap $400 and the "safe" market choice
       # (no live-data markets, losers dropped, at most $400 of bids per market). Forward test from hour 18 UTC.
       - name: Replay variant ev_cap300_cl400_safe ($5k)
@@ -76,5 +54,5 @@ jobs:
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_exit_guard paper_small_exit_guard paper_safe 2>/dev/null)
+          git add paper $(ls -d paper_safe 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }
