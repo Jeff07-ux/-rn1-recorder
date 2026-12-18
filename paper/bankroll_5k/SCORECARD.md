@@ -4,21 +4,21 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 16 (14.2 h of data).
-- **Reward:** $489.23 (pessimistic $240.53, optimistic $639.39).
-- **Fill PnL** (marked to mid): $-316.99 on 653 fills, $11,263 traded.
-- **Net:** $172.25, pessimistic $-76.46. That is about $292 per day (pessimistic $-129).
-- **Hours with a positive net:** 11 of 16.
+- **Hours replayed:** 18 (15.2 h of data).
+- **Reward:** $520.59 (pessimistic $255.52, optimistic $678.79).
+- **Fill PnL** (marked to mid): $-283.08 on 719 fills, $12,504 traded.
+- **Net:** $237.52, pessimistic $-27.56. That is about $374 per day (pessimistic $-43).
+- **Hours with a positive net:** 12 of 18.
 
-- **Open inventory now:** $2,388.04 across 55 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +3.44% (pessimistic -1.53%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 34 markets with about $3,800 of bids.
+- **Open inventory now:** $2,649.52 across 57 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.75% (pessimistic -0.55%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 35 markets with about $3,900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 16 (14.2 h of data).
-- **Reward:** $489.23 (pessimistic $240.53, optimistic $639.39).
-- **Fill PnL** (marked to mid): $-316.99 on 653 fills, $11,263 traded.
-- **Net:** $172.25, pessimistic $-76.46. That is about $292 per day (pessimistic $-129).
-- **Hours with a positive net:** 11 of 16.
+- **Hours replayed:** 18 (15.2 h of data).
+- **Reward:** $520.59 (pessimistic $255.52, optimistic $678.79).
+- **Fill PnL** (marked to mid): $-283.08 on 719 fills, $12,504 traded.
+- **Net:** $237.52, pessimistic $-27.56. That is about $374 per day (pessimistic $-43).
+- **Hours with a positive net:** 12 of 18.
 
 ## By hour
 
@@ -40,24 +40,26 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/04 | 35 | 80 | 35.41 | -83.53 | -48.12 | -65.37 | -2.40 | 2,445 |
 | 20261218/05 | 40 | 36 | 32.80 | 53.27 | 86.07 | 67.63 | -0.21 | 2,486 |
 | 20261218/06 | 34 | 56 | 35.17 | -107.38 | -72.22 | -90.48 | -2.40 | 2,388 |
+| 20261218/07 | 36 | 34 | 21.10 | 70.96 | 92.07 | 81.35 | -2.10 | 2,617 |
+| 20261218/07 | 35 | 32 | 10.26 | -37.05 | -26.80 | -32.45 | -1.42 | 2,650 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 13.40 | -112.96 | -99.56 |
-| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 21.10 | -62.14 | -41.04 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 15.14 | -108.52 | -93.37 |
+| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 25.42 | -65.04 | -39.62 |
 | Will the highest temperature in Tokyo be 17°C on December 18? | 2.67 | -23.77 | -21.11 |
-| Will the highest temperature in Shanghai be 9°C on December 18? | 2.43 | -21.30 | -18.87 |
-| Will "ELDEN RING" win Hall of Fame at the 2026 Steam Awards? | 1.40 | -19.71 | -18.31 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 1.60 | -18.06 | -16.47 |
 | Will OpenAI be the best AI lab on the Vals Science Index at the end of December  | 0.57 | -16.50 | -15.93 |
-| Will Alice Huang be federally charged by December 31, 2026? | 5.02 | -19.63 | -14.61 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 16.55 | 0.70 | 17.25 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 19.46 | 1.36 | 20.82 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 12.30 | 9.68 | 21.98 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m? | 2.87 | 21.66 | 24.52 |
+| Will "ELDEN RING" win Hall of Fame at the 2026 Steam Awards? | 1.40 | -13.40 | -12.00 |
+| Will Alice Huang be federally charged by December 31, 2026? | 5.32 | -16.58 | -11.26 |
+| Will the highest temperature in Hong Kong be 21°C on December 18? | 0.78 | -11.74 | -10.96 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 13.76 | 8.16 | 21.93 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 355m? | 19.76 | 2.43 | 22.18 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be less than 400m? | 5.50 | 16.90 | 22.39 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 300m and 340m? | 9.97 | 16.66 | 26.63 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 21.65 | 12.10 | 33.75 |
-| Will Loki die in Avengers: Doomsday? | 21.87 | 15.89 | 37.75 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 51.71 | -0.42 | 51.28 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 23.00 | 9.51 | 32.52 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m? | 3.00 | 31.96 | 34.96 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 53.32 | -6.84 | 46.48 |
+| Will Loki die in Avengers: Doomsday? | 22.59 | 30.01 | 52.60 |
