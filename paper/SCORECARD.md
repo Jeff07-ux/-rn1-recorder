@@ -4,20 +4,20 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 31 (27.3 h of data).
-- **Reward:** $2,129.20 (pessimistic $985.99, optimistic $2,912.94).
-- **Fill PnL** (marked to mid): $-711.40 on 3,184 fills, $56,617 traded.
-- **Net:** $1,417.81, pessimistic $274.59. That is about $1,247 per day (pessimistic $241).
-- **Hours with a positive net:** 22 of 31.
+- **Hours replayed:** 32 (28.3 h of data).
+- **Reward:** $2,203.96 (pessimistic $1,020.92, optimistic $3,023.17).
+- **Fill PnL** (marked to mid): $-739.38 on 3,304 fills, $58,014 traded.
+- **Net:** $1,464.58, pessimistic $281.54. That is about $1,242 per day (pessimistic $239).
+- **Hours with a positive net:** 23 of 32.
 
-- **Open inventory now:** $18,479.92 across 376 tokens. Its marks are included in the fill PnL.
-- **Resting bids:** about $50,600 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $18,673.02 across 385 tokens. Its marks are included in the fill PnL.
+- **Resting bids:** about $48,100 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $1,694.42 (pessimistic $783.54, optimistic $2,316.02).
-- **Fill PnL** (marked to mid): $-343.99 on 2,535 fills, $44,039 traded.
-- **Net:** $1,350.42, pessimistic $439.55. That is about $1,528 per day (pessimistic $497).
+- **Reward:** $1,714.73 (pessimistic $794.45, optimistic $2,351.00).
+- **Fill PnL** (marked to mid): $-368.67 on 2,580 fills, $43,615 traded.
+- **Net:** $1,346.05, pessimistic $425.78. That is about $1,523 per day (pessimistic $482).
 - **Hours with a positive net:** 18 of 24.
 
 ## By hour
@@ -55,24 +55,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/18 | 345 | 74 | 47.22 | -196.34 | -149.13 | -173.94 | -2.18 | 18,492 |
 | 20261218/18 | 356 | 72 | 45.30 | 23.35 | 68.65 | 43.62 | -0.94 | 18,005 |
 | 20261218/19 | 385 | 89 | 88.19 | -78.40 | 9.79 | -36.10 | -0.94 | 18,480 |
+| 20261218/20 | 368 | 120 | 74.75 | -27.98 | 46.77 | 6.96 | -0.49 | 18,673 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
+| Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
 | Will the Central Bank of Colombia increase the monetary policy interest rate by  | 0.00 | -90.98 | -90.98 |
 | Will the highest temperature in Guangzhou be 13°C on December 19? | 5.97 | -75.49 | -69.52 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 9.57 | -77.74 | -68.16 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 39.19 | -107.33 | -68.14 |
-| Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 10.91 | -76.65 | -65.74 |
 | Will the highest temperature in Shanghai be 10°C on December 18? | 7.09 | -70.88 | -63.79 |
 | Will the highest temperature in Paris be 11°C on December 18? | 2.78 | -66.38 | -63.60 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 8.23 | -65.69 | -57.45 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 8.40 | 78.91 | 87.31 |
 | Spread: UConn (-1.5) | 8.44 | 87.83 | 96.28 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 89.38 | 9.39 | 98.77 |
 | Will the highest temperature in Shenzhen be 17°C on December 19? | 1.65 | 99.09 | 100.75 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 93.04 | 9.39 | 102.44 |
 | UConn vs. Florida Atlantic | 5.76 | 102.16 | 107.92 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 71.56 | 49.72 | 121.28 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 72.14 | 50.04 | 122.17 |
 | Spread: 49ers (-9.5) | 23.98 | 117.47 | 141.45 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
