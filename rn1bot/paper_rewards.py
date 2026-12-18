@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 
 from .bookfills import GH_DIR, fetch, load
-from .mmsim import Params, simulate
+from .mmsim import Params, cluster_key, simulate
 from .paths import STATE
 
 PAPER_DIR = Path(os.getenv("PAPER_DIR", STATE / "paper"))
@@ -62,6 +62,36 @@ VARIANTS = {
                     rewards=True, rebate_bps=0, inv_cap=300),
     "small_exit_guard": Params("paper_rw_1back_jump_small_exitguard", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
                                rewards=True, rebate_bps=0, inv_cap=300, exit_ticks=1, guard_usd=GUARD_USD),
+    # small bankroll, version 2 (2026-12-18): hard account inventory cap and a market choice that never
+    # quotes more than the bankroll. Above SMALL_V2_INV_USD of inventory (at mid) the bot stops adding to any
+    # market's unpaired side and quotes the pairing side one tick closer; per market at most 40 unpaired shares.
+    "small_v2": Params("paper_rw_1back_jump_small_v2", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                       rewards=True, rebate_bps=0, inv_cap=40, exit_ticks=1, stop_add=True,
+                       guard_usd=0.5 * BANKROLL),
+    # version 3: small_v2's market choice and 40-share cap, but no stop_add (it cancelled reward-earning
+    # quotes): above the $ guard only the pairing side moves one tick closer.
+    "small_v3": Params("paper_rw_1back_jump_small_v3", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                       rewards=True, rebate_bps=0, inv_cap=40, exit_ticks=1, guard_usd=0.5 * BANKROLL),
+    # ablations of v2 (2026-12-18): only the 40-share cap, or only the budget fix (held markets charged, min <= 50)
+    "small_cap40": Params("paper_rw_1back_jump_small_cap40", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                          rewards=True, rebate_bps=0, inv_cap=40, exit_ticks=1, guard_usd=GUARD_USD),
+    # event risk (2026-12-18): the base strategy, but an event whose unpaired inventory is above $300 stops
+    # adding to it; the _end variants also stop quoting markets that end within 24 / 48 hours
+    "ev_cap300": Params("paper_rw_1back_jump_evcap300", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                        rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0),
+    "ev_cap300_end24": Params("paper_rw_1back_jump_evcap300_end24", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                              rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0, min_hours_to_end=24.0),
+    "ev_cap300_end48": Params("paper_rw_1back_jump_evcap300_end48", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                              rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0, min_hours_to_end=48.0),
+    # cluster cap: ev_cap300 plus at most $400 of unpaired inventory per subject (mmsim.cluster_key)
+    "ev_cap300_cl400": Params("paper_rw_1back_jump_evcap300_cl400", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                              rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0, cluster_cap_usd=400.0),
+    # the cluster-capped strategy plus the "_safe" market choice (no live-data markets, losers dropped)
+    "ev_cap300_cl400_safe": Params("paper_rw_1back_jump_evcap300_cl400_safe", size=100, ticks_back=1, jump_c=2.0,
+                                   pull_ms=60000, rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0,
+                                   cluster_cap_usd=400.0),
+    "small_budget_v2": Params("paper_rw_1back_jump_small_budget_v2", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                              rewards=True, rebate_bps=0, inv_cap=300, exit_ticks=1, guard_usd=GUARD_USD),
     "small_stop_add": Params("paper_rw_1back_jump_small_stopadd", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
                              rewards=True, rebate_bps=0, inv_cap=300, stop_add=True, guard_usd=GUARD_USD),
 }
@@ -69,6 +99,9 @@ VARIANTS = {
 # and put at most this share of the bankroll into one event.
 SMALL_MAX_MIN_SIZE = 100.0
 SMALL_EVENT_CAP = 0.25
+# small_v2 only: skip markets whose reward minimum is above this many shares, and charge markets that
+# still hold inventory (they keep quoting) against the budget before choosing new ones.
+SMALL_V2_MAX_MIN_SIZE = 50.0
 PAPER_PARAMS = VARIANTS[os.getenv("PAPER_VARIANT", "base")]
 
 
@@ -178,28 +211,70 @@ def _ranking(res: pd.DataFrame) -> dict:
     return {t: {"y": float(rw / cap), "capital": float(cap)} for t, rw, cap in zip(r.token, r.reward, r.capital)}
 
 
-def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | None = None) -> set:
+# "_safe" variants (2026-12-18): skip markets whose outcome is a number traders can watch live (views,
+# temperatures, tweet counts, box office, crypto prices), and markets or subjects that already lost on fills
+# in this account (the account's own markets.csv), so bad markets drop out by themselves.
+LIVE_DATA = re.compile(r"views|temperature|°|tweet|box office|opening weekend|domestic gross|total gross|rotten tomatoes|"
+                       r"bitcoin|ethereum|solana|\bxrp\b|\bbtc\b|\beth\b|fdv|market cap|price of|streams|followers|"
+                       r"subscribers|rainfall|precipitation|earthquake|fear & greed|mrbeast", re.I)
+SAFE_TOKEN_LOSS = -20.0       # $ of fill PnL so far: a market below this is not quoted again
+SAFE_CLUSTER_LOSS = -40.0     # the same for a subject (mmsim.cluster_key)
+SAFE_MAX_CAPITAL = 400.0      # $ of resting bids one market needs: skips markets with a huge minimum size
+                              # (one fill of a 1,000-share minimum is a $1,000 position)
+
+
+def _safe_skip(d: Path, meta: dict) -> set:
+    f = d / "markets.csv"
+    if not f.exists():
+        return set()
+    mk = pd.read_csv(f, dtype={"token": str})
+    tok = mk.groupby("token").pnl_mark.sum()
+    cl = mk.assign(cl=[cluster_key((meta.get(t) or {}).get("event_slug") or t) for t in mk.token]).groupby("cl").pnl_mark.sum()
+    bad_cl = set(cl[cl < SAFE_CLUSTER_LOSS].index)
+    return set(tok[tok < SAFE_TOKEN_LOSS].index) | {t for t, m in meta.items()
+                                                    if cluster_key(m.get("event_slug") or t) in bad_cl}
+
+
+def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | None = None,
+          held: set | None = None, skip: set | None = None) -> set:
     """Best reward per $ first, as many markets as the budget holds. The ranking's capital is at the
     all-pools size (100 shares); for a smaller size (the small variants, given meta) it is scaled to
     max(size, min) / max(100, min), markets with a large minimum are skipped and each event is capped."""
     prm = prm or PAPER_PARAMS
     small = meta is not None and prm.size < 100
+    v2 = prm.name.endswith(("_v2", "_v3"))
+    max_min = SMALL_V2_MAX_MIN_SIZE if v2 else SMALL_MAX_MIN_SIZE
     out, used, per_event = set(), 0.0, defaultdict(float)
+    if v2 and held and meta is not None:
+        # markets with open inventory quote anyway (both sides at their size): charge them first
+        for t in held:
+            m = meta.get(t)
+            if m is None:
+                continue
+            c = max(prm.size, float(m.get("rewards_min_size") or 0)) * 1.0
+            out.add(t)
+            used += c
+            per_event[m.get("event_slug") or t] += c
+    safe = prm.name.endswith("_safe") and meta is not None
     for t, v in sorted(rank.items(), key=lambda kv: -kv[1]["y"]):
         cap = v["capital"]
         ev = None
+        if safe:
+            m = meta.get(t)
+            if m is None or t in (skip or set()) or cap > SAFE_MAX_CAPITAL or LIVE_DATA.search(str(m.get("question") or "") + " " + str(m.get("event_slug") or "")):
+                continue
         if small:
             m = meta.get(t)
             if m is None:
                 continue
             mins = float(m.get("rewards_min_size") or 0)
-            if mins > SMALL_MAX_MIN_SIZE:
+            if mins > max_min:
                 continue
             cap *= max(prm.size, mins) / max(100.0, mins)
             ev = m.get("event_slug") or t
             if per_event[ev] + cap > SMALL_EVENT_CAP * BANKROLL:
                 continue
-        if v["y"] <= 0 or used + cap > budget:
+        if t in out or v["y"] <= 0 or used + cap > budget:
             continue
         out.add(t)
         used += cap
@@ -259,7 +334,8 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
             if not warm:
                 rec = load(root, only=key)
                 if rank:
-                    pick = _pick(rank, BANKROLL - _inv_usd(bstate), rec["meta"])
+                    skip = _safe_skip(BANK_DIR, rec["meta"]) if PAPER_PARAMS.name.endswith("_safe") else None
+                    pick = _pick(rank, BANKROLL - _inv_usd(bstate), rec["meta"], held=set(bstate["pos"]), skip=skip)
                     brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick)
                     _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
             state["done"].append(tag)

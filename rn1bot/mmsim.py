@@ -75,6 +75,22 @@ class Params:
     news_cool_ms: int = 1800000
     min_hours_to_end: float = 0.0  # skip markets that end within this many hours (known in advance)
     rewards: bool = False         # score our resting orders for liquidity rewards once a minute (hh:mm:30)
+    event_cap_usd: float = 0.0    # > 0: while an event's unpaired inventory (at mid, all its markets) is above
+                                  # this, its markets stop quoting the side that adds to their unpaired side
+    cluster_cap_usd: float = 0.0  # the same for a cluster of events on one subject (cluster_key of the event slug)
+
+
+CLUSTER_STOP = {"will", "who", "which", "what", "when", "how", "next", "the", "a", "an", "of", "in", "on", "to", "be",
+                "by", "is", "die", "win", "first", "new"}
+
+
+def cluster_key(event_slug: str) -> str:
+    """Subject of an event: its first two slug words that are not question words or fillers, e.g.
+    'who-will-die-in-avengers-doomsday-...' and 'avengers-doomsday-opening-weekend-box-office' both give
+    'avengers-doomsday'. Deliberately coarse: unrelated events that share a subject are grouped too,
+    which only makes the cap stricter."""
+    words = [w for w in str(event_slug).lower().split("-") if w and w not in CLUSTER_STOP and not w.isdigit()]
+    return "-".join(words[:2]) or str(event_slug)
 
 
 @dataclass
@@ -248,6 +264,12 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
     inv_val = {tid: (st[tid].yes * st[tid].final_mid + st[tid].no * (1 - st[tid].final_mid))
                if st[tid].final_mid == st[tid].final_mid else 0.0 for tid in have}
     guard = {"tot": float(sum(inv_val.values())), "on": False}
+    ev_inv: dict = defaultdict(float)            # event -> unpaired inventory at mid, for event_cap_usd
+    cl_of = {tid: cluster_key(ev_of[tid]) for tid in have}
+    cl_inv: dict = defaultdict(float)            # cluster -> the same, for cluster_cap_usd
+    for tid, v in inv_val.items():
+        ev_inv[ev_of[tid]] += v
+        cl_inv[cl_of[tid]] += v
     burst_ptr: dict = defaultdict(int)
     burst_win: dict = defaultdict(deque)
     snap_key = {}
@@ -336,6 +358,8 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
         net = s.yes - s.no
         v = s.yes * mid + s.no * (1 - mid)
         guard["tot"] += v - inv_val[tid]
+        ev_inv[ev_of[tid]] += v - inv_val[tid]
+        cl_inv[cl_of[tid]] += v - inv_val[tid]
         inv_val[tid] = v
         if prm.guard_usd:
             if guard["tot"] > prm.guard_usd:
@@ -355,6 +379,10 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
         if prm.stop_add and prm.guard_usd and guard["on"]:
             want_bid = want_bid and net < 1    # bid buys YES: adds when YES is already unpaired
             want_ask = want_ask and net > -1   # ask buys NO: adds when NO is already unpaired
+        if (prm.event_cap_usd and ev_inv[ev_of[tid]] > prm.event_cap_usd) or \
+                (prm.cluster_cap_usd and cl_inv[cl_of[tid]] > prm.cluster_cap_usd):
+            want_bid = want_bid and net < 1
+            want_ask = want_ask and net > -1
         for side, want, px, book_side in (("bid", want_bid, tb, s.bids), ("ask", want_ask, ta, s.asks)):
             o = current(s, side)
             if not want:
