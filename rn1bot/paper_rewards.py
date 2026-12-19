@@ -139,10 +139,16 @@ for _env, _fld, _cast in (("PAPER_TICKS_BACK", "ticks_back", int), ("PAPER_JUMP_
         PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **{_fld: _cast(os.getenv(_env))})
 # test overrides (2026-12-19): PAPER_REDUCE_END_H (reduce-only this many hours before the end),
 # PAPER_MID_BAND (reduce-only while the mid is outside [band, 1 - band])
-for _env, _fld in (("PAPER_REDUCE_END_H", "reduce_end_h"), ("PAPER_MID_BAND", "mid_band")):
+for _env, _fld in (("PAPER_REDUCE_END_H", "reduce_end_h"), ("PAPER_MID_BAND", "mid_band"),
+                   ("PAPER_MIN_DEPTH", "min_depth_mult")):
     if os.getenv(_env):
         import dataclasses
         PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **{_fld: float(os.getenv(_env))})
+# test overrides (2026-12-19): PAPER_MAX_SPREAD (ticks), PAPER_DEPTH_TICKS; PAPER_MIN_DEPTH is in the loop above
+for _env, _fld in (("PAPER_MAX_SPREAD", "max_spread_ticks"), ("PAPER_DEPTH_TICKS", "depth_ticks")):
+    if os.getenv(_env):
+        import dataclasses
+        PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **{_fld: int(os.getenv(_env))})
 # test override: PAPER_EVENT_CAP / PAPER_CLUSTER_CAP set the caps in $ directly
 if os.getenv("PAPER_EVENT_CAP") or os.getenv("PAPER_CLUSTER_CAP"):
     import dataclasses
@@ -174,6 +180,13 @@ def _inv_usd(state: dict) -> float:
     return float(sum(y * m + n * (1 - m) for y, n, m in state["pos"].values() if m == m))
 
 
+def _inv_liq(state: dict) -> float:
+    """Open inventory at liquidation value (mmsim.liquidation_value); a market without a book value yet counts
+    at mid."""
+    liq = state.get("liq", {})
+    return float(sum(liq.get(t, y * m + n * (1 - m) if m == m else 0.0) for t, (y, n, m) in state["pos"].items()))
+
+
 def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, tokens: set | None = None,
          reduce_only: set | None = None):
     """Replay one hour for one account, update its inventory in state; returns (ledger row, per-market result).
@@ -186,11 +199,14 @@ def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, toke
     res = res[(res.rate_per_day > 0) | res.token.isin(set(init))]
     if res.empty:
         return None, res
+    liq = state.setdefault("liq", {})      # token -> liquidation value at the last hour it was replayed
     for r in res.itertuples():
         if r.left_yes > 1e-9 or r.left_no > 1e-9:
             state["pos"][r.token] = [r.left_yes, r.left_no, r.final_mid]
+            liq[r.token] = r.liq_value
         else:
             state["pos"].pop(r.token, None)
+            liq.pop(r.token, None)
     hours = (rec["book"]["rt"].max() - rec["book"]["rt"].min()) / 3600
     inv_usd = _inv_usd(state)
     det = res.assign(hour=key, net=res.reward + res.pnl_mark)[
@@ -205,7 +221,8 @@ def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, toke
             "net": round(float(res.reward.sum() + res.pnl_mark.sum()), 4),
             "net_pes": round(float(res.reward_pes.sum() + res.pnl_mark.sum()), 4),
             "mo60_c": round(float((fl.mo_60_c * fl["size"]).sum() / fl["size"].sum()), 3) if len(fl) else np.nan,
-            "inventory_usd": round(inv_usd, 2), "open_positions": len(state["pos"]),
+            "inventory_usd": round(inv_usd, 2), "inventory_liq": round(_inv_liq(state), 2),
+            "open_positions": len(state["pos"]),
             "capital_bids": round(float(res.loc[res.rate_per_day > 0, "capital"].sum()), 0)}
     return row, res
 
@@ -233,6 +250,11 @@ def scorecard(d: Path = PAPER_DIR) -> Path:
          f"No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started {st.get('started')}.", "",
          "## Since start", *block(led), "",
          f"- **Open inventory now:** ${led.inventory_usd.iloc[-1]:,.2f} across {int(led.open_positions.iloc[-1])} tokens. Its marks are included in the fill PnL.",
+         *([f"- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the "
+            f"recorded book, unsold shares at $0): ${led.net.sum() + led.inventory_liq.iloc[-1] - led.inventory_usd.iloc[-1]:,.2f}, "
+            f"pessimistic ${led.net_pes.sum() + led.inventory_liq.iloc[-1] - led.inventory_usd.iloc[-1]:,.2f}. "
+            f"Inventory at liquidation ${led.inventory_liq.iloc[-1]:,.2f} against ${led.inventory_usd.iloc[-1]:,.2f} at mid."]
+           if "inventory_liq" in led and led.inventory_liq.iloc[-1] == led.inventory_liq.iloc[-1] else []),
          (f"- **Bankroll:** ${BANKROLL:,.0f}, fixed (profits not reinvested). Net since start = {led.net.sum() / BANKROLL * 100:+.2f}% "
           f"(pessimistic {led.net_pes.sum() / BANKROLL * 100:+.2f}%). Markets are chosen each hour by the previous hour's reward per $; "
           f"last hour quoted {int(led.markets.iloc[-1])} markets with about ${led.capital_bids.iloc[-1]:,.0f} of bids."
@@ -285,6 +307,9 @@ LIVE_DATA = re.compile(r"views|temperature|°|tweet|posts|box office|opening wee
                        r"rainfall|precipitation|snow|earthquake|fear & greed|mrbeast|\bsay\b|mention", re.I)
 # 2026-12-19: aligned with the tail recorder's TAIL_LIVE (gross, posts, "say", mentions, stock prices, chart
 # rankings such as Netflix or Billboard), except economic releases, which stay quoted (net positive so far).
+# test override (2026-12-19): from this hour key on ('YYYYMMDD/HH'), the bankroll account winds down: it opens no
+# new market and quotes only the side that pairs off each held position (measures an orderly exit)
+WIND_FROM = os.getenv("PAPER_WIND_FROM") or ""
 # test override (2026-12-19): "_safe" variants quote only pools paying at least this many $ a day
 MIN_RATE = float(os.getenv("PAPER_MIN_RATE") or 0)
 SAFE_TOKEN_LOSS = -20.0       # $ of fill PnL so far: a market below this is not quoted again
@@ -376,7 +401,12 @@ def _book(d: Path, state: dict, row: dict | None, key: str, label: str) -> None:
     state["started"] = state["started"] or key
     if row:
         f = d / "ledger.csv"
-        pd.DataFrame([row]).to_csv(f, mode="a", header=not f.exists(), index=False)
+        new = pd.DataFrame([row])
+        if f.exists() and f.read_text().split("\n", 1)[0].split(",") != list(new.columns):
+            # the columns changed (e.g. inventory_liq added 2026-12-19): rewrite the file with the union
+            pd.concat([pd.read_csv(f, dtype={"hour": str}), new], ignore_index=True).to_csv(f, index=False)
+        else:
+            new.to_csv(f, mode="a", header=not f.exists(), index=False)
         print(f"paper[{label}] {key}: reward ${row['reward']:.2f}, fill PnL ${row['fill_pnl']:.2f}, net ${row['net']:.2f}", flush=True)
     (d / "state.json").write_text(json.dumps(state))
 
@@ -426,6 +456,8 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                     skip = _safe_skip(BANK_DIR, rec["meta"]) if PAPER_PARAMS.name.endswith("_safe") else None
                     pick = _pick(rank, BANKROLL - _inv_usd(bstate), rec["meta"], held=set(bstate["pos"]), skip=skip)
                     blocked = _safe_blocked(bstate, rec["meta"], skip) if skip is not None else None
+                    if WIND_FROM and key >= WIND_FROM:    # wind-down test: no new markets, held ones only pair off
+                        pick, blocked = set(), set(bstate["pos"])
                     brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked)
                     _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
             state["done"].append(tag)

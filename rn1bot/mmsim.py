@@ -66,6 +66,10 @@ class Params:
     reduce_end_h: float = 0.0     # > 0: within this many hours of the market's end, quote only the side that
                                   # pairs off unpaired inventory (nothing once flat), to reach resolution paired
     mid_band: float = 0.0         # > 0: the same while the mid is below mid_band or above 1 - mid_band
+    min_depth_mult: float = 0.0   # > 0: a quote that adds to unpaired inventory needs this many times the unpaired
+                                  # position after the fill (shares) resting on the exit side within depth_ticks
+    depth_ticks: int = 3          # of the best price, so the position can later be sold close to mid
+    max_spread_ticks: int = 0     # > 0: no adding quotes while the spread is wider than this many ticks
     burst_n: int = 0              # 0 = off
     burst_ms: int = 2000
     jump_c: float = 0.0           # 0 = off
@@ -225,6 +229,29 @@ def reward_score(bids: dict, asks: dict, v_c: float, min_size: float, our_bid, o
     s1 = sc((mid - our_bid[0]) * 100) * our_bid[1] if our_bid and our_bid[1] >= min_size else 0.0
     s2 = sc((our_ask[0] - mid) * 100) * our_ask[1] if our_ask and our_ask[1] >= min_size else 0.0
     return qmin(s1, s2), qmin(q1, q2), max(q1, q2) / C, q1 + q2
+
+
+def liquidation_value(yes: float, no: float, bids: dict, asks: dict) -> float:
+    """What the position fetches if it is closed now against the recorded book (2026-12-19).
+    Paired shares (min of YES and NO) merge into $1 each. The unpaired rest is sold level by level:
+    YES into the bids, NO into the NO bids, which are the YES asks seen from the other side (price 1 - ask).
+    Shares the book cannot absorb are valued at $0, so this is a floor, not an estimate."""
+    paired = min(yes, no)
+    val = paired
+    left_y, left_n = yes - paired, no - paired
+    for px in sorted(bids, reverse=True):
+        if left_y <= 1e-9:
+            break
+        q = min(left_y, float(bids[px]))
+        val += q * px
+        left_y -= q
+    for px in sorted(asks):
+        if left_n <= 1e-9:
+            break
+        q = min(left_n, float(asks[px]))
+        val += q * (1 - px)
+        left_n -= q
+    return float(val)
 
 
 def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | None = None,
@@ -401,6 +428,18 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
             # blocked market, near its end, or near-decided: only pair off what is already held
             want_bid = want_bid and net <= -1  # bid buys YES: pairs unpaired NO
             want_ask = want_ask and net >= 1   # ask buys NO: pairs unpaired YES
+        if prm.max_spread_ticks and ba - bb > prm.max_spread_ticks * tk + 1e-9:
+            want_bid = want_bid and net <= -1  # wide spread: only pair off
+            want_ask = want_ask and net >= 1
+        if prm.min_depth_mult:
+            sz = size_of[tid]
+            # YES bought by our bid exits into the bids; NO bought by our ask exits into the YES asks
+            dep_b = sum(q for p_, q in s.bids.items() if p_ >= bb - prm.depth_ticks * tk - 1e-9)
+            dep_a = sum(q for p_, q in s.asks.items() if p_ <= ba + prm.depth_ticks * tk + 1e-9)
+            if net > -1 and dep_b < prm.min_depth_mult * (max(net, 0.0) + sz):
+                want_bid = False
+            if net < 1 and dep_a < prm.min_depth_mult * (max(-net, 0.0) + sz):
+                want_ask = False
         if (prm.event_cap_usd and ev_inv[ev_of[tid]] > prm.event_cap_usd) or \
                 (prm.cluster_cap_usd and cl_inv[cl_of[tid]] > prm.cluster_cap_usd):
             want_bid = want_bid and net < 1
@@ -494,12 +533,14 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
     for tid, s in st.items():
         mid = s.final_mid
         mark = s.yes * mid + s.no * (1 - mid) if mid == mid else 0.0
+        liq = liquidation_value(s.yes, s.no, s.bids, s.asks)
         rows.append({"token": tid, "question": firsts[tid].get("question"), "type": firsts[tid].get("sports_market_type"),
                      "event": ev_of[tid], "notional": s.notional, "pairs": s.pairs, "left_yes": s.yes, "left_no": s.no,
                      "cash": s.cash, "mark": mark, "pnl_mark": s.cash + mark,
                      "rebate": s.notional * prm.rebate_bps / 1e4,
                      "rate_per_day": rate_of[tid], "reward": s.rw, "reward_opt": s.rw_opt, "reward_pes": s.rw_pes,
                      "minutes": s.minutes, "minutes_scored": s.minutes_scored, "final_mid": s.final_mid,
+                     "liq_value": liq,
                      "capital": size_of[tid] * 1.0})
     res = pd.DataFrame(rows)
     fl = pd.DataFrame(fills_log, columns=["token", "t", "side", "cost", "size", "mid_at_fill"])
