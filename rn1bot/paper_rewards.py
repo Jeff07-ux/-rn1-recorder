@@ -310,6 +310,9 @@ LIVE_DATA = re.compile(r"views|temperature|°|tweet|posts|box office|opening wee
 # test override (2026-12-19): from this hour key on ('YYYYMMDD/HH'), the bankroll account winds down: it opens no
 # new market and quotes only the side that pairs off each held position (measures an orderly exit)
 WIND_FROM = os.getenv("PAPER_WIND_FROM") or ""
+# patient exit: during the wind-down the pairing quote moves this many ticks closer (2 = one tick inside the best
+# when the spread allows, never crossing), so exits rest at or near mid instead of 1 tick behind the best
+WIND_EXIT_TICKS = int(os.getenv("PAPER_WIND_EXIT_TICKS") or 0)
 # test override (2026-12-19): "_safe" variants quote only pools paying at least this many $ a day
 MIN_RATE = float(os.getenv("PAPER_MIN_RATE") or 0)
 SAFE_TOKEN_LOSS = -20.0       # $ of fill PnL so far: a market below this is not quoted again
@@ -458,6 +461,9 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                     blocked = _safe_blocked(bstate, rec["meta"], skip) if skip is not None else None
                     if WIND_FROM and key >= WIND_FROM:    # wind-down test: no new markets, held ones only pair off
                         pick, blocked = set(), set(bstate["pos"])
+                        if WIND_EXIT_TICKS and PAPER_PARAMS.exit_ticks != WIND_EXIT_TICKS:
+                            import dataclasses
+                            globals()["PAPER_PARAMS"] = dataclasses.replace(PAPER_PARAMS, exit_ticks=WIND_EXIT_TICKS)
                     brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked)
                     _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
             state["done"].append(tag)

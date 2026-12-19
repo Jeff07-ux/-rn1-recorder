@@ -419,18 +419,24 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
             tb, ta = min(tb, round(ba - tk, 4)), max(ta, round(bb + tk, 4))
         want_bid = net < prm.inv_cap and tb > 0
         want_ask = -net < prm.inv_cap and ta < 1
+        # cap_*: the side may only pair off, so its order is cut to the unpaired size (fix 2026-12-19: a full-size
+        # pairing order overshot, opened the opposite position, and the market churned back and forth)
+        cap_bid = cap_ask = False
         if prm.stop_add and prm.guard_usd and guard["on"]:
             want_bid = want_bid and net < 1    # bid buys YES: adds when YES is already unpaired
             want_ask = want_ask and net > -1   # ask buys NO: adds when NO is already unpaired
+            cap_bid = cap_ask = True
         if tid in reduce_only or \
                 (prm.reduce_end_h and end_of[tid] - t / 1000 < prm.reduce_end_h * 3600) or \
                 (prm.mid_band and (mid < prm.mid_band or mid > 1 - prm.mid_band)):
             # blocked market, near its end, or near-decided: only pair off what is already held
             want_bid = want_bid and net <= -1  # bid buys YES: pairs unpaired NO
             want_ask = want_ask and net >= 1   # ask buys NO: pairs unpaired YES
+            cap_bid = cap_ask = True
         if prm.max_spread_ticks and ba - bb > prm.max_spread_ticks * tk + 1e-9:
             want_bid = want_bid and net <= -1  # wide spread: only pair off
             want_ask = want_ask and net >= 1
+            cap_bid = cap_ask = True
         if prm.min_depth_mult:
             sz = size_of[tid]
             # YES bought by our bid exits into the bids; NO bought by our ask exits into the YES asks
@@ -440,16 +446,24 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
                 want_bid = False
             if net < 1 and dep_a < prm.min_depth_mult * (max(-net, 0.0) + sz):
                 want_ask = False
+            # a pairing order bigger than the unpaired position opens the other side: that overshoot must pass too
+            if net <= -1 and dep_b < prm.min_depth_mult * max(sz + net, 0.0):
+                cap_bid = True
+            if net >= 1 and dep_a < prm.min_depth_mult * max(sz - net, 0.0):
+                cap_ask = True
         if (prm.event_cap_usd and ev_inv[ev_of[tid]] > prm.event_cap_usd) or \
                 (prm.cluster_cap_usd and cl_inv[cl_of[tid]] > prm.cluster_cap_usd):
             want_bid = want_bid and net < 1
             want_ask = want_ask and net > -1
-        for side, want, px, book_side in (("bid", want_bid, tb, s.bids), ("ask", want_ask, ta, s.asks)):
+            cap_bid = cap_ask = True
+        q_bid = min(size_of[tid], -net) if cap_bid and net <= -1 else size_of[tid]
+        q_ask = min(size_of[tid], net) if cap_ask and net >= 1 else size_of[tid]
+        for side, want, px, q in (("bid", want_bid, tb, q_bid), ("ask", want_ask, ta, q_ask)):
             o = current(s, side)
             if not want:
                 set_side(s, side, t, None)
-            elif o is None or o.left <= 0 or abs(o.price - px) > 1e-9:
-                set_side(s, side, t, Order(px, size_of[tid], float("nan"), t + prm.latency_ms))
+            elif o is None or o.left <= 0 or abs(o.price - px) > 1e-9 or o.left > q + 1e-9:
+                set_side(s, side, t, Order(px, q, float("nan"), t + prm.latency_ms))
 
     ts_a, tok_a = ev["ts_ms"].to_numpy(), ev["token_id"].to_numpy()
     kind_a, side_a = ev["kind"].to_numpy(), ev["side"].to_numpy()
