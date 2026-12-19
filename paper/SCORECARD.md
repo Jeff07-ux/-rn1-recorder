@@ -4,27 +4,26 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 47 (41.4 h of data).
-- **Reward:** $3,197.79 (pessimistic $1,480.81, optimistic $4,394.01).
-- **Fill PnL** (marked to mid): $-763.21 on 4,736 fills, $80,533 traded.
-- **Net:** $2,434.58, pessimistic $717.60. That is about $1,410 per day (pessimistic $416).
-- **Hours with a positive net:** 36 of 47.
+- **Hours replayed:** 49 (42.5 h of data).
+- **Reward:** $3,262.96 (pessimistic $1,508.24, optimistic $4,488.41).
+- **Fill PnL** (marked to mid): $-758.25 on 4,822 fills, $82,308 traded.
+- **Net:** $2,504.71, pessimistic $750.00. That is about $1,413 per day (pessimistic $423).
+- **Hours with a positive net:** 38 of 49.
 
-- **Open inventory now:** $25,430.71 across 515 tokens. Its marks are included in the fill PnL.
-- **Resting bids:** about $63,800 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $26,297.12 across 528 tokens. Its marks are included in the fill PnL.
+- **Resting bids:** about $60,500 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $1,690.91 (pessimistic $785.01, optimistic $2,331.76).
-- **Fill PnL** (marked to mid): $-237.43 on 2,599 fills, $40,513 traded.
-- **Net:** $1,453.49, pessimistic $547.58. That is about $1,645 per day (pessimistic $620).
-- **Hours with a positive net:** 20 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $1,598.51 (pessimistic $740.38, optimistic $2,213.84).
+- **Fill PnL** (marked to mid): $-77.72 on 2,383 fills, $39,154 traded.
+- **Net:** $1,520.79, pessimistic $662.65. That is about $1,796 per day (pessimistic $783).
+- **Hours with a positive net:** 21 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261217/17 | 338 | 101 | 78.21 | -68.84 | 9.37 | -29.46 | -0.44 | 1,113 |
 | 20261217/18 | 311 | 186 | 82.73 | -128.84 | -46.10 | -87.84 | -2.23 | 2,453 |
 | 20261217/19 | 310 | 100 | 72.24 | -91.95 | -19.72 | -59.63 | -1.31 | 3,389 |
 | 20261217/20 | 313 | 78 | 60.40 | 44.08 | 104.48 | 71.89 | -1.10 | 3,734 |
@@ -71,12 +70,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/07 | 379 | 174 | 84.31 | -16.51 | 67.80 | 22.05 | -2.65 | 24,270 |
 | 20261219/08 | 367 | 114 | 81.73 | -13.92 | 67.81 | 22.37 | -1.49 | 25,030 |
 | 20261219/09 | 358 | 90 | 65.68 | -69.33 | -3.65 | -41.16 | -4.05 | 25,431 |
+| 20261219/10 | 339 | 50 | 48.34 | -19.77 | 28.57 | 0.13 | -1.01 | 26,198 |
+| 20261219/10 | 324 | 36 | 16.83 | 24.73 | 41.56 | 32.26 | -1.82 | 26,297 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 54.43 | -174.12 | -119.69 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 55.85 | -185.85 | -129.99 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
 | Will the Central Bank of Colombia increase the monetary policy interest rate by  | 0.00 | -90.98 | -90.98 |
@@ -87,8 +88,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Spread: UConn (-1.5) | 8.44 | 87.83 | 96.28 |
 | Will the highest temperature in Shenzhen be 17°C on December 19? | 1.65 | 99.09 | 100.75 |
 | UConn vs. Florida Atlantic | 5.76 | 102.16 | 107.92 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 123.79 | -4.40 | 119.39 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 126.49 | -3.95 | 122.54 |
 | Spread: 49ers (-9.5) | 23.98 | 117.47 | 141.45 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 122.58 | 29.67 | 152.26 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 122.96 | 35.60 | 158.57 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
 | Indiana vs. BYU | 1.87 | 461.65 | 463.52 |
