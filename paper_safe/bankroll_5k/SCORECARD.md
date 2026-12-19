@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 9 (8.1 h of data).
-- **Reward:** $180.80 (pessimistic $90.91, optimistic $261.84).
-- **Fill PnL** (marked to mid): $-73.84 on 225 fills, $3,720 traded.
-- **Net:** $106.95, pessimistic $17.07. That is about $318 per day (pessimistic $51).
-- **Hours with a positive net:** 6 of 9.
+- **Hours replayed:** 10 (9.1 h of data).
+- **Reward:** $198.72 (pessimistic $98.92, optimistic $288.47).
+- **Fill PnL** (marked to mid): $-100.31 on 230 fills, $3,738 traded.
+- **Net:** $98.41, pessimistic $-1.39. That is about $260 per day (pessimistic $-4).
+- **Hours with a positive net:** 6 of 10.
 
-- **Open inventory now:** $1,020.21 across 30 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +2.14% (pessimistic +0.34%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 43 markets with about $4,800 of bids.
+- **Open inventory now:** $1,011.74 across 31 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +1.97% (pessimistic -0.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 47 markets with about $4,900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 9 (8.1 h of data).
-- **Reward:** $180.80 (pessimistic $90.91, optimistic $261.84).
-- **Fill PnL** (marked to mid): $-73.84 on 225 fills, $3,720 traded.
-- **Net:** $106.95, pessimistic $17.07. That is about $318 per day (pessimistic $51).
-- **Hours with a positive net:** 6 of 9.
+- **Hours replayed:** 10 (9.1 h of data).
+- **Reward:** $198.72 (pessimistic $98.92, optimistic $288.47).
+- **Fill PnL** (marked to mid): $-100.31 on 230 fills, $3,738 traded.
+- **Net:** $98.41, pessimistic $-1.39. That is about $260 per day (pessimistic $-4).
+- **Hours with a positive net:** 6 of 10.
 
 ## By hour
 
@@ -33,24 +33,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/01 | 44 | 24 | 21.06 | -34.16 | -13.10 | -23.55 | -2.87 | 755 |
 | 20261219/02 | 47 | 41 | 25.65 | -49.36 | -23.71 | -36.89 | -5.48 | 1,021 |
 | 20261219/03 | 43 | 13 | 21.03 | -8.88 | 12.16 | 2.34 | -1.58 | 1,020 |
+| 20261219/04 | 47 | 5 | 17.92 | -26.47 | -8.55 | -18.45 | -5.50 | 1,012 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | -22.50 | -21.78 |
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.31 | -12.18 | -11.87 |
-| Taylor Swift pregnant by June 30, 2027? | 2.51 | -12.93 | -10.42 |
-| Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.10 | -11.49 | -10.39 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.31 | -10.92 | -10.61 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.82 | -11.29 | -9.47 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.00 | -9.50 | -7.50 |
+| Taylor Swift pregnant by June 30, 2027? | 3.05 | -11.91 | -8.87 |
+| Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 2.11 | -9.56 | -7.45 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.28 | -9.50 | -7.22 |
 | Will "Rockin' Around The Christmas Tree - Brenda Lee" be the #1 US song this wee | 0.41 | -7.50 | -7.09 |
-| Will "Last Christmas - Wham!" be the #1 song this week? | 0.66 | -5.45 | -4.79 |
+| Will JOLTS Job Openings be between 7.6M and 7.7M in November? | 0.42 | -5.50 | -5.08 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 4.59 | 0.00 | 4.59 |
-| Will the average Ornn H100 rental price in February 2027 be above $2.60? | 4.42 | 0.78 | 5.20 |
-| Howard Lutnick out as Secretary of Commerce by March 31, 2027? | 2.40 | 3.00 | 5.40 |
-| Will JD Vance say "Charlie" or "Kirk" 10+ times during his AmericaFest 2026 spee | 5.53 | 1.10 | 6.62 |
-| Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 10.45 | 1.03 | 11.48 |
+| Howard Lutnick out as Secretary of Commerce by March 31, 2027? | 2.64 | 3.00 | 5.64 |
+| Will the average Ornn H100 rental price in February 2027 be above $2.60? | 5.44 | 0.84 | 6.29 |
+| Will JD Vance say "Charlie" or "Kirk" 10+ times during his AmericaFest 2026 spee | 5.83 | 1.10 | 6.93 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 0.44 | 11.10 | 11.54 |
-| Teyonah Parris as Monica Rambeau? | 3.92 | 27.35 | 31.26 |
-| Will Spider-Man die in Avengers: Doomsday? | 18.85 | 18.20 | 37.05 |
+| Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 11.63 | 1.88 | 13.51 |
+| Will Spider-Man die in Avengers: Doomsday? | 18.90 | -1.20 | 17.70 |
+| Teyonah Parris as Monica Rambeau? | 5.34 | 22.50 | 27.84 |
