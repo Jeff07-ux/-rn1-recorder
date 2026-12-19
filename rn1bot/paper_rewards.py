@@ -130,9 +130,10 @@ if os.getenv("PAPER_SIZE"):
 if os.getenv("PAPER_SKEW"):
     import dataclasses
     PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, skew_ticks=int(os.getenv("PAPER_SKEW")))
-# test overrides: PAPER_TICKS_BACK, PAPER_JUMP_C (cents), PAPER_PULL_MS
+# test overrides: PAPER_TICKS_BACK, PAPER_JUMP_C (cents), PAPER_PULL_MS, PAPER_EXIT_TICKS (the side that pairs
+# off unpaired inventory quotes this many ticks closer, always on: no guard)
 for _env, _fld, _cast in (("PAPER_TICKS_BACK", "ticks_back", int), ("PAPER_JUMP_C", "jump_c", float),
-                          ("PAPER_PULL_MS", "pull_ms", int)):
+                          ("PAPER_PULL_MS", "pull_ms", int), ("PAPER_EXIT_TICKS", "exit_ticks", int)):
     if os.getenv(_env):
         import dataclasses
         PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **{_fld: _cast(os.getenv(_env))})

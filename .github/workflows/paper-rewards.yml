@@ -75,13 +75,28 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
-      - name: Replay paper_safe + rate >= 100 ($5k)
+      - name: Replay paper_safe + jump5 + exit 1 tick ($1k)
         continue-on-error: true
         env:
-          PAPER_DIR: paper_r100_5k
+          PAPER_DIR: paper_jump5_exit1_1k
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "1000"
+          PAPER_JUMP_C: "5"
+          PAPER_EXIT_TICKS: "1"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026121910"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      # 2026-12-19: the $5k account now adds jump5 (rate >= 100 alone stopped; folder paper_r100_5k kept)
+      - name: Replay paper_safe + rate >= 100 + jump5 ($5k)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_r100_j5_5k
           PAPER_VARIANT: ev_cap300_cl400_safe
           PAPER_BANKROLL: "5000"
           PAPER_MIN_RATE: "100"
+          PAPER_JUMP_C: "5"
           PAPER_RANK_FROM: paper
           PAPER_START_AFTER: "2026121910"
           GITHUB_TOKEN: ${{ github.token }}
@@ -91,5 +106,5 @@ jobs:
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_r100_5k 2>/dev/null)
+          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }
