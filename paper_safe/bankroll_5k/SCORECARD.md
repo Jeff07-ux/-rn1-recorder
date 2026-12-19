@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 23 (20.2 h of data).
-- **Reward:** $395.13 (pessimistic $182.57, optimistic $565.18).
-- **Fill PnL** (marked to mid): $-326.86 on 486 fills, $8,410 traded.
-- **Net:** $68.27, pessimistic $-144.29. That is about $81 per day (pessimistic $-171).
-- **Hours with a positive net:** 13 of 23.
+- **Hours replayed:** 25 (21.3 h of data).
+- **Reward:** $410.10 (pessimistic $189.15, optimistic $588.12).
+- **Fill PnL** (marked to mid): $-333.40 on 504 fills, $8,664 traded.
+- **Net:** $76.70, pessimistic $-144.26. That is about $86 per day (pessimistic $-162).
+- **Hours with a positive net:** 14 of 25.
 
-- **Open inventory now:** $2,415.53 across 55 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +1.37% (pessimistic -2.89%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 37 markets with about $4,100 of bids.
+- **Open inventory now:** $2,498.65 across 57 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +1.53% (pessimistic -2.89%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 41 markets with about $4,400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 23 (20.2 h of data).
-- **Reward:** $395.13 (pessimistic $182.57, optimistic $565.18).
-- **Fill PnL** (marked to mid): $-326.86 on 486 fills, $8,410 traded.
-- **Net:** $68.27, pessimistic $-144.29. That is about $81 per day (pessimistic $-171).
-- **Hours with a positive net:** 13 of 23.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $386.65 (pessimistic $177.42, optimistic $553.77).
+- **Fill PnL** (marked to mid): $-342.21 on 476 fills, $8,181 traded.
+- **Net:** $44.44, pessimistic $-164.79. That is about $53 per day (pessimistic $-195).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
@@ -47,24 +47,26 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/13 | 36 | 21 | 13.51 | -17.98 | -4.46 | -12.04 | -4.16 | 2,284 |
 | 20261219/14 | 36 | 4 | 11.06 | -0.67 | 10.39 | 3.90 | -2.01 | 2,451 |
 | 20261219/15 | 37 | 10 | 15.62 | 1.59 | 17.21 | 8.36 | -1.00 | 2,416 |
+| 20261219/16 | 37 | 2 | 2.47 | -4.92 | -2.45 | -3.89 | -3.30 | 2,421 |
+| 20261219/16 | 41 | 16 | 12.51 | -1.63 | 10.88 | 3.93 | -3.30 | 2,499 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Taylor Swift pregnant by June 30, 2027? | 6.12 | -35.09 | -28.97 |
-| Will Spider-Man die in Avengers: Doomsday? | 29.58 | -52.65 | -23.08 |
+| Will Spider-Man die in Avengers: Doomsday? | 29.82 | -60.17 | -30.34 |
+| Taylor Swift pregnant by June 30, 2027? | 6.17 | -35.09 | -28.93 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | -22.50 | -21.78 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 7.24 | -23.20 | -15.96 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 7.41 | -24.24 | -16.83 |
 | Will "Big Walk" win Sit Back and Relax at the 2026 Steam Awards? | 1.08 | -16.30 | -15.22 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.36 | -14.39 | -11.03 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.82 | -11.29 | -9.47 |
 | Will India’s Unemployment Rate decrease in December? | 1.02 | -9.45 | -8.43 |
 | Will annual inflation in Argentina increase by between 30% and 32.9% in December | 7.07 | 0.04 | 7.12 |
-| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.7%? | 6.83 | 1.85 | 8.68 |
-| Will Canada's annual inflation increase by ≤2.2% in December? | 10.34 | -0.43 | 9.91 |
-| Will the average Ornn H100 rental price in February 2027 be above $2.60? | 8.37 | 1.71 | 10.08 |
+| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.7%? | 7.19 | 1.85 | 9.04 |
+| Will Canada's annual inflation increase by ≤2.2% in December? | 10.53 | -0.43 | 10.10 |
+| Will the average Ornn H100 rental price in February 2027 be above $2.60? | 8.51 | 1.71 | 10.22 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 0.44 | 11.10 | 11.54 |
 | Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 17.23 | 2.64 | 19.87 |
-| Teyonah Parris as Monica Rambeau? | 11.98 | 9.08 | 21.06 |
-| Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 5.90 | 17.05 | 22.95 |
+| Teyonah Parris as Monica Rambeau? | 12.60 | 8.52 | 21.12 |
+| Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 5.93 | 26.20 | 32.13 |

@@ -4,45 +4,47 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 1 (1.0 h of data).
-- **Reward:** $12.82 (pessimistic $5.68, optimistic $16.81).
-- **Fill PnL** (marked to mid): $2.64 on 10 fills, $386 traded.
-- **Net:** $15.46, pessimistic $8.32. That is about $371 per day (pessimistic $200).
-- **Hours with a positive net:** 1 of 1.
+- **Hours replayed:** 3 (2.1 h of data).
+- **Reward:** $22.07 (pessimistic $9.49, optimistic $30.85).
+- **Fill PnL** (marked to mid): $8.51 on 17 fills, $465 traded.
+- **Net:** $30.58, pessimistic $18.00. That is about $355 per day (pessimistic $209).
+- **Hours with a positive net:** 3 of 3.
 
-- **Open inventory now:** $288.19 across 3 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +0.31% (pessimistic +0.17%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 40 markets with about $5,000 of bids.
+- **Open inventory now:** $273.33 across 5 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +0.61% (pessimistic +0.36%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 37 markets with about $4,700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 1 (1.0 h of data).
-- **Reward:** $12.82 (pessimistic $5.68, optimistic $16.81).
-- **Fill PnL** (marked to mid): $2.64 on 10 fills, $386 traded.
-- **Net:** $15.46, pessimistic $8.32. That is about $371 per day (pessimistic $200).
-- **Hours with a positive net:** 1 of 1.
+- **Hours replayed:** 3 (2.1 h of data).
+- **Reward:** $22.07 (pessimistic $9.49, optimistic $30.85).
+- **Fill PnL** (marked to mid): $8.51 on 17 fills, $465 traded.
+- **Net:** $30.58, pessimistic $18.00. That is about $355 per day (pessimistic $209).
+- **Hours with a positive net:** 3 of 3.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
 | 20261219/15 | 40 | 10 | 12.82 | 2.64 | 15.46 | 8.32 | -0.35 | 288 |
+| 20261219/16 | 38 | 0 | 1.41 | 2.77 | 4.18 | 3.32 | +nan | 291 |
+| 20261219/16 | 37 | 7 | 7.85 | 3.10 | 10.95 | 6.35 | -0.58 | 273 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
+| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 0.75 | -1.49 | -0.74 |
+| Virginia enacts data center moratorium before 2028? | 0.22 | -0.50 | -0.28 |
+| Will 2 Fed rate hikes happen in 2027? | 0.00 | 0.00 | 0.00 |
+| Will the average Ornn H100 rental price in January 2027 be above $3.00? | 0.02 | 0.00 | 0.02 |
 | Anthropic announces its own chip before 2028? | 0.03 | 0.00 | 0.03 |
-| Will Anthropic have the best AI model at the end of December 2026? | 0.03 | 0.00 | 0.03 |
-| Etched deal with a major AI lab announced before 2028? | 0.05 | 0.00 | 0.05 |
-| Will the average Ornn H200 rental price in December 2026 be above $6.00? | 0.05 | 0.00 | 0.05 |
-| Virginia enacts data center moratorium before 2028? | 0.05 | 0.00 | 0.05 |
+| Will Anthropic have the best AI model at the end of December 2026? | 0.04 | 0.00 | 0.04 |
+| Will the average Ornn H100 rental price in January 2027 be above $2.90? | 0.05 | 0.00 | 0.05 |
 | Will the average Ornn B300 rental price in January 2027 be above $11.00? | 0.05 | 0.00 | 0.05 |
-| Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 0.06 | 0.00 | 0.06 |
-| Will the average Ornn B300 rental price in December 2026 be above $11.00? | 0.06 | 0.00 | 0.06 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 0.45 | 0.00 | 0.45 |
-| Will the 10-year Japanese government bond yield on the last reported day of 2026 | 0.46 | 0.00 | 0.46 |
-| Teyonah Parris as Monica Rambeau? | 0.69 | -0.00 | 0.69 |
-| Will the Bank of Korea make no change to the base rate at the February meeting? | 0.99 | 0.00 | 0.99 |
-| Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 1.11 | 0.00 | 1.11 |
+| Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 0.91 | 0.00 | 0.91 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 0.96 | 0.00 | 0.96 |
+| Will the Bank of Korea make no change to the base rate at the February meeting? | 1.37 | 0.00 | 1.37 |
+| Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 1.40 | 0.00 | 1.40 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 2.31 | 0.00 | 2.31 |
-| Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.26 | 2.55 | 2.81 |
-| Will Spider-Man die in Avengers: Doomsday? | 2.72 | 0.09 | 2.81 |
+| Will Spider-Man die in Avengers: Doomsday? | 3.83 | -0.09 | 3.74 |
+| Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.33 | 5.60 | 5.93 |
+| Teyonah Parris as Monica Rambeau? | 1.13 | 5.00 | 6.13 |

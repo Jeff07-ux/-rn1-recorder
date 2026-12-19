@@ -4,28 +4,26 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 54 (47.5 h of data).
-- **Reward:** $3,804.01 (pessimistic $1,767.04, optimistic $5,175.99).
-- **Fill PnL** (marked to mid): $-1,095.30 on 5,549 fills, $97,115 traded.
-- **Net:** $2,708.70, pessimistic $671.74. That is about $1,368 per day (pessimistic $339).
-- **Hours with a positive net:** 41 of 54.
+- **Hours replayed:** 56 (48.6 h of data).
+- **Reward:** $3,929.60 (pessimistic $1,819.25, optimistic $5,321.16).
+- **Fill PnL** (marked to mid): $861.66 on 5,711 fills, $104,425 traded.
+- **Net:** $4,791.25, pessimistic $2,680.91. That is about $2,366 per day (pessimistic $1,324).
+- **Hours with a positive net:** 43 of 56.
 
-- **Open inventory now:** $30,464.35 across 595 tokens. Its marks are included in the fill PnL.
-- **Resting bids:** about $72,600 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $33,771.94 across 604 tokens. Its marks are included in the fill PnL.
+- **Resting bids:** about $68,700 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $1,762.99 (pessimistic $823.36, optimistic $2,389.71).
-- **Fill PnL** (marked to mid): $-462.31 on 2,454 fills, $41,984 traded.
-- **Net:** $1,300.69, pessimistic $361.06. That is about $1,469 per day (pessimistic $408).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $1,725.64 (pessimistic $798.33, optimistic $2,297.99).
+- **Fill PnL** (marked to mid): $1,601.04 on 2,407 fills, $46,411 traded.
+- **Net:** $3,326.68, pessimistic $2,399.37. That is about $3,931 per day (pessimistic $2,836).
 - **Hours with a positive net:** 20 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261217/22 | 350 | 83 | 51.77 | -52.82 | -1.05 | -29.19 | -1.33 | 5,839 |
-| 20261217/23 | 347 | 75 | 54.44 | -3.30 | 51.14 | 20.72 | -2.94 | 6,367 |
 | 20261218/00 | 345 | 75 | 58.83 | -47.84 | 10.99 | -22.12 | -1.10 | 7,100 |
 | 20261218/01 | 331 | 72 | 63.12 | 134.03 | 197.15 | 162.78 | -3.73 | 7,790 |
 | 20261218/02 | 284 | 15 | 17.12 | 19.62 | 36.75 | 27.07 | -1.54 | 7,904 |
@@ -72,6 +70,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/13 | 363 | 186 | 98.75 | 181.53 | 280.28 | 225.50 | -2.62 | 28,350 |
 | 20261219/14 | 357 | 121 | 59.32 | 93.34 | 152.67 | 119.38 | -1.38 | 28,968 |
 | 20261219/15 | 370 | 117 | 201.29 | -470.34 | -269.05 | -364.84 | -0.06 | 30,464 |
+| 20261219/16 | 292 | 16 | 18.44 | -6.39 | 12.04 | 0.81 | -0.56 | 30,936 |
+| 20261219/16 | 380 | 146 | 107.15 | 1,963.35 | 2,070.51 | 2,008.36 | -0.88 | 33,772 |
 
 ## Worst and best markets since start
 
@@ -81,15 +81,15 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Manchester City FC vs. Hull City AFC: 1st Half O/U 1.5 | 0.31 | -176.00 | -175.69 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 60.09 | -167.00 | -106.90 |
-| Leeds United FC vs. Fulham FC: O/U 2.5 | 7.41 | -113.00 | -105.59 |
+| Will AFC Bournemouth vs. Coventry City FC end in a draw? | 20.78 | -129.79 | -109.01 |
+| Will Manchester City FC win on 2026-12-19? | 3.52 | -109.73 | -106.21 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 60.48 | -164.34 | -103.86 |
 | Will the Central Bank of Colombia increase the monetary policy interest rate by  | 0.00 | -90.98 | -90.98 |
-| Will the highest temperature in Guangzhou be 13°C on December 19? | 6.54 | -82.25 | -75.71 |
-| UConn vs. Florida Atlantic | 5.76 | 102.16 | 107.92 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 141.21 | -16.71 | 124.49 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 125.11 | 12.70 | 137.81 |
-| Spread: 49ers (-9.5) | 23.98 | 117.47 | 141.45 |
+| Manchester City FC vs. Hull City AFC: O/U 3.5 | 17.92 | 213.83 | 231.76 |
+| Will AFC Bournemouth win on 2026-12-19? | 7.82 | 224.72 | 232.55 |
 | Brentford FC vs. Newcastle United FC: O/U 3.5 | 12.56 | 232.79 | 245.35 |
 | Will Brentford FC win on 2026-12-19? | 2.48 | 251.21 | 253.69 |
+| Spread: AFC Bournemouth (-1.5) | 7.86 | 356.25 | 364.11 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
 | Indiana vs. BYU | 1.87 | 461.65 | 463.52 |
+| Spread: Manchester City FC (-2.5) | 8.41 | 468.18 | 476.59 |
