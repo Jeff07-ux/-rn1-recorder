@@ -4,27 +4,26 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 50 (43.5 h of data).
-- **Reward:** $3,339.58 (pessimistic $1,543.29, optimistic $4,596.23).
-- **Fill PnL** (marked to mid): $-875.52 on 4,955 fills, $84,353 traded.
-- **Net:** $2,464.05, pessimistic $667.76. That is about $1,359 per day (pessimistic $368).
-- **Hours with a positive net:** 38 of 50.
+- **Hours replayed:** 51 (44.5 h of data).
+- **Reward:** $3,444.64 (pessimistic $1,591.54, optimistic $4,735.35).
+- **Fill PnL** (marked to mid): $-899.83 on 5,125 fills, $86,933 traded.
+- **Net:** $2,544.80, pessimistic $691.70. That is about $1,372 per day (pessimistic $373).
+- **Hours with a positive net:** 39 of 51.
 
-- **Open inventory now:** $27,075.40 across 542 tokens. Its marks are included in the fill PnL.
-- **Resting bids:** about $68,000 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $27,828.03 across 556 tokens. Its marks are included in the fill PnL.
+- **Resting bids:** about $67,700 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $1,598.17 (pessimistic $738.84, optimistic $2,217.50).
-- **Fill PnL** (marked to mid): $-255.38 on 2,366 fills, $38,758 traded.
-- **Net:** $1,342.79, pessimistic $483.46. That is about $1,586 per day (pessimistic $571).
+- **Reward:** $1,605.10 (pessimistic $742.37, optimistic $2,225.44).
+- **Fill PnL** (marked to mid): $-279.04 on 2,304 fills, $36,482 traded.
+- **Net:** $1,326.06, pessimistic $463.33. That is about $1,566 per day (pessimistic $547).
 - **Hours with a positive net:** 20 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261217/19 | 310 | 100 | 72.24 | -91.95 | -19.72 | -59.63 | -1.31 | 3,389 |
 | 20261217/20 | 313 | 78 | 60.40 | 44.08 | 104.48 | 71.89 | -1.10 | 3,734 |
 | 20261217/20 | 311 | 15 | 12.80 | -3.63 | 9.17 | 2.07 | -4.57 | 3,911 |
 | 20261217/21 | 375 | 86 | 76.64 | -65.40 | 11.24 | -32.80 | -2.18 | 4,554 |
@@ -72,24 +71,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/10 | 339 | 50 | 48.34 | -19.77 | 28.57 | 0.13 | -1.01 | 26,198 |
 | 20261219/10 | 324 | 36 | 16.83 | 24.73 | 41.56 | 32.26 | -1.82 | 26,297 |
 | 20261219/11 | 363 | 133 | 76.62 | -117.28 | -40.66 | -82.23 | -1.59 | 27,075 |
+| 20261219/12 | 345 | 170 | 105.06 | -24.31 | 80.75 | 23.94 | -4.83 | 27,828 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 57.62 | -185.85 | -128.23 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 59.06 | -192.28 | -133.21 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
 | Will the Central Bank of Colombia increase the monetary policy interest rate by  | 0.00 | -90.98 | -90.98 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 21.40 | -103.72 | -82.31 |
 | Will the highest temperature in Guangzhou be 13°C on December 19? | 6.54 | -82.25 | -75.71 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 9.57 | -77.74 | -68.16 |
 | Will the highest temperature in Shanghai be 10°C on December 18? | 7.09 | -70.88 | -63.79 |
-| Will the highest temperature in Paris be 11°C on December 18? | 2.78 | -66.38 | -63.60 |
 | Spread: UConn (-1.5) | 8.44 | 87.83 | 96.28 |
 | Will the highest temperature in Shenzhen be 17°C on December 19? | 1.65 | 99.09 | 100.75 |
 | UConn vs. Florida Atlantic | 5.76 | 102.16 | 107.92 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 128.92 | -3.29 | 125.63 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 131.59 | -4.58 | 127.01 |
 | Spread: 49ers (-9.5) | 23.98 | 117.47 | 141.45 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 123.46 | 35.81 | 159.26 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 123.98 | 36.22 | 160.19 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
 | Indiana vs. BYU | 1.87 | 461.65 | 463.52 |
