@@ -4,20 +4,20 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 36 (31.4 h of data).
-- **Reward:** $971.51 (pessimistic $480.17, optimistic $1,271.37).
-- **Fill PnL** (marked to mid): $-441.25 on 1,581 fills, $27,235 traded.
-- **Net:** $530.25, pessimistic $38.92. That is about $406 per day (pessimistic $30).
-- **Hours with a positive net:** 24 of 36.
+- **Hours replayed:** 37 (32.4 h of data).
+- **Reward:** $999.75 (pessimistic $494.21, optimistic $1,304.74).
+- **Fill PnL** (marked to mid): $-469.13 on 1,594 fills, $27,386 traded.
+- **Net:** $530.62, pessimistic $25.08. That is about $394 per day (pessimistic $19).
+- **Hours with a positive net:** 25 of 37.
 
-- **Open inventory now:** $3,129.34 across 83 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.61% (pessimistic +0.78%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 35 markets with about $4,000 of bids.
+- **Open inventory now:** $3,114.21 across 85 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.61% (pessimistic +0.50%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 37 markets with about $4,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $637.17 (pessimistic $321.24, optimistic $820.87).
-- **Fill PnL** (marked to mid): $-284.73 on 1,149 fills, $18,771 traded.
-- **Net:** $352.44, pessimistic $36.52. That is about $399 per day (pessimistic $41).
+- **Reward:** $613.89 (pessimistic $303.10, optimistic $791.14).
+- **Fill PnL** (marked to mid): $-289.78 on 1,113 fills, $18,315 traded.
+- **Net:** $324.12, pessimistic $13.32. That is about $367 per day (pessimistic $15).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
@@ -60,24 +60,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/22 | 31 | 29 | 27.15 | 3.49 | 30.63 | 18.66 | +0.30 | 2,901 |
 | 20261218/23 | 38 | 60 | 27.82 | -11.06 | 16.76 | 2.15 | -0.89 | 2,947 |
 | 20261218/23 | 35 | 12 | 3.25 | -49.95 | -46.70 | -48.12 | -4.59 | 3,129 |
+| 20261219/00 | 37 | 13 | 28.24 | -27.87 | 0.37 | -13.84 | +0.00 | 3,114 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 36.95 | -126.86 | -89.91 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 38.54 | -120.65 | -82.11 |
+| Will "Avengers: Doomsday" score at least 39 on the Rotten Tomatoes Tomatometer? | 5.06 | -83.59 | -78.52 |
 | Will MrBeast's next video get between 70 and 80 million views on week 1? | 19.19 | -74.76 | -55.57 |
 | Will the highest temperature in Paris be 11°C on December 18? | 1.58 | -54.57 | -52.99 |
 | Will the highest temperature in New York City be between 48-49°F on December 18? | 0.85 | -42.62 | -41.77 |
-| Will "Avengers: Doomsday" score at least 39 on the Rotten Tomatoes Tomatometer? | 4.47 | -44.45 | -39.98 |
-| Howard Lutnick out as Secretary of Commerce by January 31, 2027? | 7.75 | -35.34 | -27.58 |
+| Howard Lutnick out as Secretary of Commerce by January 31, 2027? | 7.83 | -36.90 | -29.07 |
 | Will "Avengers: Doomsday" score at least 43 on the Rotten Tomatoes Tomatometer? | 9.64 | -33.23 | -23.59 |
 | Will the highest temperature in Tokyo be 17°C on December 18? | 2.67 | -23.77 | -21.11 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m? | 7.80 | 37.58 | 45.38 |
 | Will the highest temperature in Miami be between 74-75°F on December 18? | 2.72 | 43.76 | 46.48 |
 | Will Loki die in Avengers: Doomsday? | 50.98 | 0.87 | 51.85 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 32.91 | 36.89 | 69.80 |
-| Will Spider-Man die in Avengers: Doomsday? | 45.37 | 49.32 | 94.69 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 33.66 | 36.18 | 69.84 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 86.17 | 5.64 | 91.81 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 4.93 | 90.87 | 95.80 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 85.06 | 12.05 | 97.11 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 99.18 | 9.37 | 108.55 |
+| Will Spider-Man die in Avengers: Doomsday? | 48.39 | 47.66 | 96.05 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 101.03 | 12.67 | 113.70 |
