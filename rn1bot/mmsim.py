@@ -63,6 +63,9 @@ class Params:
     guard_usd: float = 0.0        # > 0: exit_ticks / stop_add act only while account inventory (unpaired, at mid)
                                   # is above this; they switch off again below half of it
     stop_add: bool = False        # while the guard is on, cancel the quote that would add to a market's unpaired side
+    reduce_end_h: float = 0.0     # > 0: within this many hours of the market's end, quote only the side that
+                                  # pairs off unpaired inventory (nothing once flat), to reach resolution paired
+    mid_band: float = 0.0         # > 0: the same while the mid is below mid_band or above 1 - mid_band
     burst_n: int = 0              # 0 = off
     burst_ms: int = 2000
     jump_c: float = 0.0           # 0 = off
@@ -392,7 +395,10 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
         if prm.stop_add and prm.guard_usd and guard["on"]:
             want_bid = want_bid and net < 1    # bid buys YES: adds when YES is already unpaired
             want_ask = want_ask and net > -1   # ask buys NO: adds when NO is already unpaired
-        if tid in reduce_only:                 # blocked market: only pair off what is already held
+        if tid in reduce_only or \
+                (prm.reduce_end_h and end_of[tid] - t / 1000 < prm.reduce_end_h * 3600) or \
+                (prm.mid_band and (mid < prm.mid_band or mid > 1 - prm.mid_band)):
+            # blocked market, near its end, or near-decided: only pair off what is already held
             want_bid = want_bid and net <= -1  # bid buys YES: pairs unpaired NO
             want_ask = want_ask and net >= 1   # ask buys NO: pairs unpaired YES
         if (prm.event_cap_usd and ev_inv[ev_of[tid]] > prm.event_cap_usd) or \

@@ -96,6 +96,9 @@ VARIANTS = {
     "ev_cap300_cl400_safe": Params("paper_rw_1back_jump_evcap300_cl400_safe", size=100, ticks_back=1, jump_c=2.0,
                                    pull_ms=60000, rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0,
                                    cluster_cap_usd=400.0),
+    # paper_safe at each market's minimum size (size 5 = max(5, min)) so a small bankroll spreads over more markets
+    "safe_min": Params("paper_rw_1back_jump_min_safe", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                       rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0, cluster_cap_usd=400.0),
     "small_budget_v2": Params("paper_rw_1back_jump_small_budget_v2", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
                               rewards=True, rebate_bps=0, inv_cap=300, exit_ticks=1, guard_usd=GUARD_USD),
     "small_stop_add": Params("paper_rw_1back_jump_small_stopadd", size=5, ticks_back=1, jump_c=2.0, pull_ms=60000,
@@ -109,6 +112,42 @@ SMALL_EVENT_CAP = 0.25
 # still hold inventory (they keep quoting) against the budget before choosing new ones.
 SMALL_V2_MAX_MIN_SIZE = 50.0
 PAPER_PARAMS = VARIANTS[os.getenv("PAPER_VARIANT", "base")]
+# The event and cluster caps were sized for a $5k bankroll ($300 / $400). A small account never reaches them,
+# so they scale down: at most CAP_SHARE of the bankroll per event and per cluster (no change at $5k).
+CAP_SHARE = 0.25
+if PAPER_PARAMS.event_cap_usd or PAPER_PARAMS.cluster_cap_usd:
+    import dataclasses
+    PAPER_PARAMS = dataclasses.replace(
+        PAPER_PARAMS,
+        event_cap_usd=min(PAPER_PARAMS.event_cap_usd, CAP_SHARE * BANKROLL) if PAPER_PARAMS.event_cap_usd else 0.0,
+        cluster_cap_usd=min(PAPER_PARAMS.cluster_cap_usd, CAP_SHARE * BANKROLL) if PAPER_PARAMS.cluster_cap_usd else 0.0)
+# test override: PAPER_SIZE sets the order size (shares) and keeps inv_cap at 3 orders
+if os.getenv("PAPER_SIZE"):
+    import dataclasses
+    _sz = float(os.getenv("PAPER_SIZE"))
+    PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, size=_sz, inv_cap=3 * _sz)
+# test override: PAPER_SKEW sets skew_ticks (the heavy side quotes this many ticks further back)
+if os.getenv("PAPER_SKEW"):
+    import dataclasses
+    PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, skew_ticks=int(os.getenv("PAPER_SKEW")))
+# test overrides: PAPER_TICKS_BACK, PAPER_JUMP_C (cents), PAPER_PULL_MS
+for _env, _fld, _cast in (("PAPER_TICKS_BACK", "ticks_back", int), ("PAPER_JUMP_C", "jump_c", float),
+                          ("PAPER_PULL_MS", "pull_ms", int)):
+    if os.getenv(_env):
+        import dataclasses
+        PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **{_fld: _cast(os.getenv(_env))})
+# test overrides (2026-12-19): PAPER_REDUCE_END_H (reduce-only this many hours before the end),
+# PAPER_MID_BAND (reduce-only while the mid is outside [band, 1 - band])
+for _env, _fld in (("PAPER_REDUCE_END_H", "reduce_end_h"), ("PAPER_MID_BAND", "mid_band")):
+    if os.getenv(_env):
+        import dataclasses
+        PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **{_fld: float(os.getenv(_env))})
+# test override: PAPER_EVENT_CAP / PAPER_CLUSTER_CAP set the caps in $ directly
+if os.getenv("PAPER_EVENT_CAP") or os.getenv("PAPER_CLUSTER_CAP"):
+    import dataclasses
+    PAPER_PARAMS = dataclasses.replace(
+        PAPER_PARAMS, event_cap_usd=float(os.getenv("PAPER_EVENT_CAP") or PAPER_PARAMS.event_cap_usd),
+        cluster_cap_usd=float(os.getenv("PAPER_CLUSTER_CAP") or PAPER_PARAMS.cluster_cap_usd))
 
 
 def _hours(rec_dir: Path) -> list[tuple[str, Path, str]]:
@@ -214,6 +253,22 @@ def scorecard(d: Path = PAPER_DIR) -> Path:
     return out
 
 
+_NET_ROWS = None
+
+
+def _net_rank(rank: dict, key: str, k: int, src_dir: Path) -> dict:
+    """PAPER_RANK_NET=k: re-score the full run's ranking by net (reward + fill PnL) per $ of resting bids per
+    hour over the last k hours of the full run's markets.csv, up to and including hour `key`."""
+    global _NET_ROWS
+    if _NET_ROWS is None:
+        m = pd.read_csv(src_dir / "markets.csv", dtype={"token": str, "hour": str}, usecols=["hour", "token", "net"])
+        _NET_ROWS = m
+    hrs = sorted(h for h in _NET_ROWS.hour.unique() if h <= key)[-k:]
+    w = _NET_ROWS[_NET_ROWS.hour.isin(hrs)].groupby("token").net.sum()
+    return {t: {"y": float(w.get(t, 0.0)) / v["capital"] / len(hrs), "capital": v["capital"]}
+            for t, v in rank.items() if v["capital"] > 0}
+
+
 def _ranking(res: pd.DataFrame) -> dict:
     """Reward per $ of resting bids by market in this hour, for choosing the next hour's markets."""
     r = res[(res.rate_per_day > 0) & (res.capital > 0)]
@@ -229,6 +284,8 @@ LIVE_DATA = re.compile(r"views|temperature|°|tweet|posts|box office|opening wee
                        r"rainfall|precipitation|snow|earthquake|fear & greed|mrbeast|\bsay\b|mention", re.I)
 # 2026-12-19: aligned with the tail recorder's TAIL_LIVE (gross, posts, "say", mentions, stock prices, chart
 # rankings such as Netflix or Billboard), except economic releases, which stay quoted (net positive so far).
+# test override (2026-12-19): "_safe" variants quote only pools paying at least this many $ a day
+MIN_RATE = float(os.getenv("PAPER_MIN_RATE") or 0)
 SAFE_TOKEN_LOSS = -20.0       # $ of fill PnL so far: a market below this is not quoted again
 SAFE_CLUSTER_LOSS = -40.0     # the same for a subject (mmsim.cluster_key)
 SAFE_MAX_CAPITAL = 400.0      # $ of resting bids one market needs: skips markets with a huge minimum size
@@ -288,6 +345,8 @@ def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | Non
             m = meta.get(t)
             if m is None or t in (skip or set()) or cap > SAFE_MAX_CAPITAL or LIVE_DATA.search(str(m.get("question") or "") + " " + str(m.get("event_slug") or "")):
                 continue
+            if MIN_RATE and float(m.get("rate_per_day") or 0) < MIN_RATE:
+                continue
         if small:
             m = meta.get(t)
             if m is None:
@@ -299,6 +358,10 @@ def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | Non
             ev = m.get("event_slug") or t
             if per_event[ev] + cap > SMALL_EVENT_CAP * BANKROLL:
                 continue
+        if prm.size > 100 and meta is not None and meta.get(t) is not None:
+            # the ranking's capital is at 100 shares: scale it to the larger order size
+            mins = float(meta[t].get("rewards_min_size") or 0)
+            cap *= max(prm.size, mins) / max(100.0, mins)
         if t in out or v["y"] <= 0 or used + cap > budget:
             continue
         out.add(t)
@@ -367,6 +430,8 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
             state["done"].append(tag)
             bstate["done"].append(tag)
             rank = src[tag]
+            if os.getenv("PAPER_RANK_NET"):
+                rank = _net_rank(rank, key, int(os.getenv("PAPER_RANK_NET")), Path(rank_from))
         elif warm:                                        # used to choose the strategy: not part of the forward test
             rec = load(root, only=key)
             res, _ = simulate(rec, PAPER_PARAMS)
