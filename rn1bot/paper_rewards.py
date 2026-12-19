@@ -347,11 +347,12 @@ def _safe_blocked(state: dict, meta: dict, skip: set) -> set:
 
 
 def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | None = None,
-          held: set | None = None, skip: set | None = None) -> set:
+          held: set | None = None, skip: set | None = None, min_rate: float | None = None) -> set:
     """Best reward per $ first, as many markets as the budget holds. The ranking's capital is at the
     all-pools size (100 shares); for a smaller size (the small variants, given meta) it is scaled to
     max(size, min) / max(100, min), markets with a large minimum are skipped and each event is capped."""
     prm = prm or PAPER_PARAMS
+    min_rate = MIN_RATE if min_rate is None else min_rate      # live_maker passes its profile's value
     small = meta is not None and prm.size < 100
     v2 = prm.name.endswith(("_v2", "_v3"))
     max_min = SMALL_V2_MAX_MIN_SIZE if v2 else SMALL_MAX_MIN_SIZE
@@ -374,7 +375,7 @@ def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | Non
             m = meta.get(t)
             if m is None or t in (skip or set()) or cap > SAFE_MAX_CAPITAL or LIVE_DATA.search(str(m.get("question") or "") + " " + str(m.get("event_slug") or "")):
                 continue
-            if MIN_RATE and float(m.get("rate_per_day") or 0) < MIN_RATE:
+            if min_rate and float(m.get("rate_per_day") or 0) < min_rate:
                 continue
         if small:
             m = meta.get(t)

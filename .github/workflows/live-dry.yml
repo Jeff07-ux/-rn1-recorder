@@ -1,0 +1,66 @@
+name: live-dry
+
+# Dry-run live engine of the rewards maker (phase 1). It reads the public market websocket, runs the paper
+# strategy on the live feed and logs the orders it would place. NO ORDERS ARE SENT AND NO SECRETS ARE USED.
+# After the run it replays each whole hour from the recorder (release rwd-YYYYMMDD) from the live account's
+# starting point and commits live_dry/COMPARE_<YYYYMMDD_HH>.md: what does not match between live and paper.
+# Start: Actions > live-dry > Run workflow, or push a change to live_dry_trigger.txt (uses the defaults).
+
+on:
+  workflow_dispatch:
+    inputs:
+      full_hours:
+        description: "whole UTC hours to run after the warm-up to the next hour"
+        default: "1"
+      profiles:
+        description: "live_maker profiles"
+        default: "pilot1,pilot2"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/live-dry.yml"
+      - "live_dry_trigger.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-dry
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install requests pyarrow pandas numpy websockets orjson
+      - name: Dry run (no orders sent)
+        env:
+          FULL_HOURS: ${{ inputs.full_hours || '1' }}
+          PROFILES: ${{ inputs.profiles || 'pilot1,pilot2' }}
+        run: python live_dry.py run --full-hours "$FULL_HOURS" --profiles "$PROFILES" --out live_dry
+      - name: Compare with the replay of the recorded hours
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python live_dry.py compare --out live_dry --wait-min 45
+      - name: Upload everything, intents included
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-dry-${{ github.run_id }}
+          path: live_dry
+          retention-days: 30
+      - name: Commit ledgers and reports (intents stay in the artifact)
+        if: always()
+        run: |
+          git config user.name "live-dry-bot"
+          git config user.email "live-dry-bot@users.noreply.github.com"
+          git add live_dry ':!live_dry/*/intents'
+          git diff --cached --quiet || { git commit -q -m "live-dry: $(date -u +%Y-%m-%dT%H:%MZ)"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 10; done; }

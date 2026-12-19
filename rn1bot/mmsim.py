@@ -114,6 +114,7 @@ class Order:
     ahead: float
     active_at: int
     dead_at: int = 0          # cancel requested: the order can still fill until this time (latency)
+    oid: int = 0              # order id, set only when intents are logged (live_maker)
 
 
 @dataclass
@@ -254,83 +255,139 @@ def liquidation_value(yes: float, no: float, bids: dict, asks: dict) -> float:
     return float(val)
 
 
-def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | None = None,
-             reduce_only: set | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """init: first-token id -> (yes shares, no shares, mid) carried in from the previous window. The carried
-    inventory is booked at that mid, so pnl_mark is the mark-to-market PnL of this window only.
-    reduce_only: markets (first-token ids) that may only quote the side that pairs off their unpaired
-    inventory, and nothing once they are flat (used for held markets the market filter has blocked)."""
-    reduce_only = set(reduce_only or ())
-    book, comp, meta = rec["book"], rec["comp"], rec["meta"]
-    firsts = {m["tokens"][0]: m for m in meta.values() if m.get("tokens")}
-    have = set(book["token_id"].dropna().unique()) & set(firsts)
-    if tokens is not None:                     # quote only these markets (first-token ids)
-        have &= set(tokens)
-    prints = _prints(book, comp, have)
-    ev = book[book["token_id"].isin(have) & (book["kind"] != 2)]
-    # prints mapped onto the first token's price scale, as extra events (kind 2) in the same stream
-    tr = book[book["kind"] == 2]
-    on_first = tr["token_id"].isin(have)
-    on_comp = tr["token_id"].map(comp).isin(have) & ~on_first
-    pf = tr[on_first].copy()
-    pc = tr[on_comp].copy()
-    pc["token_id"] = pc["token_id"].map(comp)
-    pc["price"] = 1 - pc["price"].astype(float)
-    ev = pd.concat([ev, pf, pc]).sort_values(["ts_ms", "kind"], kind="stable")
-    st = {tid: MarketState() for tid in have}
-    for tid, (y, n, m0) in (init or {}).items():
-        if tid in st and m0 == m0:
-            st[tid].yes, st[tid].no = float(y), float(n)
-            st[tid].cash = -(y * m0 + n * (1 - m0))
-            st[tid].final_mid = m0
-    ev_of = {tid: firsts[tid].get("event_slug") or tid for tid in have}
-    tick_of = {tid: float(firsts[tid].get("tick") or 0.01) for tid in have}
-    gs_of = {tid: firsts[tid].get("game_start") for tid in have}
-    rate_of = {tid: float(firsts[tid].get("rate_per_day") or 0) for tid in have}
-    vmax_of = {tid: float(firsts[tid].get("rewards_max_spread") or 0) for tid in have}
-    mins_of = {tid: float(firsts[tid].get("rewards_min_size") or 0) for tid in have}
-    end_of = {tid: pd.to_datetime(firsts[tid].get("end_date"), utc=True, errors="coerce") for tid in have}
-    end_of = {k: (v.timestamp() if v is not pd.NaT and v == v else float("inf")) for k, v in end_of.items()}
-    rel_of = {tid: bool(RELEASE_RE.search(str(firsts[tid].get("question") or ""))) for tid in have}
-    size_of = {tid: max(prm.size, mins_of[tid]) if prm.rewards else prm.size for tid in have}
-    # burst detection: per event, recent (ts, token) prints
-    event_prints = defaultdict(list)
-    for tid in have:
-        for arr in prints.get(tid, {}).values():
-            for t, _ in arr:
-                event_prints[ev_of[tid]].append((t, tid))
-    for v in event_prints.values():
-        v.sort()
-    event_pull: dict = defaultdict(int)
-    # account inventory (unpaired shares at the last mid), kept incrementally for the inventory guard
-    inv_val = {tid: (st[tid].yes * st[tid].final_mid + st[tid].no * (1 - st[tid].final_mid))
-               if st[tid].final_mid == st[tid].final_mid else 0.0 for tid in have}
-    guard = {"tot": float(sum(inv_val.values())), "on": False}
-    ev_inv: dict = defaultdict(float)            # event -> unpaired inventory at mid, for event_cap_usd
-    cl_of = {tid: cluster_key(ev_of[tid]) for tid in have}
-    cl_inv: dict = defaultdict(float)            # cluster -> the same, for cluster_cap_usd
-    for tid, v in inv_val.items():
-        ev_inv[ev_of[tid]] += v
-        cl_inv[cl_of[tid]] += v
-    burst_ptr: dict = defaultdict(int)
-    burst_win: dict = defaultdict(deque)
-    snap_key = {}
-    fills_log = []
+def _live_order(o: Order | None):
+    """(price, size) of an order that rests in the book now, else None (for the reward score)."""
+    return (o.price, o.left) if o is not None and o.ahead == o.ahead and o.left > 0 else None
 
-    def check_burst(e: str, t: int) -> None:
+
+class MakerEngine:
+    """Event-driven core of the simulator: the book of each quoted market, our virtual orders, queue fills,
+    the per-minute reward score and the quoting rules (the `decide` step). simulate() feeds it a recorded
+    hour; rn1bot/live_maker.py feeds it the live market channel, so paper and live use the same rules.
+
+    firsts: first-token id -> market metadata (the recorder's markets row) of every market quoted.
+    prints: first-token id -> {price on the first token's book: sorted [[ts, size]]} (see _prints); trade
+      volume is matched to level decreases from here. A live feed adds prints with add_print.
+    init: first-token id -> (yes shares, no shares, mid) carried in, booked at that mid.
+    reduce_only: markets that may only quote the side that pairs off their unpaired inventory.
+    on_intent: optional callback, called with a dict for every order placement and cancel request."""
+
+    def __init__(self, prm: Params, firsts: dict, prints: dict | None = None, init: dict | None = None,
+                 reduce_only: set | None = None, on_intent=None):
+        self.prm = prm
+        self.reduce_only = set(reduce_only or ())
+        self.prints = prints if prints is not None else defaultdict(lambda: defaultdict(list))
+        self.on_intent = on_intent
+        self.next_oid = 1
+        self.st: dict[str, MarketState] = {}
+        self.firsts: dict = {}
+        self.ev_of, self.tick_of, self.gs_of, self.rate_of = {}, {}, {}, {}
+        self.vmax_of, self.mins_of, self.end_of, self.rel_of = {}, {}, {}, {}
+        self.size_of, self.cl_of, self.inv_val = {}, {}, {}
+        self.event_prints = defaultdict(list)     # burst detection: per event, (ts, token) prints
+        self.event_pull: dict = defaultdict(int)
+        self.guard = {"tot": 0.0, "on": False}    # account inventory (unpaired shares at the last mid)
+        self.ev_inv: dict = defaultdict(float)    # event -> unpaired inventory at mid, for event_cap_usd
+        self.cl_inv: dict = defaultdict(float)    # cluster -> the same, for cluster_cap_usd
+        self.burst_ptr: dict = defaultdict(int)
+        self.burst_win: dict = defaultdict(deque)
+        self.snap_key: dict = {}
+        self.fills_log: list = []
+        st = {tid: MarketState() for tid in firsts}
+        for tid, (y, n, m0) in (init or {}).items():
+            if tid in st and m0 == m0:
+                st[tid].yes, st[tid].no = float(y), float(n)
+                st[tid].cash = -(y * m0 + n * (1 - m0))
+                st[tid].final_mid = m0
+        for tid, m in firsts.items():
+            self.add_market(tid, m, st[tid])
+        if prm.burst_n:
+            for tid in firsts:
+                for arr in self.prints.get(tid, {}).values():
+                    for t, _ in arr:
+                        self.event_prints[self.ev_of[tid]].append((t, tid))
+            for v in self.event_prints.values():
+                v.sort()
+
+    # ------------------------------------------------ market set
+    def add_market(self, tid: str, m: dict, s: MarketState | None = None) -> None:
+        """Start quoting a market (first-token id tid, metadata m). s: its state, e.g. carried inventory."""
+        s = s or MarketState()
+        self.st[tid] = s
+        self._set_meta(tid, m)
+        v = (s.yes * s.final_mid + s.no * (1 - s.final_mid)) if s.final_mid == s.final_mid else 0.0
+        self.inv_val[tid] = v
+        self.guard["tot"] += v
+        self.ev_inv[self.ev_of[tid]] += v
+        self.cl_inv[self.cl_of[tid]] += v
+
+    def _set_meta(self, tid: str, m: dict) -> None:
+        prm = self.prm
+        self.firsts[tid] = m
+        self.ev_of[tid] = m.get("event_slug") or tid
+        self.tick_of[tid] = float(m.get("tick") or 0.01)
+        self.gs_of[tid] = m.get("game_start")
+        self.rate_of[tid] = float(m.get("rate_per_day") or 0)
+        self.vmax_of[tid] = float(m.get("rewards_max_spread") or 0)
+        self.mins_of[tid] = float(m.get("rewards_min_size") or 0)
+        e = pd.to_datetime(m.get("end_date"), utc=True, errors="coerce")
+        self.end_of[tid] = e.timestamp() if e is not pd.NaT and e == e else float("inf")
+        self.rel_of[tid] = bool(RELEASE_RE.search(str(m.get("question") or "")))
+        self.size_of[tid] = max(prm.size, self.mins_of[tid]) if prm.rewards else prm.size
+        self.cl_of[tid] = cluster_key(self.ev_of[tid])
+
+    def update_meta(self, tid: str, m: dict) -> None:
+        """Live use: new metadata for a quoted market (pool rate, minimum size), keeping its state. The event
+        and cluster stay as they were, so the inventory sums stay consistent."""
+        if tid not in self.st:
+            return
+        ev, cl = self.ev_of[tid], self.cl_of[tid]
+        self._set_meta(tid, m)
+        self.ev_of[tid], self.cl_of[tid] = ev, cl
+
+    def remove_market(self, tid: str) -> MarketState | None:
+        """Stop tracking a market (live use: it left the pick and is flat). Returns its final state."""
+        s = self.st.pop(tid, None)
+        if s is None:
+            return None
+        v = self.inv_val.pop(tid, 0.0)
+        self.guard["tot"] -= v
+        self.ev_inv[self.ev_of[tid]] -= v
+        self.cl_inv[self.cl_of[tid]] -= v
+        self.reduce_only.discard(tid)
+        return s
+
+    def add_print(self, tid: str, price: float, t: int, size: float) -> None:
+        """Live feed: one trade print on the first token's price scale (keeps each list sorted by time)."""
+        arr = self.prints[tid][round(float(price), 4)]
+        if arr and arr[-1][0] > t:
+            bisect.insort(arr, [int(t), float(size)])
+        else:
+            arr.append([int(t), float(size)])
+        if self.prm.burst_n and tid in self.ev_of:
+            self.event_prints[self.ev_of[tid]].append((int(t), tid))
+
+    # ------------------------------------------------ orders
+    def _intent(self, tid: str, t: int, side: str, action: str, o: Order) -> None:
+        if self.on_intent is not None:
+            self.on_intent({"t": t, "token": tid, "side": side, "action": action, "oid": o.oid,
+                            "price": o.price, "size": o.left})
+
+    def check_burst(self, e: str, t: int) -> None:
+        prm = self.prm
         if not prm.burst_n:
             return
-        arr, i, w = event_prints[e], burst_ptr[e], burst_win[e]
+        arr, i, w = self.event_prints[e], self.burst_ptr[e], self.burst_win[e]
         while i < len(arr) and arr[i][0] <= t:
             w.append(arr[i])
             i += 1
-        burst_ptr[e] = i
+        self.burst_ptr[e] = i
         while w and w[0][0] < t - prm.burst_ms:
             w.popleft()
         if len({x[1] for x in w}) >= prm.burst_n:
-            event_pull[e] = t + prm.pull_ms
+            self.event_pull[e] = t + prm.pull_ms
 
-    def fill(s: MarketState, tid: str, t: int, side: str, price: float, q: float) -> None:
+    def fill(self, s: MarketState, tid: str, t: int, side: str, price: float, q: float, oid: int = 0) -> None:
         if q <= 0:
             return
         cost = price if side == "yes" else 1 - price
@@ -347,33 +404,56 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
             s.cash += m
             s.pairs += m
         bb, ba = s.best()
-        fills_log.append((tid, t, side, cost, q, (bb + ba) / 2 if bb < ba else np.nan))
+        self.fills_log.append((tid, t, side, cost, q, (bb + ba) / 2 if bb < ba else np.nan))
+        if self.on_intent is not None:
+            self.on_intent({"t": t, "token": tid, "side": "bid" if side == "yes" else "ask", "action": "fill",
+                            "oid": oid, "price": price, "size": q, "merged": m if m > 0 else 0.0})
 
-    def set_side(s: MarketState, side: str, t: int, new) -> None:
+    def set_side(self, s: MarketState, side: str, t: int, new, tid: str = "") -> None:
         """Replace or cancel our order on one side. A live order is not removed at once: the cancel
         reaches the exchange latency_ms later, and until then the order can still be filled."""
         o = getattr(s, side)
         live = o is not None and o.ahead == o.ahead and o.left > 0
+        if self.on_intent is not None:
+            # orders this call drops that were already sent: a live order (unless its cancel is in flight), a
+            # placed order not yet active, and a replacement waiting behind a cancel in flight
+            if live:
+                gone = [getattr(s, "pend_" + side)] if o.dead_at else [o]
+            else:
+                gone = [o if o is not None and o.left > 0 and not o.dead_at else None, getattr(s, "pend_" + side)]
+            for g in gone:
+                if g is not None and g is not new:
+                    self._intent(tid, t, side, "cancel", g)
+            if new is not None:
+                if not new.oid:
+                    new.oid = self.next_oid
+                    self.next_oid += 1
+                self._intent(tid, t, side, "place", new)
         if not live:
             setattr(s, side, new)
             setattr(s, "pend_" + side, None)
             return
         if not o.dead_at:
-            o.dead_at = t + prm.latency_ms
+            o.dead_at = t + self.prm.latency_ms
         setattr(s, "pend_" + side, new)
 
+    @staticmethod
     def current(s: MarketState, side: str):
         o = getattr(s, side)
         return getattr(s, "pend_" + side) if o is not None and o.dead_at else o
 
-    def decide(s: MarketState, tid: str, t: int) -> None:
+    # ------------------------------------------------ quoting rules
+    def decide(self, s: MarketState, tid: str, t: int) -> None:
+        prm = self.prm
+        set_side = self.set_side
+        ev_of = self.ev_of
         bb, ba = s.best()
         if not (bb < ba):
-            set_side(s, "bid", t, None)
-            set_side(s, "ask", t, None)
+            set_side(s, "bid", t, None, tid)
+            set_side(s, "ask", t, None, tid)
             return
         mid = (bb + ba) / 2
-        tk = tick_of[tid]
+        tk = self.tick_of[tid]
         if prm.jump_c and s.last_mid == s.last_mid and abs(mid - s.last_mid) * 100 >= prm.jump_c:
             s.pulled_until = t + prm.pull_ms
         s.last_mid = mid
@@ -385,24 +465,26 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
             hi = max(m for _, m in s.mids)
             if (hi - lo) * 100 >= prm.news_move_c:
                 e = ev_of[tid]
-                event_pull[e] = max(event_pull[e], t + prm.news_cool_ms)
+                self.event_pull[e] = max(self.event_pull[e], t + prm.news_cool_ms)
+        end_of = self.end_of
         if (prm.min_hours_to_end and end_of[tid] - t / 1000 < prm.min_hours_to_end * 3600) or \
-                (prm.release_cutoff_h and rel_of[tid] and end_of[tid] - t / 1000 < prm.release_cutoff_h * 3600):
-            set_side(s, "bid", t, None)
-            set_side(s, "ask", t, None)
+                (prm.release_cutoff_h and self.rel_of[tid] and end_of[tid] - t / 1000 < prm.release_cutoff_h * 3600):
+            set_side(s, "bid", t, None, tid)
+            set_side(s, "ask", t, None, tid)
             return
-        gs = gs_of[tid]
+        gs = self.gs_of[tid]
         live = bool(gs and t / 1000 >= gs)
         off = (prm.in_game_only and not live) or (prm.pre_game_only and live)
-        if off or t < s.pulled_until or t < event_pull[ev_of[tid]]:
-            set_side(s, "bid", t, None)
-            set_side(s, "ask", t, None)
+        if off or t < s.pulled_until or t < self.event_pull[ev_of[tid]]:
+            set_side(s, "bid", t, None, tid)
+            set_side(s, "ask", t, None, tid)
             return
         net = s.yes - s.no
         v = s.yes * mid + s.no * (1 - mid)
+        guard, inv_val = self.guard, self.inv_val
         guard["tot"] += v - inv_val[tid]
-        ev_inv[ev_of[tid]] += v - inv_val[tid]
-        cl_inv[cl_of[tid]] += v - inv_val[tid]
+        self.ev_inv[ev_of[tid]] += v - inv_val[tid]
+        self.cl_inv[self.cl_of[tid]] += v - inv_val[tid]
         inv_val[tid] = v
         if prm.guard_usd:
             if guard["tot"] > prm.guard_usd:
@@ -426,7 +508,7 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
             want_bid = want_bid and net < 1    # bid buys YES: adds when YES is already unpaired
             want_ask = want_ask and net > -1   # ask buys NO: adds when NO is already unpaired
             cap_bid = cap_ask = True
-        if tid in reduce_only or \
+        if tid in self.reduce_only or \
                 (prm.reduce_end_h and end_of[tid] - t / 1000 < prm.reduce_end_h * 3600) or \
                 (prm.mid_band and (mid < prm.mid_band or mid > 1 - prm.mid_band)):
             # blocked market, near its end, or near-decided: only pair off what is already held
@@ -437,6 +519,7 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
             want_bid = want_bid and net <= -1  # wide spread: only pair off
             want_ask = want_ask and net >= 1
             cap_bid = cap_ask = True
+        size_of = self.size_of
         if prm.min_depth_mult:
             sz = size_of[tid]
             # YES bought by our bid exits into the bids; NO bought by our ask exits into the YES asks
@@ -451,27 +534,28 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
                 cap_bid = True
             if net >= 1 and dep_a < prm.min_depth_mult * max(sz - net, 0.0):
                 cap_ask = True
-        if (prm.event_cap_usd and ev_inv[ev_of[tid]] > prm.event_cap_usd) or \
-                (prm.cluster_cap_usd and cl_inv[cl_of[tid]] > prm.cluster_cap_usd):
+        if (prm.event_cap_usd and self.ev_inv[ev_of[tid]] > prm.event_cap_usd) or \
+                (prm.cluster_cap_usd and self.cl_inv[self.cl_of[tid]] > prm.cluster_cap_usd):
             want_bid = want_bid and net < 1
             want_ask = want_ask and net > -1
             cap_bid = cap_ask = True
         q_bid = min(size_of[tid], -net) if cap_bid and net <= -1 else size_of[tid]
         q_ask = min(size_of[tid], net) if cap_ask and net >= 1 else size_of[tid]
         for side, want, px, q in (("bid", want_bid, tb, q_bid), ("ask", want_ask, ta, q_ask)):
-            o = current(s, side)
+            o = self.current(s, side)
             if not want:
-                set_side(s, side, t, None)
+                set_side(s, side, t, None, tid)
             elif o is None or o.left <= 0 or abs(o.price - px) > 1e-9 or o.left > q + 1e-9:
-                set_side(s, side, t, Order(px, q, float("nan"), t + prm.latency_ms))
+                set_side(s, side, t, Order(px, q, float("nan"), t + prm.latency_ms), tid)
 
-    ts_a, tok_a = ev["ts_ms"].to_numpy(), ev["token_id"].to_numpy()
-    kind_a, side_a = ev["kind"].to_numpy(), ev["side"].to_numpy()
-    px_a = np.round(ev["price"].to_numpy().astype(float), 4)
-    sz_a, rt_a = ev["size"].to_numpy(), ev["rt"].to_numpy()
-    for i in range(len(ts_a)):
-        tid, t = tok_a[i], int(ts_a[i])
-        s = st[tid]
+    # ------------------------------------------------ one book event
+    def on_event(self, tid: str, t: int, k: int, side_v, px, sz, rtv) -> None:
+        """One event of the first token's book: kind 0 = level delta, 1 = level of a snapshot, 2 = trade print
+        (already on the first token's price scale). side_v 0 = bid, 1 = ask. rtv = receive time (snapshot key)."""
+        s = self.st.get(tid)
+        if s is None:
+            return
+        prm = self.prm
         for side in ("bid", "ask"):                # cancels that have reached the exchange
             o = getattr(s, side)
             if o is not None and o.dead_at and t >= o.dead_at:
@@ -481,83 +565,123 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
         for o, lv in ((s.bid, s.bids), (s.ask, s.asks)):
             if o is not None and o.ahead != o.ahead and t >= o.active_at:
                 o.ahead = lv.get(o.price, 0.0)
-        if prm.rewards and rate_of[tid] > 0 and vmax_of[tid] > 0:
+        if prm.rewards and self.rate_of[tid] > 0 and self.vmax_of[tid] > 0:
             if not s.next_sample:
                 s.next_sample = (t // 60000 + 1) * 60000 + 30000
             while t >= s.next_sample:             # the book is unchanged since the last event: score it now
                 s.minutes += 1
-                live = lambda o: (o.price, o.left) if o is not None and o.ahead == o.ahead and o.left > 0 else None
-                r = reward_score(s.bids, s.asks, vmax_of[tid], mins_of[tid], live(s.bid), live(s.ask))
+                r = reward_score(s.bids, s.asks, self.vmax_of[tid], self.mins_of[tid], _live_order(s.bid), _live_order(s.ask))
                 if r and r[0] > 0:
                     us, cen, opt, pes = r
-                    per_min = rate_of[tid] / 1440
+                    per_min = self.rate_of[tid] / 1440
                     s.rw += per_min * us / (us + cen)
                     s.rw_opt += per_min * us / (us + opt) if us + opt > 0 else 0
                     s.rw_pes += per_min * us / (us + pes)
                     s.minutes_scored += 1
                 s.next_sample += 60000
-        k = kind_a[i]
+        prints = self.prints
         if k == 2:
             # a print through our price while our order stands alone in front of the recorded best:
             # in reality the taker would have hit us first
-            p, q = px_a[i], float(sz_a[i])
+            p, q = px, float(sz)
             bb, ba = s.best()
             o = s.bid
             if o is not None and o.ahead == o.ahead and o.left > 0 and (bb != bb or o.price > bb + 1e-9) and p <= o.price + 1e-9:
                 f = _take(prints.get(tid, {}), p, t, o.left, 0)   # unused volume of this print only
                 o.left -= f
-                fill(s, tid, t, "yes", o.price, f)
+                self.fill(s, tid, t, "yes", o.price, f, o.oid)
             o = s.ask
             if o is not None and o.ahead == o.ahead and o.left > 0 and (ba != ba or o.price < ba - 1e-9) and p >= o.price - 1e-9:
                 f = _take(prints.get(tid, {}), p, t, o.left, 0)
                 o.left -= f
-                fill(s, tid, t, "no", o.price, f)
-            check_burst(ev_of[tid], t)
-            continue
+                self.fill(s, tid, t, "no", o.price, f, o.oid)
+            self.check_burst(self.ev_of[tid], t)
+            return
         if k == 1:
-            key = (ts_a[i], rt_a[i])
-            if snap_key.get(tid) != key:
+            key = (t, rtv)
+            if self.snap_key.get(tid) != key:
                 s.bids.clear()
                 s.asks.clear()
-                snap_key[tid] = key
-            (s.bids if side_a[i] == 0 else s.asks)[px_a[i]] = sz_a[i]
+                self.snap_key[tid] = key
+            (s.bids if side_v == 0 else s.asks)[px] = sz
         else:
-            snap_key[tid] = None
-            lv = s.bids if side_a[i] == 0 else s.asks
-            p, new = px_a[i], float(sz_a[i])
+            self.snap_key[tid] = None
+            lv = s.bids if side_v == 0 else s.asks
+            p, new = px, float(sz)
             before = lv.get(p, 0.0)
             if new > 0:
                 lv[p] = new
             else:
                 lv.pop(p, None)
             d = before - new
-            o = s.bid if side_a[i] == 0 else s.ask
+            o = s.bid if side_v == 0 else s.ask
             if d > 0 and o is not None and o.ahead == o.ahead and abs(o.price - p) < 1e-9:
                 q = _consume(o, before, d, _take(prints.get(tid, {}), p, t, d, prm.trade_win_ms), prm.cancel_model)
-                fill(s, tid, t, "yes" if side_a[i] == 0 else "no", p, q)
+                self.fill(s, tid, t, "yes" if side_v == 0 else "no", p, q, o.oid)
         bb, ba = s.best()
         if bb < ba:
             s.final_mid = (bb + ba) / 2
-        check_burst(ev_of[tid], t)
+        self.check_burst(self.ev_of[tid], t)
         if t >= s.next_decide:
-            decide(s, tid, t)
+            self.decide(s, tid, t)
             s.next_decide = t + prm.decide_ms
-    # results per market
-    rows = []
-    for tid, s in st.items():
+
+    # ------------------------------------------------ results
+    def result_row(self, tid: str) -> dict:
+        s, prm, m = self.st[tid], self.prm, self.firsts[tid]
         mid = s.final_mid
         mark = s.yes * mid + s.no * (1 - mid) if mid == mid else 0.0
         liq = liquidation_value(s.yes, s.no, s.bids, s.asks)
-        rows.append({"token": tid, "question": firsts[tid].get("question"), "type": firsts[tid].get("sports_market_type"),
-                     "event": ev_of[tid], "notional": s.notional, "pairs": s.pairs, "left_yes": s.yes, "left_no": s.no,
-                     "cash": s.cash, "mark": mark, "pnl_mark": s.cash + mark,
-                     "rebate": s.notional * prm.rebate_bps / 1e4,
-                     "rate_per_day": rate_of[tid], "reward": s.rw, "reward_opt": s.rw_opt, "reward_pes": s.rw_pes,
-                     "minutes": s.minutes, "minutes_scored": s.minutes_scored, "final_mid": s.final_mid,
-                     "liq_value": liq,
-                     "capital": size_of[tid] * 1.0})
-    res = pd.DataFrame(rows)
-    fl = pd.DataFrame(fills_log, columns=["token", "t", "side", "cost", "size", "mid_at_fill"])
+        return {"token": tid, "question": m.get("question"), "type": m.get("sports_market_type"),
+                "event": self.ev_of[tid], "notional": s.notional, "pairs": s.pairs, "left_yes": s.yes, "left_no": s.no,
+                "cash": s.cash, "mark": mark, "pnl_mark": s.cash + mark,
+                "rebate": s.notional * prm.rebate_bps / 1e4,
+                "rate_per_day": self.rate_of[tid], "reward": s.rw, "reward_opt": s.rw_opt, "reward_pes": s.rw_pes,
+                "minutes": s.minutes, "minutes_scored": s.minutes_scored, "final_mid": s.final_mid,
+                "liq_value": liq,
+                "capital": self.size_of[tid] * 1.0}
+
+    def results(self) -> pd.DataFrame:
+        return pd.DataFrame([self.result_row(tid) for tid in self.st])
+
+    def fills_frame(self) -> pd.DataFrame:
+        return pd.DataFrame(self.fills_log, columns=["token", "t", "side", "cost", "size", "mid_at_fill"])
+
+
+def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | None = None,
+             reduce_only: set | None = None, on_intent=None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """init: first-token id -> (yes shares, no shares, mid) carried in from the previous window. The carried
+    inventory is booked at that mid, so pnl_mark is the mark-to-market PnL of this window only.
+    reduce_only: markets (first-token ids) that may only quote the side that pairs off their unpaired
+    inventory, and nothing once they are flat (used for held markets the market filter has blocked).
+    on_intent: optional callback for every order placement, cancel and fill (see MakerEngine)."""
+    book, comp, meta = rec["book"], rec["comp"], rec["meta"]
+    firsts = {m["tokens"][0]: m for m in meta.values() if m.get("tokens")}
+    have = set(book["token_id"].dropna().unique()) & set(firsts)
+    if tokens is not None:                     # quote only these markets (first-token ids)
+        have &= set(tokens)
+    prints = _prints(book, comp, have)
+    ev = book[book["token_id"].isin(have) & (book["kind"] != 2)]
+    # prints mapped onto the first token's price scale, as extra events (kind 2) in the same stream
+    tr = book[book["kind"] == 2]
+    on_first = tr["token_id"].isin(have)
+    on_comp = tr["token_id"].map(comp).isin(have) & ~on_first
+    pf = tr[on_first].copy()
+    pc = tr[on_comp].copy()
+    pc["token_id"] = pc["token_id"].map(comp)
+    pc["price"] = 1 - pc["price"].astype(float)
+    ev = pd.concat([ev, pf, pc]).sort_values(["ts_ms", "kind"], kind="stable")
+    eng = MakerEngine(prm, {tid: firsts[tid] for tid in have}, prints=prints, init=init, reduce_only=reduce_only,
+                      on_intent=on_intent)
+    ts_a, tok_a = ev["ts_ms"].to_numpy(), ev["token_id"].to_numpy()
+    kind_a, side_a = ev["kind"].to_numpy(), ev["side"].to_numpy()
+    px_a = np.round(ev["price"].to_numpy().astype(float), 4)
+    sz_a, rt_a = ev["size"].to_numpy(), ev["rt"].to_numpy()
+    on_event = eng.on_event
+    for i in range(len(ts_a)):
+        on_event(tok_a[i], int(ts_a[i]), kind_a[i], side_a[i], px_a[i], sz_a[i], rt_a[i])
+    res = eng.results()
+    fl = eng.fills_frame()
     if not fl.empty:
         fl = _markouts(fl, book, have)
     return res, fl

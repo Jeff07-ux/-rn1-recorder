@@ -74,7 +74,8 @@ def _jsonl(paths) -> list[dict]:
     return out
 
 
-def load(root: Path, only: str | None = None, book_files: list[Path] | None = None) -> dict:
+def load(root: Path, only: str | None = None, book_files: list[Path] | None = None,
+         keep_tokens: set | None = None) -> dict:
     """Read one recording (one recorder run: its token ids are only valid with its assets file).
     only = "YYYYMMDD/HH" restricts the book and markets to one hour.
     book_files, if given, replaces the book file list (markets are then read from every hour)."""
@@ -85,7 +86,11 @@ def load(root: Path, only: str | None = None, book_files: list[Path] | None = No
     files = sorted(book_files) if book_files is not None else sorted(root.glob(pat + "book_*.parquet"))
     if not files:
         raise SystemExit(f"no book files under {root}")
-    book = pd.concat([pq.read_table(f).to_pandas() for f in files], ignore_index=True)
+    if keep_tokens is not None:     # read only these tokens' rows (pushes the filter into the parquet reader)
+        want = [k for k, v in tok2id.items() if v in keep_tokens]
+        book = pd.concat([pq.read_table(f, filters=[("tok", "in", want)]).to_pandas() for f in files], ignore_index=True)
+    else:
+        book = pd.concat([pq.read_table(f).to_pandas() for f in files], ignore_index=True)
     book["token_id"] = book["tok"].map(tok2id)
     markets = {}
     for m in _jsonl(sorted(root.glob(pat + "markets.jsonl.gz"))):
