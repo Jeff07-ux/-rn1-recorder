@@ -86,6 +86,12 @@ VARIANTS = {
     # cluster cap: ev_cap300 plus at most $400 of unpaired inventory per subject (mmsim.cluster_key)
     "ev_cap300_cl400": Params("paper_rw_1back_jump_evcap300_cl400", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
                               rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0, cluster_cap_usd=400.0),
+    # the frozen strategy with only the "_safe" market choice (no event or cluster cap), to isolate its effect
+    "base_safe": Params("paper_rw_1back_jump_safe", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                        rewards=True, rebate_bps=0, inv_cap=300),
+    # base_safe plus: markets on a scheduled data release stop quoting 24 hours before the release (end date)
+    "base_safe_rel24": Params("paper_rw_1back_jump_rel24_safe", size=100, ticks_back=1, jump_c=2.0, pull_ms=60000,
+                              rewards=True, rebate_bps=0, inv_cap=300, release_cutoff_h=24.0),
     # the cluster-capped strategy plus the "_safe" market choice (no live-data markets, losers dropped)
     "ev_cap300_cl400_safe": Params("paper_rw_1back_jump_evcap300_cl400_safe", size=100, ticks_back=1, jump_c=2.0,
                                    pull_ms=60000, rewards=True, rebate_bps=0, inv_cap=300, event_cap_usd=300.0,
@@ -214,9 +220,12 @@ def _ranking(res: pd.DataFrame) -> dict:
 # "_safe" variants (2026-12-18): skip markets whose outcome is a number traders can watch live (views,
 # temperatures, tweet counts, box office, crypto prices), and markets or subjects that already lost on fills
 # in this account (the account's own markets.csv), so bad markets drop out by themselves.
-LIVE_DATA = re.compile(r"views|temperature|°|tweet|box office|opening weekend|domestic gross|total gross|rotten tomatoes|"
-                       r"bitcoin|ethereum|solana|\bxrp\b|\bbtc\b|\beth\b|fdv|market cap|price of|streams|followers|"
-                       r"subscribers|rainfall|precipitation|earthquake|fear & greed|mrbeast", re.I)
+LIVE_DATA = re.compile(r"views|temperature|°|tweet|posts|box office|opening weekend|gross|rotten tomatoes|"
+                       r"bitcoin|ethereum|solana|\bxrp\b|\bbtc\b|\beth\b|fdv|market cap|price of|close above|close at|"
+                       r"\bstock|s&p|nasdaq|earnings|streams|followers|subscribers|netflix|billboard|app store|spotify|"
+                       r"rainfall|precipitation|snow|earthquake|fear & greed|mrbeast|\bsay\b|mention", re.I)
+# 2026-12-19: aligned with the tail recorder's TAIL_LIVE (gross, posts, "say", mentions, stock prices, chart
+# rankings such as Netflix or Billboard), except economic releases, which stay quoted (net positive so far).
 SAFE_TOKEN_LOSS = -20.0       # $ of fill PnL so far: a market below this is not quoted again
 SAFE_CLUSTER_LOSS = -40.0     # the same for a subject (mmsim.cluster_key)
 SAFE_MAX_CAPITAL = 400.0      # $ of resting bids one market needs: skips markets with a huge minimum size

@@ -39,6 +39,8 @@ from collections import defaultdict, deque
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -78,7 +80,12 @@ class Params:
     event_cap_usd: float = 0.0    # > 0: while an event's unpaired inventory (at mid, all its markets) is above
                                   # this, its markets stop quoting the side that adds to their unpaired side
     cluster_cap_usd: float = 0.0  # the same for a cluster of events on one subject (cluster_key of the event slug)
+    release_cutoff_h: float = 0.0  # > 0: markets on a scheduled data release (RELEASE_RE on the question) stop
+                                   # quoting this many hours before their end date, which is the release time
 
+
+RELEASE_RE = re.compile(r"cpi|inflation|unemployment|gdp|jobs|payroll|consumer sentiment|home value|gas price|"
+                        r"interest rate|rate cut|bps|jobless|pce|retail sales|\bism\b|\bpmi\b|decision", re.I)
 
 CLUSTER_STOP = {"will", "who", "which", "what", "when", "how", "next", "the", "a", "an", "of", "in", "on", "to", "be",
                 "by", "is", "die", "win", "first", "new"}
@@ -250,6 +257,7 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
     mins_of = {tid: float(firsts[tid].get("rewards_min_size") or 0) for tid in have}
     end_of = {tid: pd.to_datetime(firsts[tid].get("end_date"), utc=True, errors="coerce") for tid in have}
     end_of = {k: (v.timestamp() if v is not pd.NaT and v == v else float("inf")) for k, v in end_of.items()}
+    rel_of = {tid: bool(RELEASE_RE.search(str(firsts[tid].get("question") or ""))) for tid in have}
     size_of = {tid: max(prm.size, mins_of[tid]) if prm.rewards else prm.size for tid in have}
     # burst detection: per event, recent (ts, token) prints
     event_prints = defaultdict(list)
@@ -344,7 +352,8 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
             if (hi - lo) * 100 >= prm.news_move_c:
                 e = ev_of[tid]
                 event_pull[e] = max(event_pull[e], t + prm.news_cool_ms)
-        if prm.min_hours_to_end and end_of[tid] - t / 1000 < prm.min_hours_to_end * 3600:
+        if (prm.min_hours_to_end and end_of[tid] - t / 1000 < prm.min_hours_to_end * 3600) or \
+                (prm.release_cutoff_h and rel_of[tid] and end_of[tid] - t / 1000 < prm.release_cutoff_h * 3600):
             set_side(s, "bid", t, None)
             set_side(s, "ask", t, None)
             return
