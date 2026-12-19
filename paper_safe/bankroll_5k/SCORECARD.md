@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $113.06 (pessimistic $56.61, optimistic $168.11).
-- **Fill PnL** (marked to mid): $18.55 on 147 fills, $2,416 traded.
-- **Net:** $131.60, pessimistic $75.16. That is about $623 per day (pessimistic $356).
-- **Hours with a positive net:** 5 of 6.
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $134.12 (pessimistic $67.22, optimistic $199.31).
+- **Fill PnL** (marked to mid): $-15.61 on 171 fills, $2,937 traded.
+- **Net:** $118.51, pessimistic $51.61. That is about $468 per day (pessimistic $204).
+- **Hours with a positive net:** 5 of 7.
 
-- **Open inventory now:** $631.58 across 17 tokens. Its marks are included in the fill PnL.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +2.63% (pessimistic +1.50%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 41 markets with about $4,700 of bids.
+- **Open inventory now:** $755.20 across 21 tokens. Its marks are included in the fill PnL.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +2.37% (pessimistic +1.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 44 markets with about $4,600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $113.06 (pessimistic $56.61, optimistic $168.11).
-- **Fill PnL** (marked to mid): $18.55 on 147 fills, $2,416 traded.
-- **Net:** $131.60, pessimistic $75.16. That is about $623 per day (pessimistic $356).
-- **Hours with a positive net:** 5 of 6.
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $134.12 (pessimistic $67.22, optimistic $199.31).
+- **Fill PnL** (marked to mid): $-15.61 on 171 fills, $2,937 traded.
+- **Net:** $118.51, pessimistic $51.61. That is about $468 per day (pessimistic $204).
+- **Hours with a positive net:** 5 of 7.
 
 ## By hour
 
@@ -30,24 +30,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261218/23 | 45 | 40 | 22.39 | 7.73 | 30.12 | 17.96 | -1.32 | 727 |
 | 20261218/23 | 40 | 3 | 2.26 | -11.90 | -9.63 | -10.76 | -2.99 | 700 |
 | 20261219/00 | 41 | 17 | 22.59 | 14.36 | 36.96 | 27.02 | -1.22 | 632 |
+| 20261219/01 | 44 | 24 | 21.06 | -34.16 | -13.10 | -23.55 | -2.87 | 755 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 1.39 | -9.94 | -8.55 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.11 | -11.29 | -10.18 |
+| Taylor Swift pregnant by June 30, 2027? | 1.88 | -11.57 | -9.69 |
 | Will "Rockin' Around The Christmas Tree - Brenda Lee" be the #1 US song this wee | 0.41 | -7.50 | -7.09 |
+| Will India’s Unemployment Rate increase in December? | 1.32 | -7.50 | -6.18 |
 | Will "Last Christmas - Wham!" be the #1 song this week? | 0.66 | -5.45 | -4.79 |
 | Will "All I Want For Christmas Is You - Mariah Carey" be the #2 song this week? | 0.70 | -4.80 | -4.10 |
-| Will "Slay the Spire 2" win Best Handheld Game at the 2026 Steam Awards? | 1.25 | -3.20 | -1.95 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 7.22 | -8.26 | -1.05 |
-| Taylor Swift pregnant by June 30, 2027? | 1.26 | -1.81 | -0.55 |
-| Brie Larson as Captain Marvel? | 1.43 | -1.46 | -0.02 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 1.19 | 1.59 | 2.77 |
-| Howard Lutnick out as Secretary of Commerce by March 31, 2027? | 1.38 | 3.00 | 4.38 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 4.48 | 0.00 | 4.48 |
-| Will JD Vance say "Charlie" or "Kirk" 10+ times during his AmericaFest 2026 spee | 3.85 | 1.71 | 5.56 |
-| Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 8.09 | 0.08 | 8.17 |
+| Will the Bank of Mexico make no change to the target for the overnight interbank | 1.95 | -6.00 | -4.05 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 1.92 | -5.00 | -3.08 |
+| Will Argentina's monthly inflation in December 2026 be between 1.7% and 1.9%? | 2.55 | 0.40 | 2.95 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 4.59 | 0.00 | 4.59 |
+| Howard Lutnick out as Secretary of Commerce by March 31, 2027? | 1.72 | 3.00 | 4.72 |
+| Will JD Vance say "Charlie" or "Kirk" 10+ times during his AmericaFest 2026 spee | 4.51 | 1.71 | 6.22 |
+| Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 9.39 | 0.32 | 9.70 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 0.44 | 11.10 | 11.54 |
-| Teyonah Parris as Monica Rambeau? | 2.19 | 20.47 | 22.66 |
-| Will Spider-Man die in Avengers: Doomsday? | 6.97 | 22.84 | 29.81 |
+| Teyonah Parris as Monica Rambeau? | 2.49 | 18.92 | 21.41 |
+| Will Spider-Man die in Avengers: Doomsday? | 10.18 | 22.17 | 32.35 |
