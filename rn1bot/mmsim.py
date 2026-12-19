@@ -224,9 +224,13 @@ def reward_score(bids: dict, asks: dict, v_c: float, min_size: float, our_bid, o
     return qmin(s1, s2), qmin(q1, q2), max(q1, q2) / C, q1 + q2
 
 
-def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | None = None,
+             reduce_only: set | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """init: first-token id -> (yes shares, no shares, mid) carried in from the previous window. The carried
-    inventory is booked at that mid, so pnl_mark is the mark-to-market PnL of this window only."""
+    inventory is booked at that mid, so pnl_mark is the mark-to-market PnL of this window only.
+    reduce_only: markets (first-token ids) that may only quote the side that pairs off their unpaired
+    inventory, and nothing once they are flat (used for held markets the market filter has blocked)."""
+    reduce_only = set(reduce_only or ())
     book, comp, meta = rec["book"], rec["comp"], rec["meta"]
     firsts = {m["tokens"][0]: m for m in meta.values() if m.get("tokens")}
     have = set(book["token_id"].dropna().unique()) & set(firsts)
@@ -388,6 +392,9 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
         if prm.stop_add and prm.guard_usd and guard["on"]:
             want_bid = want_bid and net < 1    # bid buys YES: adds when YES is already unpaired
             want_ask = want_ask and net > -1   # ask buys NO: adds when NO is already unpaired
+        if tid in reduce_only:                 # blocked market: only pair off what is already held
+            want_bid = want_bid and net <= -1  # bid buys YES: pairs unpaired NO
+            want_ask = want_ask and net >= 1   # ask buys NO: pairs unpaired YES
         if (prm.event_cap_usd and ev_inv[ev_of[tid]] > prm.event_cap_usd) or \
                 (prm.cluster_cap_usd and cl_inv[cl_of[tid]] > prm.cluster_cap_usd):
             want_bid = want_bid and net < 1

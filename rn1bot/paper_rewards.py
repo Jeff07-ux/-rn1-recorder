@@ -134,10 +134,13 @@ def _inv_usd(state: dict) -> float:
     return float(sum(y * m + n * (1 - m) for y, n, m in state["pos"].values() if m == m))
 
 
-def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, tokens: set | None = None):
-    """Replay one hour for one account, update its inventory in state; returns (ledger row, per-market result)."""
+def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, tokens: set | None = None,
+         reduce_only: set | None = None):
+    """Replay one hour for one account, update its inventory in state; returns (ledger row, per-market result).
+    reduce_only: held markets that may only pair off their inventory (blocked by the "_safe" filter)."""
     init = {t: tuple(v) for t, v in state["pos"].items()}
-    res, fl = simulate(rec, PAPER_PARAMS, init=init, tokens=None if tokens is None else set(tokens) | set(init))
+    res, fl = simulate(rec, PAPER_PARAMS, init=init, tokens=None if tokens is None else set(tokens) | set(init),
+                       reduce_only=reduce_only)
     if res.empty:                  # an hour with no quotable market (e.g. a few minutes at a recorder restart)
         return None, res
     res = res[(res.rate_per_day > 0) | res.token.isin(set(init))]
@@ -244,6 +247,19 @@ def _safe_skip(d: Path, meta: dict) -> set:
                                                     if cluster_key(m.get("event_slug") or t) in bad_cl}
 
 
+def _safe_blocked(state: dict, meta: dict, skip: set) -> set:
+    """Held markets the "_safe" filter would not pick (skip list or LIVE_DATA). Fix of 2026-12-19: before it,
+    a held market kept quoting both sides after the filter blocked it, so its position could keep growing."""
+    if os.getenv("PAPER_BLOCKED_BOTH"):        # the old behaviour, to reproduce earlier results
+        return set()
+    out = set()
+    for t in state["pos"]:
+        m = meta.get(t) or {}
+        if t in skip or LIVE_DATA.search(str(m.get("question") or "") + " " + str(m.get("event_slug") or "")):
+            out.add(t)
+    return out
+
+
 def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | None = None,
           held: set | None = None, skip: set | None = None) -> set:
     """Best reward per $ first, as many markets as the budget holds. The ranking's capital is at the
@@ -345,7 +361,8 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                 if rank:
                     skip = _safe_skip(BANK_DIR, rec["meta"]) if PAPER_PARAMS.name.endswith("_safe") else None
                     pick = _pick(rank, BANKROLL - _inv_usd(bstate), rec["meta"], held=set(bstate["pos"]), skip=skip)
-                    brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick)
+                    blocked = _safe_blocked(bstate, rec["meta"], skip) if skip is not None else None
+                    brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked)
                     _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
             state["done"].append(tag)
             bstate["done"].append(tag)
