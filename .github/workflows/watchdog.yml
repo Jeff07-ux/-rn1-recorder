@@ -1,0 +1,47 @@
+name: watchdog
+
+# Keeps the rewards recorder chain alive (2026-12-19). Every 30 minutes: if no record-rewards run is
+# queued or in progress, start a new chain; if paper-rewards has not run for 90 minutes, start it
+# (it only replays hours it has not done yet, so an extra run is harmless). Places no orders.
+# Odd minutes on purpose: GitHub drops or delays scheduled runs most often at the top of the hour.
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write   # needed to start the other workflows
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Restart the recorder chain if it has stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          active=$(gh run list --workflow record-rewards.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting")] | length')
+          echo "active record-rewards runs: $active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run record-rewards.yml --ref "$GITHUB_REF_NAME" -f hours=5.5 -f chain=4
+            echo "record-rewards chain restarted"
+          fi
+      - name: Start paper-rewards if it has not run for 90 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          last=$(gh run list --workflow paper-rewards.yml --limit 1 --json createdAt --jq '.[0].createdAt // ""')
+          busy=$(gh run list --workflow paper-rewards.yml --limit 5 --json status \
+                 --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')
+          age=999999
+          [ -n "$last" ] && age=$(( $(date -u +%s) - $(date -u -d "$last" +%s) ))
+          echo "last paper-rewards run: ${last:-none}, ${age}s ago, busy: $busy"
+          if [ "$busy" -eq 0 ] && [ "$age" -gt 5400 ]; then
+            gh workflow run paper-rewards.yml --ref "$GITHUB_REF_NAME"
+            echo "paper-rewards started"
+          fi
