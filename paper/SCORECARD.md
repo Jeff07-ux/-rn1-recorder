@@ -4,20 +4,20 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 44 (38.4 h of data).
-- **Reward:** $2,966.07 (pessimistic $1,377.79, optimistic $4,079.43).
-- **Fill PnL** (marked to mid): $-663.45 on 4,358 fills, $74,885 traded.
-- **Net:** $2,302.62, pessimistic $714.34. That is about $1,437 per day (pessimistic $446).
-- **Hours with a positive net:** 34 of 44.
+- **Hours replayed:** 45 (39.4 h of data).
+- **Reward:** $3,050.38 (pessimistic $1,416.35, optimistic $4,191.78).
+- **Fill PnL** (marked to mid): $-679.96 on 4,532 fills, $77,114 traded.
+- **Net:** $2,370.42, pessimistic $736.39. That is about $1,442 per day (pessimistic $448).
+- **Hours with a positive net:** 35 of 45.
 
-- **Open inventory now:** $23,493.93 across 484 tokens. Its marks are included in the fill PnL.
-- **Resting bids:** about $52,500 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $24,270.45 across 500 tokens. Its marks are included in the fill PnL.
+- **Resting bids:** about $51,800 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $1,706.16 (pessimistic $800.66, optimistic $2,362.99).
-- **Fill PnL** (marked to mid): $-222.21 on 2,588 fills, $40,681 traded.
-- **Net:** $1,483.95, pessimistic $578.46. That is about $1,679 per day (pessimistic $655).
+- **Reward:** $1,719.10 (pessimistic $805.51, optimistic $2,373.73).
+- **Fill PnL** (marked to mid): $-246.50 on 2,618 fills, $40,442 traded.
+- **Net:** $1,472.60, pessimistic $559.02. That is about $1,667 per day (pessimistic $633).
 - **Hours with a positive net:** 21 of 24.
 
 ## By hour
@@ -68,24 +68,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/05 | 311 | 31 | 18.15 | -3.50 | 14.64 | 4.10 | -0.87 | 22,597 |
 | 20261219/05 | 352 | 73 | 43.44 | -18.44 | 25.00 | 1.59 | -2.28 | 22,717 |
 | 20261219/06 | 371 | 133 | 64.62 | -63.07 | 1.55 | -35.35 | -2.21 | 23,494 |
+| 20261219/07 | 379 | 174 | 84.31 | -16.51 | 67.80 | 22.05 | -2.65 | 24,270 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 52.11 | -171.48 | -119.38 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 53.38 | -175.99 | -122.61 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
 | Will the Central Bank of Colombia increase the monetary policy interest rate by  | 0.00 | -90.98 | -90.98 |
 | Will the highest temperature in Guangzhou be 13°C on December 19? | 6.54 | -82.25 | -75.71 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 20.20 | -91.05 | -70.85 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 9.57 | -77.74 | -68.16 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 20.20 | -85.62 | -65.42 |
 | Will the highest temperature in Shanghai be 10°C on December 18? | 7.09 | -70.88 | -63.79 |
 | Spread: UConn (-1.5) | 8.44 | 87.83 | 96.28 |
 | Will the highest temperature in Shenzhen be 17°C on December 19? | 1.65 | 99.09 | 100.75 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 108.03 | -1.98 | 106.05 |
 | UConn vs. Florida Atlantic | 5.76 | 102.16 | 107.92 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 114.89 | 7.18 | 122.07 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 116.17 | -0.60 | 115.57 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 116.88 | 7.18 | 124.06 |
 | Spread: 49ers (-9.5) | 23.98 | 117.47 | 141.45 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
 | Indiana vs. BYU | 1.87 | 461.65 | 463.52 |
