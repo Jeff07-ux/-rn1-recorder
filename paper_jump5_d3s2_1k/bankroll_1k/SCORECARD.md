@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 4 (3.1 h of data).
-- **Reward:** $2.43 (pessimistic $1.00, optimistic $3.70).
-- **Fill PnL** (marked to mid): $-20.09 on 4 fills, $139 traded.
-- **Net:** $-17.66, pessimistic $-19.09. That is about $-137 per day (pessimistic $-149).
-- **Hours with a positive net:** 2 of 4.
+- **Hours replayed:** 5 (4.1 h of data).
+- **Reward:** $3.70 (pessimistic $1.50, optimistic $5.72).
+- **Fill PnL** (marked to mid): $-23.59 on 4 fills, $139 traded.
+- **Net:** $-19.89, pessimistic $-22.09. That is about $-117 per day (pessimistic $-130).
+- **Hours with a positive net:** 2 of 5.
 
-- **Open inventory now:** $58.08 across 2 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-20.00, pessimistic $-21.43. Inventory at liquidation $55.74 against $58.08 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.77% (pessimistic -1.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
+- **Open inventory now:** $54.58 across 2 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-23.33, pessimistic $-25.53. Inventory at liquidation $51.14 against $54.58 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.99% (pessimistic -2.21%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 4 (3.1 h of data).
-- **Reward:** $2.43 (pessimistic $1.00, optimistic $3.70).
-- **Fill PnL** (marked to mid): $-20.09 on 4 fills, $139 traded.
-- **Net:** $-17.66, pessimistic $-19.09. That is about $-137 per day (pessimistic $-149).
-- **Hours with a positive net:** 2 of 4.
+- **Hours replayed:** 5 (4.1 h of data).
+- **Reward:** $3.70 (pessimistic $1.50, optimistic $5.72).
+- **Fill PnL** (marked to mid): $-23.59 on 4 fills, $139 traded.
+- **Net:** $-19.89, pessimistic $-22.09. That is about $-117 per day (pessimistic $-130).
+- **Hours with a positive net:** 2 of 5.
 
 ## By hour
 
@@ -29,24 +29,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/20 | 10 | 0 | 0.46 | 1.00 | 1.46 | 1.24 | +nan | 60 |
 | 20261219/21 | 10 | 0 | 0.46 | 0.00 | 0.46 | 0.15 | +nan | 60 |
 | 20261219/21 | 10 | 0 | 0.09 | -1.50 | -1.41 | -1.46 | +nan | 58 |
+| 20261219/22 | 9 | 0 | 1.28 | -3.50 | -2.22 | -3.00 | +nan | 55 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.39 | -16.50 | -16.11 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.64 | -20.00 | -19.36 |
 | Teyonah Parris as Monica Rambeau? | 0.58 | -3.59 | -3.01 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 0.01 | 0.00 | 0.01 |
+| Will "Big Walk" win Sit Back and Relax at the 2026 Steam Awards? | 0.01 | 0.00 | 0.01 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.03 | 0.00 | 0.03 |
 | Will Trump's approval rating be at least 38.0 on December 25, 2026? | 0.09 | 0.00 | 0.09 |
+| Will "How to Fish" win Better With Friends at the 2026 Steam Awards? | 0.17 | 0.00 | 0.17 |
+| Will the US national average gas price be between $3.3300 and $3.3399 on Decembe | 0.28 | 0.00 | 0.28 |
+| Will "Big Walk" win Sit Back and Relax at the 2026 Steam Awards? | 0.01 | 0.00 | 0.01 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.03 | 0.00 | 0.03 |
+| Will Trump's approval rating be at least 38.0 on December 25, 2026? | 0.09 | 0.00 | 0.09 |
+| Will "How to Fish" win Better With Friends at the 2026 Steam Awards? | 0.17 | 0.00 | 0.17 |
 | Will the US national average gas price be between $3.3300 and $3.3399 on Decembe | 0.28 | 0.00 | 0.28 |
 | Will Japan Q4 GDP growth (annualized) be between 0.8% and 1.6%? | 0.35 | 0.00 | 0.35 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.71 | 0.00 | 0.71 |
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.39 | -16.50 | -16.11 |
-| Teyonah Parris as Monica Rambeau? | 0.58 | -3.59 | -3.01 |
-| Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 0.01 | 0.00 | 0.01 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.03 | 0.00 | 0.03 |
-| Will Trump's approval rating be at least 38.0 on December 25, 2026? | 0.09 | 0.00 | 0.09 |
-| Will the US national average gas price be between $3.3300 and $3.3399 on Decembe | 0.28 | 0.00 | 0.28 |
-| Will Japan Q4 GDP growth (annualized) be between 0.8% and 1.6%? | 0.35 | 0.00 | 0.35 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.71 | 0.00 | 0.71 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 0.86 | 0.00 | 0.86 |
