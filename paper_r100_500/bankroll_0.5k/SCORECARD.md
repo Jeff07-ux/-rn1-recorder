@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 7 (6.1 h of data).
-- **Reward:** $20.18 (pessimistic $8.91, optimistic $23.99).
-- **Fill PnL** (marked to mid): $-7.04 on 23 fills, $698 traded.
-- **Net:** $13.13, pessimistic $1.87. That is about $52 per day (pessimistic $7).
-- **Hours with a positive net:** 5 of 7.
+- **Hours replayed:** 8 (7.1 h of data).
+- **Reward:** $20.21 (pessimistic $8.93, optimistic $24.02).
+- **Fill PnL** (marked to mid): $-5.15 on 23 fills, $698 traded.
+- **Net:** $15.06, pessimistic $3.78. That is about $51 per day (pessimistic $13).
+- **Hours with a positive net:** 6 of 8.
 
-- **Open inventory now:** $420.87 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-12.67, pessimistic $-23.93. Inventory at liquidation $395.07 against $420.87 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +2.63% (pessimistic +0.37%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
+- **Open inventory now:** $422.76 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-12.31, pessimistic $-23.59. Inventory at liquidation $395.39 against $422.76 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +3.01% (pessimistic +0.76%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 7 (6.1 h of data).
-- **Reward:** $20.18 (pessimistic $8.91, optimistic $23.99).
-- **Fill PnL** (marked to mid): $-7.04 on 23 fills, $698 traded.
-- **Net:** $13.13, pessimistic $1.87. That is about $52 per day (pessimistic $7).
-- **Hours with a positive net:** 5 of 7.
+- **Hours replayed:** 8 (7.1 h of data).
+- **Reward:** $20.21 (pessimistic $8.93, optimistic $24.02).
+- **Fill PnL** (marked to mid): $-5.15 on 23 fills, $698 traded.
+- **Net:** $15.06, pessimistic $3.78. That is about $51 per day (pessimistic $13).
+- **Hours with a positive net:** 6 of 8.
 
 ## By hour
 
@@ -32,6 +32,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/17 | 4 | 4 | 4.81 | -1.77 | 3.04 | 0.21 | -1.17 | 287 |
 | 20261219/18 | 4 | 7 | 2.80 | 7.01 | 9.81 | 8.09 | +0.50 | 469 |
 | 20261219/19 | 2 | 3 | 0.56 | -13.00 | -12.45 | -12.78 | +1.40 | 421 |
+| 20261219/20 | 1 | 0 | 0.03 | 1.89 | 1.93 | 1.91 | +nan | 423 |
 
 ## Worst and best markets since start
 
@@ -51,5 +52,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 2.62 | -0.60 | 2.02 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
-| Will Spider-Man die in Avengers: Doomsday? | 6.08 | -0.70 | 5.39 |
+| Will Spider-Man die in Avengers: Doomsday? | 6.12 | 1.20 | 7.31 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
