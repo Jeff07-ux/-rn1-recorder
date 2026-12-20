@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 19 (16.2 h of data).
-- **Reward:** $21.22 (pessimistic $8.81, optimistic $35.15).
-- **Fill PnL** (marked to mid): $-42.73 on 38 fills, $700 traded.
-- **Net:** $-21.51, pessimistic $-33.92. That is about $-32 per day (pessimistic $-50).
-- **Hours with a positive net:** 12 of 19.
+- **Hours replayed:** 20 (17.2 h of data).
+- **Reward:** $22.16 (pessimistic $9.15, optimistic $36.48).
+- **Fill PnL** (marked to mid): $-40.17 on 39 fills, $719 traded.
+- **Net:** $-18.01, pessimistic $-31.03. That is about $-25 per day (pessimistic $-43).
+- **Hours with a positive net:** 13 of 20.
 
-- **Open inventory now:** $259.16 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-59.64, pessimistic $-72.05. Inventory at liquidation $221.03 against $259.16 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -2.15% (pessimistic -3.39%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,200 of bids.
+- **Open inventory now:** $190.61 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-54.76, pessimistic $-67.78. Inventory at liquidation $153.86 against $190.61 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.80% (pessimistic -3.10%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 19 (16.2 h of data).
-- **Reward:** $21.22 (pessimistic $8.81, optimistic $35.15).
-- **Fill PnL** (marked to mid): $-42.73 on 38 fills, $700 traded.
-- **Net:** $-21.51, pessimistic $-33.92. That is about $-32 per day (pessimistic $-50).
-- **Hours with a positive net:** 12 of 19.
+- **Hours replayed:** 20 (17.2 h of data).
+- **Reward:** $22.16 (pessimistic $9.15, optimistic $36.48).
+- **Fill PnL** (marked to mid): $-40.17 on 39 fills, $719 traded.
+- **Net:** $-18.01, pessimistic $-31.03. That is about $-25 per day (pessimistic $-43).
+- **Hours with a positive net:** 13 of 20.
 
 ## By hour
 
@@ -44,12 +44,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/08 | 10 | 0 | 1.11 | -0.18 | 0.93 | 0.33 | +nan | 155 |
 | 20261220/09 | 12 | 0 | 3.60 | -4.39 | -0.80 | -2.80 | +nan | 151 |
 | 20261220/10 | 11 | 3 | 0.67 | 2.04 | 2.71 | 2.32 | +2.00 | 259 |
+| 20261220/11 | 10 | 1 | 0.94 | 2.56 | 3.50 | 2.90 | -1.00 | 191 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 2.98 | -20.50 | -17.52 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.23 | -20.50 | -17.27 |
 | Will PPI YoY be 5.2% or less in December? | 0.12 | -7.60 | -7.48 |
 | Will Trump's approval rating be at least 38.0 on December 25, 2026? | 1.06 | -7.97 | -6.91 |
 | Teyonah Parris as Monica Rambeau? | 0.58 | -3.59 | -3.01 |
@@ -62,6 +63,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's monthly inflation be -0.4% or higher in December? | 0.88 | 0.00 | 0.88 |
 | Will India’s Unemployment Rate increase in December? | 0.96 | 0.00 | 0.96 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.43 | 0.00 | 1.43 |
-| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 0.33 | 1.20 | 1.53 |
+| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 0.51 | 1.00 | 1.51 |
 | Will the median home value in the US be less than $403,000 on December 31? | 2.08 | 0.00 | 2.08 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 1.92 | 2.00 | 3.92 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 2.41 | 4.76 | 7.16 |

@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 77 (66.8 h of data).
-- **Reward:** $5,265.20 (pessimistic $2,442.47, optimistic $7,121.50).
-- **Fill PnL** (marked to mid): $368.23 on 7,454 fills, $136,107 traded.
-- **Net:** $5,633.43, pessimistic $2,810.70. That is about $2,024 per day (pessimistic $1,010).
-- **Hours with a positive net:** 55 of 77.
+- **Hours replayed:** 78 (67.8 h of data).
+- **Reward:** $5,342.98 (pessimistic $2,476.12, optimistic $7,221.03).
+- **Fill PnL** (marked to mid): $135.14 on 7,562 fills, $137,685 traded.
+- **Net:** $5,478.12, pessimistic $2,611.26. That is about $1,939 per day (pessimistic $924).
+- **Hours with a positive net:** 55 of 78.
 
-- **Open inventory now:** $39,921.83 across 738 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4,151.48, pessimistic $1,328.75. Inventory at liquidation $38,439.88 against $39,921.83 at mid.
-- **Resting bids:** about $70,400 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $40,290.95 across 748 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $3,812.62, pessimistic $945.76. Inventory at liquidation $38,625.45 against $40,290.95 at mid.
+- **Resting bids:** about $65,300 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $1,662.49 (pessimistic $780.93, optimistic $2,195.62).
-- **Fill PnL** (marked to mid): $993.19 on 2,022 fills, $43,248 traded.
-- **Net:** $2,655.68, pessimistic $1,774.12. That is about $3,146 per day (pessimistic $2,102).
+- **Reward:** $1,538.97 (pessimistic $709.08, optimistic $2,045.04).
+- **Fill PnL** (marked to mid): $1,230.44 on 2,013 fills, $40,571 traded.
+- **Net:** $2,769.41, pessimistic $1,939.52. That is about $3,281 per day (pessimistic $2,298).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/18 | 356 | 72 | 45.30 | 23.35 | 68.65 | 43.62 | -0.94 | 18,005 |
 | 20261218/19 | 385 | 89 | 88.19 | -78.40 | 9.79 | -36.10 | -0.94 | 18,480 |
 | 20261218/20 | 368 | 120 | 74.75 | -27.98 | 46.77 | 6.96 | -0.49 | 18,673 |
 | 20261218/21 | 368 | 170 | 74.83 | -10.64 | 64.19 | 25.01 | -1.18 | 19,686 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/08 | 371 | 54 | 34.56 | 34.00 | 68.55 | 49.38 | -2.80 | 39,394 |
 | 20261220/09 | 388 | 83 | 73.66 | -213.23 | -139.56 | -182.01 | -1.11 | 39,577 |
 | 20261220/10 | 415 | 101 | 90.88 | 59.47 | 150.35 | 99.38 | -2.38 | 39,922 |
+| 20261220/11 | 369 | 108 | 77.77 | -233.09 | -155.31 | -199.43 | -3.79 | 40,291 |
 
 ## Worst and best markets since start
 
@@ -81,7 +81,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Will Newcastle United FC win on 2026-12-19? | 9.71 | -240.85 | -231.14 |
 | Manchester City FC vs. Hull City AFC: 1st Half O/U 1.5 | 0.31 | -176.00 | -175.69 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 69.52 | -215.89 | -146.37 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 70.28 | -215.91 | -145.63 |
 | Liverpool FC vs. Tottenham Hotspur FC: 1st Half O/U 0.5 | 0.31 | -120.85 | -120.54 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | Will "Avengers: Doomsday" score at least 40 on the Rotten Tomatoes Tomatometer? | 34.22 | -151.11 | -116.89 |
