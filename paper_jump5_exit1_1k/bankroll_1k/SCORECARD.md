@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 12 (10.2 h of data).
-- **Reward:** $65.42 (pessimistic $32.18, optimistic $86.28).
-- **Fill PnL** (marked to mid): $-32.50 on 73 fills, $1,263 traded.
-- **Net:** $32.92, pessimistic $-0.32. That is about $78 per day (pessimistic $-1).
-- **Hours with a positive net:** 8 of 12.
+- **Hours replayed:** 13 (11.2 h of data).
+- **Reward:** $71.44 (pessimistic $35.13, optimistic $94.68).
+- **Fill PnL** (marked to mid): $-29.95 on 74 fills, $1,270 traded.
+- **Net:** $41.49, pessimistic $5.17. That is about $89 per day (pessimistic $11).
+- **Hours with a positive net:** 9 of 13.
 
-- **Open inventory now:** $433.98 across 13 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4.88, pessimistic $-28.36. Inventory at liquidation $405.94 against $433.98 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +3.29% (pessimistic -0.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $443.61 across 13 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $15.86, pessimistic $-20.46. Inventory at liquidation $417.98 against $443.61 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +4.15% (pessimistic +0.52%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 12 (10.2 h of data).
-- **Reward:** $65.42 (pessimistic $32.18, optimistic $86.28).
-- **Fill PnL** (marked to mid): $-32.50 on 73 fills, $1,263 traded.
-- **Net:** $32.92, pessimistic $-0.32. That is about $78 per day (pessimistic $-1).
-- **Hours with a positive net:** 8 of 12.
+- **Hours replayed:** 13 (11.2 h of data).
+- **Reward:** $71.44 (pessimistic $35.13, optimistic $94.68).
+- **Fill PnL** (marked to mid): $-29.95 on 74 fills, $1,270 traded.
+- **Net:** $41.49, pessimistic $5.17. That is about $89 per day (pessimistic $11).
+- **Hours with a positive net:** 9 of 13.
 
 ## By hour
 
@@ -37,17 +37,18 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/22 | 9 | 2 | 6.49 | -11.44 | -4.94 | -7.75 | -12.10 | 475 |
 | 20261219/23 | 5 | 1 | 3.69 | 3.20 | 6.89 | 5.13 | -1.50 | 464 |
 | 20261220/00 | 5 | 3 | 4.03 | 0.19 | 4.22 | 2.31 | +0.50 | 434 |
+| 20261220/01 | 7 | 1 | 6.03 | 2.54 | 8.57 | 5.49 | +4.50 | 444 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 1.74 | -20.00 | -18.26 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 2.54 | -19.00 | -16.46 |
 | Will "Big Walk" win Sit Back and Relax at the 2026 Steam Awards? | 0.74 | -6.85 | -6.11 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 1.50 | -5.19 | -3.69 |
 | Will the Bank of Mexico make no change to the target for the overnight interbank | 1.67 | -3.23 | -1.56 |
-| Will Trump's approval rating be at least 38.0 on December 25, 2026? | 3.36 | -4.61 | -1.24 |
 | Teyonah Parris as Monica Rambeau? | 2.49 | -3.32 | -0.83 |
+| Will Trump's approval rating be at least 38.0 on December 25, 2026? | 4.05 | -4.61 | -0.55 |
 | Will Vox have 4 ministers in the next Spanish government? | 0.03 | 0.00 | 0.03 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.06 | 0.00 | 0.06 |
 | Will the US national average gas price be between $3.3300 and $3.3399 on Decembe | 0.82 | 0.81 | 1.62 |
@@ -55,6 +56,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 2.98 | -0.60 | 2.38 |
 | Will the US national average gas price be between $3.3400 and $3.3499 on Decembe | 6.19 | -0.08 | 6.11 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 5.23 | 1.23 | 6.46 |
-| Democratic 2028 presidential odds up or down this week? | 8.82 | 0.00 | 8.82 |
-| Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.36 | 7.59 | 9.95 |
+| Democratic 2028 presidential odds up or down this week? | 10.19 | 0.00 | 10.19 |
+| Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 3.13 | 9.14 | 12.27 |
 | Will Spider-Man die in Avengers: Doomsday? | 10.08 | 3.17 | 13.24 |

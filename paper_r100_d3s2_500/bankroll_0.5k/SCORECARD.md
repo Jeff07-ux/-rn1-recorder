@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 7 (6.1 h of data).
-- **Reward:** $4.47 (pessimistic $1.89, optimistic $7.90).
+- **Hours replayed:** 8 (7.1 h of data).
+- **Reward:** $5.17 (pessimistic $2.20, optimistic $9.38).
 - **Fill PnL** (marked to mid): $-3.59 on 3 fills, $89 traded.
-- **Net:** $0.88, pessimistic $-1.70. That is about $3 per day (pessimistic $-7).
-- **Hours with a positive net:** 5 of 7.
+- **Net:** $1.58, pessimistic $-1.39. That is about $5 per day (pessimistic $-5).
+- **Hours with a positive net:** 6 of 8.
 
 - **Open inventory now:** $24.58 across 1 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $0.04, pessimistic $-2.54. Inventory at liquidation $23.74 against $24.58 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.18% (pessimistic -0.34%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $400 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $0.74, pessimistic $-2.23. Inventory at liquidation $23.74 against $24.58 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.32% (pessimistic -0.28%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 7 (6.1 h of data).
-- **Reward:** $4.47 (pessimistic $1.89, optimistic $7.90).
+- **Hours replayed:** 8 (7.1 h of data).
+- **Reward:** $5.17 (pessimistic $2.20, optimistic $9.38).
 - **Fill PnL** (marked to mid): $-3.59 on 3 fills, $89 traded.
-- **Net:** $0.88, pessimistic $-1.70. That is about $3 per day (pessimistic $-7).
-- **Hours with a positive net:** 5 of 7.
+- **Net:** $1.58, pessimistic $-1.39. That is about $5 per day (pessimistic $-5).
+- **Hours with a positive net:** 6 of 8.
 
 ## By hour
 
@@ -32,6 +32,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/22 | 3 | 0 | 0.86 | 0.00 | 0.86 | 0.30 | +nan | 25 |
 | 20261219/23 | 3 | 0 | 0.74 | 0.00 | 0.74 | 0.30 | +nan | 25 |
 | 20261220/00 | 3 | 0 | 1.32 | 0.00 | 1.32 | 0.65 | +nan | 25 |
+| 20261220/01 | 4 | 0 | 0.70 | 0.00 | 0.70 | 0.32 | +nan | 25 |
 
 ## Worst and best markets since start
 
@@ -42,14 +43,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 0.12 | 0.00 | 0.12 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.14 | 0.00 | 0.14 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.16 | 0.00 | 0.16 |
+| Will the median home value in Miami be between $851,000 and $870,000 on December | 0.28 | 0.00 | 0.28 |
+| Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 0.42 | 0.00 | 0.42 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | 0.00 | 0.72 |
-| Will India’s Unemployment Rate increase in December? | 0.96 | 0.00 | 0.96 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.79 | 0.00 | 1.79 |
-| Teyonah Parris as Monica Rambeau? | 0.55 | -3.59 | -3.04 |
-| Will the Ornn H100 Index be between $2.50 and $3.00 on December 31, 2026? | 0.02 | 0.00 | 0.02 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 0.12 | 0.00 | 0.12 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.14 | 0.00 | 0.14 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.16 | 0.00 | 0.16 |
+| Will the median home value in Miami be between $851,000 and $870,000 on December | 0.28 | 0.00 | 0.28 |
+| Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 0.42 | 0.00 | 0.42 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | 0.00 | 0.72 |
 | Will India’s Unemployment Rate increase in December? | 0.96 | 0.00 | 0.96 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.79 | 0.00 | 1.79 |
