@@ -565,7 +565,8 @@ class LiveMaker:
             if self.stopping.is_set() and not self.next_hour_ms:
                 break
             if ts < self.watermark:              # arrived after later events were processed
-                self.stats["late"] += 1
+                if k != 1:                       # a snapshot carries an older timestamp by design: not counted
+                    self.stats["late"] += 1
                 ts = self.watermark
             self.watermark = ts
             checked = False
@@ -704,9 +705,29 @@ class LiveMaker:
             except Exception as e:  # noqa: BLE001
                 self._health({"event": "rank_error", "error": str(e)[:300]})
 
+    def _rtt(self) -> float | None:
+        """Network round trip to the exchange API in ms: best of 3 GETs of the public /time endpoint over one
+        kept-alive connection, like the one an order client would hold. No key, no order."""
+        if not hasattr(self, "_rtt_s"):
+            self._rtt_s = requests.Session()
+        best = None
+        for _ in range(3):
+            t = time.perf_counter()
+            try:
+                self._rtt_s.get(CLOB_API + "/time", timeout=10).raise_for_status()
+            except Exception:  # noqa: BLE001
+                continue
+            ms = (time.perf_counter() - t) * 1000
+            best = ms if best is None else min(best, ms)
+        return best
+
     async def _health_loop(self) -> None:
         while not self.stopping.is_set():
             await self._sleep(60)
+            try:
+                self.rtt_ms = await asyncio.to_thread(self._rtt)
+            except Exception:  # noqa: BLE001
+                self.rtt_ms = None
             try:
                 self._minute()
             except Exception as e:  # noqa: BLE001
@@ -719,7 +740,8 @@ class LiveMaker:
         rec = {"event": "minute", "msgs": st["msgs"], "events": st["events"], "late": st["late"],
                "reconnects": st["reconnects"], "book_checks": st["book_checks"], "book_mismatch": st["book_mismatch"],
                "lag_ms": round(self.lag_sum / self.lag_n, 1) if self.lag_n else None, "queue": len(self.heap),
-               "tokens": len(self.ws_tokens), "ranking": self.rank_tag, "accounts": {}}
+               "tokens": len(self.ws_tokens), "ranking": self.rank_tag,
+               "rtt_ms": round(self.rtt_ms, 1) if getattr(self, "rtt_ms", None) else None, "accounts": {}}
         for a in self.accounts:
             res, usdc = a.reserved_usd(), a.usdc()
             if res > usdc + 1e-6:

@@ -36,8 +36,30 @@ from .live_maker import OUT, PROFILES
 from .mmsim import Params, _markouts, simulate
 
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
+LATENCIES = (50, 100, 300, 1000)     # order latency (ms) of the delay-sensitivity replays
 SAMPLE_MS = 10_000
 MATCH_MS = 5_000
+
+
+def rtt_check(n: int = 10) -> dict:
+    """Network round trip (ms) from this machine to the exchange API: n GETs of the public /time endpoint over
+    one kept-alive HTTPS connection (the first, with the TLS handshake, is reported apart). No key, no order."""
+    from .http import CLOB_API
+    s = requests.Session()
+    out = []
+    for _ in range(n + 1):
+        t = time.perf_counter()
+        try:
+            s.get(CLOB_API + "/time", timeout=10).raise_for_status()
+        except Exception:  # noqa: BLE001
+            continue
+        out.append((time.perf_counter() - t) * 1000)
+        time.sleep(0.2)
+    if len(out) < 2:
+        return {}
+    w = np.array(out[1:])
+    return {"rtt_cold_ms": out[0], "rtt_p50_ms": float(np.median(w)), "rtt_p95_ms": float(np.quantile(w, 0.95)),
+            "rtt_min_ms": float(w.min())}
 
 
 def _hdr() -> dict:
@@ -225,6 +247,10 @@ def _health(d: Path, t0: int, t1: int) -> dict:
             out[k] += h.get(k) or 0
         if h.get("lag_ms") is not None:
             lags.append(h["lag_ms"])
+        if h.get("rtt_ms") is not None:
+            out.setdefault("_rtt", []).append(h["rtt_ms"])
+    r = out.pop("_rtt", [])
+    out["rtt_ms_median"] = float(np.median(r)) if r else float("nan")
     out["lag_ms_mean"] = float(np.mean(lags)) if lags else float("nan")
     out["lag_ms_max_minute"] = float(np.max(lags)) if lags else float("nan")
     return dict(out)
@@ -242,11 +268,40 @@ def compare_account(d: Path, name: str, key: str, roots: list[Path], live_dir: P
     toks = {t for pair in snap["pairs"].values() for t in (pair or [])}
     root = roots[0]
     rec = load(root, only=key, keep_tokens=toks)
+    # replay only the minutes live covered (a partial first or last hour): the replay then starts at the live
+    # start with an empty book, which fills from the next snapshots
+    partial = t0 > rec["book"].ts_ms.min() + 60_000 or t1 < rec["book"].ts_ms.max() - 60_000
+    if partial:
+        rec = dict(rec, book=rec["book"][(rec["book"].ts_ms >= t0) & (rec["book"].ts_ms <= t1)].reset_index(drop=True))
     rep_ints: list = []
     res, fl = simulate(rec, prm, init={t: tuple(v) for t, v in snap["init"].items()}, tokens=set(snap["markets"]),
                        reduce_only=set(snap["reduce_only"]), on_intent=rep_ints.append)
     book = rec["book"]
     recorded = set(res.token) if not res.empty else set()
+    # delay sensitivity: the same replay at other order latencies, and at the measured one (feed lag + network)
+    hl = _health(live_dir, t0, t1)
+    net = rtt_check()
+    meas = None
+    lag, rtt = hl.get("lag_ms_mean", float("nan")), hl.get("rtt_ms_median", float("nan"))
+    rtt = rtt if rtt == rtt else net.get("rtt_p50_ms", float("nan"))
+    if lag == lag and rtt == rtt:
+        meas = int(round((max(lag, 0) + rtt) / 10) * 10)
+    sens = []
+    from dataclasses import replace as _replace
+    for lat in sorted(set(LATENCIES) | ({meas} if meas else set())):
+        if lat == prm.latency_ms:
+            r_, f_ = res, fl
+        else:
+            r_, f_ = simulate(rec, _replace(prm, latency_ms=lat), init={t: tuple(v) for t, v in snap["init"].items()},
+                              tokens=set(snap["markets"]), reduce_only=set(snap["reduce_only"]))
+        w = f_["size"] if len(f_) else None
+        sens.append({"latency_ms": lat, "measured": lat == meas,
+                     "reward": float(r_.reward.sum()) if len(r_) else 0.0,
+                     "reward_pes": float(r_.reward_pes.sum()) if len(r_) else 0.0,
+                     "fill_pnl": float(r_.pnl_mark.sum()) if len(r_) else 0.0, "fills": len(f_),
+                     "shares": float(w.sum()) if w is not None else 0.0,
+                     "mo60_c": float((f_.mo_60_c * w).sum() / w[f_.mo_60_c.notna()].sum())
+                     if w is not None and f_.mo_60_c.notna().any() else float("nan")})
     live_res = pd.DataFrame(end["results"])
     # this account's live intents of the hour
     f = d / "intents" / f"{key}.jsonl"
@@ -276,7 +331,7 @@ def compare_account(d: Path, name: str, key: str, roots: list[Path], live_dir: P
     twin = PROFILES.get(name, {}).get("paper_twin")
     tw = _twin_rows(twin, float(snap["bankroll"]), key) if twin else None
     out = {
-        "account": name, "hour": key, "t0": t0, "t1": t1, "live_minutes": (t1 - t0) / 60000,
+        "account": name, "hour": key, "t0": t0, "t1": t1, "live_minutes": (t1 - t0) / 60000, "partial": partial,
         "recorded_runs": [str(r.parent.name) for r in roots], "rank_tag": snap.get("rank_tag"),
         "markets_live": len(snap["markets"]), "markets_not_recorded": sorted(set(snap["markets"]) - recorded),
         "reward_live": float(live_res.reward.sum()) if not live_res.empty else 0.0,
@@ -299,7 +354,8 @@ def compare_account(d: Path, name: str, key: str, roots: list[Path], live_dir: P
         "quote_replay_only_pct": float(qa.replay_only.mean()) if len(qa) else float("nan"),
         "recorder_lag_ms_p50": float(rec_lag.median()) if len(rec_lag) else float("nan"),
         "recorder_lag_ms_p95": float(rec_lag.quantile(0.95)) if len(rec_lag) else float("nan"),
-        **{f"live_{k}": v for k, v in _health(live_dir, t0, t1).items()},
+        **{f"live_{k}": v for k, v in hl.items()}, **{f"net_{k}": v for k, v in net.items()},
+        "measured_latency_ms": meas, "sensitivity": sens,
         "twin": twin, "twin_markets": None if tw is None else int((tw.rate_per_day > 0).sum()),
         "twin_overlap": None if tw is None else len(set(tw.token) & set(snap["markets"])),
         "twin_reward": None if tw is None else float(tw.reward.sum()),
@@ -370,7 +426,9 @@ def report(rows: list[dict], key: str, live_dir: Path) -> Path:
         if "error" in o:
             L += ["", o["error"], ""]
             continue
-        L += ["", f"Live covered {o['live_minutes']:.0f} minutes, {o['markets_live']} markets, ranking from paper hour "
+        L += ["", *(["Partial hour: the replay covers only the live minutes and starts with an empty book, so its "
+                     "first minutes quote less than live."] if o.get("partial") else []),
+              f"Live covered {o['live_minutes']:.0f} minutes, {o['markets_live']} markets, ranking from paper hour "
                   f"{o['rank_tag']}. Recording run(s): {', '.join(o['recorded_runs'])}.", "",
               "| | Live | Replay |", "|---|---|---|",
               f"| Reward $ | {o['reward_live']:.2f} | {o['reward_rep']:.2f} |",
@@ -382,10 +440,18 @@ def report(rows: list[dict], key: str, live_dir: Path) -> Path:
               f"| Feed lag (ms) | {o.get('live_lag_ms_mean', float('nan')):.0f} mean, worst minute {o.get('live_lag_ms_max_minute', float('nan')):.0f} | "
               f"{o['recorder_lag_ms_p50']:.0f} median, p95 {o['recorder_lag_ms_p95']:.0f} |",
               f"| Book checks against the server (mismatches) | {int(o.get('live_book_checks', 0))} ({int(o.get('live_book_mismatch', 0))}) | |",
+              f"| Network round trip to the exchange API (ms) | {o.get('live_rtt_ms_median', float('nan')):.0f} median during the run; at compare time "
+              f"{o.get('net_rtt_p50_ms', float('nan')):.0f} median, p95 {o.get('net_rtt_p95_ms', float('nan')):.0f}, first (TLS) {o.get('net_rtt_cold_ms', float('nan')):.0f} | |",
               "", f"Quotes: same price {o['quote_same_pct']:.0f}% of samples, both off {o['quote_agree_pct'] - o['quote_same_pct']:.0f}%, "
                   f"different price {o['quote_diff_price_pct']:.0f}%, live only {o['quote_live_only_pct']:.0f}%, "
                   f"replay only {o['quote_replay_only_pct']:.0f}%.", "",
-              "**What does not match:**", ""]
+              "**Order latency sensitivity** (replay of the same hour; the engine uses 300 ms; *measured* = live feed "
+              "lag + network round trip, a floor: it leaves out the exchange's own processing):", "",
+              "| Order latency | Reward $ | Reward pes $ | Fill PnL $ | Fills (shares) | Mark-out 60 s (c) |", "|---|---|---|---|---|---|"]
+        for x in o.get("sensitivity", []):
+            L.append(f"| {x['latency_ms']} ms{' (measured)' if x['measured'] else ''} | {x['reward']:.2f} | {x['reward_pes']:.2f} | "
+                     f"{x['fill_pnl']:.2f} | {x['fills']} ({x['shares']:.0f}) | {x['mo60_c']:+.2f} |")
+        L += ["", "**What does not match:**", ""]
         L += [f"- {x}" for x in mismatches(o)]
         L += ["", "| Market | Reward live | Reward replay | Fill PnL live | Fill PnL replay | Same quote % | Live only % | Replay only % |",
               "|---|---|---|---|---|---|---|---|"]
