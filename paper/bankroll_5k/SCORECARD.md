@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 82 (70.9 h of data).
-- **Reward:** $1,813.93 (pessimistic $871.23, optimistic $2,334.52).
-- **Fill PnL** (marked to mid): $-722.97 on 2,501 fills, $43,252 traded.
-- **Net:** $1,090.96, pessimistic $148.26. That is about $369 per day (pessimistic $50).
-- **Hours with a positive net:** 56 of 82.
+- **Hours replayed:** 83 (71.9 h of data).
+- **Reward:** $1,828.51 (pessimistic $877.51, optimistic $2,352.83).
+- **Fill PnL** (marked to mid): $-656.06 on 2,512 fills, $43,466 traded.
+- **Net:** $1,172.45, pessimistic $221.45. That is about $391 per day (pessimistic $74).
+- **Hours with a positive net:** 57 of 83.
 
-- **Open inventory now:** $4,457.85 across 112 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $723.35, pessimistic $-219.35. Inventory at liquidation $4,090.24 against $4,457.85 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +21.82% (pessimistic +2.97%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $3,000 of bids.
+- **Open inventory now:** $4,467.03 across 112 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $759.41, pessimistic $-191.59. Inventory at liquidation $4,053.99 against $4,467.03 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +23.45% (pessimistic +4.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 24 markets with about $2,900 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $389.97 (pessimistic $178.38, optimistic $490.11).
-- **Fill PnL** (marked to mid): $-274.40 on 476 fills, $7,922 traded.
-- **Net:** $115.56, pessimistic $-96.03. That is about $137 per day (pessimistic $-114).
+- **Reward:** $387.70 (pessimistic $177.99, optimistic $490.16).
+- **Fill PnL** (marked to mid): $-280.98 on 458 fills, $7,972 traded.
+- **Net:** $106.72, pessimistic $-102.99. That is about $126 per day (pessimistic $-122).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/23 | 38 | 60 | 27.82 | -11.06 | 16.76 | 2.15 | -0.89 | 2,947 |
 | 20261218/23 | 35 | 12 | 3.25 | -49.95 | -46.70 | -48.12 | -4.59 | 3,129 |
 | 20261219/00 | 37 | 13 | 28.24 | -27.87 | 0.37 | -13.84 | +0.00 | 3,114 |
 | 20261219/01 | 35 | 13 | 32.39 | 10.94 | 43.32 | 26.69 | -2.47 | 3,191 |
@@ -73,24 +72,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/13 | 30 | 21 | 12.75 | -5.59 | 7.17 | 0.01 | -1.82 | 4,351 |
 | 20261220/17 | 26 | 8 | 4.00 | 28.61 | 32.61 | 30.00 | -0.53 | 4,413 |
 | 20261220/18 | 25 | 21 | 24.00 | 22.70 | 46.71 | 33.60 | -0.43 | 4,458 |
+| 20261220/19 | 24 | 11 | 14.57 | 66.91 | 81.48 | 73.19 | +0.32 | 4,467 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 66.48 | -188.92 | -122.44 |
-| Will MrBeast's next video get between 60 and 70 million views on week 1? | 42.19 | -143.99 | -101.79 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 67.01 | -188.14 | -121.13 |
 | Will "Avengers: Doomsday" score at least 40 on the Rotten Tomatoes Tomatometer? | 32.35 | -132.98 | -100.63 |
-| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 52.41 | -145.52 | -93.11 |
+| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 52.59 | -145.23 | -92.64 |
 | Will "Zero A.D." gross at least $4M on its 2nd weekend? | 17.48 | -75.61 | -58.13 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 26.91 | -81.79 | -54.88 |
 | Will the highest temperature in Paris be 11°C on December 18? | 1.58 | -54.57 | -52.99 |
 | Will the highest temperature in Tel Aviv be 20°C on December 20? | 4.20 | -52.94 | -48.74 |
-| Will Spider-Man die in Avengers: Doomsday? | 81.59 | 4.89 | 86.48 |
+| Will the highest temperature in New York City be between 48-49°F on December 18? | 0.85 | -42.62 | -41.77 |
+| Will JD Vance say "Family" 10+ times during his AmericaFest 2026 speech? | 12.78 | -45.24 | -32.46 |
+| Will "Dr. Seuss' The Grinch" be the top US Netflix movie this week? | 15.83 | 63.78 | 79.60 |
+| Will Spider-Man die in Avengers: Doomsday? | 82.95 | 0.62 | 83.58 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 4.93 | 90.87 | 95.80 |
 | Will Professor X die in Avengers: Doomsday? | 15.65 | 81.49 | 97.15 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 83.32 | 14.79 | 98.11 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 173.61 | -61.55 | 112.06 |
-| Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 9.18 | 140.63 | 149.81 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 214.84 | -11.98 | 202.86 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 88.44 | 145.00 | 233.44 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 86.75 | 19.14 | 105.89 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 173.61 | -58.38 | 115.23 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 217.73 | -9.19 | 208.53 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 91.79 | 141.27 | 233.06 |

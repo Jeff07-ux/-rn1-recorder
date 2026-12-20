@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 82 (70.9 h of data).
-- **Reward:** $5,745.41 (pessimistic $2,672.71, optimistic $7,745.30).
-- **Fill PnL** (marked to mid): $-1,095.19 on 7,973 fills, $152,425 traded.
-- **Net:** $4,650.22, pessimistic $1,577.52. That is about $1,574 per day (pessimistic $534).
-- **Hours with a positive net:** 56 of 82.
+- **Hours replayed:** 83 (71.9 h of data).
+- **Reward:** $5,959.26 (pessimistic $2,776.81, optimistic $8,026.86).
+- **Fill PnL** (marked to mid): $-955.16 on 8,065 fills, $156,521 traded.
+- **Net:** $5,004.10, pessimistic $1,821.65. That is about $1,671 per day (pessimistic $608).
+- **Hours with a positive net:** 57 of 83.
 
-- **Open inventory now:** $43,225.44 across 781 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $2,958.00, pessimistic $-114.70. Inventory at liquidation $41,533.22 against $43,225.44 at mid.
-- **Resting bids:** about $79,300 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $44,100.84 across 786 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $3,271.68, pessimistic $89.23. Inventory at liquidation $42,368.42 against $44,100.84 at mid.
+- **Resting bids:** about $75,800 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $1,639.44 (pessimistic $773.08, optimistic $2,190.74).
-- **Fill PnL** (marked to mid): $-1,047.40 on 2,107 fills, $43,114 traded.
-- **Net:** $592.04, pessimistic $-274.32. That is about $700 per day (pessimistic $-324).
+- **Reward:** $1,765.09 (pessimistic $838.24, optimistic $2,367.82).
+- **Fill PnL** (marked to mid): $-1,846.44 on 2,058 fills, $43,796 traded.
+- **Net:** $-81.35, pessimistic $-1,008.20. That is about $-96 per day (pessimistic $-1,192).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/23 | 347 | 110 | 68.26 | -35.30 | 32.95 | -4.02 | -0.66 | 19,648 |
 | 20261218/23 | 300 | 14 | 5.91 | -57.42 | -51.51 | -54.37 | -3.50 | 19,768 |
 | 20261219/00 | 370 | 54 | 79.45 | -52.01 | 27.44 | -13.86 | -2.54 | 19,838 |
 | 20261219/01 | 371 | 95 | 86.22 | -30.99 | 55.23 | 8.84 | -2.04 | 20,609 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/13 | 361 | 100 | 56.39 | 42.09 | 98.48 | 67.38 | -0.14 | 41,598 |
 | 20261220/17 | 315 | 19 | 11.94 | -14.12 | -2.18 | -9.56 | +0.76 | 42,476 |
 | 20261220/18 | 348 | 150 | 254.94 | -865.61 | -610.67 | -733.88 | -1.29 | 43,225 |
+| 20261220/19 | 346 | 92 | 213.85 | 140.03 | 353.88 | 244.13 | -1.87 | 44,101 |
 
 ## Worst and best markets since start
 
@@ -81,11 +81,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Will the highest temperature in Amsterdam be 9°C on December 20? | 5.39 | -260.57 | -255.18 |
 | Spread: Arsenal FC (-1.5) | 3.94 | -248.22 | -244.28 |
-| Colts vs. Titans | 5.25 | -247.67 | -242.42 |
+| Colts vs. Titans | 6.89 | -247.67 | -240.78 |
 | Will Newcastle United FC win on 2026-12-19? | 9.71 | -240.85 | -231.14 |
 | Will Arsenal FC win on 2026-12-20? | 0.54 | -225.63 | -225.09 |
+| Jaguars vs. Texans | 10.88 | -222.23 | -211.35 |
 | Manchester City FC vs. Hull City AFC: 1st Half O/U 1.5 | 0.31 | -176.00 | -175.69 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 72.56 | -214.99 | -142.42 |
 | Brentford FC vs. Newcastle United FC: O/U 3.5 | 12.56 | 232.79 | 245.35 |
 | Will Brentford FC win on 2026-12-19? | 2.48 | 251.21 | 253.69 |
 | Spread: Bills (-3.5) | 23.86 | 328.18 | 352.04 |
