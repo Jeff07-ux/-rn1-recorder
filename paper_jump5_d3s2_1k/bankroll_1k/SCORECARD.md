@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 22 (19.1 h of data).
-- **Reward:** $24.38 (pessimistic $10.03, optimistic $40.45).
-- **Fill PnL** (marked to mid): $-41.24 on 39 fills, $719 traded.
-- **Net:** $-16.86, pessimistic $-31.21. That is about $-21 per day (pessimistic $-39).
-- **Hours with a positive net:** 14 of 22.
+- **Hours replayed:** 23 (19.3 h of data).
+- **Reward:** $24.45 (pessimistic $10.06, optimistic $40.58).
+- **Fill PnL** (marked to mid): $-41.44 on 39 fills, $719 traded.
+- **Net:** $-16.99, pessimistic $-31.38. That is about $-21 per day (pessimistic $-39).
+- **Hours with a positive net:** 14 of 23.
 
-- **Open inventory now:** $189.55 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-40.35, pessimistic $-54.70. Inventory at liquidation $166.06 against $189.55 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.69% (pessimistic -3.12%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
+- **Open inventory now:** $189.35 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-40.28, pessimistic $-54.67. Inventory at liquidation $166.06 against $189.35 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.70% (pessimistic -3.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 22 (19.1 h of data).
-- **Reward:** $24.38 (pessimistic $10.03, optimistic $40.45).
-- **Fill PnL** (marked to mid): $-41.24 on 39 fills, $719 traded.
-- **Net:** $-16.86, pessimistic $-31.21. That is about $-21 per day (pessimistic $-39).
-- **Hours with a positive net:** 14 of 22.
+- **Hours replayed:** 23 (19.3 h of data).
+- **Reward:** $24.45 (pessimistic $10.06, optimistic $40.58).
+- **Fill PnL** (marked to mid): $-41.44 on 39 fills, $719 traded.
+- **Net:** $-16.99, pessimistic $-31.38. That is about $-21 per day (pessimistic $-39).
+- **Hours with a positive net:** 14 of 23.
 
 ## By hour
 
@@ -47,6 +47,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/11 | 10 | 1 | 0.94 | 2.56 | 3.50 | 2.90 | -1.00 | 191 |
 | 20261220/12 | 11 | 0 | 1.56 | 0.00 | 1.56 | 0.62 | +nan | 191 |
 | 20261220/13 | 12 | 0 | 0.66 | -1.06 | -0.41 | -0.80 | +nan | 190 |
+| 20261220/17 | 10 | 0 | 0.07 | -0.20 | -0.13 | -0.17 | +nan | 189 |
 
 ## Worst and best markets since start
 
@@ -65,6 +66,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's monthly inflation be -0.4% or higher in December? | 0.88 | 0.00 | 0.88 |
 | Will India’s Unemployment Rate increase in December? | 1.06 | 0.00 | 1.06 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.43 | 0.00 | 1.43 |
-| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 0.70 | 1.00 | 1.70 |
+| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 0.72 | 0.80 | 1.52 |
 | Will the median home value in the US be less than $403,000 on December 31? | 2.08 | 0.00 | 2.08 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 3.24 | 4.12 | 7.36 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 3.29 | 4.12 | 7.41 |
