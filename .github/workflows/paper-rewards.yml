@@ -162,9 +162,29 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
+      # Quiet-groups sleeve (2026-12-20, approved by the user): pilot1 rules and inventory fix, but only the market
+      # groups that won steadily with few fills in the all-pools account up to hour 2026122017: the 2027 French
+      # first-round markets by departement (every candidate), long-dated geopolitics (Cuba, ceasefires, P vs NP)
+      # and the Ornn H100 rental price. No $100/day pool floor (most of these pools pay less). The groups were
+      # chosen on hours up to 2026122017, so the forward test starts after it.
+      - name: Replay quiet groups + inventory fix ($500)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_quiet_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "0"
+          PAPER_ONLY_RE: 'win the most votes in the first round.*\bfrom\b|cuban regime|ceasefire|p vs np|ornn h100'
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1;event_cap_usd=300;cluster_cap_usd=400"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122017"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
       - name: Commit ledger and scorecard
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k 2>/dev/null)
+          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }

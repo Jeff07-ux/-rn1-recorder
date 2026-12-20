@@ -74,26 +74,14 @@ def _jsonl(paths) -> list[dict]:
     return out
 
 
-def load(root: Path, only: str | None = None, book_files: list[Path] | None = None,
-         keep_tokens: set | None = None) -> dict:
-    """Read one recording (one recorder run: its token ids are only valid with its assets file).
-    only = "YYYYMMDD/HH" restricts the book and markets to one hour.
-    book_files, if given, replaces the book file list (markets are then read from every hour)."""
-    root = Path(root)
-    pat = f"{only.split('/')[0]}/{only.split('/')[1]}_" if only else "*/*_"
-    assets = _jsonl(sorted(root.glob("assets*.jsonl")))
-    tok2id = {a["tok"]: a["token_id"] for a in assets}
-    files = sorted(book_files) if book_files is not None else sorted(root.glob(pat + "book_*.parquet"))
-    if not files:
-        raise SystemExit(f"no book files under {root}")
-    if keep_tokens is not None:     # read only these tokens' rows (pushes the filter into the parquet reader)
-        want = [k for k, v in tok2id.items() if v in keep_tokens]
-        book = pd.concat([pq.read_table(f, filters=[("tok", "in", want)]).to_pandas() for f in files], ignore_index=True)
-    else:
-        book = pd.concat([pq.read_table(f).to_pandas() for f in files], ignore_index=True)
-    book["token_id"] = book["tok"].map(tok2id)
+def _pattern(only: str | None) -> str:
+    return f"{only.split('/')[0]}/{only.split('/')[1]}_" if only else "*/*_"
+
+
+def load_meta(root: Path, only: str | None = None) -> tuple[dict, dict]:
+    """Markets of one recording (or one hour of it) without the book: (comp, meta), as in load()."""
     markets = {}
-    for m in _jsonl(sorted(root.glob(pat + "markets.jsonl.gz"))):
+    for m in _jsonl(sorted(Path(root).glob(_pattern(only) + "markets.jsonl.gz"))):
         if m.get("tokens"):
             markets[m["condition_id"]] = m          # latest refresh wins
     comp, meta = {}, {}
@@ -101,10 +89,101 @@ def load(root: Path, only: str | None = None, book_files: list[Path] | None = No
         a, b = m["tokens"]
         comp[a], comp[b] = b, a
         meta[a] = meta[b] = m
-    fills = pd.DataFrame([r for r in _jsonl(sorted(root.glob("*/*_rn1.jsonl.gz")))
-                          if r.get("token_id") and r.get("price") is not None and r.get("_kind") != "activity"])
-    health = _jsonl(sorted(root.glob("*/*_health.jsonl.gz")))
-    return {"book": book, "comp": comp, "meta": meta, "fills": fills, "health": health}
+    return comp, meta
+
+
+def _rt_span(files: list[Path]) -> tuple[float, float] | None:
+    """Earliest and latest receive time (rt) of the whole book, from the parquet column statistics."""
+    lo, hi = float("inf"), float("-inf")
+    for f in files:
+        md = pq.ParquetFile(f).metadata
+        j = md.schema.names.index("rt")
+        for i in range(md.num_row_groups):
+            s = md.row_group(i).column(j).statistics
+            if s is None or not s.has_min_max:
+                return None
+            lo, hi = min(lo, float(s.min)), max(hi, float(s.max))
+    return (lo, hi) if lo <= hi else None
+
+
+def _cached_book(root: Path, only: str, files: list[Path], want: list) -> tuple[pd.DataFrame, tuple] | None:
+    """PAPER_BOOK_CACHE=dir: one parquet per recorded hour, sorted by tok in small row groups, so a read of a
+    few tokens skips most of the hour (the recorder files interleave every token, so a filtered read of them
+    decodes everything). Rows come back in the original order (column _ord), so a replay is unchanged.
+    Built on first use; rebuilt when the hour's source files change (count or total size)."""
+    import os
+    import pyarrow as pa
+    base = os.getenv("PAPER_BOOK_CACHE")
+    if not base:
+        return None
+    sig = f"{len(files)}:{sum(f.stat().st_size for f in files)}"
+    out = Path(base) / root.parent.name / f"{only.replace('/', '_')}.parquet"
+    ok = False
+    if out.exists():
+        md = pq.ParquetFile(out).schema_arrow.metadata or {}
+        ok = md.get(b"rn1_sig", b"").decode() == sig
+    if not ok:
+        t = pa.concat_tables([pq.read_table(f) for f in files])
+        t = t.append_column("_ord", pa.array(np.arange(t.num_rows, dtype=np.int64)))
+        t = t.take(pa.array(np.argsort(t.column("tok").to_numpy(), kind="stable")))   # stable: _ord ascending
+        t = t.replace_schema_metadata({**(t.schema.metadata or {}), b"rn1_sig": sig.encode()})
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(".tmp")
+        pq.write_table(t, tmp, row_group_size=32768, compression="snappy", use_dictionary=False)  # fastest to write
+        tmp.replace(out)
+    span = _rt_span([out])
+    if want:
+        book = pq.read_table(out, filters=[("tok", "in", want)]).to_pandas()
+        book = book.sort_values("_ord", kind="stable").drop(columns="_ord").reset_index(drop=True)
+    else:
+        book = pq.read_schema(files[0]).empty_table().to_pandas()
+    return book, span
+
+
+def load(root: Path, only: str | None = None, book_files: list[Path] | None = None,
+         keep_tokens: set | None = None, extras: bool = True, markets: tuple | None = None) -> dict:
+    """Read one recording (one recorder run: its token ids are only valid with its assets file).
+    only = "YYYYMMDD/HH" restricts the book and markets to one hour.
+    book_files, if given, replaces the book file list (markets are then read from every hour).
+    keep_tokens: read only these tokens' book rows; rec["rt_span"] then still gives the time span of the whole
+    book (from the parquet statistics), so coverage figures do not depend on which tokens were read.
+    extras=False skips the RN1 fills and health logs (every hour of the run; the replays do not use them).
+    markets: (comp, meta) from load_meta() for the same root and hour, when the caller has read them already."""
+    root = Path(root)
+    pat = _pattern(only)
+    assets = _jsonl(sorted(root.glob("assets*.jsonl")))
+    tok2id = {a["tok"]: a["token_id"] for a in assets}
+    files = sorted(book_files) if book_files is not None else sorted(root.glob(pat + "book_*.parquet"))
+    if not files:
+        raise SystemExit(f"no book files under {root}")
+    span = None
+    cached = None
+    if keep_tokens is not None and only and book_files is None:
+        cached = _cached_book(root, only, files, [k for k, v in tok2id.items() if v in keep_tokens])
+    if cached is not None:
+        book, span = cached
+    elif keep_tokens is not None:   # read only these tokens' rows (pushes the filter into the parquet reader)
+        want = [k for k, v in tok2id.items() if v in keep_tokens]
+        if want:
+            book = pd.concat([pq.read_table(f, filters=[("tok", "in", want)]).to_pandas() for f in files],
+                             ignore_index=True)
+        else:
+            book = pq.read_schema(files[0]).empty_table().to_pandas()
+        span = _rt_span(files)
+        if span is None:            # no statistics: read the time column alone
+            rt = pd.concat([pq.read_table(f, columns=["rt"]).to_pandas() for f in files]).rt
+            span = (float(rt.min()), float(rt.max()))
+    else:
+        book = pd.concat([pq.read_table(f).to_pandas() for f in files], ignore_index=True)
+    book["token_id"] = book["tok"].map(tok2id)
+    comp, meta = markets if markets is not None else load_meta(root, only)
+    if extras:
+        fills = pd.DataFrame([r for r in _jsonl(sorted(root.glob("*/*_rn1.jsonl.gz")))
+                              if r.get("token_id") and r.get("price") is not None and r.get("_kind") != "activity"])
+        health = _jsonl(sorted(root.glob("*/*_health.jsonl.gz")))
+    else:
+        fills, health = pd.DataFrame(), []
+    return {"book": book, "comp": comp, "meta": meta, "fills": fills, "health": health, "rt_span": span}
 
 
 def dedupe_fills(f: pd.DataFrame) -> pd.DataFrame:

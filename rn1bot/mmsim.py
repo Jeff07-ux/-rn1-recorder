@@ -104,6 +104,17 @@ class Params:
     flow_hi: float = 1.0
 
 
+# Research hook (2026-12-20, weather test): first-token id -> (starts, ends) numpy arrays of sorted, non-overlapping
+# time windows in ms during which the market quotes nothing (both sides pulled). Empty by default, so neither the
+# replay nor the live engine changes unless a research run fills it (paper_rewards: PAPER_PULL_FILE).
+PULL_WIN: dict = {}
+
+
+def _in_pull(win, t: int) -> bool:
+    i = int(np.searchsorted(win[0], t, side="right")) - 1
+    return i >= 0 and t < win[1][i]
+
+
 RELEASE_RE = re.compile(r"cpi|inflation|unemployment|gdp|jobs|payroll|consumer sentiment|home value|gas price|"
                         r"interest rate|rate cut|bps|jobless|pce|retail sales|\bism\b|\bpmi\b|decision", re.I)
 
@@ -491,7 +502,8 @@ class MakerEngine:
         gs = self.gs_of[tid]
         live = bool(gs and t / 1000 >= gs)
         off = (prm.in_game_only and not live) or (prm.pre_game_only and live)
-        if off or t < s.pulled_until or t < self.event_pull[ev_of[tid]]:
+        pw = PULL_WIN.get(tid) if PULL_WIN else None
+        if off or t < s.pulled_until or t < self.event_pull[ev_of[tid]] or (pw is not None and _in_pull(pw, t)):
             set_side(s, "bid", t, None, tid)
             set_side(s, "ask", t, None, tid)
             return

@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .bookfills import GH_DIR, fetch, load
+from .bookfills import GH_DIR, fetch, load, load_meta
 from .mmsim import Params, cluster_key, simulate
 from .paths import STATE
 
@@ -167,6 +167,42 @@ MO_SKIP = tuple(float(x) for x in os.getenv("PAPER_MO_SKIP").split(",")) if os.g
 # market has been missing from the recording for N hours in a row (it left the reward pools, so the recorder dropped
 # it: without this the position stays frozen at its last mid and blocks the budget)
 EXIT_UNREC_H = int(os.getenv("PAPER_EXIT_UNREC_H") or 0)
+# research override (2026-12-20, "stop before the answer comes out"): PAPER_END_CUT_H=N pulls every quote of a market
+# from N hours before its end date on (Params.min_hours_to_end), and the bankroll account's market choice skips the
+# markets that reach that point during the hour, so their budget goes to other markets. The end date is in the
+# recorded metadata, known in advance. Small N (0.01) = stop at the end date only.
+END_CUT_H = float(os.getenv("PAPER_END_CUT_H") or 0)
+if END_CUT_H:
+    import dataclasses
+    PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, min_hours_to_end=END_CUT_H)
+
+
+# research overrides (2026-12-20, weather test): PAPER_ONLY_RE=regex restricts the bankroll account's market choice
+# to markets whose question matches; PAPER_PULL_FILE=json {first-token id: [[start_ms, end_ms], ...]} pulls every
+# quote of those markets during the windows (mmsim.PULL_WIN).
+ONLY_RE = re.compile(os.getenv("PAPER_ONLY_RE"), re.I) if os.getenv("PAPER_ONLY_RE") else None
+if os.getenv("PAPER_PULL_FILE"):
+    from . import mmsim as _mm
+    for _t, _w in json.loads(Path(os.getenv("PAPER_PULL_FILE")).read_text()).items():
+        _w = sorted(_w)
+        _m = []                                       # merge overlapping windows
+        for _s, _e in _w:
+            if _m and _s <= _m[-1][1]:
+                _m[-1][1] = max(_m[-1][1], _e)
+            else:
+                _m.append([_s, _e])
+        _mm.PULL_WIN[str(_t)] = (np.array([a for a, _ in _m], dtype=np.int64), np.array([b for _, b in _m], dtype=np.int64))
+
+
+def _near_end(meta: dict, key: str, cut_h: float) -> set:
+    """Tokens whose end date is less than cut_h hours after the end of hour key (YYYYMMDD/HH), or already past."""
+    hour_end = pd.Timestamp(f"{key[:4]}-{key[4:6]}-{key[6:8]} {key[9:11]}:00", tz="UTC") + pd.Timedelta(hours=1)
+    out = set()
+    for t, m in meta.items():
+        e = pd.to_datetime(m.get("end_date"), utc=True, errors="coerce")
+        if e is not pd.NaT and e == e and (e - hour_end).total_seconds() < cut_h * 3600:
+            out.add(t)
+    return out
 
 
 def _exit_unrecorded(rec: dict, state: dict) -> tuple[float, int]:
@@ -251,7 +287,8 @@ def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, toke
         else:
             state["pos"].pop(r.token, None)
             liq.pop(r.token, None)
-    hours = (rec["book"]["rt"].max() - rec["book"]["rt"].min()) / 3600
+    span = rec.get("rt_span")      # set when only some tokens were read: the span of the whole hour
+    hours = (span[1] - span[0]) / 3600 if span else (rec["book"]["rt"].max() - rec["book"]["rt"].min()) / 3600
     inv_usd = _inv_usd(state)
     det = res.assign(hour=key, net=res.reward + res.pnl_mark)[
         ["hour", "token", "question", "rate_per_day", "reward", "pnl_mark", "net", "notional", "left_yes", "left_no"]]
@@ -392,6 +429,22 @@ def _safe_skip(d: Path, meta: dict) -> set:
     return out
 
 
+# research switch (2026-12-20, sleeves): PAPER_EXCLUDE_FROM = the bankroll dir of another account (sleeve 1). Each
+# hour this account skips every market that account quoted or held in the same hour (its markets.csv), so two budgets
+# in one wallet never share a market. Sleeve 1 has priority: a market this account holds and sleeve 1 enters turns
+# reduce-only here (through _safe_blocked). Needs a "_safe" variant (the skip list).
+EXCL_FROM = os.getenv("PAPER_EXCLUDE_FROM")
+_EXCL: dict | None = None
+
+
+def _excluded(key: str) -> set:
+    global _EXCL
+    if _EXCL is None:
+        mk = pd.read_csv(Path(EXCL_FROM) / "markets.csv", dtype={"hour": str, "token": str})
+        _EXCL = {h: set(g.token) for h, g in mk.groupby("hour")}
+    return _EXCL.get(key, set())
+
+
 def _safe_blocked(state: dict, meta: dict, skip: set) -> set:
     """Held markets the "_safe" filter would not pick (skip list or LIVE_DATA). Fix of 2026-12-19: before it,
     a held market kept quoting both sides after the filter blocked it, so its position could keep growing."""
@@ -430,6 +483,8 @@ def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | Non
     for t, v in sorted(rank.items(), key=lambda kv: -kv[1]["y"]):
         cap = v["capital"]
         ev = None
+        if ONLY_RE is not None and (meta is None or not ONLY_RE.search(str((meta.get(t) or {}).get("question") or ""))):
+            continue
         if safe:
             m = meta.get(t)
             if m is None or t in (skip or set()) or cap > SAFE_MAX_CAPITAL or LIVE_DATA.search(str(m.get("question") or "") + " " + str(m.get("event_slug") or "")):
@@ -513,19 +568,27 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
             bstate["done"].append(tag)
             continue
         if src is not None:                               # bankroll account only, ranking taken from the full run
-            if not warm:
-                rec = load(root, only=key)
-                if rank:
-                    skip = _safe_skip(BANK_DIR, rec["meta"]) if PAPER_PARAMS.name.endswith("_safe") else None
-                    pick = _pick(rank, BANKROLL - _inv_usd(bstate), rec["meta"], held=set(bstate["pos"]), skip=skip)
-                    blocked = _safe_blocked(bstate, rec["meta"], skip) if skip is not None else None
-                    if WIND_FROM and key >= WIND_FROM:    # wind-down test: no new markets, held ones only pair off
-                        pick, blocked = set(), set(bstate["pos"])
-                        if WIND_EXIT_TICKS and PAPER_PARAMS.exit_ticks != WIND_EXIT_TICKS:
-                            import dataclasses
-                            globals()["PAPER_PARAMS"] = dataclasses.replace(PAPER_PARAMS, exit_ticks=WIND_EXIT_TICKS)
-                    brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked)
-                    _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
+            if not warm and rank:
+                # markets first, then the book of the quoted and held markets only (both tokens of each):
+                # the bankroll account quotes a few markets, so reading the whole hour's book is the slow part
+                comp, meta = load_meta(root, only=key)
+                skip = _safe_skip(BANK_DIR, meta) if PAPER_PARAMS.name.endswith("_safe") else None
+                if skip is not None and END_CUT_H:
+                    skip |= _near_end(meta, key, END_CUT_H)
+                if skip is not None and EXCL_FROM:
+                    skip |= _excluded(key)
+                pick = _pick(rank, BANKROLL - _inv_usd(bstate), meta, held=set(bstate["pos"]), skip=skip)
+                blocked = _safe_blocked(bstate, meta, skip) if skip is not None else None
+                if WIND_FROM and key >= WIND_FROM:    # wind-down test: no new markets, held ones only pair off
+                    pick, blocked = set(), set(bstate["pos"])
+                    if WIND_EXIT_TICKS and PAPER_PARAMS.exit_ticks != WIND_EXIT_TICKS:
+                        import dataclasses
+                        globals()["PAPER_PARAMS"] = dataclasses.replace(PAPER_PARAMS, exit_ticks=WIND_EXIT_TICKS)
+                keep = set(pick) | set(bstate["pos"]) | set(blocked or ())
+                keep |= {comp[t] for t in keep if t in comp}
+                rec = load(root, only=key, keep_tokens=keep, extras=False, markets=(comp, meta))
+                brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked)
+                _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
             state["done"].append(tag)
             bstate["done"].append(tag)
             rank = src[tag]
@@ -550,11 +613,14 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
             if res is not None and len(res):
                 rank = _ranking(res)
         hist[tag] = rank
-        hist_f.write_text(json.dumps(hist))
+        if src is None:                                   # a bankroll-only run copies src: written once at the end
+            hist_f.write_text(json.dumps(hist))
         rank_f.write_text(json.dumps(rank))
         (PAPER_DIR / "state.json").write_text(json.dumps(state))
         (BANK_DIR / "state.json").write_text(json.dumps(bstate))
         new += 1
+    if src is not None and new:
+        hist_f.write_text(json.dumps(hist))
     for d in (PAPER_DIR, BANK_DIR):
         if (d / "ledger.csv").exists():
             print(f"scorecard {scorecard(d)}")
