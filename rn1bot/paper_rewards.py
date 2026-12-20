@@ -194,6 +194,74 @@ if os.getenv("PAPER_PULL_FILE"):
         _mm.PULL_WIN[str(_t)] = (np.array([a for a, _ in _m], dtype=np.int64), np.array([b for _, b in _m], dtype=np.int64))
 
 
+def _merged(w: list) -> tuple:
+    m = []
+    for s_, e_ in sorted(w):
+        if m and s_ <= m[-1][1]:
+            m[-1][1] = max(m[-1][1], e_)
+        else:
+            m.append([s_, e_])
+    return np.array([a for a, _ in m], dtype=np.int64), np.array([b for _, b in m], dtype=np.int64)
+
+
+# research override (2026-12-20, informed wallets, forward test): PAPER_WALLET_PULL="delay_s,hold_s" turns the side
+# an informed wallet's trade points against pair-only (rn1bot/wallets.py). Labels are rebuilt for every hour from the
+# public tape of the 7 days before it, so nothing after the hour is used. The tape is fetched once per run (Data API,
+# no key) and cached in the recording folder for the next account of the same job; PAPER_WALLET_TAPE=parquet reads a
+# saved tape instead (local replays).
+WALLET_PULL = tuple(int(x) for x in os.getenv("PAPER_WALLET_PULL").split(",")) if os.getenv("PAPER_WALLET_PULL") else None
+_WT: dict = {"tape": None, "start": 0, "end": 0, "cids": set()}
+
+
+def _wallet_hour(key: str, meta: dict) -> None:
+    import time as _time
+    from . import mmsim as _mm
+    from . import wallets as _w
+    h0 = int(pd.Timestamp(f"{key[:4]}-{key[4:6]}-{key[6:8]} {key[9:11]}:00", tz="UTC").timestamp())
+    h1 = h0 + 3600
+    first_of = {m["condition_id"]: str(m["tokens"][0]) for m in meta.values() if m.get("tokens")}
+    if _WT["tape"] is None and os.getenv("PAPER_WALLET_TAPE"):
+        _WT.update(tape=_w.prepare(pd.read_parquet(os.getenv("PAPER_WALLET_TAPE"))), start=0, end=2 ** 62,
+                   cids=None)
+    if _WT["cids"] is not None:                       # live tape: fetch what this hour needs and is not loaded yet
+        cache, info = REC_DIR / "wallet_tape.parquet", REC_DIR / "wallet_tape.json"
+        if _WT["tape"] is None and cache.exists() and info.exists():
+            i = json.loads(info.read_text())
+            if i["start"] <= h0 - _w.LABEL_DAYS * 86400 and i["end"] >= h1:
+                _WT.update(tape=pd.read_parquet(cache), start=i["start"], end=i["end"], cids=set(i["cids"]))
+        if _WT["tape"] is None or _WT["start"] > h0 - _w.LABEL_DAYS * 86400 or _WT["end"] < h1:
+            start, end = h0 - _w.LABEL_DAYS * 86400, int(_time.time())
+            _WT.update(tape=_w.fetch_tape(first_of, start, end), start=start, end=end, cids=set(first_of))
+        missing = set(first_of) - _WT["cids"]
+        if missing:
+            _WT["tape"] = _w.prepare(pd.concat([_WT["tape"], _w.fetch_tape(missing, _WT["start"], _WT["end"])],
+                                               ignore_index=True)) if len(_WT["tape"]) else \
+                _w.fetch_tape(missing, _WT["start"], _WT["end"])
+            _WT["cids"] |= missing
+        _WT["tape"].to_parquet(cache)
+        info.write_text(json.dumps({"start": _WT["start"], "end": _WT["end"], "cids": sorted(_WT["cids"])}))
+    tape = _WT["tape"]
+    wallets = _w.informed(tape, h0)
+    bid, ask = _w.side_windows(tape, wallets, first_of, h0, h1, delay=WALLET_PULL[0], hold=WALLET_PULL[1])
+    _mm.PULL_BID.clear()
+    _mm.PULL_BID.update(bid)
+    _mm.PULL_ASK.clear()
+    _mm.PULL_ASK.update(ask)
+    print(f"paper[wallets] {key}: {len(wallets)} informed wallets, {len(bid)} bid / {len(ask)} ask markets pulled",
+          flush=True)
+
+
+# research override (2026-12-20, informed wallets): PAPER_PULL_SIDE_FILE=json {first-token id: {"bid": [[start_ms,
+# end_ms], ...], "ask": [...]}} makes that side pair-only during the windows (mmsim.PULL_BID / PULL_ASK)
+if os.getenv("PAPER_PULL_SIDE_FILE"):
+    from . import mmsim as _mm
+    for _t, _d in json.loads(Path(os.getenv("PAPER_PULL_SIDE_FILE")).read_text()).items():
+        if _d.get("bid"):
+            _mm.PULL_BID[str(_t)] = _merged(_d["bid"])
+        if _d.get("ask"):
+            _mm.PULL_ASK[str(_t)] = _merged(_d["ask"])
+
+
 def _near_end(meta: dict, key: str, cut_h: float) -> set:
     """Tokens whose end date is less than cut_h hours after the end of hour key (YYYYMMDD/HH), or already past."""
     hour_end = pd.Timestamp(f"{key[:4]}-{key[4:6]}-{key[6:8]} {key[9:11]}:00", tz="UTC") + pd.Timedelta(hours=1)
@@ -584,6 +652,8 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                     if WIND_EXIT_TICKS and PAPER_PARAMS.exit_ticks != WIND_EXIT_TICKS:
                         import dataclasses
                         globals()["PAPER_PARAMS"] = dataclasses.replace(PAPER_PARAMS, exit_ticks=WIND_EXIT_TICKS)
+                if WALLET_PULL:
+                    _wallet_hour(key, meta)
                 keep = set(pick) | set(bstate["pos"]) | set(blocked or ())
                 keep |= {comp[t] for t in keep if t in comp}
                 rec = load(root, only=key, keep_tokens=keep, extras=False, markets=(comp, meta))

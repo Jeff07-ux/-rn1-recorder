@@ -202,9 +202,67 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
+      # Informed-wallet test (2026-12-20, approved by the user): after a taker trade of a wallet labeled informed
+      # (5+ trades in the 7 days before the hour, mean 30-minute mark-out >= 2c, t >= 2; public Data API tape, no key),
+      # the side of our quotes that the trade points against may only pair off in that market for 10 minutes, from
+      # 15 s after the trade; the other side keeps quoting (rn1bot/wallets.py). Labels are rebuilt every hour from
+      # trades before it. Each test account has a control with the same rules and the same start (hour 2026122022,
+      # first ranking copied from paper_jump5_fix_1k), so the pair differs only by the wallet rule:
+      # pilot2 rules ($1k) and the frozen $5k all-pools rules (default variant, bankroll $5k, no exit rule).
+      # The wallet accounts run first: the first one fetches the tape, the second reads it from the runner cache.
+      - name: Replay pilot2 + wallet pull ($1k)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_jump5_fix_wallet_1k
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "1000"
+          PAPER_JUMP_C: "5"
+          PAPER_SET: "guard_usd=500;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_WALLET_PULL: "15,600"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122021"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      - name: Replay frozen $5k rules + wallet pull ($5k)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_5k_wallet
+          PAPER_BANKROLL: "5000"
+          PAPER_WALLET_PULL: "15,600"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122021"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      - name: Replay pilot2 control ($1k, same start)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_jump5_fix_ctrl_1k
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "1000"
+          PAPER_JUMP_C: "5"
+          PAPER_SET: "guard_usd=500;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122021"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      - name: Replay frozen $5k rules control ($5k, same start)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_5k_ctrl
+          PAPER_BANKROLL: "5000"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122021"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
       - name: Commit ledger and scorecard
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 2>/dev/null)
+          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 paper_jump5_fix_wallet_1k paper_5k_wallet paper_jump5_fix_ctrl_1k paper_5k_ctrl 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }

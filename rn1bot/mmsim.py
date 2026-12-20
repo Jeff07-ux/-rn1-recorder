@@ -102,12 +102,27 @@ class Params:
     flow_min_mult: float = 3.0
     flow_lo: float = 0.0           # the flow filter acts only while flow_lo <= mid <= flow_hi
     flow_hi: float = 1.0
+    # research tests of 2026-12-20, second set (cutting fill losses; all off by default, see data/state/fills_1220)
+    pull_hod_lo: int = -1          # >= 0: from UTC hour pull_hod_lo to pull_hod_hi (both included) every market
+    pull_hod_hi: int = -1          # quotes only the side that pairs off its unpaired inventory (time-of-day filter)
+    fill_pause_ms: int = 0         # > 0: after a fill that adds to a market's unpaired side, that side may only
+                                   # pair off for this long (informed sellers often split their orders)
+    family_pull_ms: int = 0        # > 0: a jump-guard trigger or an adding fill in any market of a cluster
+                                   # (cluster_key) makes every market of that cluster pair-only for this long
+    rel_pair_h: float = -1.0       # >= 0: markets on a scheduled release (RELEASE_RE) quote only the pairing side from
+                                   # this many hours before their end date on; the listed end date often comes before
+                                   # the release itself (Colombia December decision: end 00:00, decision about 18:00)
 
 
 # Research hook (2026-12-20, weather test): first-token id -> (starts, ends) numpy arrays of sorted, non-overlapping
 # time windows in ms during which the market quotes nothing (both sides pulled). Empty by default, so neither the
 # replay nor the live engine changes unless a research run fills it (paper_rewards: PAPER_PULL_FILE).
 PULL_WIN: dict = {}
+# One-sided version (2026-12-20, informed-wallet test): first-token id -> windows as in PULL_WIN, per side. During a
+# "bid" window the bid (buys YES) may only pair off unpaired NO; during an "ask" window the ask (buys NO) may only pair
+# off unpaired YES. The other side quotes as usual. Empty by default (paper_rewards: PAPER_PULL_SIDE_FILE).
+PULL_BID: dict = {}
+PULL_ASK: dict = {}
 
 
 def _in_pull(win, t: int) -> bool:
@@ -169,6 +184,8 @@ class MarketState:
     flow: deque = field(default_factory=deque)     # (t, signed size) of prints, + = YES bought, for flow_imb
     flow_b: float = 0.0
     flow_s: float = 0.0
+    pause_bid: int = 0        # fill_pause_ms: until this time the side may only pair off
+    pause_ask: int = 0
 
     def best(self):
         bb = max(self.bids) if self.bids else np.nan
@@ -313,6 +330,7 @@ class MakerEngine:
         self.size_of, self.cl_of, self.inv_val = {}, {}, {}
         self.event_prints = defaultdict(list)     # burst detection: per event, (ts, token) prints
         self.event_pull: dict = defaultdict(int)
+        self.cl_pull: dict = defaultdict(int)     # family_pull_ms: cluster -> pair-only until this time
         self.guard = {"tot": 0.0, "on": False}    # account inventory (unpaired shares at the last mid)
         self.ev_inv: dict = defaultdict(float)    # event -> unpaired inventory at mid, for event_cap_usd
         self.cl_inv: dict = defaultdict(float)    # cluster -> the same, for cluster_cap_usd
@@ -418,6 +436,7 @@ class MakerEngine:
         if q <= 0:
             return
         cost = price if side == "yes" else 1 - price
+        net0 = s.yes - s.no
         s.cash -= cost * q
         s.notional += cost * q
         if side == "yes":
@@ -430,6 +449,16 @@ class MakerEngine:
             s.no -= m
             s.cash += m
             s.pairs += m
+        prm = self.prm
+        if (prm.fill_pause_ms or prm.family_pull_ms) and abs(s.yes - s.no) > abs(net0) + 1e-9:   # an adding fill
+            if prm.fill_pause_ms:
+                if side == "yes":
+                    s.pause_bid = t + prm.fill_pause_ms
+                else:
+                    s.pause_ask = t + prm.fill_pause_ms
+            if prm.family_pull_ms:
+                c = self.cl_of[tid]
+                self.cl_pull[c] = max(self.cl_pull[c], t + prm.family_pull_ms)
         bb, ba = s.best()
         self.fills_log.append((tid, t, side, cost, q, (bb + ba) / 2 if bb < ba else np.nan))
         if self.on_intent is not None:
@@ -483,6 +512,9 @@ class MakerEngine:
         tk = self.tick_of[tid]
         if prm.jump_c and s.last_mid == s.last_mid and abs(mid - s.last_mid) * 100 >= prm.jump_c:
             s.pulled_until = t + prm.pull_ms
+            if prm.family_pull_ms:
+                c = self.cl_of[tid]
+                self.cl_pull[c] = max(self.cl_pull[c], t + prm.family_pull_ms)
         s.last_mid = mid
         if prm.news_move_c:
             s.mids.append((t, mid))
@@ -549,11 +581,31 @@ class MakerEngine:
             cap_bid = cap_ask = True
         if tid in self.reduce_only or \
                 (prm.reduce_end_h and end_of[tid] - t / 1000 < prm.reduce_end_h * 3600) or \
-                (prm.mid_band and (mid < prm.mid_band or mid > 1 - prm.mid_band)):
-            # blocked market, near its end, or near-decided: only pair off what is already held
+                (prm.mid_band and (mid < prm.mid_band or mid > 1 - prm.mid_band)) or \
+                (prm.pull_hod_lo >= 0 and prm.pull_hod_lo <= (t // 3600000) % 24 <= prm.pull_hod_hi) or \
+                (prm.family_pull_ms and t < self.cl_pull[self.cl_of[tid]]) or \
+                (prm.rel_pair_h >= 0 and self.rel_of[tid] and end_of[tid] - t / 1000 < prm.rel_pair_h * 3600):
+            # blocked market, near its end, near-decided, a pulled hour of the day, or its family recently hit:
+            # only pair off what is already held
             want_bid = want_bid and net <= -1  # bid buys YES: pairs unpaired NO
             want_ask = want_ask and net >= 1   # ask buys NO: pairs unpaired YES
             cap_bid = cap_ask = True
+        if PULL_BID or PULL_ASK:               # one-sided pull windows: that side pairs off only
+            w = PULL_BID.get(tid)
+            if w is not None and _in_pull(w, t):
+                want_bid = want_bid and net <= -1
+                cap_bid = True
+            w = PULL_ASK.get(tid)
+            if w is not None and _in_pull(w, t):
+                want_ask = want_ask and net >= 1
+                cap_ask = True
+        if prm.fill_pause_ms:                  # a side that just took an adding fill: pair off only, for a while
+            if t < s.pause_bid:
+                want_bid = want_bid and net <= -1
+                cap_bid = True
+            if t < s.pause_ask:
+                want_ask = want_ask and net >= 1
+                cap_ask = True
         if prm.max_spread_ticks and ba - bb > prm.max_spread_ticks * tk + 1e-9:
             want_bid = want_bid and net <= -1  # wide spread: only pair off
             want_ask = want_ask and net >= 1
