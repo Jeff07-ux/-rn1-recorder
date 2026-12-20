@@ -1,0 +1,3 @@
+hour,run,hours_covered,markets,fills,notional,reward,reward_pes,reward_opt,fill_pnl,net,net_pes,mo60_c,inventory_usd,inventory_liq,open_positions,capital_bids,rank_tag,places,cancels,invalid,merges,usdc
+20261219/23,live_dry,0.343,9,0,0.0,0.2947,0.1239,0.5665,0.0,0.2947,0.1239,,0.0,0.0,0,1000.0,50542522649:20261219/22,17,13,0,0,1000.0
+20261220/00,live_dry,1.0,9,1,19.0,0.6417,0.2585,1.2241,-1.5,-0.8583,-1.2415,,17.5,17.0,1,1000.0,50542522649:20261219/22,30,30,0,0,981.0
