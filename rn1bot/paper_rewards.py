@@ -150,6 +150,42 @@ for _env, _fld in (("PAPER_MAX_SPREAD", "max_spread_ticks"), ("PAPER_DEPTH_TICKS
     if os.getenv(_env):
         import dataclasses
         PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **{_fld: int(os.getenv(_env))})
+# research override (2026-12-20): PAPER_SET="field=value;field=value" sets any Params field (typed from its default)
+if os.getenv("PAPER_SET"):
+    import dataclasses
+    _kw = {}
+    for _kv in os.getenv("PAPER_SET").split(";"):
+        if _kv.strip():
+            _k, _v = _kv.split("=", 1)
+            _t = type(getattr(PAPER_PARAMS, _k.strip()))
+            _kw[_k.strip()] = (_v.strip().lower() in ("1", "true")) if _t is bool else _t(_v)
+    PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **_kw)
+# research override (2026-12-20): PAPER_MO_SKIP="c,shares" also skips (and makes reduce-only) a market whose fills so
+# far average a 60 s mark-out below -c cents over at least `shares` shares (file markouts.csv of the account)
+MO_SKIP = tuple(float(x) for x in os.getenv("PAPER_MO_SKIP").split(",")) if os.getenv("PAPER_MO_SKIP") else None
+# research override (2026-12-20): PAPER_EXIT_UNREC_H=N sells a held position at its last liquidation value once its
+# market has been missing from the recording for N hours in a row (it left the reward pools, so the recorder dropped
+# it: without this the position stays frozen at its last mid and blocks the budget)
+EXIT_UNREC_H = int(os.getenv("PAPER_EXIT_UNREC_H") or 0)
+
+
+def _exit_unrecorded(rec: dict, state: dict) -> tuple[float, int]:
+    """PAPER_EXIT_UNREC_H: (PnL against the mark, positions closed) of held markets missing from this hour."""
+    present = set(rec["book"]["token_id"].dropna().unique())
+    unrec, liq = state.setdefault("unrec", {}), state.setdefault("liq", {})
+    pnl, n = 0.0, 0
+    for t in list(state["pos"]):
+        if t in present:
+            unrec.pop(t, None)
+            continue
+        unrec[t] = unrec.get(t, 0) + 1
+        if unrec[t] >= EXIT_UNREC_H:
+            y, no, m = state["pos"].pop(t)
+            mark = y * m + no * (1 - m) if m == m else 0.0
+            pnl += liq.pop(t, mark) - mark
+            unrec.pop(t)
+            n += 1
+    return pnl, n
 # test override: PAPER_EVENT_CAP / PAPER_CLUSTER_CAP set the caps in $ directly
 if os.getenv("PAPER_EVENT_CAP") or os.getenv("PAPER_CLUSTER_CAP"):
     import dataclasses
@@ -192,14 +228,21 @@ def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, toke
          reduce_only: set | None = None):
     """Replay one hour for one account, update its inventory in state; returns (ledger row, per-market result).
     reduce_only: held markets that may only pair off their inventory (blocked by the "_safe" filter)."""
+    ex_pnl, ex_n = _exit_unrecorded(rec, state) if EXIT_UNREC_H else (0.0, 0)
     init = {t: tuple(v) for t, v in state["pos"].items()}
     res, fl = simulate(rec, PAPER_PARAMS, init=init, tokens=None if tokens is None else set(tokens) | set(init),
                        reduce_only=reduce_only)
+    if not res.empty:
+        res = res[(res.rate_per_day > 0) | res.token.isin(set(init))]
     if res.empty:                  # an hour with no quotable market (e.g. a few minutes at a recorder restart)
-        return None, res
-    res = res[(res.rate_per_day > 0) | res.token.isin(set(init))]
-    if res.empty:
-        return None, res
+        if not ex_n:
+            return None, res
+        inv = _inv_usd(state)      # only exits this hour: book them
+        return ({"hour": key, "run": root.parent.name, "hours_covered": 1.0, "markets": 0, "fills": 0, "notional": 0.0,
+                 "reward": 0.0, "reward_pes": 0.0, "reward_opt": 0.0, "fill_pnl": round(ex_pnl, 4), "net": round(ex_pnl, 4),
+                 "net_pes": round(ex_pnl, 4), "mo60_c": np.nan, "inventory_usd": round(inv, 2),
+                 "inventory_liq": round(_inv_liq(state), 2), "open_positions": len(state["pos"]), "capital_bids": 0.0,
+                 "exits": ex_n, "exit_pnl": round(ex_pnl, 4)}, res)
     liq = state.setdefault("liq", {})      # token -> liquidation value at the last hour it was replayed
     for r in res.itertuples():
         if r.left_yes > 1e-9 or r.left_no > 1e-9:
@@ -215,6 +258,11 @@ def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, toke
     det = det[(det.reward > 0) | (det.notional > 0) | (det.left_yes + det.left_no > 0)]
     f = d / "markets.csv"
     det.to_csv(f, mode="a", header=not f.exists(), index=False)
+    if MO_SKIP and len(fl):                # per-market mark-outs, for the PAPER_MO_SKIP filter
+        g = fl[fl.mo_60_c.notna()].assign(mo_w=lambda x: x.mo_60_c * x["size"], mo_sh=lambda x: x["size"])
+        g = g.groupby("token")[["mo_w", "mo_sh"]].sum().reset_index().assign(hour=key)
+        fm = d / "markouts.csv"
+        g.to_csv(fm, mode="a", header=not fm.exists(), index=False)
     row = {"hour": key, "run": root.parent.name, "hours_covered": round(hours, 3), "markets": int((res.rate_per_day > 0).sum()),
             "fills": len(fl), "notional": round(float(res.notional.sum()), 2),
             "reward": round(float(res.reward.sum()), 4), "reward_pes": round(float(res.reward_pes.sum()), 4),
@@ -225,6 +273,10 @@ def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, toke
             "inventory_usd": round(inv_usd, 2), "inventory_liq": round(_inv_liq(state), 2),
             "open_positions": len(state["pos"]),
             "capital_bids": round(float(res.loc[res.rate_per_day > 0, "capital"].sum()), 0)}
+    if EXIT_UNREC_H:
+        for k in ("fill_pnl", "net", "net_pes"):
+            row[k] = round(row[k] + ex_pnl, 4)
+        row["exits"], row["exit_pnl"] = ex_n, round(ex_pnl, 4)
     return row, res
 
 
@@ -330,8 +382,14 @@ def _safe_skip(d: Path, meta: dict) -> set:
     tok = mk.groupby("token").pnl_mark.sum()
     cl = mk.assign(cl=[cluster_key((meta.get(t) or {}).get("event_slug") or t) for t in mk.token]).groupby("cl").pnl_mark.sum()
     bad_cl = set(cl[cl < SAFE_CLUSTER_LOSS].index)
-    return set(tok[tok < SAFE_TOKEN_LOSS].index) | {t for t, m in meta.items()
-                                                    if cluster_key(m.get("event_slug") or t) in bad_cl}
+    out = set(tok[tok < SAFE_TOKEN_LOSS].index) | {t for t, m in meta.items()
+                                                   if cluster_key(m.get("event_slug") or t) in bad_cl}
+    fm = d / "markouts.csv"
+    if MO_SKIP and fm.exists():
+        g = pd.read_csv(fm, dtype={"token": str}).groupby("token")[["mo_w", "mo_sh"]].sum()
+        g = g[g.mo_sh >= MO_SKIP[1]]
+        out |= set(g[g.mo_w / g.mo_sh < -MO_SKIP[0]].index)
+    return out
 
 
 def _safe_blocked(state: dict, meta: dict, skip: set) -> set:

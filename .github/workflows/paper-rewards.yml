@@ -131,9 +131,40 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
+      # Twins of the live engine profiles since 2026-12-20 (inventory fix approved by the user): stop adding
+      # inventory at 50% of the bankroll, pairing side 1 tick closer while above it, sell a held position after
+      # 2 hours out of the recording. The no-fix accounts paper_r100_500 and paper_jump5_1k stay as controls.
+      - name: Replay pilot1 + inventory fix ($500)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_pilot1_fix_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "100"
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122010"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      - name: Replay jump5 + inventory fix ($1k, pilot2)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_jump5_fix_1k
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "1000"
+          PAPER_JUMP_C: "5"
+          PAPER_SET: "guard_usd=500;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122010"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
       - name: Commit ledger and scorecard
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k 2>/dev/null)
+          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }

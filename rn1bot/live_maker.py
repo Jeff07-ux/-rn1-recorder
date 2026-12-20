@@ -74,15 +74,20 @@ RANK_REFRESH_S = 300.0
 PRINT_KEEP_MS = 10_000            # trade prints older than this are dropped from the match lists
 DEFAULT_MIN_ORDER = 5.0           # shares, when the REST book gives no min_order_size
 
-# The two pilot candidates of RESULTS_2026-12-19.md, with the paper account each one mirrors on GitHub.
+# The two pilot candidates, with the paper account each one mirrors on GitHub. Since 2026-12-20 both carry the
+# inventory fix of data/state/allhours_1220 (approved by the user 2026-12-20): stop adding inventory at 50% of the
+# bankroll (guard_usd + stop_add), quote the pairing side 1 tick closer while above it (exit_ticks), and sell a held
+# position once its market has been out of the reward pools for exit_unrec_h hours in a row (paper:
+# PAPER_EXIT_UNREC_H). pilot2 changed from jump5 + depth 3x + spread 2 to jump5 + the fix.
 PROFILES = {
-    "pilot1": {"label": "$500, pools paying at least $100 a day", "bankroll": 500.0,
-               "variant": "ev_cap300_cl400_safe", "min_rate": 100.0, "params": {},
-               "paper_twin": "paper_r100_500"},
-    "pilot2": {"label": "$1k, jump guard 5c, depth 3x, spread 2 ticks", "bankroll": 1000.0,
+    "pilot1": {"label": "$500, pools paying at least $100 a day, inventory cap 50% + exit", "bankroll": 500.0,
+               "variant": "ev_cap300_cl400_safe", "min_rate": 100.0,
+               "params": {"guard_usd": 250.0, "stop_add": True, "exit_ticks": 1}, "exit_unrec_h": 2,
+               "paper_twin": "paper_pilot1_fix_500"},
+    "pilot2": {"label": "$1k, jump guard 5c, inventory cap 50% + exit", "bankroll": 1000.0,
                "variant": "ev_cap300_cl400_safe", "min_rate": 0.0,
-               "params": {"jump_c": 5.0, "min_depth_mult": 3.0, "max_spread_ticks": 2},
-               "paper_twin": "paper_jump5_d3s2_1k"},
+               "params": {"jump_c": 5.0, "guard_usd": 500.0, "stop_add": True, "exit_ticks": 1}, "exit_unrec_h": 2,
+               "paper_twin": "paper_jump5_fix_1k"},
 }
 
 LEDGER_COLS = ["hour", "run", "hours_covered", "markets", "fills", "notional", "reward", "reward_pes", "reward_opt",
@@ -188,6 +193,7 @@ class Account:
         self.issues = Counter()
         self._intent_f = None
         self._intent_key = None
+        self.exit_pnl, self.exit_n = 0.0, 0     # this hour's exits (exit_unrec_h)
 
     # ------------------------------------------------ intents
     def _write(self, rec: dict) -> None:
@@ -292,9 +298,43 @@ class Account:
         return out
 
     # ------------------------------------------------ hours
+    def exit_unrecorded(self, t_ms: int, meta: dict) -> tuple[float, int]:
+        """Profile rule exit_unrec_h (paper: PAPER_EXIT_UNREC_H): a held market that has been out of the reward pools
+        for exit_unrec_h hour opens in a row is sold at its last liquidation value. Until then it pairs off only
+        (reduce_only, below). Dry run: the sale is logged as an "exit" intent and booked; nothing is sent.
+        Returns (PnL against the mark, positions closed) for the hour's ledger row."""
+        exit_h = int(self.prof.get("exit_unrec_h") or 0)
+        if not exit_h:
+            return 0.0, 0
+        unrec, liq = self.state.setdefault("unrec", {}), self.state.setdefault("liq", {})
+        pnl, n = 0.0, 0
+        for tid in list(self.state["pos"]):
+            if tid in meta:
+                unrec.pop(tid, None)
+                continue
+            unrec[tid] = unrec.get(tid, 0) + 1
+            if unrec[tid] < exit_h:
+                continue
+            self._drop(tid, t_ms)                       # cancel its quotes and book its cash so far
+            y, no, m = self.state["pos"].pop(tid)
+            mark = y * m + no * (1 - m) if m == m else 0.0
+            value = float(liq.pop(tid, mark))
+            unrec.pop(tid)
+            self.state["usdc_flow"] += value            # shadow USDC receives the sale
+            pnl += value - mark
+            n += 1
+            self._write({"t": t_ms, "wall": round(time.time(), 3), "acct": self.name, "action": "exit", "first": tid,
+                         "yes": round(float(y), 6), "no": round(float(no), 6), "mid": m, "value": round(value, 4),
+                         "pnl_vs_mark": round(value - mark, 4), "hours_out_of_pools": exit_h})
+        if n:
+            print(f"[{self.name}] exit: sold {n} positions out of the pools for {exit_h} h, PnL against mark ${pnl:.2f}",
+                  flush=True)
+        return pnl, n
+
     def open_hour(self, key: str, t_ms: int, rank: dict, rank_tag, meta: dict) -> None:
         """Choose this hour's markets (paper_rewards bankroll rules) and set the engine up for them."""
         from .paper_rewards import _inv_usd, _pick, _safe_blocked, _safe_skip
+        self.exit_pnl, self.exit_n = self.exit_unrecorded(t_ms, meta)
         safe = self.prm.name.endswith("_safe")
         skip = _safe_skip(self.d, meta) if safe else None
         held = set(self.state["pos"])
@@ -412,6 +452,20 @@ class Account:
                    "rank_tag": self.rank_tag, "places": self.hour_counts["place"], "cancels": self.hour_counts["cancel"],
                    "invalid": self.hour_counts["invalid"], "merges": self.hour_counts["merge"],
                    "usdc": round(self.usdc(), 2)}
+        if self.exit_n and row is None:          # an hour with exits but no market result: book the exits alone
+            from .paper_rewards import _inv_liq, _inv_usd
+            row = {"hour": self.hour, "run": "live_dry", "hours_covered": round(hours, 3), "markets": 0, "fills": 0,
+                   "notional": 0.0, "reward": 0.0, "reward_pes": 0.0, "reward_opt": 0.0, "fill_pnl": 0.0, "net": 0.0,
+                   "net_pes": 0.0, "mo60_c": float("nan"), "inventory_usd": round(_inv_usd(self.state), 2),
+                   "inventory_liq": round(_inv_liq(self.state), 2), "open_positions": len(self.state["pos"]),
+                   "capital_bids": 0.0, "rank_tag": self.rank_tag, "places": self.hour_counts["place"],
+                   "cancels": self.hour_counts["cancel"], "invalid": self.hour_counts["invalid"],
+                   "merges": self.hour_counts["merge"], "usdc": round(self.usdc(), 2)}
+        if row is not None:
+            if self.prof.get("exit_unrec_h"):
+                for k in ("fill_pnl", "net", "net_pes"):
+                    row[k] = round(row[k] + self.exit_pnl, 4)
+                row["exits"], row["exit_pnl"] = self.exit_n, round(self.exit_pnl, 4)
             f = self.d / "ledger.csv"
             new = pd.DataFrame([row])
             if f.exists() and f.read_text().split("\n", 1)[0].split(",") != list(new.columns):

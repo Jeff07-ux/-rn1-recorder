@@ -89,6 +89,19 @@ class Params:
     cluster_cap_usd: float = 0.0  # the same for a cluster of events on one subject (cluster_key of the event slug)
     release_cutoff_h: float = 0.0  # > 0: markets on a scheduled data release (RELEASE_RE on the question) stop
                                    # quoting this many hours before their end date, which is the release time
+    # research tests of 2026-12-20 (all off by default; see data/state/research_1220/RESULTS.md)
+    cap_backoff_ticks: int = 0     # > 0: a side the inventory cap blocks quotes this many ticks further back instead
+                                   # (a one-sided book scores 1/3 of the reward, or 0 outside 0.10-0.90), up to
+                                   # one more order past the cap
+    inv_cap_pscale: float = 0.0    # > 0: inventory cap = inv_cap x this x clip(sqrt(0.25 / (mid (1 - mid))), 1, 3):
+                                   # the settlement risk of a position scales with mid (1 - mid) (Feil & Nendel 2026)
+    flow_imb: float = 0.0          # > 0: one-sided flow filter (after Bartlett & O'Hara 2026): when the prints of the
+                                   # last flow_win_ms are this one-sided, |buy - sell| / (buy + sell), with at least
+                                   # flow_min_mult x our size traded, the side the flow trades against may only pair off
+    flow_win_ms: int = 300000
+    flow_min_mult: float = 3.0
+    flow_lo: float = 0.0           # the flow filter acts only while flow_lo <= mid <= flow_hi
+    flow_hi: float = 1.0
 
 
 RELEASE_RE = re.compile(r"cpi|inflation|unemployment|gdp|jobs|payroll|consumer sentiment|home value|gas price|"
@@ -142,6 +155,9 @@ class MarketState:
     rw_pes: float = 0.0
     minutes: int = 0          # minutes sampled
     minutes_scored: int = 0   # minutes where we had a qualifying order
+    flow: deque = field(default_factory=deque)     # (t, signed size) of prints, + = YES bought, for flow_imb
+    flow_b: float = 0.0
+    flow_s: float = 0.0
 
     def best(self):
         bb = max(self.bids) if self.bids else np.nan
@@ -499,8 +515,19 @@ class MakerEngine:
                    - (ex * tk if net >= 1 else 0), 4)
         if ex:                                 # the exit quote may reach the best but never cross the book
             tb, ta = min(tb, round(ba - tk, 4)), max(ta, round(bb + tk, 4))
-        want_bid = net < prm.inv_cap and tb > 0
-        want_ask = -net < prm.inv_cap and ta < 1
+        cap = prm.inv_cap
+        if prm.inv_cap_pscale:
+            pq = mid * (1 - mid)
+            cap = prm.inv_cap * prm.inv_cap_pscale * min(max((0.25 / pq) ** 0.5 if pq > 0 else 3.0, 1.0), 3.0)
+        want_bid = net < cap and tb > 0
+        want_ask = -net < cap and ta < 1
+        if prm.cap_backoff_ticks:              # blocked by the cap alone: quote further back, one order at most
+            if not want_bid and tb > 0 and net < cap + self.size_of[tid]:
+                tb = round(tb - prm.cap_backoff_ticks * tk, 4)
+                want_bid = tb > 0
+            if not want_ask and ta < 1 and -net < cap + self.size_of[tid]:
+                ta = round(ta + prm.cap_backoff_ticks * tk, 4)
+                want_ask = ta < 1
         # cap_*: the side may only pair off, so its order is cut to the unpaired size (fix 2026-12-19: a full-size
         # pairing order overshot, opened the opposite position, and the market churned back and forth)
         cap_bid = cap_ask = False
@@ -520,6 +547,23 @@ class MakerEngine:
             want_ask = want_ask and net >= 1
             cap_bid = cap_ask = True
         size_of = self.size_of
+        if prm.flow_imb:
+            fq = s.flow
+            while fq and fq[0][0] < t - prm.flow_win_ms:
+                _, x = fq.popleft()
+                if x > 0:
+                    s.flow_b -= x
+                else:
+                    s.flow_s += x
+            tot = s.flow_b + s.flow_s
+            if prm.flow_lo <= mid <= prm.flow_hi and tot >= prm.flow_min_mult * size_of[tid] and \
+                    abs(s.flow_b - s.flow_s) >= prm.flow_imb * tot:
+                if s.flow_b > s.flow_s:        # takers buy YES (lift the asks): our ask, which buys NO, only pairs off
+                    want_ask = want_ask and net >= 1
+                    cap_ask = True
+                else:                          # takers sell YES: our bid only pairs off
+                    want_bid = want_bid and net <= -1
+                    cap_bid = True
         if prm.min_depth_mult:
             sz = size_of[tid]
             # YES bought by our bid exits into the bids; NO bought by our ask exits into the YES asks
@@ -581,9 +625,16 @@ class MakerEngine:
                 s.next_sample += 60000
         prints = self.prints
         if k == 2:
+            p, q = px, float(sz)
+            if prm.flow_imb and s.last_mid == s.last_mid:   # quote rule against the mid of the last decision
+                if p > s.last_mid + 1e-9:
+                    s.flow.append((t, q))
+                    s.flow_b += q
+                elif p < s.last_mid - 1e-9:
+                    s.flow.append((t, -q))
+                    s.flow_s += q
             # a print through our price while our order stands alone in front of the recorded best:
             # in reality the taker would have hit us first
-            p, q = px, float(sz)
             bb, ba = s.best()
             o = s.bid
             if o is not None and o.ahead == o.ahead and o.left > 0 and (bb != bb or o.price > bb + 1e-9) and p <= o.price + 1e-9:
