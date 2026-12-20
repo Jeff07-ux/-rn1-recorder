@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 44 (37.5 h of data).
-- **Reward:** $588.78 (pessimistic $269.25, optimistic $864.54).
-- **Fill PnL** (marked to mid): $-347.06 on 707 fills, $12,354 traded.
-- **Net:** $241.72, pessimistic $-77.82. That is about $155 per day (pessimistic $-50).
-- **Hours with a positive net:** 26 of 44.
+- **Hours replayed:** 45 (38.5 h of data).
+- **Reward:** $602.99 (pessimistic $275.53, optimistic $883.33).
+- **Fill PnL** (marked to mid): $-361.20 on 715 fills, $12,526 traded.
+- **Net:** $241.79, pessimistic $-85.67. That is about $151 per day (pessimistic $-53).
+- **Hours with a positive net:** 27 of 45.
 
-- **Open inventory now:** $3,593.47 across 78 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $29.15, pessimistic $-290.39. Inventory at liquidation $3,380.90 against $3,593.47 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.83% (pessimistic -1.56%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 34 markets with about $3,700 of bids.
+- **Open inventory now:** $3,551.00 across 78 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $20.81, pessimistic $-306.65. Inventory at liquidation $3,330.02 against $3,551.00 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.84% (pessimistic -1.71%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 35 markets with about $3,800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $233.85 (pessimistic $103.97, optimistic $356.81).
-- **Fill PnL** (marked to mid): $-37.27 on 256 fills, $4,622 traded.
-- **Net:** $196.59, pessimistic $66.70. That is about $233 per day (pessimistic $79).
-- **Hours with a positive net:** 15 of 24.
+- **Reward:** $234.55 (pessimistic $104.31, optimistic $356.14).
+- **Fill PnL** (marked to mid): $-33.42 on 243 fills, $4,536 traded.
+- **Net:** $201.12, pessimistic $70.89. That is about $238 per day (pessimistic $84).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
@@ -69,24 +69,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/07 | 39 | 5 | 7.07 | -11.01 | -3.94 | -8.00 | -1.50 | 3,475 |
 | 20261220/08 | 34 | 7 | 2.79 | -3.70 | -0.91 | -2.56 | -4.12 | 3,508 |
 | 20261220/08 | 34 | 6 | 3.94 | 28.68 | 32.62 | 30.40 | -4.57 | 3,593 |
+| 20261220/09 | 35 | 8 | 14.21 | -14.14 | 0.07 | -7.85 | -1.41 | 3,551 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 9.80 | -35.72 | -25.92 |
-| Taylor Swift pregnant by June 30, 2027? | 6.72 | -32.41 | -25.69 |
+| Taylor Swift pregnant by June 30, 2027? | 6.81 | -32.41 | -25.60 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 9.90 | -34.68 | -24.78 |
 | Will Canada's monthly inflation be -0.4% or higher in December? | 5.69 | -29.33 | -23.64 |
-| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 2.76 | -24.43 | -21.68 |
+| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 2.80 | -26.09 | -23.29 |
+| Will "007 First Light" win Outstanding Story-Rich Game at the 2026 Steam Awards? | 1.29 | -24.36 | -23.07 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | -16.00 | -15.28 |
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 6.40 | -19.00 | -12.60 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 6.76 | -20.50 | -13.74 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.51 | -13.76 | -10.25 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.92 | -10.50 | -9.58 |
-| Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 0.44 | 11.10 | 11.54 |
-| Will Canada's annual inflation increase by ≤2.2% in December? | 12.82 | -0.69 | 12.13 |
+| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.7%? | 12.06 | 1.50 | 13.56 |
+| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 2.62 | 13.86 | 16.48 |
 | Teyonah Parris as Monica Rambeau? | 14.40 | 2.09 | 16.49 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 4.01 | 14.70 | 18.71 |
 | Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 17.23 | 2.64 | 19.87 |
-| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.57 | 14.82 | 24.39 |
+| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 10.35 | 14.31 | 24.66 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 5.93 | 26.20 | 32.13 |
 | Will JD Vance say "Charlie" or "Kirk" 10+ times during his AmericaFest 2026 spee | 14.94 | 21.19 | 36.13 |

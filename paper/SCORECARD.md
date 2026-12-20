@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 75 (64.8 h of data).
-- **Reward:** $5,100.66 (pessimistic $2,371.35, optimistic $6,914.26).
-- **Fill PnL** (marked to mid): $521.98 on 7,270 fills, $132,619 traded.
-- **Net:** $5,622.64, pessimistic $2,893.33. That is about $2,083 per day (pessimistic $1,072).
-- **Hours with a positive net:** 54 of 75.
+- **Hours replayed:** 76 (65.8 h of data).
+- **Reward:** $5,174.33 (pessimistic $2,402.56, optimistic $7,010.53).
+- **Fill PnL** (marked to mid): $308.75 on 7,353 fills, $134,049 traded.
+- **Net:** $5,483.08, pessimistic $2,711.32. That is about $2,000 per day (pessimistic $989).
+- **Hours with a positive net:** 54 of 76.
 
-- **Open inventory now:** $39,394.18 across 723 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4,272.29, pessimistic $1,542.98. Inventory at liquidation $38,043.83 against $39,394.18 at mid.
-- **Resting bids:** about $61,200 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $39,577.28 across 731 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4,193.15, pessimistic $1,421.39. Inventory at liquidation $38,287.35 against $39,577.28 at mid.
+- **Resting bids:** about $63,200 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $1,656.02 (pessimistic $779.81, optimistic $2,178.91).
-- **Fill PnL** (marked to mid): $1,421.81 on 2,145 fills, $45,686 traded.
-- **Net:** $3,077.84, pessimistic $2,201.63. That is about $3,646 per day (pessimistic $2,608).
-- **Hours with a positive net:** 15 of 24.
+- **Reward:** $1,630.94 (pessimistic $767.05, optimistic $2,160.36).
+- **Fill PnL** (marked to mid): $1,027.06 on 2,042 fills, $43,174 traded.
+- **Net:** $2,658.00, pessimistic $1,794.11. That is about $3,149 per day (pessimistic $2,125).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/17 | 384 | 128 | 108.96 | 160.79 | 269.75 | 212.63 | -0.52 | 18,498 |
 | 20261218/18 | 345 | 74 | 47.22 | -196.34 | -149.13 | -173.94 | -2.18 | 18,492 |
 | 20261218/18 | 356 | 72 | 45.30 | 23.35 | 68.65 | 43.62 | -0.94 | 18,005 |
 | 20261218/19 | 385 | 89 | 88.19 | -78.40 | 9.79 | -36.10 | -0.94 | 18,480 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/07 | 395 | 84 | 71.55 | -129.12 | -57.57 | -97.50 | -2.72 | 38,847 |
 | 20261220/08 | 329 | 44 | 25.50 | -74.06 | -48.56 | -62.18 | -2.36 | 39,093 |
 | 20261220/08 | 371 | 54 | 34.56 | 34.00 | 68.55 | 49.38 | -2.80 | 39,394 |
+| 20261220/09 | 388 | 83 | 73.66 | -213.23 | -139.56 | -182.01 | -1.11 | 39,577 |
 
 ## Worst and best markets since start
 
@@ -81,7 +81,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Will Newcastle United FC win on 2026-12-19? | 9.71 | -240.85 | -231.14 |
 | Manchester City FC vs. Hull City AFC: 1st Half O/U 1.5 | 0.31 | -176.00 | -175.69 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 67.51 | -216.92 | -149.41 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 68.36 | -215.84 | -147.48 |
 | Liverpool FC vs. Tottenham Hotspur FC: 1st Half O/U 0.5 | 0.31 | -120.85 | -120.54 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | Will "Avengers: Doomsday" score at least 40 on the Rotten Tomatoes Tomatometer? | 34.22 | -151.11 | -116.89 |
