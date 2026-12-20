@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 9 (7.7 h of data).
+- **Hours replayed:** 10 (8.7 h of data).
 - **Reward:** $20.28 (pessimistic $8.97, optimistic $24.09).
-- **Fill PnL** (marked to mid): $-3.26 on 23 fills, $698 traded.
-- **Net:** $17.02, pessimistic $5.71. That is about $53 per day (pessimistic $18).
-- **Hours with a positive net:** 7 of 9.
+- **Fill PnL** (marked to mid): $10.48 on 23 fills, $698 traded.
+- **Net:** $30.76, pessimistic $19.45. That is about $85 per day (pessimistic $54).
+- **Hours with a positive net:** 8 of 10.
 
-- **Open inventory now:** $424.65 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $0.84, pessimistic $-10.47. Inventory at liquidation $408.47 against $424.65 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +3.40% (pessimistic +1.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
+- **Open inventory now:** $438.40 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $7.09, pessimistic $-4.22. Inventory at liquidation $414.73 against $438.40 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.15% (pessimistic +3.89%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 9 (7.7 h of data).
+- **Hours replayed:** 10 (8.7 h of data).
 - **Reward:** $20.28 (pessimistic $8.97, optimistic $24.09).
-- **Fill PnL** (marked to mid): $-3.26 on 23 fills, $698 traded.
-- **Net:** $17.02, pessimistic $5.71. That is about $53 per day (pessimistic $18).
-- **Hours with a positive net:** 7 of 9.
+- **Fill PnL** (marked to mid): $10.48 on 23 fills, $698 traded.
+- **Net:** $30.76, pessimistic $19.45. That is about $85 per day (pessimistic $54).
+- **Hours with a positive net:** 8 of 10.
 
 ## By hour
 
@@ -34,6 +34,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/19 | 2 | 3 | 0.56 | -13.00 | -12.45 | -12.78 | +1.40 | 421 |
 | 20261219/20 | 1 | 0 | 0.03 | 1.89 | 1.93 | 1.91 | +nan | 423 |
 | 20261219/21 | 1 | 0 | 0.07 | 1.89 | 1.96 | 1.93 | +nan | 425 |
+| 20261220/04 | 1 | 0 | 0.00 | 13.74 | 13.74 | 13.74 | +nan | 438 |
 
 ## Worst and best markets since start
 
@@ -46,12 +47,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.47 | 0.00 | 0.47 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
-| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 2.62 | -0.60 | 2.02 |
+| Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will the Bank of Korea make no change to the base rate at the February meeting? | 0.38 | 0.00 | 0.38 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.47 | 0.00 | 0.47 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
-| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 2.62 | -0.60 | 2.02 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Spider-Man die in Avengers: Doomsday? | 6.18 | 3.09 | 9.27 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
+| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 2.62 | 13.14 | 15.76 |
