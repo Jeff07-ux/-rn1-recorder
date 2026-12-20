@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 33 (28.4 h of data).
-- **Reward:** $506.08 (pessimistic $232.47, optimistic $731.06).
-- **Fill PnL** (marked to mid): $-318.65 on 562 fills, $9,879 traded.
-- **Net:** $187.43, pessimistic $-86.18. That is about $158 per day (pessimistic $-73).
-- **Hours with a positive net:** 21 of 33.
+- **Hours replayed:** 34 (29.4 h of data).
+- **Reward:** $516.34 (pessimistic $237.27, optimistic $749.01).
+- **Fill PnL** (marked to mid): $-339.35 on 572 fills, $10,072 traded.
+- **Net:** $176.99, pessimistic $-102.08. That is about $145 per day (pessimistic $-83).
+- **Hours with a positive net:** 21 of 34.
 
-- **Open inventory now:** $3,021.58 across 68 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $30.45, pessimistic $-243.16. Inventory at liquidation $2,864.60 against $3,021.58 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +3.75% (pessimistic -1.72%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 36 markets with about $4,000 of bids.
+- **Open inventory now:** $3,179.21 across 69 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $38.99, pessimistic $-240.08. Inventory at liquidation $3,041.21 against $3,179.21 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +3.54% (pessimistic -2.04%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 38 markets with about $4,200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $325.28 (pessimistic $141.56, optimistic $469.22).
-- **Fill PnL** (marked to mid): $-244.80 on 337 fills, $6,158 traded.
-- **Net:** $80.48, pessimistic $-103.25. That is about $95 per day (pessimistic $-122).
+- **Reward:** $317.62 (pessimistic $138.35, optimistic $460.53).
+- **Fill PnL** (marked to mid): $-239.04 on 342 fills, $6,334 traded.
+- **Net:** $78.58, pessimistic $-100.69. That is about $93 per day (pessimistic $-119).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
@@ -58,20 +58,21 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/21 | 29 | 7 | 5.38 | 5.69 | 11.07 | 8.07 | -4.53 | 3,055 |
 | 20261219/22 | 39 | 7 | 13.93 | -27.04 | -13.12 | -20.34 | -11.60 | 3,015 |
 | 20261219/23 | 36 | 1 | 10.43 | -5.40 | 5.02 | -0.55 | +0.50 | 3,022 |
+| 20261220/00 | 38 | 10 | 10.26 | -20.70 | -10.44 | -15.90 | -0.92 | 3,179 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Taylor Swift pregnant by June 30, 2027? | 6.44 | -33.91 | -27.47 |
+| Taylor Swift pregnant by June 30, 2027? | 6.48 | -33.91 | -27.44 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | -22.50 | -21.78 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 8.63 | -25.28 | -16.65 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 8.84 | -28.41 | -19.57 |
+| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 2.45 | -21.12 | -18.67 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 4.51 | -20.00 | -15.49 |
-| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 2.41 | -17.81 | -15.40 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.36 | -14.39 | -11.03 |
 | Will Japan Q4 GDP growth (annualized) be between 0.8% and 1.6%? | 5.63 | -15.23 | -9.60 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.82 | -11.29 | -9.47 |
-| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.7%? | 8.54 | 2.69 | 11.22 |
+| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.7%? | 8.71 | 2.69 | 11.40 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 0.44 | 11.10 | 11.54 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 12.19 | -0.43 | 11.77 |
 | Teyonah Parris as Monica Rambeau? | 14.40 | 2.09 | 16.49 |

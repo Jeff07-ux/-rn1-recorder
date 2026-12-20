@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 12 (10.2 h of data).
-- **Reward:** $55.35 (pessimistic $26.46, optimistic $74.36).
+- **Hours replayed:** 13 (11.2 h of data).
+- **Reward:** $58.25 (pessimistic $27.99, optimistic $79.95).
 - **Fill PnL** (marked to mid): $-11.26 on 57 fills, $1,062 traded.
-- **Net:** $44.08, pessimistic $15.20. That is about $104 per day (pessimistic $36).
-- **Hours with a positive net:** 8 of 12.
+- **Net:** $46.99, pessimistic $16.72. That is about $101 per day (pessimistic $36).
+- **Hours with a positive net:** 9 of 13.
 
 - **Open inventory now:** $668.12 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1.00, pessimistic $-27.88. Inventory at liquidation $625.04 against $668.12 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +4.41% (pessimistic +1.52%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $3.91, pessimistic $-26.36. Inventory at liquidation $625.04 against $668.12 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +4.70% (pessimistic +1.67%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 12 (10.2 h of data).
-- **Reward:** $55.35 (pessimistic $26.46, optimistic $74.36).
+- **Hours replayed:** 13 (11.2 h of data).
+- **Reward:** $58.25 (pessimistic $27.99, optimistic $79.95).
 - **Fill PnL** (marked to mid): $-11.26 on 57 fills, $1,062 traded.
-- **Net:** $44.08, pessimistic $15.20. That is about $104 per day (pessimistic $36).
-- **Hours with a positive net:** 8 of 12.
+- **Net:** $46.99, pessimistic $16.72. That is about $101 per day (pessimistic $36).
+- **Hours with a positive net:** 9 of 13.
 
 ## By hour
 
@@ -37,6 +37,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/21 | 4 | 1 | 2.27 | -2.11 | 0.16 | -1.01 | -0.50 | 724 |
 | 20261219/22 | 4 | 6 | 3.05 | 2.98 | 6.03 | 4.64 | -17.60 | 675 |
 | 20261219/23 | 4 | 0 | 3.32 | -6.72 | -3.40 | -4.93 | +nan | 668 |
+| 20261220/00 | 3 | 0 | 2.91 | 0.00 | 2.91 | 1.52 | +nan | 668 |
 
 ## Worst and best markets since start
 
@@ -54,7 +55,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the median home value in the US be less than $403,000 on December 31? | 3.28 | -0.90 | 2.38 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.17 | 0.00 | 3.17 |
 | Will the US national average gas price be between $3.3400 and $3.3499 on Decembe | 6.15 | -0.08 | 6.07 |
-| Democratic 2028 presidential odds up or down this week? | 7.41 | 0.00 | 7.41 |
+| Democratic 2028 presidential odds up or down this week? | 8.82 | 0.00 | 8.82 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.98 | 9.00 | 9.98 |
 | Will Spider-Man die in Avengers: Doomsday? | 8.73 | 3.32 | 12.05 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.10 | 18.02 | 20.12 |

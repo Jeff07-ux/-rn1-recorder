@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $3.15 (pessimistic $1.24, optimistic $5.28).
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $4.47 (pessimistic $1.89, optimistic $7.90).
 - **Fill PnL** (marked to mid): $-3.59 on 3 fills, $89 traded.
-- **Net:** $-0.44, pessimistic $-2.35. That is about $-2 per day (pessimistic $-11).
-- **Hours with a positive net:** 4 of 6.
+- **Net:** $0.88, pessimistic $-1.70. That is about $3 per day (pessimistic $-7).
+- **Hours with a positive net:** 5 of 7.
 
 - **Open inventory now:** $24.58 across 1 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-1.28, pessimistic $-3.19. Inventory at liquidation $23.74 against $24.58 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -0.09% (pessimistic -0.47%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $400 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $0.04, pessimistic $-2.54. Inventory at liquidation $23.74 against $24.58 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.18% (pessimistic -0.34%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $3.15 (pessimistic $1.24, optimistic $5.28).
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $4.47 (pessimistic $1.89, optimistic $7.90).
 - **Fill PnL** (marked to mid): $-3.59 on 3 fills, $89 traded.
-- **Net:** $-0.44, pessimistic $-2.35. That is about $-2 per day (pessimistic $-11).
-- **Hours with a positive net:** 4 of 6.
+- **Net:** $0.88, pessimistic $-1.70. That is about $3 per day (pessimistic $-7).
+- **Hours with a positive net:** 5 of 7.
 
 ## By hour
 
@@ -31,6 +31,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/21 | 4 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | +nan | 25 |
 | 20261219/22 | 3 | 0 | 0.86 | 0.00 | 0.86 | 0.30 | +nan | 25 |
 | 20261219/23 | 3 | 0 | 0.74 | 0.00 | 0.74 | 0.30 | +nan | 25 |
+| 20261220/00 | 3 | 0 | 1.32 | 0.00 | 1.32 | 0.65 | +nan | 25 |
 
 ## Worst and best markets since start
 
@@ -42,11 +43,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.14 | 0.00 | 0.14 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.16 | 0.00 | 0.16 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | 0.00 | 0.72 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.43 | 0.00 | 1.43 |
+| Will India’s Unemployment Rate increase in December? | 0.96 | 0.00 | 0.96 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.79 | 0.00 | 1.79 |
 | Teyonah Parris as Monica Rambeau? | 0.55 | -3.59 | -3.04 |
 | Will the Ornn H100 Index be between $2.50 and $3.00 on December 31, 2026? | 0.02 | 0.00 | 0.02 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 0.12 | 0.00 | 0.12 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.14 | 0.00 | 0.14 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.16 | 0.00 | 0.16 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | 0.00 | 0.72 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.43 | 0.00 | 1.43 |
+| Will India’s Unemployment Rate increase in December? | 0.96 | 0.00 | 0.96 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.79 | 0.00 | 1.79 |
