@@ -1,0 +1,2 @@
+Push a change to this file to start a live-dry run (defaults: 3 whole hours, pilot1,pilot2).
+2026-12-20 15:10 UTC: first run with the inventory-fix profiles.

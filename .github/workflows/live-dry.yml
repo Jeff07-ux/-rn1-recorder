@@ -11,7 +11,7 @@ on:
     inputs:
       full_hours:
         description: "whole UTC hours to run after the warm-up to the next hour"
-        default: "1"
+        default: "3"
       profiles:
         description: "live_maker profiles"
         default: "pilot1,pilot2"
@@ -41,7 +41,7 @@ jobs:
         run: pip install requests pyarrow pandas numpy websockets orjson
       - name: Dry run (no orders sent)
         env:
-          FULL_HOURS: ${{ inputs.full_hours || '1' }}
+          FULL_HOURS: ${{ inputs.full_hours || '3' }}
           PROFILES: ${{ inputs.profiles || 'pilot1,pilot2' }}
         run: python live_dry.py run --full-hours "$FULL_HOURS" --profiles "$PROFILES" --out live_dry
       - name: Compare with the replay of the recorded hours
