@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 72 (62.7 h of data).
-- **Reward:** $4,969.06 (pessimistic $2,312.48, optimistic $6,733.24).
-- **Fill PnL** (marked to mid): $691.16 on 7,088 fills, $130,641 traded.
-- **Net:** $5,660.22, pessimistic $3,003.64. That is about $2,166 per day (pessimistic $1,150).
-- **Hours with a positive net:** 53 of 72.
+- **Hours replayed:** 73 (63.7 h of data).
+- **Reward:** $5,040.61 (pessimistic $2,344.09, optimistic $6,829.43).
+- **Fill PnL** (marked to mid): $562.04 on 7,172 fills, $131,275 traded.
+- **Net:** $5,602.65, pessimistic $2,906.14. That is about $2,111 per day (pessimistic $1,095).
+- **Hours with a positive net:** 53 of 73.
 
-- **Open inventory now:** $38,819.34 across 703 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4,319.69, pessimistic $1,663.11. Inventory at liquidation $37,478.81 against $38,819.34 at mid.
-- **Resting bids:** about $53,100 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $38,847.37 across 710 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4,403.46, pessimistic $1,706.95. Inventory at liquidation $37,648.18 against $38,847.37 at mid.
+- **Resting bids:** about $50,300 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.5 h of data).
-- **Reward:** $1,722.93 (pessimistic $811.76, optimistic $2,269.60).
-- **Fill PnL** (marked to mid): $1,474.14 on 2,302 fills, $48,739 traded.
-- **Net:** $3,197.07, pessimistic $2,285.90. That is about $3,750 per day (pessimistic $2,681).
-- **Hours with a positive net:** 16 of 24.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $1,777.65 (pessimistic $835.85, optimistic $2,341.02).
+- **Fill PnL** (marked to mid): $1,320.29 on 2,350 fills, $48,968 traded.
+- **Net:** $3,097.94, pessimistic $2,156.14. That is about $3,511 per day (pessimistic $2,444).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/14 | 384 | 137 | 83.10 | -98.67 | -15.57 | -59.40 | -2.94 | 15,325 |
 | 20261218/15 | 379 | 150 | 76.96 | 60.38 | 137.34 | 96.96 | -3.24 | 15,769 |
 | 20261218/16 | 393 | 232 | 98.13 | -0.65 | 97.48 | 44.07 | -2.71 | 17,834 |
 | 20261218/17 | 384 | 128 | 108.96 | 160.79 | 269.75 | 212.63 | -0.52 | 18,498 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/04 | 369 | 133 | 66.43 | -58.64 | 7.79 | -24.92 | -2.96 | 38,771 |
 | 20261220/05 | 370 | 174 | 60.83 | -39.16 | 21.67 | -10.88 | -2.00 | 38,725 |
 | 20261220/06 | 421 | 167 | 70.91 | -130.86 | -59.95 | -100.25 | -0.58 | 38,819 |
+| 20261220/07 | 395 | 84 | 71.55 | -129.12 | -57.57 | -97.50 | -2.72 | 38,847 |
 
 ## Worst and best markets since start
 
@@ -81,7 +81,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Will Newcastle United FC win on 2026-12-19? | 9.71 | -240.85 | -231.14 |
 | Manchester City FC vs. Hull City AFC: 1st Half O/U 1.5 | 0.31 | -176.00 | -175.69 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 66.04 | -216.08 | -150.05 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 66.58 | -216.19 | -149.62 |
 | Liverpool FC vs. Tottenham Hotspur FC: 1st Half O/U 0.5 | 0.31 | -120.85 | -120.54 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
