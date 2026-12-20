@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 81 (69.9 h of data).
-- **Reward:** $5,490.47 (pessimistic $2,540.98, optimistic $7,418.33).
-- **Fill PnL** (marked to mid): $-229.58 on 7,823 fills, $143,609 traded.
-- **Net:** $5,260.89, pessimistic $2,311.40. That is about $1,807 per day (pessimistic $794).
-- **Hours with a positive net:** 56 of 81.
+- **Hours replayed:** 82 (70.9 h of data).
+- **Reward:** $5,745.41 (pessimistic $2,672.71, optimistic $7,745.30).
+- **Fill PnL** (marked to mid): $-1,095.19 on 7,973 fills, $152,425 traded.
+- **Net:** $4,650.22, pessimistic $1,577.52. That is about $1,574 per day (pessimistic $534).
+- **Hours with a positive net:** 56 of 82.
 
-- **Open inventory now:** $42,476.24 across 763 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $3,625.10, pessimistic $675.61. Inventory at liquidation $40,840.45 against $42,476.24 at mid.
-- **Resting bids:** about $67,000 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $43,225.44 across 781 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $2,958.00, pessimistic $-114.70. Inventory at liquidation $41,533.22 against $43,225.44 at mid.
+- **Resting bids:** about $79,300 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $1,484.58 (pessimistic $689.80, optimistic $1,995.06).
-- **Fill PnL** (marked to mid): $-872.10 on 2,048 fills, $36,964 traded.
-- **Net:** $612.48, pessimistic $-182.30. That is about $724 per day (pessimistic $-216).
+- **Reward:** $1,639.44 (pessimistic $773.08, optimistic $2,190.74).
+- **Fill PnL** (marked to mid): $-1,047.40 on 2,107 fills, $43,114 traded.
+- **Net:** $592.04, pessimistic $-274.32. That is about $700 per day (pessimistic $-324).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/22 | 385 | 102 | 84.44 | 37.71 | 122.16 | 77.35 | +0.55 | 19,654 |
 | 20261218/23 | 347 | 110 | 68.26 | -35.30 | 32.95 | -4.02 | -0.66 | 19,648 |
 | 20261218/23 | 300 | 14 | 5.91 | -57.42 | -51.51 | -54.37 | -3.50 | 19,768 |
 | 20261219/00 | 370 | 54 | 79.45 | -52.01 | 27.44 | -13.86 | -2.54 | 19,838 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/12 | 388 | 142 | 79.17 | -392.69 | -313.52 | -357.68 | -1.44 | 41,193 |
 | 20261220/13 | 361 | 100 | 56.39 | 42.09 | 98.48 | 67.38 | -0.14 | 41,598 |
 | 20261220/17 | 315 | 19 | 11.94 | -14.12 | -2.18 | -9.56 | +0.76 | 42,476 |
+| 20261220/18 | 348 | 150 | 254.94 | -865.61 | -610.67 | -733.88 | -1.29 | 43,225 |
 
 ## Worst and best markets since start
 
@@ -80,12 +80,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Will the highest temperature in Amsterdam be 9°C on December 20? | 5.39 | -260.57 | -255.18 |
+| Spread: Arsenal FC (-1.5) | 3.94 | -248.22 | -244.28 |
+| Colts vs. Titans | 5.25 | -247.67 | -242.42 |
 | Will Newcastle United FC win on 2026-12-19? | 9.71 | -240.85 | -231.14 |
+| Will Arsenal FC win on 2026-12-20? | 0.54 | -225.63 | -225.09 |
 | Manchester City FC vs. Hull City AFC: 1st Half O/U 1.5 | 0.31 | -176.00 | -175.69 |
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 71.47 | -215.80 | -144.33 |
-| Liverpool FC vs. Tottenham Hotspur FC: 1st Half O/U 0.5 | 0.31 | -120.85 | -120.54 |
-| Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
-| Will "Avengers: Doomsday" score at least 40 on the Rotten Tomatoes Tomatometer? | 34.22 | -151.11 | -116.89 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 72.56 | -214.99 | -142.42 |
 | Brentford FC vs. Newcastle United FC: O/U 3.5 | 12.56 | 232.79 | 245.35 |
 | Will Brentford FC win on 2026-12-19? | 2.48 | 251.21 | 253.69 |
 | Spread: Bills (-3.5) | 23.86 | 328.18 | 352.04 |

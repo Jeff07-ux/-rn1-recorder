@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 50 (42.6 h of data).
-- **Reward:** $657.47 (pessimistic $298.60, optimistic $951.94).
-- **Fill PnL** (marked to mid): $-396.02 on 770 fills, $13,432 traded.
-- **Net:** $261.45, pessimistic $-97.43. That is about $147 per day (pessimistic $-55).
-- **Hours with a positive net:** 31 of 50.
+- **Hours replayed:** 51 (43.6 h of data).
+- **Reward:** $664.12 (pessimistic $301.33, optimistic $962.31).
+- **Fill PnL** (marked to mid): $-431.92 on 783 fills, $13,612 traded.
+- **Net:** $232.20, pessimistic $-130.59. That is about $128 per day (pessimistic $-72).
+- **Hours with a positive net:** 31 of 51.
 
-- **Open inventory now:** $3,814.94 across 82 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $9.54, pessimistic $-349.34. Inventory at liquidation $3,563.03 against $3,814.94 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +5.23% (pessimistic -1.95%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 31 markets with about $3,400 of bids.
+- **Open inventory now:** $3,810.13 across 82 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-70.55, pessimistic $-433.34. Inventory at liquidation $3,507.38 against $3,810.13 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.64% (pessimistic -2.61%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 33 markets with about $3,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $227.16 (pessimistic $100.50, optimistic $336.34).
-- **Fill PnL** (marked to mid): $-61.04 on 246 fills, $4,457 traded.
-- **Net:** $166.12, pessimistic $39.46. That is about $196 per day (pessimistic $47).
-- **Hours with a positive net:** 16 of 24.
+- **Reward:** $221.36 (pessimistic $98.04, optimistic $328.05).
+- **Fill PnL** (marked to mid): $-95.57 on 251 fills, $4,268 traded.
+- **Net:** $125.78, pessimistic $2.46. That is about $149 per day (pessimistic $3).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/22 | 46 | 32 | 19.32 | 5.91 | 25.22 | 14.72 | -0.96 | 642 |
 | 20261218/23 | 45 | 40 | 22.39 | 7.73 | 30.12 | 17.96 | -1.32 | 727 |
 | 20261218/23 | 40 | 3 | 2.26 | -11.90 | -9.63 | -10.76 | -2.99 | 700 |
 | 20261219/00 | 41 | 17 | 22.59 | 14.36 | 36.96 | 27.02 | -1.22 | 632 |
@@ -73,19 +72,20 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/12 | 34 | 20 | 11.09 | -45.11 | -34.02 | -39.71 | -4.86 | 3,711 |
 | 20261220/13 | 38 | 14 | 7.20 | 2.52 | 9.72 | 5.48 | -5.05 | 3,813 |
 | 20261220/17 | 31 | 1 | 1.14 | 3.31 | 4.45 | 3.79 | +0.00 | 3,815 |
+| 20261220/18 | 33 | 13 | 6.65 | -35.90 | -29.25 | -33.16 | -5.60 | 3,810 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 9.95 | -43.50 | -33.55 |
-| Taylor Swift pregnant by June 30, 2027? | 6.89 | -32.41 | -25.52 |
-| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 2.97 | -27.75 | -24.78 |
+| Taylor Swift pregnant by June 30, 2027? | 6.91 | -32.41 | -25.51 |
+| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 3.02 | -27.75 | -24.72 |
 | Will Canada's monthly inflation be -0.4% or higher in December? | 5.69 | -29.33 | -23.64 |
 | Will "007 First Light" win Outstanding Story-Rich Game at the 2026 Steam Awards? | 1.29 | -24.36 | -23.07 |
+| Democratic 2028 presidential odds 66-68% on December 25? | 0.35 | -22.27 | -21.92 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 7.25 | -20.50 | -13.25 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.65 | -13.50 | -11.85 |
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.56 | -15.33 | -11.77 |
 | Will Professor X die in Avengers: Doomsday? | 2.79 | 10.10 | 12.89 |
 | Teyonah Parris as Monica Rambeau? | 14.40 | 2.09 | 16.49 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 4.01 | 14.70 | 18.71 |
