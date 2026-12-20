@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 16 (13.2 h of data).
-- **Reward:** $64.01 (pessimistic $30.75, optimistic $89.06).
-- **Fill PnL** (marked to mid): $-1.84 on 61 fills, $1,100 traded.
-- **Net:** $62.17, pessimistic $28.91. That is about $113 per day (pessimistic $53).
-- **Hours with a positive net:** 12 of 16.
+- **Hours replayed:** 17 (14.2 h of data).
+- **Reward:** $65.32 (pessimistic $31.33, optimistic $91.29).
+- **Fill PnL** (marked to mid): $-3.24 on 62 fills, $1,128 traded.
+- **Net:** $62.08, pessimistic $28.09. That is about $105 per day (pessimistic $48).
+- **Hours with a positive net:** 12 of 17.
 
-- **Open inventory now:** $665.82 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $37.47, pessimistic $4.21. Inventory at liquidation $641.12 against $665.82 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +6.22% (pessimistic +2.89%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $692.42 across 12 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $36.78, pessimistic $2.79. Inventory at liquidation $667.12 against $692.42 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +6.21% (pessimistic +2.81%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 16 (13.2 h of data).
-- **Reward:** $64.01 (pessimistic $30.75, optimistic $89.06).
-- **Fill PnL** (marked to mid): $-1.84 on 61 fills, $1,100 traded.
-- **Net:** $62.17, pessimistic $28.91. That is about $113 per day (pessimistic $53).
-- **Hours with a positive net:** 12 of 16.
+- **Hours replayed:** 17 (14.2 h of data).
+- **Reward:** $65.32 (pessimistic $31.33, optimistic $91.29).
+- **Fill PnL** (marked to mid): $-3.24 on 62 fills, $1,128 traded.
+- **Net:** $62.08, pessimistic $28.09. That is about $105 per day (pessimistic $48).
+- **Hours with a positive net:** 12 of 17.
 
 ## By hour
 
@@ -41,6 +41,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/01 | 5 | 4 | 4.14 | 7.90 | 12.04 | 9.85 | -1.32 | 664 |
 | 20261220/02 | 4 | 0 | 1.61 | 1.52 | 3.13 | 2.33 | +nan | 666 |
 | 20261220/02 | 4 | 0 | 0.01 | 0.00 | 0.01 | 0.01 | +nan | 666 |
+| 20261220/03 | 4 | 1 | 1.30 | -1.40 | -0.10 | -0.82 | -4.00 | 692 |
 
 ## Worst and best markets since start
 
@@ -49,11 +50,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Teyonah Parris as Monica Rambeau? | 2.26 | -12.56 | -10.29 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.22 | -6.69 | -4.47 |
 | Will the Bank of Mexico make no change to the target for the overnight interbank | 1.67 | -5.50 | -3.83 |
-| Will Japan Q4 GDP growth (annualized) be between 0.8% and 1.6%? | 4.84 | -7.12 | -2.28 |
+| Will Japan Q4 GDP growth (annualized) be between 0.8% and 1.6%? | 5.24 | -7.12 | -1.88 |
+| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 0.29 | -1.40 | -1.11 |
 | Will the Ornn H200 Index be between $5.50 and $6.00 on December 31, 2026? | 0.00 | 0.00 | 0.00 |
 | Will Vox have 4 ministers in the next Spanish government? | 0.03 | 0.00 | 0.03 |
 | Will the Ornn H200 Index be between $5.00 and $5.50 on December 31, 2026? | 0.05 | 0.00 | 0.05 |
-| Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.06 | 0.00 | 0.06 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 2.66 | -0.60 | 2.06 |
 | Will the median home value in the US be less than $403,000 on December 31? | 3.28 | -0.90 | 2.38 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.17 | 0.00 | 3.17 |

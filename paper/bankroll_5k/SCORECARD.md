@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 68 (58.7 h of data).
-- **Reward:** $1,566.42 (pessimistic $756.95, optimistic $2,026.80).
-- **Fill PnL** (marked to mid): $-601.73 on 2,197 fills, $38,602 traded.
-- **Net:** $964.69, pessimistic $155.23. That is about $394 per day (pessimistic $63).
-- **Hours with a positive net:** 46 of 68.
+- **Hours replayed:** 69 (59.7 h of data).
+- **Reward:** $1,584.81 (pessimistic $765.62, optimistic $2,050.01).
+- **Fill PnL** (marked to mid): $-632.21 on 2,223 fills, $38,999 traded.
+- **Net:** $952.60, pessimistic $133.41. That is about $383 per day (pessimistic $54).
+- **Hours with a positive net:** 46 of 69.
 
-- **Open inventory now:** $3,953.93 across 103 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $641.32, pessimistic $-168.14. Inventory at liquidation $3,630.56 against $3,953.93 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.29% (pessimistic +3.10%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 20 markets with about $2,500 of bids.
+- **Open inventory now:** $4,128.57 across 106 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $557.11, pessimistic $-262.08. Inventory at liquidation $3,733.08 against $4,128.57 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.05% (pessimistic +2.67%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 31 markets with about $3,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $404.82 (pessimistic $182.48, optimistic $515.90).
-- **Fill PnL** (marked to mid): $-164.91 on 459 fills, $8,519 traded.
-- **Net:** $239.92, pessimistic $17.57. That is about $284 per day (pessimistic $21).
+- **Reward:** $396.72 (pessimistic $179.41, optimistic $507.96).
+- **Fill PnL** (marked to mid): $-107.58 on 453 fills, $8,267 traded.
+- **Net:** $289.14, pessimistic $71.84. That is about $343 per day (pessimistic $85).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/10 | 34 | 62 | 29.37 | 10.95 | 40.31 | 25.69 | -1.44 | 3,120 |
 | 20261218/11 | 35 | 32 | 36.49 | -0.18 | 36.31 | 19.89 | -1.93 | 3,124 |
 | 20261218/12 | 38 | 43 | 28.20 | -18.53 | 9.67 | -4.54 | -0.84 | 3,514 |
 | 20261218/13 | 34 | 40 | 24.09 | -16.23 | 7.86 | -6.35 | -0.38 | 3,364 |
@@ -73,24 +72,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/01 | 27 | 17 | 20.33 | 1.53 | 21.86 | 11.01 | +0.65 | 4,144 |
 | 20261220/02 | 26 | 28 | 16.52 | -251.53 | -235.02 | -243.93 | -3.46 | 3,903 |
 | 20261220/02 | 20 | 2 | 0.10 | -6.20 | -6.10 | -6.16 | +1.75 | 3,954 |
+| 20261220/03 | 31 | 26 | 18.39 | -30.48 | -12.09 | -21.82 | -1.31 | 4,129 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 56.98 | -177.11 | -120.14 |
-| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 49.74 | -124.53 | -74.79 |
-| Will "Avengers: Doomsday" score at least 40 on the Rotten Tomatoes Tomatometer? | 29.95 | -97.75 | -67.80 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 57.94 | -182.98 | -125.04 |
+| Will "Avengers: Doomsday" score at least 40 on the Rotten Tomatoes Tomatometer? | 30.25 | -122.07 | -91.81 |
+| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 50.73 | -117.45 | -66.73 |
 | Will "Zero A.D." gross at least $4M on its 2nd weekend? | 17.48 | -75.61 | -58.13 |
 | Will the highest temperature in Paris be 11°C on December 18? | 1.58 | -54.57 | -52.99 |
 | Will the highest temperature in New York City be between 48-49°F on December 18? | 0.85 | -42.62 | -41.77 |
 | Will JD Vance say "Family" 10+ times during his AmericaFest 2026 speech? | 12.78 | -45.24 | -32.46 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 24.31 | -52.55 | -28.24 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 24.31 | -54.17 | -29.86 |
 | Will JD Vance say "Charlie" or "Kirk" 10+ times during his AmericaFest 2026 spee | 22.32 | 45.63 | 67.95 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 42.15 | 31.73 | 73.88 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 42.38 | 31.73 | 74.11 |
 | Will "Dr. Seuss' The Grinch" be the top US Netflix movie this week? | 14.17 | 61.38 | 75.54 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 50.74 | 31.21 | 81.95 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 53.33 | 31.29 | 84.63 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 4.93 | 90.87 | 95.80 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 150.92 | -17.20 | 133.72 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 57.62 | 88.36 | 145.99 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 171.16 | -10.66 | 160.51 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 152.48 | -24.46 | 128.01 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 174.83 | -9.32 | 165.51 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 59.92 | 111.21 | 171.13 |
