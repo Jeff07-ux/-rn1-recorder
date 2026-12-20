@@ -4,29 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 66 (57.7 h of data).
-- **Reward:** $4,629.24 (pessimistic $2,152.43, optimistic $6,264.28).
-- **Fill PnL** (marked to mid): $897.07 on 6,432 fills, $121,866 traded.
-- **Net:** $5,526.31, pessimistic $3,049.50. That is about $2,299 per day (pessimistic $1,269).
-- **Hours with a positive net:** 49 of 66.
+- **Hours replayed:** 68 (58.7 h of data).
+- **Reward:** $4,702.42 (pessimistic $2,187.19, optimistic $6,368.76).
+- **Fill PnL** (marked to mid): $705.42 on 6,529 fills, $123,569 traded.
+- **Net:** $5,407.84, pessimistic $2,892.61. That is about $2,211 per day (pessimistic $1,183).
+- **Hours with a positive net:** 50 of 68.
 
-- **Open inventory now:** $37,567.44 across 665 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4,498.68, pessimistic $2,021.87. Inventory at liquidation $36,539.81 against $37,567.44 at mid.
-- **Resting bids:** about $49,800 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $37,821.45 across 671 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4,392.40, pessimistic $1,877.17. Inventory at liquidation $36,806.01 against $37,821.45 at mid.
+- **Resting bids:** about $43,400 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.9 h of data).
-- **Reward:** $1,771.23 (pessimistic $822.40, optimistic $2,331.07).
-- **Fill PnL** (marked to mid): $1,479.01 on 2,280 fills, $49,575 traded.
-- **Net:** $3,250.24, pessimistic $2,301.40. That is about $3,725 per day (pessimistic $2,638).
-- **Hours with a positive net:** 17 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $1,736.35 (pessimistic $809.40, optimistic $2,289.32).
+- **Fill PnL** (marked to mid): $1,368.87 on 2,171 fills, $48,684 traded.
+- **Net:** $3,105.22, pessimistic $2,178.27. That is about $3,679 per day (pessimistic $2,581).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261218/08 | 352 | 101 | 75.33 | -18.90 | 56.44 | 15.16 | -1.48 | 12,300 |
-| 20261218/09 | 349 | 129 | 79.56 | -39.59 | 39.97 | -4.69 | -2.12 | 13,144 |
 | 20261218/10 | 357 | 144 | 71.36 | 7.78 | 79.14 | 41.49 | -1.47 | 13,525 |
 | 20261218/11 | 371 | 126 | 94.84 | -90.23 | 4.61 | -42.96 | -1.45 | 13,840 |
 | 20261218/12 | 352 | 97 | 80.76 | -2.09 | 78.66 | 35.61 | -0.74 | 14,600 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/23 | 353 | 52 | 73.49 | 125.88 | 199.37 | 161.78 | -2.43 | 36,526 |
 | 20261220/00 | 365 | 64 | 65.46 | 31.89 | 97.35 | 59.44 | -2.31 | 36,756 |
 | 20261220/01 | 363 | 90 | 95.72 | -88.12 | 7.60 | -34.91 | -1.25 | 37,567 |
+| 20261220/02 | 367 | 95 | 72.79 | -209.70 | -136.91 | -175.09 | -2.79 | 37,746 |
+| 20261220/02 | 300 | 2 | 0.39 | 18.05 | 18.43 | 18.20 | +1.75 | 37,821 |
 
 ## Worst and best markets since start
 
@@ -81,11 +81,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Will Newcastle United FC win on 2026-12-19? | 9.71 | -240.85 | -231.14 |
 | Manchester City FC vs. Hull City AFC: 1st Half O/U 1.5 | 0.31 | -176.00 | -175.69 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 63.05 | -203.48 | -140.42 |
 | Liverpool FC vs. Tottenham Hotspur FC: 1st Half O/U 0.5 | 0.31 | -120.85 | -120.54 |
 | Will Anthropic's valuation hit (HIGH) $2.0T by December 31? | 11.35 | -129.06 | -117.71 |
 | 49ers vs. Chargers | 4.15 | -120.65 | -116.51 |
 | Will AFC Bournemouth vs. Coventry City FC end in a draw? | 20.78 | -129.79 | -109.01 |
-| Will Manchester City FC win on 2026-12-19? | 3.52 | -109.73 | -106.21 |
 | Will AFC Bournemouth win on 2026-12-19? | 7.82 | 224.72 | 232.55 |
 | Brentford FC vs. Newcastle United FC: O/U 3.5 | 12.56 | 232.79 | 245.35 |
 | Will Brentford FC win on 2026-12-19? | 2.48 | 251.21 | 253.69 |
