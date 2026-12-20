@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 26 (22.3 h of data).
-- **Reward:** $26.87 (pessimistic $10.93, optimistic $44.33).
-- **Fill PnL** (marked to mid): $-75.06 on 40 fills, $777 traded.
-- **Net:** $-48.19, pessimistic $-64.13. That is about $-52 per day (pessimistic $-69).
-- **Hours with a positive net:** 15 of 26.
+- **Hours replayed:** 27 (23.3 h of data).
+- **Reward:** $28.36 (pessimistic $11.54, optimistic $46.66).
+- **Fill PnL** (marked to mid): $-75.09 on 41 fills, $828 traded.
+- **Net:** $-46.73, pessimistic $-63.54. That is about $-48 per day (pessimistic $-65).
+- **Hours with a positive net:** 16 of 27.
 
-- **Open inventory now:** $213.73 across 9 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-65.67, pessimistic $-81.61. Inventory at liquidation $196.25 against $213.73 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -4.82% (pessimistic -6.41%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
+- **Open inventory now:** $264.85 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-62.14, pessimistic $-78.95. Inventory at liquidation $249.44 against $264.85 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -4.67% (pessimistic -6.35%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,200 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $24.99 (pessimistic $10.12, optimistic $41.30).
-- **Fill PnL** (marked to mid): $-56.47 on 36 fills, $638 traded.
-- **Net:** $-31.48, pessimistic $-46.35. That is about $-37 per day (pessimistic $-55).
+- **Hours replayed:** 24 (20.6 h of data).
+- **Reward:** $26.02 (pessimistic $10.58, optimistic $43.13).
+- **Fill PnL** (marked to mid): $-56.50 on 37 fills, $690 traded.
+- **Net:** $-30.48, pessimistic $-45.92. That is about $-35 per day (pessimistic $-53).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
@@ -51,19 +51,20 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/18 | 11 | 0 | 0.27 | -19.12 | -18.86 | -19.01 | +nan | 170 |
 | 20261220/19 | 10 | 0 | 0.50 | 0.00 | 0.50 | 0.16 | +nan | 170 |
 | 20261220/20 | 12 | 1 | 1.65 | -14.50 | -12.84 | -13.90 | +1.50 | 214 |
+| 20261220/21 | 11 | 1 | 1.49 | -0.03 | 1.46 | 0.59 | +0.50 | 265 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.65 | -32.00 | -28.35 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.71 | -32.00 | -28.29 |
 | Democratic 2028 presidential odds 66-68% on December 25? | 0.16 | -22.27 | -22.12 |
 | Will PPI YoY be 5.2% or less in December? | 0.12 | -7.60 | -7.48 |
 | Will Trump's approval rating be at least 38.0 on December 25, 2026? | 1.06 | -7.97 | -6.91 |
 | Teyonah Parris as Monica Rambeau? | 0.58 | -3.59 | -3.01 |
-| Anthropic announces its own chip before 2028? | 0.38 | -3.00 | -2.62 |
+| Anthropic announces its own chip before 2028? | 0.78 | -3.50 | -2.72 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 1.59 | -3.54 | -1.96 |
-| Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 0.01 | 0.00 | 0.01 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 0.00 | 0.00 | 0.00 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.87 | 0.00 | 0.87 |
 | Will Canada's monthly inflation be -0.4% or higher in December? | 0.88 | 0.00 | 0.88 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.89 | 0.00 | 0.89 |
@@ -71,4 +72,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.43 | 0.00 | 1.43 |
 | Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 0.87 | 0.80 | 1.67 |
 | Will the median home value in the US be less than $403,000 on December 31? | 2.08 | 0.00 | 2.08 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 3.93 | 4.12 | 8.05 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 4.04 | 4.12 | 8.16 |
