@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 12 (10.1 h of data).
-- **Reward:** $9.11 (pessimistic $3.72, optimistic $15.64).
+- **Hours replayed:** 13 (11.1 h of data).
+- **Reward:** $10.59 (pessimistic $4.30, optimistic $18.05).
 - **Fill PnL** (marked to mid): $-10.23 on 7 fills, $206 traded.
-- **Net:** $-1.12, pessimistic $-6.51. That is about $-3 per day (pessimistic $-15).
-- **Hours with a positive net:** 9 of 12.
+- **Net:** $0.36, pessimistic $-5.93. That is about $1 per day (pessimistic $-13).
+- **Hours with a positive net:** 10 of 13.
 
 - **Open inventory now:** $35.02 across 2 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-2.32, pessimistic $-7.71. Inventory at liquidation $33.82 against $35.02 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -0.22% (pessimistic -1.30%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-0.84, pessimistic $-7.13. Inventory at liquidation $33.82 against $35.02 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.07% (pessimistic -1.19%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 12 (10.1 h of data).
-- **Reward:** $9.11 (pessimistic $3.72, optimistic $15.64).
+- **Hours replayed:** 13 (11.1 h of data).
+- **Reward:** $10.59 (pessimistic $4.30, optimistic $18.05).
 - **Fill PnL** (marked to mid): $-10.23 on 7 fills, $206 traded.
-- **Net:** $-1.12, pessimistic $-6.51. That is about $-3 per day (pessimistic $-15).
-- **Hours with a positive net:** 9 of 12.
+- **Net:** $0.36, pessimistic $-5.93. That is about $1 per day (pessimistic $-13).
+- **Hours with a positive net:** 10 of 13.
 
 ## By hour
 
@@ -37,6 +37,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/02 | 3 | 0 | 0.03 | 0.00 | 0.03 | 0.01 | +nan | 25 |
 | 20261220/03 | 3 | 1 | 0.89 | 0.36 | 1.25 | 0.69 | +0.00 | 35 |
 | 20261220/04 | 5 | 3 | 1.18 | -7.00 | -5.82 | -6.54 | -7.50 | 35 |
+| 20261220/05 | 5 | 0 | 1.48 | 0.00 | 1.48 | 0.58 | +nan | 35 |
 
 ## Worst and best markets since start
 
@@ -45,16 +46,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will PPI YoY be 5.2% or less in December? | 0.11 | -7.00 | -6.89 |
 | Teyonah Parris as Monica Rambeau? | 0.55 | -3.59 | -3.04 |
 | Will the Ornn H100 Index be between $2.50 and $3.00 on December 31, 2026? | 0.02 | 0.00 | 0.02 |
+| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 0.10 | 0.00 | 0.10 |
 | Will the Ornn B200 Index be at least $7.00 on December 31, 2026? | 0.11 | 0.00 | 0.11 |
 | Howard Lutnick out as Secretary of Commerce by March 31, 2027? | 0.12 | 0.00 | 0.12 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 0.12 | 0.00 | 0.12 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.16 | 0.00 | 0.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 0.21 | 0.00 | 0.21 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 0.21 | 0.00 | 0.21 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.45 | 0.00 | 0.45 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 0.49 | 0.00 | 0.49 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.72 | 0.00 | 0.72 |
+| Will Canada's monthly inflation be -0.4% or higher in December? | 0.88 | 0.00 | 0.88 |
 | Will India’s Unemployment Rate increase in December? | 0.96 | 0.00 | 0.96 |
 | Will the median home value in Miami be between $851,000 and $870,000 on December | 1.04 | 0.00 | 1.04 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 0.78 | 0.36 | 1.14 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 1.01 | 0.36 | 1.37 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 1.61 | 0.00 | 1.61 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 2.14 | 0.00 | 2.14 |

@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 10 (8.7 h of data).
-- **Reward:** $20.28 (pessimistic $8.97, optimistic $24.09).
-- **Fill PnL** (marked to mid): $10.48 on 23 fills, $698 traded.
-- **Net:** $30.76, pessimistic $19.45. That is about $85 per day (pessimistic $54).
-- **Hours with a positive net:** 8 of 10.
+- **Hours replayed:** 11 (9.7 h of data).
+- **Reward:** $21.13 (pessimistic $9.34, optimistic $25.33).
+- **Fill PnL** (marked to mid): $11.98 on 23 fills, $698 traded.
+- **Net:** $33.10, pessimistic $21.32. That is about $82 per day (pessimistic $53).
+- **Hours with a positive net:** 9 of 11.
 
-- **Open inventory now:** $438.40 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $7.09, pessimistic $-4.22. Inventory at liquidation $414.73 against $438.40 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.15% (pessimistic +3.89%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
+- **Open inventory now:** $439.89 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $17.22, pessimistic $5.44. Inventory at liquidation $424.01 against $439.89 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.62% (pessimistic +4.26%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 10 (8.7 h of data).
-- **Reward:** $20.28 (pessimistic $8.97, optimistic $24.09).
-- **Fill PnL** (marked to mid): $10.48 on 23 fills, $698 traded.
-- **Net:** $30.76, pessimistic $19.45. That is about $85 per day (pessimistic $54).
-- **Hours with a positive net:** 8 of 10.
+- **Hours replayed:** 11 (9.7 h of data).
+- **Reward:** $21.13 (pessimistic $9.34, optimistic $25.33).
+- **Fill PnL** (marked to mid): $11.98 on 23 fills, $698 traded.
+- **Net:** $33.10, pessimistic $21.32. That is about $82 per day (pessimistic $53).
+- **Hours with a positive net:** 9 of 11.
 
 ## By hour
 
@@ -35,6 +35,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261219/20 | 1 | 0 | 0.03 | 1.89 | 1.93 | 1.91 | +nan | 423 |
 | 20261219/21 | 1 | 0 | 0.07 | 1.89 | 1.96 | 1.93 | +nan | 425 |
 | 20261220/04 | 1 | 0 | 0.00 | 13.74 | 13.74 | 13.74 | +nan | 438 |
+| 20261220/05 | 1 | 0 | 0.85 | 1.49 | 2.34 | 1.87 | +nan | 440 |
 
 ## Worst and best markets since start
 
@@ -55,4 +56,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Spider-Man die in Avengers: Doomsday? | 6.18 | 3.09 | 9.27 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
-| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 2.62 | 13.14 | 15.76 |
+| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 3.47 | 14.64 | 18.10 |
