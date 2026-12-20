@@ -182,9 +182,29 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
+      # pilot1 + block (2026-12-20, approved by the user): the pilot1 twin's rules, with three market families kept
+      # out of the market choice: the Ornn B200 price markets (worst family, -$335 in the all-pools account),
+      # Cloudflare cryptography warnings, and resignation / "out by" / "out as" markets (the only losing part of
+      # the politics markets). Geopolitics stays. Runs next to paper_pilot1_fix_500, which is unchanged. Its first
+      # ranking was copied from that twin, so both trade from hour 2026122021.
+      - name: Replay pilot1 + inventory fix + block ($500)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_pilot1_block_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "100"
+          PAPER_ONLY_RE: '^(?!.*(ornn b200|cloudflare|resign|removal|\bout by\b|\bout as\b|leave office))'
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122020"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
       - name: Commit ledger and scorecard
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 2>/dev/null)
+          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }
