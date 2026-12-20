@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 20 (17.2 h of data).
-- **Reward:** $17.98 (pessimistic $7.52, optimistic $31.35).
+- **Hours replayed:** 21 (18.2 h of data).
+- **Reward:** $19.57 (pessimistic $8.16, optimistic $34.14).
 - **Fill PnL** (marked to mid): $-9.83 on 13 fills, $471 traded.
-- **Net:** $8.14, pessimistic $-2.32. That is about $11 per day (pessimistic $-3).
-- **Hours with a positive net:** 16 of 20.
+- **Net:** $9.74, pessimistic $-1.67. That is about $13 per day (pessimistic $-2).
+- **Hours with a positive net:** 17 of 21.
 
 - **Open inventory now:** $74.78 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $6.98, pessimistic $-3.48. Inventory at liquidation $73.62 against $74.78 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +1.63% (pessimistic -0.46%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $8.58, pessimistic $-2.83. Inventory at liquidation $73.62 against $74.78 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +1.95% (pessimistic -0.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 20 (17.2 h of data).
-- **Reward:** $17.98 (pessimistic $7.52, optimistic $31.35).
+- **Hours replayed:** 21 (18.2 h of data).
+- **Reward:** $19.57 (pessimistic $8.16, optimistic $34.14).
 - **Fill PnL** (marked to mid): $-9.83 on 13 fills, $471 traded.
-- **Net:** $8.14, pessimistic $-2.32. That is about $11 per day (pessimistic $-3).
-- **Hours with a positive net:** 16 of 20.
+- **Net:** $9.74, pessimistic $-1.67. That is about $13 per day (pessimistic $-2).
+- **Hours with a positive net:** 17 of 21.
 
 ## By hour
 
@@ -45,6 +45,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/09 | 5 | 0 | 2.58 | -1.32 | 1.26 | -0.13 | +nan | 78 |
 | 20261220/10 | 5 | 4 | 0.76 | 3.14 | 3.90 | 3.47 | -1.10 | 143 |
 | 20261220/11 | 4 | 1 | 0.51 | 2.76 | 3.27 | 2.94 | -1.00 | 75 |
+| 20261220/12 | 5 | 0 | 1.60 | 0.00 | 1.60 | 0.64 | +nan | 75 |
 
 ## Worst and best markets since start
 
@@ -60,9 +61,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 0.12 | 0.00 | 0.12 |
 | Will Canada's monthly inflation be -0.4% or higher in December? | 0.88 | 0.00 | 0.88 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.95 | 0.00 | 0.95 |
-| Will India’s Unemployment Rate increase in December? | 0.96 | 0.00 | 0.96 |
 | Will the median home value in Miami be between $851,000 and $870,000 on December | 1.04 | 0.00 | 1.04 |
+| Will India’s Unemployment Rate increase in December? | 1.30 | 0.00 | 1.30 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 1.61 | 0.00 | 1.61 |
 | Will the median home value in the US be less than $403,000 on December 31? | 2.08 | 0.00 | 2.08 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 2.52 | 0.00 | 2.52 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 2.42 | 4.76 | 7.18 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 2.93 | 4.76 | 7.69 |
