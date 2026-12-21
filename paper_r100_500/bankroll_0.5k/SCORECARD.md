@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 30 (26.0 h of data).
-- **Reward:** $48.80 (pessimistic $23.43, optimistic $60.19).
-- **Fill PnL** (marked to mid): $-35.87 on 59 fills, $1,368 traded.
-- **Net:** $12.93, pessimistic $-12.45. That is about $12 per day (pessimistic $-11).
-- **Hours with a positive net:** 17 of 30.
+- **Hours replayed:** 31 (27.0 h of data).
+- **Reward:** $49.87 (pessimistic $23.87, optimistic $61.62).
+- **Fill PnL** (marked to mid): $-45.50 on 59 fills, $1,368 traded.
+- **Net:** $4.38, pessimistic $-21.63. That is about $4 per day (pessimistic $-19).
+- **Hours with a positive net:** 17 of 31.
 
-- **Open inventory now:** $375.26 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4.44, pessimistic $-20.94. Inventory at liquidation $366.77 against $375.26 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +2.59% (pessimistic -2.49%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
+- **Open inventory now:** $365.64 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-2.14, pessimistic $-28.15. Inventory at liquidation $359.12 against $365.64 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.88% (pessimistic -4.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.9 h of data).
-- **Reward:** $29.18 (pessimistic $14.73, optimistic $37.00).
-- **Fill PnL** (marked to mid): $-41.83 on 39 fills, $696 traded.
-- **Net:** $-12.65, pessimistic $-27.10. That is about $-15 per day (pessimistic $-31).
+- **Reward:** $29.69 (pessimistic $14.95, optimistic $37.64).
+- **Fill PnL** (marked to mid): $-38.45 on 36 fills, $670 traded.
+- **Net:** $-8.76, pessimistic $-23.50. That is about $-10 per day (pessimistic $-27).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
@@ -55,20 +55,21 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/23 | 1 | 0 | 1.24 | -2.80 | -1.56 | -1.95 | +nan | 412 |
 | 20261221/00 | 1 | 4 | 0.41 | 12.91 | 13.32 | 13.07 | -1.88 | 336 |
 | 20261221/01 | 1 | 2 | 1.07 | -2.74 | -1.67 | -2.27 | -1.00 | 375 |
+| 20261221/02 | 2 | 0 | 1.07 | -9.62 | -8.55 | -9.18 | +nan | 366 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
+| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 6.09 | -19.21 | -13.11 |
 | Will Spider-Man die in Avengers: Doomsday? | 22.86 | -32.00 | -9.15 |
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.21 | -6.69 | -4.48 |
-| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 5.57 | -9.58 | -4.01 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.06 | 0.00 | 0.06 |
 | Will the Bank of Korea make no change to the base rate at the February meeting? | 0.38 | 0.00 | 0.38 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.47 | 0.00 | 0.47 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.47 | 0.00 | 0.47 |
+| Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.55 | 0.00 | 0.55 |
 | Will the median home value in the US be less than $403,000 on December 31? | 0.85 | 0.00 | 0.85 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 1.11 | 0.00 | 1.11 |
