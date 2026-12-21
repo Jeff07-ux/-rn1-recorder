@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 43 (36.5 h of data).
-- **Reward:** $38.67 (pessimistic $15.72, optimistic $64.66).
-- **Fill PnL** (marked to mid): $-49.29 on 55 fills, $1,606 traded.
-- **Net:** $-10.62, pessimistic $-33.56. That is about $-7 per day (pessimistic $-22).
-- **Hours with a positive net:** 32 of 43.
+- **Hours replayed:** 44 (37.5 h of data).
+- **Reward:** $38.95 (pessimistic $15.82, optimistic $65.04).
+- **Fill PnL** (marked to mid): $-46.56 on 57 fills, $1,628 traded.
+- **Net:** $-7.62, pessimistic $-30.74. That is about $-5 per day (pessimistic $-20).
+- **Hours with a positive net:** 33 of 44.
 
-- **Open inventory now:** $301.52 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-21.69, pessimistic $-44.63. Inventory at liquidation $290.45 against $301.52 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -2.12% (pessimistic -6.71%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $226.24 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-15.12, pessimistic $-38.24. Inventory at liquidation $218.74 against $226.24 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.52% (pessimistic -6.15%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $21.21 (pessimistic $8.39, optimistic $34.04).
-- **Fill PnL** (marked to mid): $-36.69 on 43 fills, $1,154 traded.
-- **Net:** $-15.49, pessimistic $-28.31. That is about $-18 per day (pessimistic $-33).
+- **Reward:** $20.97 (pessimistic $8.30, optimistic $33.69).
+- **Fill PnL** (marked to mid): $-36.73 on 44 fills, $1,157 traded.
+- **Net:** $-15.76, pessimistic $-28.43. That is about $-19 per day (pessimistic $-34).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
@@ -68,15 +68,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/09 | 4 | 3 | 0.51 | -0.16 | 0.35 | 0.03 | +0.50 | 227 |
 | 20261221/10 | 3 | 0 | 0.04 | 1.26 | 1.31 | 1.28 | +nan | 228 |
 | 20261221/10 | 4 | 2 | 0.68 | -5.36 | -4.68 | -5.10 | -2.00 | 302 |
+| 20261221/11 | 2 | 2 | 0.28 | 2.72 | 3.00 | 2.82 | -0.00 | 226 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.56 | -13.74 | -11.17 |
-| Anthropic announces its own chip before 2028? | 3.14 | -13.00 | -9.86 |
+| Anthropic announces its own chip before 2028? | 3.25 | -13.00 | -9.75 |
 | Will PPI YoY be 5.2% or less in December? | 0.59 | -7.00 | -6.41 |
-| Will Spider-Man die in Avengers: Doomsday? | 2.81 | -8.87 | -6.06 |
+| Will Spider-Man die in Avengers: Doomsday? | 2.99 | -6.14 | -3.16 |
 | Teyonah Parris as Monica Rambeau? | 0.55 | -3.59 | -3.04 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.41 | -3.00 | -2.59 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 1.56 | -4.00 | -2.44 |

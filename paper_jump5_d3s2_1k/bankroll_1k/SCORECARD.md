@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 43 (36.5 h of data).
-- **Reward:** $47.28 (pessimistic $19.48, optimistic $77.86).
-- **Fill PnL** (marked to mid): $-116.93 on 106 fills, $2,110 traded.
-- **Net:** $-69.66, pessimistic $-97.45. That is about $-46 per day (pessimistic $-64).
-- **Hours with a positive net:** 24 of 43.
+- **Hours replayed:** 44 (37.5 h of data).
+- **Reward:** $47.80 (pessimistic $19.67, optimistic $78.69).
+- **Fill PnL** (marked to mid): $-118.91 on 108 fills, $2,132 traded.
+- **Net:** $-71.11, pessimistic $-99.24. That is about $-45 per day (pessimistic $-63).
+- **Hours with a positive net:** 24 of 44.
 
-- **Open inventory now:** $296.08 across 13 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-85.50, pessimistic $-113.29. Inventory at liquidation $280.24 against $296.08 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -6.97% (pessimistic -9.75%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
+- **Open inventory now:** $316.10 across 14 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-88.06, pessimistic $-116.19. Inventory at liquidation $299.15 against $316.10 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -7.11% (pessimistic -9.92%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $900 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $26.06 (pessimistic $10.67, optimistic $42.70).
-- **Fill PnL** (marked to mid): $-74.20 on 68 fills, $1,409 traded.
-- **Net:** $-48.15, pessimistic $-63.53. That is about $-57 per day (pessimistic $-75).
-- **Hours with a positive net:** 12 of 24.
+- **Reward:** $25.64 (pessimistic $10.53, optimistic $42.21).
+- **Fill PnL** (marked to mid): $-78.74 on 69 fills, $1,412 traded.
+- **Net:** $-53.10, pessimistic $-68.21. That is about $-63 per day (pessimistic $-80).
+- **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
@@ -68,15 +68,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/09 | 9 | 4 | 0.64 | -0.78 | -0.14 | -0.52 | +0.66 | 262 |
 | 20261221/10 | 8 | 0 | 0.10 | 1.07 | 1.17 | 1.11 | +nan | 263 |
 | 20261221/10 | 10 | 7 | 1.16 | -5.64 | -4.49 | -5.16 | -1.08 | 296 |
+| 20261221/11 | 9 | 2 | 0.53 | -1.98 | -1.45 | -1.78 | -0.00 | 316 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.71 | -32.00 | -28.29 |
-| Democratic 2028 presidential odds 66-68% on December 25? | 0.20 | -15.92 | -15.72 |
+| Democratic 2028 presidential odds 66-68% on December 25? | 0.20 | -16.04 | -15.84 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.50 | -13.74 | -11.24 |
-| Anthropic announces its own chip before 2028? | 3.17 | -13.00 | -9.83 |
+| Anthropic announces its own chip before 2028? | 3.28 | -13.00 | -9.72 |
 | Will PPI YoY be 5.2% or less in December? | 0.12 | -7.60 | -7.48 |
 | Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 1.44 | -8.76 | -7.33 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 0.81 | -8.13 | -7.32 |
@@ -87,5 +88,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 1.72 | 0.00 | 1.72 |
 | Will India’s Unemployment Rate increase in December? | 1.75 | 0.00 | 1.75 |
 | Will the median home value in the US be less than $403,000 on December 31? | 2.08 | 0.00 | 2.08 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 1.61 | 3.30 | 4.91 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 1.61 | 3.83 | 5.44 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 6.04 | 5.72 | 11.76 |

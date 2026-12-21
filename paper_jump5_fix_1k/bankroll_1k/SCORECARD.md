@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 23 (19.3 h of data).
-- **Reward:** $96.97 (pessimistic $44.45, optimistic $130.50).
-- **Fill PnL** (marked to mid): $-109.50 on 141 fills, $2,478 traded.
-- **Net:** $-12.53, pessimistic $-65.05. That is about $-16 per day (pessimistic $-81).
-- **Hours with a positive net:** 14 of 23.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $99.13 (pessimistic $45.44, optimistic $133.78).
+- **Fill PnL** (marked to mid): $-107.70 on 141 fills, $2,478 traded.
+- **Net:** $-8.57, pessimistic $-62.26. That is about $-10 per day (pessimistic $-73).
+- **Hours with a positive net:** 15 of 24.
 
-- **Open inventory now:** $457.15 across 9 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-27.53, pessimistic $-80.05. Inventory at liquidation $442.15 against $457.15 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.25% (pessimistic -6.51%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $335.93 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-19.73, pessimistic $-73.42. Inventory at liquidation $324.77 against $335.93 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -0.86% (pessimistic -6.23%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 23 (19.3 h of data).
-- **Reward:** $96.97 (pessimistic $44.45, optimistic $130.50).
-- **Fill PnL** (marked to mid): $-109.50 on 141 fills, $2,478 traded.
-- **Net:** $-12.53, pessimistic $-65.05. That is about $-16 per day (pessimistic $-81).
-- **Hours with a positive net:** 14 of 23.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $99.13 (pessimistic $45.44, optimistic $133.78).
+- **Fill PnL** (marked to mid): $-107.70 on 141 fills, $2,478 traded.
+- **Net:** $-8.57, pessimistic $-62.26. That is about $-10 per day (pessimistic $-73).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
@@ -48,12 +48,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/09 | 8 | 4 | 4.53 | 1.06 | 5.59 | 3.21 | +0.66 | 501 |
 | 20261221/10 | 5 | 0 | 0.34 | 2.82 | 3.16 | 2.98 | +nan | 504 |
 | 20261221/10 | 7 | 8 | 2.87 | 4.93 | 7.80 | 6.24 | -1.28 | 457 |
+| 20261221/11 | 7 | 0 | 2.16 | 1.80 | 3.96 | 2.79 | +nan | 336 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Anthropic announces its own chip before 2028? | 3.94 | -21.50 | -17.56 |
+| Anthropic announces its own chip before 2028? | 3.98 | -21.50 | -17.52 |
 | Will Spider-Man die in Avengers: Doomsday? | 14.76 | -32.27 | -17.52 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 3.96 | -17.15 | -13.19 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.35 | -12.57 | -10.21 |
@@ -64,8 +65,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 2.66 | 0.00 | 2.66 |
 | Will Mexico GDP growth in Q4 2026 be between 2.0% and 2.5%? | 2.15 | 0.64 | 2.79 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.99 | 0.00 | 2.99 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.67 | 0.40 | 3.07 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 3.10 | 0.00 | 3.10 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.06 | 0.80 | 3.86 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 5.32 | 0.00 | 5.32 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 3.77 | 1.57 | 5.34 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 7.34 | 7.87 | 15.21 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 7.98 | 14.47 | 22.46 |
