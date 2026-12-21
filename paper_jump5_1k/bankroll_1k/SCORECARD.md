@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 36 (30.4 h of data).
-- **Reward:** $116.51 (pessimistic $55.68, optimistic $159.39).
-- **Fill PnL** (marked to mid): $-105.69 on 136 fills, $2,352 traded.
-- **Net:** $10.82, pessimistic $-50.01. That is about $9 per day (pessimistic $-39).
-- **Hours with a positive net:** 20 of 36.
+- **Hours replayed:** 37 (31.4 h of data).
+- **Reward:** $119.02 (pessimistic $56.75, optimistic $162.81).
+- **Fill PnL** (marked to mid): $-87.57 on 143 fills, $2,526 traded.
+- **Net:** $31.44, pessimistic $-30.82. That is about $24 per day (pessimistic $-24).
+- **Hours with a positive net:** 21 of 37.
 
-- **Open inventory now:** $834.96 across 17 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-30.09, pessimistic $-90.92. Inventory at liquidation $794.05 against $834.96 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +1.08% (pessimistic -5.00%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $710.89 across 16 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $12.48, pessimistic $-49.78. Inventory at liquidation $691.93 against $710.89 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +3.14% (pessimistic -3.08%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $61.16 (pessimistic $29.21, optimistic $85.03).
-- **Fill PnL** (marked to mid): $-94.42 on 79 fills, $1,290 traded.
-- **Net:** $-33.26, pessimistic $-65.21. That is about $-39 per day (pessimistic $-77).
+- **Reward:** $60.76 (pessimistic $28.77, optimistic $82.85).
+- **Fill PnL** (marked to mid): $-76.31 on 86 fills, $1,464 traded.
+- **Net:** $-15.55, pessimistic $-47.54. That is about $-18 per day (pessimistic $-56).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
@@ -61,19 +61,20 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/22 | 5 | 9 | 2.24 | -31.45 | -29.21 | -30.35 | -1.96 | 785 |
 | 20261220/23 | 5 | 0 | 1.14 | -7.93 | -6.79 | -7.39 | +nan | 777 |
 | 20261220/23 | 5 | 4 | 4.13 | -15.10 | -10.97 | -12.78 | -8.88 | 835 |
+| 20261221/00 | 4 | 7 | 2.51 | 18.12 | 20.62 | 19.19 | +0.97 | 711 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man die in Avengers: Doomsday? | 19.60 | -71.55 | -51.95 |
+| Will Spider-Man die in Avengers: Doomsday? | 19.76 | -58.83 | -39.07 |
 | Teyonah Parris as Monica Rambeau? | 2.26 | -12.56 | -10.29 |
-| Will Canada's annual inflation increase by ≤2.2% in December? | 1.82 | -10.60 | -8.78 |
 | Will PPI YoY be 5.2% or less in December? | 3.13 | -10.80 | -7.67 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.22 | -6.69 | -4.47 |
 | Will the median home value in the US be less than $403,000 on December 31? | 7.63 | -11.83 | -4.20 |
 | Will the Bank of Mexico make no change to the target for the overnight interbank | 1.67 | -5.50 | -3.83 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 5.88 | -9.58 | -3.70 |
+| Will Canada's annual inflation increase by ≤2.2% in December? | 3.35 | -5.60 | -2.25 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.17 | 0.00 | 3.17 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 4.40 | 0.00 | 4.40 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 4.42 | 1.08 | 5.50 |

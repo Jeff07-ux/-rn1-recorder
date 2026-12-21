@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 30 (25.4 h of data).
-- **Reward:** $33.75 (pessimistic $14.01, optimistic $55.32).
-- **Fill PnL** (marked to mid): $-96.08 on 51 fills, $1,007 traded.
-- **Net:** $-62.34, pessimistic $-82.08. That is about $-59 per day (pessimistic $-78).
-- **Hours with a positive net:** 17 of 30.
+- **Hours replayed:** 31 (26.4 h of data).
+- **Reward:** $34.58 (pessimistic $14.33, optimistic $56.67).
+- **Fill PnL** (marked to mid): $-94.78 on 53 fills, $1,066 traded.
+- **Net:** $-60.21, pessimistic $-80.45. That is about $-55 per day (pessimistic $-73).
+- **Hours with a positive net:** 18 of 31.
 
-- **Open inventory now:** $254.51 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-73.42, pessimistic $-93.16. Inventory at liquidation $243.43 against $254.51 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -6.23% (pessimistic -8.21%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,000 of bids.
+- **Open inventory now:** $214.82 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-69.15, pessimistic $-89.39. Inventory at liquidation $205.88 against $214.82 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -6.02% (pessimistic -8.05%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $29.39 (pessimistic $12.25, optimistic $48.47).
-- **Fill PnL** (marked to mid): $-72.49 on 47 fills, $869 traded.
-- **Net:** $-43.11, pessimistic $-60.25. That is about $-51 per day (pessimistic $-71).
+- **Reward:** $29.25 (pessimistic $12.08, optimistic $48.01).
+- **Fill PnL** (marked to mid): $-71.19 on 49 fills, $928 traded.
+- **Net:** $-41.94, pessimistic $-59.11. That is about $-50 per day (pessimistic $-70).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
@@ -55,15 +55,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/22 | 10 | 8 | 3.08 | -9.76 | -6.67 | -8.29 | -3.88 | 220 |
 | 20261220/23 | 8 | 0 | 0.72 | 0.14 | 0.87 | 0.46 | +nan | 220 |
 | 20261220/23 | 9 | 2 | 1.58 | -11.38 | -9.81 | -10.70 | -10.39 | 255 |
+| 20261221/00 | 10 | 2 | 0.83 | 1.30 | 2.13 | 1.63 | -1.50 | 215 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.71 | -32.00 | -28.29 |
-| Democratic 2028 presidential odds 66-68% on December 25? | 0.20 | -14.83 | -14.63 |
-| Will Canada's annual inflation increase by ≤2.2% in December? | 1.48 | -13.00 | -11.52 |
-| Will Spider-Man die in Avengers: Doomsday? | 1.50 | -10.42 | -8.92 |
+| Democratic 2028 presidential odds 66-68% on December 25? | 0.20 | -14.89 | -14.69 |
+| Will Canada's annual inflation increase by ≤2.2% in December? | 1.89 | -11.00 | -9.11 |
+| Will Spider-Man die in Avengers: Doomsday? | 1.53 | -10.42 | -8.89 |
 | Will PPI YoY be 5.2% or less in December? | 0.12 | -7.60 | -7.48 |
 | Will Trump's approval rating be at least 38.0 on December 25, 2026? | 1.06 | -7.97 | -6.91 |
 | Will Ignacio de Hoces be the next Spanish Minister of Defence? | 0.23 | -4.55 | -4.32 |
@@ -75,4 +76,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.43 | 0.00 | 1.43 |
 | Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 0.87 | 0.80 | 1.67 |
 | Will the median home value in the US be less than $403,000 on December 31? | 2.08 | 0.00 | 2.08 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 4.47 | 4.12 | 8.58 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 4.61 | 3.48 | 8.09 |

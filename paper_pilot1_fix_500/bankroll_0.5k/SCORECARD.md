@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 10 (8.2 h of data).
-- **Reward:** $30.80 (pessimistic $15.92, optimistic $40.44).
-- **Fill PnL** (marked to mid): $-26.39 on 33 fills, $598 traded.
-- **Net:** $4.41, pessimistic $-10.47. That is about $13 per day (pessimistic $-31).
-- **Hours with a positive net:** 6 of 10.
+- **Hours replayed:** 11 (9.2 h of data).
+- **Reward:** $34.20 (pessimistic $17.37, optimistic $44.81).
+- **Fill PnL** (marked to mid): $33.74 on 45 fills, $892 traded.
+- **Net:** $67.93, pessimistic $51.11. That is about $177 per day (pessimistic $133).
+- **Hours with a positive net:** 7 of 11.
 
-- **Open inventory now:** $193.16 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-15.69, pessimistic $-30.57. Inventory at liquidation $173.06 against $193.16 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.88% (pessimistic -2.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $116.84 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $63.61, pessimistic $46.79. Inventory at liquidation $112.52 against $116.84 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.59% (pessimistic +10.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 10 (8.2 h of data).
-- **Reward:** $30.80 (pessimistic $15.92, optimistic $40.44).
-- **Fill PnL** (marked to mid): $-26.39 on 33 fills, $598 traded.
-- **Net:** $4.41, pessimistic $-10.47. That is about $13 per day (pessimistic $-31).
-- **Hours with a positive net:** 6 of 10.
+- **Hours replayed:** 11 (9.2 h of data).
+- **Reward:** $34.20 (pessimistic $17.37, optimistic $44.81).
+- **Fill PnL** (marked to mid): $33.74 on 45 fills, $892 traded.
+- **Net:** $67.93, pessimistic $51.11. That is about $177 per day (pessimistic $133).
+- **Hours with a positive net:** 7 of 11.
 
 ## By hour
 
@@ -35,13 +35,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/22 | 3 | 5 | 3.19 | -12.63 | -9.44 | -10.95 | +1.08 | 106 |
 | 20261220/23 | 4 | 1 | 1.19 | -3.86 | -2.67 | -3.28 | -1.50 | 104 |
 | 20261220/23 | 5 | 5 | 5.91 | -12.36 | -6.45 | -8.43 | -6.21 | 193 |
+| 20261221/00 | 4 | 12 | 3.40 | 60.12 | 63.52 | 61.58 | -0.34 | 117 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Canada's annual inflation increase by ≤2.2% in December? | 2.51 | -10.60 | -8.09 |
-| Anthropic announces its own chip before 2028? | 2.60 | -3.50 | -0.90 |
+| Will Canada's annual inflation increase by ≤2.2% in December? | 3.99 | -5.60 | -1.61 |
+| Anthropic announces its own chip before 2028? | 2.85 | -3.50 | -0.65 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.20 | 0.00 | 0.20 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 0.35 | 0.00 | 0.35 |
 | Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 0.42 | 0.00 | 0.42 |
@@ -54,5 +55,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 1.58 | 0.00 | 1.58 |
 | Will Mexico GDP growth in Q4 2026 be between 2.5% and 3.0%? | 2.01 | 0.76 | 2.77 |
 | Will the median home value in NYC be between $445,000 and $458,000 on December 3 | 0.73 | 2.30 | 3.03 |
-| Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.14 | 0.00 | 3.14 |
-| Will Spider-Man die in Avengers: Doomsday? | 14.37 | -8.33 | 6.05 |
+| Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.57 | 0.00 | 3.57 |
+| Will Spider-Man die in Avengers: Doomsday? | 15.61 | 46.80 | 62.41 |
