@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $9.80 (pessimistic $4.33, optimistic $14.49).
-- **Fill PnL** (marked to mid): $-19.51 on 52 fills, $1,272 traded.
-- **Net:** $-9.72, pessimistic $-15.18. That is about $-46 per day (pessimistic $-72).
-- **Hours with a positive net:** 2 of 6.
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $12.06 (pessimistic $5.37, optimistic $18.00).
+- **Fill PnL** (marked to mid): $-24.18 on 60 fills, $1,437 traded.
+- **Net:** $-12.12, pessimistic $-18.80. That is about $-48 per day (pessimistic $-74).
+- **Hours with a positive net:** 2 of 7.
 
-- **Open inventory now:** $251.94 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-18.52, pessimistic $-23.98. Inventory at liquidation $243.14 against $251.94 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.94% (pessimistic -3.04%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $217.00 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-20.43, pessimistic $-27.11. Inventory at liquidation $208.69 against $217.00 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -2.42% (pessimistic -3.76%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $9.80 (pessimistic $4.33, optimistic $14.49).
-- **Fill PnL** (marked to mid): $-19.51 on 52 fills, $1,272 traded.
-- **Net:** $-9.72, pessimistic $-15.18. That is about $-46 per day (pessimistic $-72).
-- **Hours with a positive net:** 2 of 6.
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $12.06 (pessimistic $5.37, optimistic $18.00).
+- **Fill PnL** (marked to mid): $-24.18 on 60 fills, $1,437 traded.
+- **Net:** $-12.12, pessimistic $-18.80. That is about $-48 per day (pessimistic $-74).
+- **Hours with a positive net:** 2 of 7.
 
 ## By hour
 
@@ -31,6 +31,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/03 | 3 | 3 | 0.69 | -3.38 | -2.69 | -3.10 | +0.75 | 322 |
 | 20261221/04 | 3 | 7 | 0.35 | -4.71 | -4.37 | -4.56 | -0.88 | 197 |
 | 20261221/04 | 4 | 3 | 0.77 | -1.61 | -0.84 | -1.29 | -0.49 | 252 |
+| 20261221/05 | 3 | 8 | 2.26 | -4.66 | -2.40 | -3.62 | -1.48 | 217 |
 
 ## Worst and best markets since start
 
@@ -44,11 +45,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Fed increase interest rates by 25 bps after the June 2027 meeting? | 0.14 | 0.00 | 0.14 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 0.44 | 0.00 | 0.44 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.96 | 0.00 | 0.96 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.50? | 0.05 | 0.00 | 0.05 |
 | Will 2 Fed rate hikes happen in 2027? | 0.07 | 0.00 | 0.07 |
 | Will the Fed increase interest rates by 25 bps after the June 2027 meeting? | 0.14 | 0.00 | 0.14 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 0.44 | 0.00 | 0.44 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.96 | 0.00 | 0.96 |
-| Will Spider-Man die in Avengers: Doomsday? | 2.57 | -1.36 | 1.21 |
-| Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 0.43 | 0.97 | 1.40 |
+| Will India’s Unemployment Rate increase in December? | 1.02 | 0.00 | 1.02 |
+| Will Spider-Man die in Avengers: Doomsday? | 2.76 | -1.61 | 1.15 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.03 | 0.00 | 2.03 |
+| Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 1.47 | 0.65 | 2.12 |
