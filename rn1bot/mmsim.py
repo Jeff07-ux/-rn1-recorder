@@ -110,13 +110,17 @@ class Params:
     family_pull_ms: int = 0        # > 0: a jump-guard trigger or an adding fill in any market of a cluster
                                    # (cluster_key) makes every market of that cluster pair-only for this long
     rel_pair_h: float = -1.0       # >= 0: markets on a scheduled release (RELEASE_RE) quote only the pairing side from
+                                   # this many hours before their end date on; the listed end date often comes before
+                                   # the release itself (Colombia December decision: end 00:00, decision about 18:00)
     fav_ticks: int = 0             # favourite lean: while fav_lo <= price of the favourite <= fav_hi, the side that buys
     fav_lo: float = 0.7            # the longshot quotes fav_ticks further back (unless it pairs off inventory)
     fav_hi: float = 0.9
     front_q: float = 0.0           # queue-front joining: a side quotes at the best (no ticks_back) while the recorded
                                    # queue there is under front_q shares, or while our order there still has < front_q ahead
-                                   # this many hours before their end date on; the listed end date often comes before
-                                   # the release itself (Colombia December decision: end 00:00, decision about 18:00)
+    big_usd: float = 0.0           # big-trade pull: prints in one direction adding up to big_usd within 2 s make the
+    big_pull_ms: int = 7_200_000   # side they point against pair-only in that market for big_pull_ms
+    fav_one: float = 0.0           # > 0: while the favourite trades fav_lo-fav_hi, quote only the side that buys the
+                                   # favourite, at fav_one x size; the longshot-buying side only pairs off
 
 
 # Research hook (2026-12-20, weather test): first-token id -> (starts, ends) numpy arrays of sorted, non-overlapping
@@ -193,6 +197,11 @@ class MarketState:
     flow_s: float = 0.0
     pause_bid: int = 0        # fill_pause_ms: until this time the side may only pair off
     pause_ask: int = 0
+    big_bid: int = 0          # big_usd: until this time the side may only pair off
+    big_ask: int = 0
+    pr_t: int = 0             # last print time, direction and summed $ (big_usd)
+    pr_dir: int = 0
+    pr_usd: float = 0.0
 
     def best(self):
         bb = max(self.bids) if self.bids else np.nan
@@ -628,6 +637,23 @@ class MakerEngine:
             if w is not None and _in_pull(w, t):
                 want_ask = want_ask and net >= 1
                 cap_ask = True
+        if prm.big_usd:                        # after a big trade: the side it points against pairs off only
+            if t < s.big_bid:
+                want_bid = want_bid and net <= -1
+                cap_bid = True
+            if t < s.big_ask:
+                want_ask = want_ask and net >= 1
+                cap_ask = True
+        one = 0                                # fav_one: 1 = only the bid (YES is the favourite), -1 = only the ask
+        if prm.fav_one:
+            if prm.fav_lo <= mid <= prm.fav_hi:
+                one = 1
+                want_ask = want_ask and net >= 1
+                cap_ask = True
+            elif 1 - prm.fav_hi <= mid <= 1 - prm.fav_lo:
+                one = -1
+                want_bid = want_bid and net <= -1
+                cap_bid = True
         if prm.fill_pause_ms:                  # a side that just took an adding fill: pair off only, for a while
             if t < s.pause_bid:
                 want_bid = want_bid and net <= -1
@@ -678,6 +704,10 @@ class MakerEngine:
             cap_bid = cap_ask = True
         q_bid = min(size_of[tid], -net) if cap_bid and net <= -1 else size_of[tid]
         q_ask = min(size_of[tid], net) if cap_ask and net >= 1 else size_of[tid]
+        if one == 1 and not cap_bid:
+            q_bid = size_of[tid] * prm.fav_one
+        elif one == -1 and not cap_ask:
+            q_ask = size_of[tid] * prm.fav_one
         for side, want, px, q in (("bid", want_bid, tb, q_bid), ("ask", want_ask, ta, q_ask)):
             o = self.current(s, side)
             if not want:
@@ -726,6 +756,19 @@ class MakerEngine:
                 elif p < s.last_mid - 1e-9:
                     s.flow.append((t, -q))
                     s.flow_s += q
+            if prm.big_usd and s.last_mid == s.last_mid and abs(p - s.last_mid) > 1e-9:
+                dr = 1 if p > s.last_mid else -1          # 1 = YES bought
+                usd = q * (p if dr > 0 else 1 - p)
+                if dr == s.pr_dir and t - s.pr_t <= 2000:
+                    s.pr_usd += usd
+                else:
+                    s.pr_dir, s.pr_usd = dr, usd
+                s.pr_t = t
+                if s.pr_usd >= prm.big_usd:
+                    if dr > 0:
+                        s.big_ask = t + prm.big_pull_ms    # YES bought big: our ask (buys NO) only pairs off
+                    else:
+                        s.big_bid = t + prm.big_pull_ms
             # a print through our price while our order stands alone in front of the recorded best:
             # in reality the taker would have hit us first
             bb, ba = s.best()

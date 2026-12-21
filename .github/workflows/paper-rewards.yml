@@ -343,9 +343,64 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
+      # Big-trade pull test (2026-12-21, approved by the user): prints in one direction adding up to $5,000 within 2 s
+      # make the side they point against pair-only in that market for 2 hours (mmsim big_usd=5000); the other side
+      # keeps quoting. On the public tape, $5k+ taker trades kept moving their way +1.95c over 2 h even 1 minute after
+      # the trade, while $250-5k trades reverted. Local 51-hour replay: pilot2 + favourite lean + big pull $390.16
+      # (fav lean alone $357.60, neither $249.84); frozen $5k + big pull $149.28 vs $96.66. Each test account has a
+      # control with the same start (hour 2026122101, first ranking copied from paper_jump5_fix_1k).
+      - name: Replay pilot2 + fix + favourite lean + big-trade pull ($1k)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_jump5_favbig_1k
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "1000"
+          PAPER_JUMP_C: "5"
+          PAPER_SET: "guard_usd=500;stop_add=true;exit_ticks=1;fav_ticks=1;big_usd=5000"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122100"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      - name: Replay pilot2 + fix control for the big-trade pull ($1k, same start)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_jump5_bigctrl_1k
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "1000"
+          PAPER_JUMP_C: "5"
+          PAPER_SET: "guard_usd=500;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122100"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      - name: Replay frozen $5k rules + big-trade pull ($5k)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_5k_big
+          PAPER_BANKROLL: "5000"
+          PAPER_SET: "big_usd=5000"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122100"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      - name: Replay frozen $5k rules control for the big-trade pull ($5k, same start)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_5k_bigctrl
+          PAPER_BANKROLL: "5000"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122100"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
       - name: Commit ledger and scorecard
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 paper_jump5_fix_wallet_1k paper_5k_wallet paper_jump5_fix_ctrl_1k paper_5k_ctrl paper_pilot1_fav_500 paper_pilot1_favctrl_500 paper_jump5_fav_1k paper_jump5_favctrl_1k paper_5k_fav paper_5k_favctrl 2>/dev/null)
+          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 paper_jump5_fix_wallet_1k paper_5k_wallet paper_jump5_fix_ctrl_1k paper_5k_ctrl paper_pilot1_fav_500 paper_pilot1_favctrl_500 paper_jump5_fav_1k paper_jump5_favctrl_1k paper_5k_fav paper_5k_favctrl paper_jump5_favbig_1k paper_jump5_bigctrl_1k paper_5k_big paper_5k_bigctrl 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }
