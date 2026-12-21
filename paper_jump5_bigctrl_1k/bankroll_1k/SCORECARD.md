@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $26.69 (pessimistic $11.50, optimistic $36.20).
-- **Fill PnL** (marked to mid): $-5.88 on 72 fills, $1,369 traded.
-- **Net:** $20.81, pessimistic $5.62. That is about $99 per day (pessimistic $27).
-- **Hours with a positive net:** 5 of 6.
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $31.24 (pessimistic $13.60, optimistic $42.77).
+- **Fill PnL** (marked to mid): $-17.31 on 90 fills, $1,685 traded.
+- **Net:** $13.93, pessimistic $-3.71. That is about $55 per day (pessimistic $-15).
+- **Hours with a positive net:** 5 of 7.
 
-- **Open inventory now:** $182.02 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1.86, pessimistic $-13.33. Inventory at liquidation $163.07 against $182.02 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +2.08% (pessimistic +0.56%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
+- **Open inventory now:** $379.17 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-4.16, pessimistic $-21.80. Inventory at liquidation $361.08 against $379.17 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +1.39% (pessimistic -0.37%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 6 (5.1 h of data).
-- **Reward:** $26.69 (pessimistic $11.50, optimistic $36.20).
-- **Fill PnL** (marked to mid): $-5.88 on 72 fills, $1,369 traded.
-- **Net:** $20.81, pessimistic $5.62. That is about $99 per day (pessimistic $27).
-- **Hours with a positive net:** 5 of 6.
+- **Hours replayed:** 7 (6.1 h of data).
+- **Reward:** $31.24 (pessimistic $13.60, optimistic $42.77).
+- **Fill PnL** (marked to mid): $-17.31 on 90 fills, $1,685 traded.
+- **Net:** $13.93, pessimistic $-3.71. That is about $55 per day (pessimistic $-15).
+- **Hours with a positive net:** 5 of 7.
 
 ## By hour
 
@@ -31,13 +31,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/04 | 10 | 6 | 3.51 | -2.02 | 1.49 | -0.35 | -4.67 | 101 |
 | 20261221/04 | 11 | 3 | 1.95 | 0.39 | 2.34 | 1.25 | -0.49 | 158 |
 | 20261221/05 | 10 | 17 | 6.13 | -17.34 | -11.21 | -14.57 | -1.91 | 182 |
+| 20261221/06 | 9 | 18 | 4.55 | -11.43 | -6.89 | -9.33 | -5.64 | 379 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.20 | -10.00 | -8.80 |
-| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 1.56 | -5.46 | -3.90 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 0.71 | -23.92 | -23.22 |
+| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 2.50 | -4.47 | -1.97 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.21 | -1.89 | -1.67 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
 | Will Japan Q4 GDP growth (annualized) be between 0.8% and 1.6%? | 0.04 | 0.00 | 0.04 |
@@ -49,6 +50,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 1.56 | 0.00 | 1.56 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 1.60 | 0.00 | 1.60 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 1.71 | 0.00 | 1.71 |
-| Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 1.47 | 0.65 | 2.12 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 2.33 | 5.72 | 8.05 |
-| Will Spider-Man die in Avengers: Doomsday? | 1.95 | 10.47 | 12.42 |
+| Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 2.05 | 0.65 | 2.70 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 2.97 | 5.67 | 8.64 |
+| Will Spider-Man die in Avengers: Doomsday? | 2.29 | 12.62 | 14.91 |
