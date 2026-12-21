@@ -108,3 +108,34 @@ def _merge(w: list) -> tuple:
         else:
             m.append([s, e])
     return np.array([a for a, _ in m], dtype=np.int64), np.array([b for _, b in m], dtype=np.int64)
+
+
+_MO: dict = {}
+
+
+def toxicity(tr: pd.DataFrame, cut: int, days: int = LABEL_DAYS, min_n: int = 20, horizon: int = MARKOUT_S) -> pd.Series:
+    """Per market (condition id): usd-weighted mean taker mark-out in cents at `horizon`, over the taker trades of the
+    `days` days before `cut` whose follow-up trade also lies before `cut`; markets with fewer than min_n such trades
+    are left out. Positive = takers win there (makers lose)."""
+    key = (id(tr), len(tr), horizon)
+    if key not in _MO:                                # mark-outs of the whole tape, computed once per tape
+        ts, p0, cid = tr.timestamp.to_numpy(), tr.p0.to_numpy(), tr.cid.to_numpy()
+        fut, tf = np.full(len(tr), np.nan), np.full(len(tr), np.iinfo(np.int64).max)
+        bounds = np.flatnonzero(np.r_[True, cid[1:] != cid[:-1], True])
+        for a, b in zip(bounds[:-1], bounds[1:]):
+            t = ts[a:b]
+            j = np.searchsorted(t, t + horizon, side="left")
+            ok = j < len(t)
+            jj = np.where(ok, j, 0)
+            ok &= (t[jj] - t) <= MARKOUT_MAX_S
+            fut[a:b][ok] = p0[a:b][jj[ok]]
+            tf[a:b][ok] = t[jj[ok]]
+        _MO.clear()
+        _MO[key] = (np.where(tr.long0.to_numpy(), fut - p0, p0 - fut) * 100, tf)
+    mo, tf = _MO[key]
+    ts = tr.timestamp.to_numpy()
+    k = (ts >= cut - days * 86400) & (tf < cut) & ~np.isnan(mo)
+    d = pd.DataFrame({"cid": tr.cid.to_numpy()[k], "x": mo[k] * tr.usd.to_numpy()[k], "usd": tr.usd.to_numpy()[k]})
+    g = d.groupby("cid").agg(x=("x", "sum"), usd=("usd", "sum"), n=("x", "size"))
+    g = g[g.n >= min_n]
+    return g.x / g.usd

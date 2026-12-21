@@ -213,13 +213,50 @@ WALLET_PULL = tuple(int(x) for x in os.getenv("PAPER_WALLET_PULL").split(",")) i
 _WT: dict = {"tape": None, "start": 0, "end": 0, "cids": set()}
 
 
+# research override (2026-12-20, fill toxicity): PAPER_TOX="max_c,min_n" leaves out of the market choice every market
+# whose takers won more than max_c cents per $ (30-minute mark-out) over the 7 days before the hour, counting markets
+# with min_n or more such trades (rn1bot/wallets.toxicity). Same tape as PAPER_WALLET_PULL.
+TOX = tuple(float(x) for x in os.getenv("PAPER_TOX").split(",")) if os.getenv("PAPER_TOX") else None
+TOX_SKIP: set = set()
+
+
+def _hour_ts(key: str) -> int:
+    return int(pd.Timestamp(f"{key[:4]}-{key[4:6]}-{key[6:8]} {key[9:11]}:00", tz="UTC").timestamp())
+
+
+def _tox_hour(key: str, meta: dict) -> None:
+    from . import wallets as _w
+    h0 = _hour_ts(key)
+    first_of = {m["condition_id"]: str(m["tokens"][0]) for m in meta.values() if m.get("tokens")}
+    tape = _tape(h0, h0 + 3600, first_of)
+    tox = _w.toxicity(tape, h0, min_n=int(TOX[1]))
+    bad = set(tox.index[tox > TOX[0]])
+    TOX_SKIP.clear()
+    TOX_SKIP.update(str(x) for m in meta.values() if m.get("condition_id") in bad for x in m.get("tokens") or ())
+    print(f"paper[tox] {key}: {len(tox)} markets scored, {len(bad)} left out", flush=True)
+
+
 def _wallet_hour(key: str, meta: dict) -> None:
-    import time as _time
     from . import mmsim as _mm
     from . import wallets as _w
-    h0 = int(pd.Timestamp(f"{key[:4]}-{key[4:6]}-{key[6:8]} {key[9:11]}:00", tz="UTC").timestamp())
+    h0 = _hour_ts(key)
     h1 = h0 + 3600
     first_of = {m["condition_id"]: str(m["tokens"][0]) for m in meta.values() if m.get("tokens")}
+    tape = _tape(h0, h1, first_of)
+    wallets = _w.informed(tape, h0)
+    bid, ask = _w.side_windows(tape, wallets, first_of, h0, h1, delay=WALLET_PULL[0], hold=WALLET_PULL[1])
+    _mm.PULL_BID.clear()
+    _mm.PULL_BID.update(bid)
+    _mm.PULL_ASK.clear()
+    _mm.PULL_ASK.update(ask)
+    print(f"paper[wallets] {key}: {len(wallets)} informed wallets, {len(bid)} bid / {len(ask)} ask markets pulled",
+          flush=True)
+
+
+def _tape(h0: int, h1: int, first_of: dict) -> pd.DataFrame:
+    """Public taker tape covering the 7 days before h0 up to h1, for these markets (see PAPER_WALLET_PULL)."""
+    import time as _time
+    from . import wallets as _w
     if _WT["tape"] is None and os.getenv("PAPER_WALLET_TAPE"):
         _WT.update(tape=_w.prepare(pd.read_parquet(os.getenv("PAPER_WALLET_TAPE"))), start=0, end=2 ** 62,
                    cids=None)
@@ -240,15 +277,7 @@ def _wallet_hour(key: str, meta: dict) -> None:
             _WT["cids"] |= missing
         _WT["tape"].to_parquet(cache)
         info.write_text(json.dumps({"start": _WT["start"], "end": _WT["end"], "cids": sorted(_WT["cids"])}))
-    tape = _WT["tape"]
-    wallets = _w.informed(tape, h0)
-    bid, ask = _w.side_windows(tape, wallets, first_of, h0, h1, delay=WALLET_PULL[0], hold=WALLET_PULL[1])
-    _mm.PULL_BID.clear()
-    _mm.PULL_BID.update(bid)
-    _mm.PULL_ASK.clear()
-    _mm.PULL_ASK.update(ask)
-    print(f"paper[wallets] {key}: {len(wallets)} informed wallets, {len(bid)} bid / {len(ask)} ask markets pulled",
-          flush=True)
+    return _WT["tape"]
 
 
 # research override (2026-12-20, informed wallets): PAPER_PULL_SIDE_FILE=json {first-token id: {"bid": [[start_ms,
@@ -553,6 +582,8 @@ def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | Non
         ev = None
         if ONLY_RE is not None and (meta is None or not ONLY_RE.search(str((meta.get(t) or {}).get("question") or ""))):
             continue
+        if t in TOX_SKIP:
+            continue
         if safe:
             m = meta.get(t)
             if m is None or t in (skip or set()) or cap > SAFE_MAX_CAPITAL or LIVE_DATA.search(str(m.get("question") or "") + " " + str(m.get("event_slug") or "")):
@@ -645,6 +676,8 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                     skip |= _near_end(meta, key, END_CUT_H)
                 if skip is not None and EXCL_FROM:
                     skip |= _excluded(key)
+                if TOX:
+                    _tox_hour(key, meta)
                 pick = _pick(rank, BANKROLL - _inv_usd(bstate), meta, held=set(bstate["pos"]), skip=skip)
                 blocked = _safe_blocked(bstate, meta, skip) if skip is not None else None
                 if WIND_FROM and key >= WIND_FROM:    # wind-down test: no new markets, held ones only pair off

@@ -110,6 +110,11 @@ class Params:
     family_pull_ms: int = 0        # > 0: a jump-guard trigger or an adding fill in any market of a cluster
                                    # (cluster_key) makes every market of that cluster pair-only for this long
     rel_pair_h: float = -1.0       # >= 0: markets on a scheduled release (RELEASE_RE) quote only the pairing side from
+    fav_ticks: int = 0             # favourite lean: while fav_lo <= price of the favourite <= fav_hi, the side that buys
+    fav_lo: float = 0.7            # the longshot quotes fav_ticks further back (unless it pairs off inventory)
+    fav_hi: float = 0.9
+    front_q: float = 0.0           # queue-front joining: a side quotes at the best (no ticks_back) while the recorded
+                                   # queue there is under front_q shares, or while our order there still has < front_q ahead
                                    # this many hours before their end date on; the listed end date often comes before
                                    # the release itself (Colombia December decision: end 00:00, decision about 18:00)
 
@@ -553,9 +558,24 @@ class MakerEngine:
                 guard["on"] = False
         active = guard["on"] if prm.guard_usd else True
         ex = prm.exit_ticks if active else 0
-        tb = round(bb - prm.ticks_back * tk - (prm.skew_ticks * tk if net > 0 else 0)
+        tbk = tka = prm.ticks_back
+        if prm.front_q:
+            o = self.current(s, "bid")
+            if s.bids.get(bb, 0.0) < prm.front_q or (o is not None and abs(o.price - bb) < 1e-9 and o.ahead == o.ahead
+                                                      and o.ahead < prm.front_q):
+                tbk = 0
+            o = self.current(s, "ask")
+            if s.asks.get(ba, 0.0) < prm.front_q or (o is not None and abs(o.price - ba) < 1e-9 and o.ahead == o.ahead
+                                                      and o.ahead < prm.front_q):
+                tka = 0
+        if prm.fav_ticks:
+            if prm.fav_lo <= mid <= prm.fav_hi and net < 1:          # YES is the favourite: the ask buys the longshot
+                tka += prm.fav_ticks
+            if 1 - prm.fav_hi <= mid <= 1 - prm.fav_lo and net > -1:  # NO is the favourite: the bid buys the longshot
+                tbk += prm.fav_ticks
+        tb = round(bb - tbk * tk - (prm.skew_ticks * tk if net > 0 else 0)
                    + (ex * tk if net <= -1 else 0), 4)
-        ta = round(ba + prm.ticks_back * tk + (prm.skew_ticks * tk if net < 0 else 0)
+        ta = round(ba + tka * tk + (prm.skew_ticks * tk if net < 0 else 0)
                    - (ex * tk if net >= 1 else 0), 4)
         if ex:                                 # the exit quote may reach the best but never cross the book
             tb, ta = min(tb, round(ba - tk, 4)), max(ta, round(bb + tk, 4))
