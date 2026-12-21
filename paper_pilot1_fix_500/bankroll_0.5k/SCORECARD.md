@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 22 (18.4 h of data).
-- **Reward:** $49.10 (pessimistic $24.02, optimistic $68.92).
-- **Fill PnL** (marked to mid): $4.21 on 119 fills, $2,428 traded.
-- **Net:** $53.30, pessimistic $28.22. That is about $69 per day (pessimistic $37).
-- **Hours with a positive net:** 12 of 22.
+- **Hours replayed:** 23 (19.3 h of data).
+- **Reward:** $49.80 (pessimistic $24.34, optimistic $70.13).
+- **Fill PnL** (marked to mid): $6.19 on 119 fills, $2,428 traded.
+- **Net:** $55.99, pessimistic $30.53. That is about $69 per day (pessimistic $38).
+- **Hours with a positive net:** 13 of 23.
 
-- **Open inventory now:** $265.07 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $44.36, pessimistic $19.28. Inventory at liquidation $256.13 against $265.07 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.66% (pessimistic +5.64%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $267.05 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $48.88, pessimistic $23.42. Inventory at liquidation $259.94 against $267.05 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +11.20% (pessimistic +6.11%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 22 (18.4 h of data).
-- **Reward:** $49.10 (pessimistic $24.02, optimistic $68.92).
-- **Fill PnL** (marked to mid): $4.21 on 119 fills, $2,428 traded.
-- **Net:** $53.30, pessimistic $28.22. That is about $69 per day (pessimistic $37).
-- **Hours with a positive net:** 12 of 22.
+- **Hours replayed:** 23 (19.3 h of data).
+- **Reward:** $49.80 (pessimistic $24.34, optimistic $70.13).
+- **Fill PnL** (marked to mid): $6.19 on 119 fills, $2,428 traded.
+- **Net:** $55.99, pessimistic $30.53. That is about $69 per day (pessimistic $38).
+- **Hours with a positive net:** 13 of 23.
 
 ## By hour
 
@@ -47,14 +47,15 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/08 | 5 | 6 | 1.68 | -7.60 | -5.92 | -6.81 | -4.55 | 296 |
 | 20261221/09 | 4 | 3 | 1.47 | -1.75 | -0.28 | -1.06 | +0.50 | 264 |
 | 20261221/10 | 4 | 0 | 0.13 | 0.90 | 1.03 | 0.97 | +nan | 265 |
+| 20261221/10 | 4 | 0 | 0.71 | 1.98 | 2.69 | 2.30 | +nan | 267 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 3.62 | -16.22 | -12.60 |
-| Anthropic announces its own chip before 2028? | 3.97 | -14.00 | -10.03 |
-| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.61 | -4.36 | -3.74 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.07 | -15.24 | -11.16 |
+| Anthropic announces its own chip before 2028? | 4.03 | -13.00 | -8.97 |
+| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.66 | -4.36 | -3.70 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 2.56 | -4.78 | -2.22 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.18 | -1.89 | -1.71 |
 | Will India’s Unemployment Rate increase in December? | 2.60 | -3.35 | -0.75 |
