@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 15 (13.2 h of data).
-- **Reward:** $57.59 (pessimistic $25.63, optimistic $80.75).
-- **Fill PnL** (marked to mid): $-14.85 on 137 fills, $2,570 traded.
-- **Net:** $42.74, pessimistic $10.78. That is about $78 per day (pessimistic $20).
-- **Hours with a positive net:** 10 of 15.
+- **Hours replayed:** 16 (14.2 h of data).
+- **Reward:** $61.85 (pessimistic $27.24, optimistic $86.87).
+- **Fill PnL** (marked to mid): $-24.56 on 145 fills, $2,816 traded.
+- **Net:** $37.28, pessimistic $2.68. That is about $63 per day (pessimistic $5).
+- **Hours with a positive net:** 10 of 16.
 
-- **Open inventory now:** $274.94 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $34.84, pessimistic $2.88. Inventory at liquidation $267.04 against $274.94 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +4.27% (pessimistic +1.08%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,100 of bids.
+- **Open inventory now:** $411.81 across 9 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $27.17, pessimistic $-7.44. Inventory at liquidation $401.69 against $411.81 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +3.73% (pessimistic +0.27%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 15 (13.2 h of data).
-- **Reward:** $57.59 (pessimistic $25.63, optimistic $80.75).
-- **Fill PnL** (marked to mid): $-14.85 on 137 fills, $2,570 traded.
-- **Net:** $42.74, pessimistic $10.78. That is about $78 per day (pessimistic $20).
-- **Hours with a positive net:** 10 of 15.
+- **Hours replayed:** 16 (14.2 h of data).
+- **Reward:** $61.85 (pessimistic $27.24, optimistic $86.87).
+- **Fill PnL** (marked to mid): $-24.56 on 145 fills, $2,816 traded.
+- **Net:** $37.28, pessimistic $2.68. That is about $63 per day (pessimistic $5).
+- **Hours with a positive net:** 10 of 16.
 
 ## By hour
 
@@ -40,24 +40,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/11 | 8 | 2 | 2.49 | 8.64 | 11.13 | 9.74 | -0.00 | 306 |
 | 20261221/12 | 10 | 4 | 2.75 | 2.27 | 5.02 | 3.42 | -0.12 | 217 |
 | 20261221/13 | 10 | 4 | 3.77 | -5.03 | -1.26 | -3.44 | -1.34 | 275 |
+| 20261221/14 | 10 | 8 | 4.26 | -9.72 | -5.45 | -8.10 | -1.91 | 412 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 3.96 | -17.15 | -13.19 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 0.99 | -5.03 | -4.05 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 2.06 | -12.05 | -9.99 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.21 | -1.89 | -1.67 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
 | Will India’s Unemployment Rate increase in December? | 1.87 | -3.35 | -1.48 |
+| Will Microsoft acquire or acquihire an AI lab before 2028? | 0.91 | -2.10 | -1.19 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 3.68 | -4.73 | -1.05 |
-| Will Microsoft acquire or acquihire an AI lab before 2028? | 0.79 | -1.80 | -1.01 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.04 | 0.00 | 0.04 |
-| Will Aaron Rodgers not sign with a team by January 11, 2027? | 1.71 | 0.00 | 1.71 |
-| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.8%? | 3.48 | -1.45 | 2.02 |
+| Will Japan’s November 2026 unemployment rate be 2.4%? | 0.72 | -1.44 | -0.72 |
 | Will JOLTS Job Openings be at least 8.0M in November? | 2.13 | 0.00 | 2.13 |
+| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.8%? | 3.61 | -1.45 | 2.15 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 1.55 | 1.40 | 2.95 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 1.63 | 2.31 | 3.95 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.38 | 0.80 | 4.18 |
-| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 4.23 | -0.01 | 4.22 |
-| Will Spider-Man die in Avengers: Doomsday? | 4.39 | 11.54 | 15.93 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 7.28 | 15.04 | 22.32 |
+| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 4.56 | -0.01 | 4.55 |
+| Will Spider-Man die in Avengers: Doomsday? | 4.57 | 11.67 | 16.24 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 7.60 | 12.54 | 20.14 |

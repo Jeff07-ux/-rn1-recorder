@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 26 (22.3 h of data).
-- **Reward:** $52.41 (pessimistic $25.35, optimistic $73.91).
-- **Fill PnL** (marked to mid): $-8.30 on 137 fills, $2,827 traded.
-- **Net:** $44.11, pessimistic $17.05. That is about $47 per day (pessimistic $18).
-- **Hours with a positive net:** 14 of 26.
+- **Hours replayed:** 27 (23.3 h of data).
+- **Reward:** $53.78 (pessimistic $25.82, optimistic $75.63).
+- **Fill PnL** (marked to mid): $-16.74 on 143 fills, $3,029 traded.
+- **Net:** $37.04, pessimistic $9.08. That is about $38 per day (pessimistic $9).
+- **Hours with a positive net:** 14 of 27.
 
-- **Open inventory now:** $192.97 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $39.76, pessimistic $12.70. Inventory at liquidation $188.62 against $192.97 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +8.82% (pessimistic +3.41%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Open inventory now:** $363.01 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $29.61, pessimistic $1.65. Inventory at liquidation $355.58 against $363.01 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.41% (pessimistic +1.82%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $46.88 (pessimistic $22.94, optimistic $66.18).
-- **Fill PnL** (marked to mid): $-11.36 on 126 fills, $2,745 traded.
-- **Net:** $35.52, pessimistic $11.58. That is about $42 per day (pessimistic $14).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $47.90 (pessimistic $23.24, optimistic $67.34).
+- **Fill PnL** (marked to mid): $-19.80 on 132 fills, $2,947 traded.
+- **Net:** $28.10, pessimistic $3.44. That is about $32 per day (pessimistic $4).
+- **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
@@ -51,16 +51,17 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/11 | 4 | 0 | 0.31 | -4.05 | -3.74 | -3.92 | +nan | 188 |
 | 20261221/12 | 5 | 3 | 0.79 | 2.90 | 3.70 | 3.18 | -0.50 | 193 |
 | 20261221/13 | 5 | 15 | 1.51 | -13.34 | -11.83 | -12.73 | -2.03 | 193 |
+| 20261221/14 | 5 | 6 | 1.37 | -8.44 | -7.07 | -7.98 | -1.33 | 363 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.07 | -15.24 | -11.16 |
-| Anthropic announces its own chip before 2028? | 4.25 | -13.00 | -8.75 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 0.56 | -6.81 | -6.25 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 1.26 | -6.84 | -5.58 |
-| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.76 | -4.36 | -3.60 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 1.64 | -11.49 | -9.85 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 1.28 | -10.81 | -9.53 |
+| Anthropic announces its own chip before 2028? | 4.35 | -13.00 | -8.65 |
+| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.81 | -4.36 | -3.55 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 2.56 | -4.78 | -2.22 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.18 | -1.89 | -1.71 |
 | Will India’s Unemployment Rate increase in December? | 2.60 | -3.35 | -0.75 |
@@ -71,4 +72,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico GDP growth in Q4 2026 be between 2.5% and 3.0%? | 2.01 | 0.76 | 2.77 |
 | Will the median home value in NYC be between $445,000 and $458,000 on December 3 | 0.73 | 2.30 | 3.03 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.57 | 0.00 | 3.57 |
-| Will Spider-Man die in Avengers: Doomsday? | 17.46 | 60.59 | 78.05 |
+| Will Spider-Man die in Avengers: Doomsday? | 17.58 | 60.80 | 78.38 |
