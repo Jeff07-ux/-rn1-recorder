@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 44 (37.5 h of data).
-- **Reward:** $192.52 (pessimistic $90.71, optimistic $255.77).
-- **Fill PnL** (marked to mid): $-183.41 on 315 fills, $4,971 traded.
-- **Net:** $9.11, pessimistic $-92.70. That is about $6 per day (pessimistic $-59).
-- **Hours with a positive net:** 23 of 44.
+- **Hours replayed:** 45 (38.5 h of data).
+- **Reward:** $196.39 (pessimistic $92.67, optimistic $261.29).
+- **Fill PnL** (marked to mid): $-193.11 on 330 fills, $5,171 traded.
+- **Net:** $3.28, pessimistic $-100.44. That is about $2 per day (pessimistic $-63).
+- **Hours with a positive net:** 23 of 45.
 
-- **Open inventory now:** $597.77 across 22 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-13.18, pessimistic $-114.99. Inventory at liquidation $575.48 against $597.77 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +0.91% (pessimistic -9.27%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
+- **Open inventory now:** $581.74 across 22 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-20.35, pessimistic $-124.07. Inventory at liquidation $558.11 against $581.74 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +0.33% (pessimistic -10.04%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $99.66 (pessimistic $46.18, optimistic $130.07).
-- **Fill PnL** (marked to mid): $-140.13 on 185 fills, $2,819 traded.
-- **Net:** $-40.47, pessimistic $-93.95. That is about $-48 per day (pessimistic $-111).
+- **Hours replayed:** 24 (20.9 h of data).
+- **Reward:** $101.92 (pessimistic $47.45, optimistic $133.27).
+- **Fill PnL** (marked to mid): $-145.75 on 193 fills, $2,905 traded.
+- **Net:** $-43.82, pessimistic $-98.29. That is about $-50 per day (pessimistic $-113).
 - **Hours with a positive net:** 10 of 24.
 
 ## By hour
@@ -69,6 +69,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/05 | 9 | 7 | 5.30 | 8.93 | 14.23 | 11.38 | -2.70 | 637 |
 | 20261221/06 | 11 | 16 | 5.19 | -30.79 | -25.61 | -28.31 | -5.01 | 695 |
 | 20261221/07 | 8 | 18 | 4.42 | 3.82 | 8.24 | 6.04 | -3.14 | 598 |
+| 20261221/08 | 8 | 15 | 3.87 | -9.70 | -5.83 | -7.74 | -1.85 | 582 |
 
 ## Worst and best markets since start
 
@@ -79,13 +80,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 1.78 | -21.16 | -19.38 |
 | Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 4.76 | -20.32 | -15.56 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.03 | -12.57 | -10.54 |
-| Will PPI YoY be 5.2% or less in December? | 5.10 | -13.71 | -8.61 |
-| Will "Big Walk" win Sit Back and Relax at the 2026 Steam Awards? | 4.27 | -9.07 | -4.80 |
+| Will PPI YoY be 5.2% or less in December? | 5.44 | -13.71 | -8.27 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 8.07 | -12.75 | -4.68 |
+| Will "Big Walk" win Sit Back and Relax at the 2026 Steam Awards? | 4.65 | -9.11 | -4.46 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 5.34 | 0.00 | 5.34 |
 | Will the US national average gas price be between $3.3400 and $3.3499 on Decembe | 6.19 | -0.08 | 6.11 |
-| Will India’s Unemployment Rate increase in December? | 8.71 | -1.89 | 6.81 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 5.81 | 1.24 | 7.05 |
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 8.43 | -0.45 | 7.98 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 8.78 | 0.01 | 8.80 |
 | Democratic 2028 presidential odds up or down this week? | 10.19 | 0.00 | 10.19 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 3.13 | 9.14 | 12.27 |
 | Will the median home value in the US be less than $403,000 on December 31? | 8.55 | 4.69 | 13.24 |
