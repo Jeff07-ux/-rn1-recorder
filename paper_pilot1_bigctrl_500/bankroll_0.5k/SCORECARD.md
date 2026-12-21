@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/13.
 
 ## Since start
-- **Hours replayed:** 4 (3.1 h of data).
-- **Reward:** $8.30 (pessimistic $3.19, optimistic $11.63).
-- **Fill PnL** (marked to mid): $-21.64 on 12 fills, $284 traded.
-- **Net:** $-13.34, pessimistic $-18.46. That is about $-104 per day (pessimistic $-144).
-- **Hours with a positive net:** 1 of 4.
+- **Hours replayed:** 5 (4.1 h of data).
+- **Reward:** $11.55 (pessimistic $4.58, optimistic $16.51).
+- **Fill PnL** (marked to mid): $-24.83 on 20 fills, $362 traded.
+- **Net:** $-13.28, pessimistic $-20.25. That is about $-78 per day (pessimistic $-119).
+- **Hours with a positive net:** 2 of 5.
 
-- **Open inventory now:** $162.15 across 2 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-16.29, pessimistic $-21.41. Inventory at liquidation $159.20 against $162.15 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -2.67% (pessimistic -3.69%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
+- **Open inventory now:** $169.87 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-18.24, pessimistic $-25.21. Inventory at liquidation $164.91 against $169.87 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -2.66% (pessimistic -4.05%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 4 (3.1 h of data).
-- **Reward:** $8.30 (pessimistic $3.19, optimistic $11.63).
-- **Fill PnL** (marked to mid): $-21.64 on 12 fills, $284 traded.
-- **Net:** $-13.34, pessimistic $-18.46. That is about $-104 per day (pessimistic $-144).
-- **Hours with a positive net:** 1 of 4.
+- **Hours replayed:** 5 (4.1 h of data).
+- **Reward:** $11.55 (pessimistic $4.58, optimistic $16.51).
+- **Fill PnL** (marked to mid): $-24.83 on 20 fills, $362 traded.
+- **Net:** $-13.28, pessimistic $-20.25. That is about $-78 per day (pessimistic $-119).
+- **Hours with a positive net:** 2 of 5.
 
 ## By hour
 
@@ -29,22 +29,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/14 | 2 | 4 | 2.48 | 3.02 | 5.51 | 3.93 | -2.42 | 170 |
 | 20261221/15 | 4 | 0 | 2.45 | -5.39 | -2.94 | -4.37 | +nan | 164 |
 | 20261221/15 | 4 | 0 | 1.32 | -2.32 | -1.00 | -1.85 | +nan | 162 |
+| 20261221/16 | 4 | 8 | 3.25 | -3.19 | 0.06 | -1.79 | -2.34 | 170 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 2.53 | -10.58 | -8.04 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 4.33 | -11.06 | -6.74 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 2.99 | -11.20 | -8.21 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 5.44 | -9.80 | -4.36 |
+| Will Japan’s November 2026 unemployment rate be 2.4%? | 1.64 | -3.83 | -2.19 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.07 | 0.00 | 0.07 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.17 | 0.00 | 0.17 |
 | Will the Ornn B200 Index be less than $8.00 on December 31, 2026? | 0.19 | 0.00 | 0.19 |
 | Will the average Ornn H200 rental price in January 2027 be above $6.00? | 0.23 | 0.00 | 0.23 |
-| Will Japan’s November 2026 unemployment rate be 2.4%? | 0.78 | 0.00 | 0.78 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 2.53 | -10.58 | -8.04 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 4.33 | -11.06 | -6.74 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.82 | 0.00 | 0.82 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 2.99 | -11.20 | -8.21 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 5.44 | -9.80 | -4.36 |
+| Will Japan’s November 2026 unemployment rate be 2.4%? | 1.64 | -3.83 | -2.19 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.07 | 0.00 | 0.07 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.17 | 0.00 | 0.17 |
 | Will the Ornn B200 Index be less than $8.00 on December 31, 2026? | 0.19 | 0.00 | 0.19 |
 | Will the average Ornn H200 rental price in January 2027 be above $6.00? | 0.23 | 0.00 | 0.23 |
-| Will Japan’s November 2026 unemployment rate be 2.4%? | 0.78 | 0.00 | 0.78 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.82 | 0.00 | 0.82 |
