@@ -403,9 +403,40 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
+      # pilot1 + big-trade pull alone (2026-12-21, user approved): the best pilot1 setup in the 51-hour cash-limit
+      # replay ($245 net if sold, pessimistic $131, against $184 / $70 for the base). Favourite lean on top made it
+      # worse ($210), so the lean is left out. Paired with a same-start control; both run with the cash limit.
+      - name: Replay pilot1 + fix + big-trade pull ($500)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_pilot1_big_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "100"
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1;big_usd=5000"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122111"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+      - name: Replay pilot1 + fix control for the big-trade pull ($500, same start)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_pilot1_bigctrl_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "100"
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122111"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
       - name: Commit ledger and scorecard
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 paper_jump5_fix_wallet_1k paper_5k_wallet paper_jump5_fix_ctrl_1k paper_5k_ctrl paper_pilot1_fav_500 paper_pilot1_favctrl_500 paper_jump5_fav_1k paper_jump5_favctrl_1k paper_5k_fav paper_5k_favctrl paper_jump5_favbig_1k paper_jump5_bigctrl_1k paper_5k_big paper_5k_bigctrl 2>/dev/null)
+          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 paper_jump5_fix_wallet_1k paper_5k_wallet paper_jump5_fix_ctrl_1k paper_5k_ctrl paper_pilot1_fav_500 paper_pilot1_favctrl_500 paper_jump5_fav_1k paper_jump5_favctrl_1k paper_5k_fav paper_5k_favctrl paper_jump5_favbig_1k paper_jump5_bigctrl_1k paper_5k_big paper_5k_bigctrl paper_pilot1_big_500 paper_pilot1_bigctrl_500 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }
