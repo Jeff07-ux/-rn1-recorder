@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 19 (16.2 h of data).
-- **Reward:** $25.12 (pessimistic $9.78, optimistic $32.48).
+- **Hours replayed:** 20 (17.2 h of data).
+- **Reward:** $26.90 (pessimistic $10.62, optimistic $35.10).
 - **Fill PnL** (marked to mid): $-11.46 on 12 fills, $336 traded.
-- **Net:** $13.65, pessimistic $-1.68. That is about $20 per day (pessimistic $-2).
-- **Hours with a positive net:** 13 of 19.
+- **Net:** $15.43, pessimistic $-0.85. That is about $21 per day (pessimistic $-1).
+- **Hours with a positive net:** 14 of 20.
 
 - **Open inventory now:** $151.15 across 2 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $10.38, pessimistic $-4.95. Inventory at liquidation $147.88 against $151.15 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +2.73% (pessimistic -0.34%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $12.91, pessimistic $-3.37. Inventory at liquidation $148.63 against $151.15 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +3.09% (pessimistic -0.17%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 19 (16.2 h of data).
-- **Reward:** $25.12 (pessimistic $9.78, optimistic $32.48).
+- **Hours replayed:** 20 (17.2 h of data).
+- **Reward:** $26.90 (pessimistic $10.62, optimistic $35.10).
 - **Fill PnL** (marked to mid): $-11.46 on 12 fills, $336 traded.
-- **Net:** $13.65, pessimistic $-1.68. That is about $20 per day (pessimistic $-2).
-- **Hours with a positive net:** 13 of 19.
+- **Net:** $15.43, pessimistic $-0.85. That is about $21 per day (pessimistic $-1).
+- **Hours with a positive net:** 14 of 20.
 
 ## By hour
 
@@ -44,13 +44,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/10 | 5 | 0 | 1.68 | -2.63 | -0.95 | -1.82 | +nan | 152 |
 | 20261221/11 | 5 | 0 | 1.33 | 1.01 | 2.34 | 1.64 | +nan | 153 |
 | 20261221/12 | 5 | 0 | 0.97 | -1.76 | -0.79 | -1.30 | +nan | 151 |
+| 20261221/13 | 5 | 0 | 1.78 | 0.00 | 1.78 | 0.84 | +nan | 151 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.28 | -9.59 | -6.31 |
-| Cuban regime falls by December 31, 2027? | 2.04 | -2.07 | -0.03 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.96 | -9.59 | -5.63 |
+| Cuban regime falls by December 31, 2027? | 2.07 | -2.07 | 0.00 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.01 | 0.00 | 0.01 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.01 | 0.00 | 0.01 |
 | Israel x Iran ceasefire continues through January 31, 2027? | 0.02 | 0.00 | 0.02 |
