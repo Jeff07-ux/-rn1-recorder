@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 44 (37.5 h of data).
-- **Reward:** $47.80 (pessimistic $19.67, optimistic $78.69).
-- **Fill PnL** (marked to mid): $-118.91 on 108 fills, $2,132 traded.
-- **Net:** $-71.11, pessimistic $-99.24. That is about $-45 per day (pessimistic $-63).
-- **Hours with a positive net:** 24 of 44.
+- **Hours replayed:** 45 (38.5 h of data).
+- **Reward:** $48.75 (pessimistic $20.00, optimistic $79.94).
+- **Fill PnL** (marked to mid): $-116.41 on 109 fills, $2,185 traded.
+- **Net:** $-67.66, pessimistic $-96.40. That is about $-42 per day (pessimistic $-60).
+- **Hours with a positive net:** 25 of 45.
 
-- **Open inventory now:** $316.10 across 14 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-88.06, pessimistic $-116.19. Inventory at liquidation $299.15 against $316.10 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -7.11% (pessimistic -9.92%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $900 of bids.
+- **Open inventory now:** $301.80 across 14 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-88.13, pessimistic $-116.87. Inventory at liquidation $281.33 against $301.80 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -6.77% (pessimistic -9.64%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $25.64 (pessimistic $10.53, optimistic $42.21).
-- **Fill PnL** (marked to mid): $-78.74 on 69 fills, $1,412 traded.
-- **Net:** $-53.10, pessimistic $-68.21. That is about $-63 per day (pessimistic $-80).
+- **Reward:** $25.02 (pessimistic $10.24, optimistic $40.69).
+- **Fill PnL** (marked to mid): $-76.24 on 70 fills, $1,466 traded.
+- **Net:** $-51.21, pessimistic $-66.00. That is about $-60 per day (pessimistic $-78).
 - **Hours with a positive net:** 11 of 24.
 
 ## By hour
@@ -69,6 +69,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/10 | 8 | 0 | 0.10 | 1.07 | 1.17 | 1.11 | +nan | 263 |
 | 20261221/10 | 10 | 7 | 1.16 | -5.64 | -4.49 | -5.16 | -1.08 | 296 |
 | 20261221/11 | 9 | 2 | 0.53 | -1.98 | -1.45 | -1.78 | -0.00 | 316 |
+| 20261221/12 | 11 | 1 | 0.94 | 2.50 | 3.45 | 2.83 | -0.50 | 302 |
 
 ## Worst and best markets since start
 
@@ -77,9 +78,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.71 | -32.00 | -28.29 |
 | Democratic 2028 presidential odds 66-68% on December 25? | 0.20 | -16.04 | -15.84 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.50 | -13.74 | -11.24 |
-| Anthropic announces its own chip before 2028? | 3.28 | -13.00 | -9.72 |
+| Anthropic announces its own chip before 2028? | 3.40 | -13.00 | -9.60 |
+| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 1.77 | -10.21 | -8.44 |
 | Will PPI YoY be 5.2% or less in December? | 0.12 | -7.60 | -7.48 |
-| Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 1.44 | -8.76 | -7.33 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 0.81 | -8.13 | -7.32 |
 | Will Trump's approval rating be at least 38.0 on December 25, 2026? | 1.06 | -7.97 | -6.91 |
 | Will Canada's monthly inflation be -0.4% or higher in December? | 0.88 | 0.00 | 0.88 |

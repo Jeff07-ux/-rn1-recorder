@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 14 (12.2 h of data).
-- **Reward:** $18.84 (pessimistic $8.43, optimistic $28.45).
-- **Fill PnL** (marked to mid): $-53.87 on 84 fills, $1,885 traded.
-- **Net:** $-35.02, pessimistic $-45.44. That is about $-69 per day (pessimistic $-90).
-- **Hours with a positive net:** 3 of 14.
+- **Hours replayed:** 15 (13.2 h of data).
+- **Reward:** $19.50 (pessimistic $8.65, optimistic $29.39).
+- **Fill PnL** (marked to mid): $-52.43 on 87 fills, $1,956 traded.
+- **Net:** $-32.93, pessimistic $-43.77. That is about $-60 per day (pessimistic $-80).
+- **Hours with a positive net:** 4 of 15.
 
-- **Open inventory now:** $122.14 across 2 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-40.69, pessimistic $-51.11. Inventory at liquidation $116.47 against $122.14 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -7.00% (pessimistic -9.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
+- **Open inventory now:** $104.11 across 2 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-38.85, pessimistic $-49.69. Inventory at liquidation $98.19 against $104.11 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -6.59% (pessimistic -8.75%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 14 (12.2 h of data).
-- **Reward:** $18.84 (pessimistic $8.43, optimistic $28.45).
-- **Fill PnL** (marked to mid): $-53.87 on 84 fills, $1,885 traded.
-- **Net:** $-35.02, pessimistic $-45.44. That is about $-69 per day (pessimistic $-90).
-- **Hours with a positive net:** 3 of 14.
+- **Hours replayed:** 15 (13.2 h of data).
+- **Reward:** $19.50 (pessimistic $8.65, optimistic $29.39).
+- **Fill PnL** (marked to mid): $-52.43 on 87 fills, $1,956 traded.
+- **Net:** $-32.93, pessimistic $-43.77. That is about $-60 per day (pessimistic $-80).
+- **Hours with a positive net:** 4 of 15.
 
 ## By hour
 
@@ -39,6 +39,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/10 | 3 | 0 | 0.06 | -0.36 | -0.30 | -0.33 | +nan | 279 |
 | 20261221/10 | 4 | 0 | 0.41 | -4.29 | -3.88 | -4.14 | +nan | 275 |
 | 20261221/11 | 2 | 2 | 0.36 | 0.84 | 1.19 | 0.98 | -0.00 | 122 |
+| 20261221/12 | 3 | 3 | 0.66 | 1.44 | 2.10 | 1.66 | -0.50 | 104 |
 
 ## Worst and best markets since start
 
@@ -51,12 +52,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.16 | -1.89 | -1.73 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 3.45 | -4.73 | -1.28 |
 | Will PPI YoY be 5.2% or less in December? | 0.02 | 0.00 | 0.02 |
-| Will the Fed increase interest rates by 25 bps after the June 2027 meeting? | 0.05 | 0.00 | 0.05 |
-| Will the average Ornn H200 rental price in January 2027 be above $6.00? | 0.07 | 0.00 | 0.07 |
+| Will the US national average gas price be between $3.3300 and $3.3399 on Decembe | 0.04 | 0.00 | 0.04 |
 | Will 2 Fed rate hikes happen in 2027? | 0.07 | 0.00 | 0.07 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 0.17 | 0.00 | 0.17 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 0.25 | 0.00 | 0.25 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.42 | 0.00 | 0.42 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.53 | 0.00 | 0.53 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 0.63 | 0.00 | 0.63 |
-| Will Spider-Man die in Avengers: Doomsday? | 3.56 | -1.59 | 1.97 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.03 | 0.00 | 2.03 |
+| Will Spider-Man die in Avengers: Doomsday? | 3.75 | -0.15 | 3.60 |

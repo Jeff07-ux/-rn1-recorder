@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $50.11 (pessimistic $24.47, optimistic $70.73).
-- **Fill PnL** (marked to mid): $2.14 on 119 fills, $2,428 traded.
-- **Net:** $52.25, pessimistic $26.60. That is about $62 per day (pessimistic $31).
-- **Hours with a positive net:** 13 of 24.
+- **Hours replayed:** 25 (21.3 h of data).
+- **Reward:** $50.90 (pessimistic $24.74, optimistic $71.88).
+- **Fill PnL** (marked to mid): $5.04 on 122 fills, $2,499 traded.
+- **Net:** $55.94, pessimistic $29.78. That is about $63 per day (pessimistic $33).
+- **Hours with a positive net:** 14 of 25.
 
-- **Open inventory now:** $188.38 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $49.19, pessimistic $23.54. Inventory at liquidation $185.32 against $188.38 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.45% (pessimistic +5.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $192.65 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $51.37, pessimistic $25.21. Inventory at liquidation $188.08 against $192.65 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +11.19% (pessimistic +5.96%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $50.11 (pessimistic $24.47, optimistic $70.73).
-- **Fill PnL** (marked to mid): $2.14 on 119 fills, $2,428 traded.
-- **Net:** $52.25, pessimistic $26.60. That is about $62 per day (pessimistic $31).
+- **Reward:** $47.23 (pessimistic $23.06, optimistic $66.59).
+- **Fill PnL** (marked to mid): $5.23 on 119 fills, $2,480 traded.
+- **Net:** $52.46, pessimistic $28.29. That is about $62 per day (pessimistic $33).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
@@ -49,14 +49,15 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/10 | 4 | 0 | 0.13 | 0.90 | 1.03 | 0.97 | +nan | 265 |
 | 20261221/10 | 4 | 0 | 0.71 | 1.98 | 2.69 | 2.30 | +nan | 267 |
 | 20261221/11 | 4 | 0 | 0.31 | -4.05 | -3.74 | -3.92 | +nan | 188 |
+| 20261221/12 | 5 | 3 | 0.79 | 2.90 | 3.70 | 3.18 | -0.50 | 193 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.07 | -15.24 | -11.16 |
-| Anthropic announces its own chip before 2028? | 4.07 | -13.00 | -8.93 |
-| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.69 | -4.36 | -3.66 |
+| Anthropic announces its own chip before 2028? | 4.18 | -13.00 | -8.82 |
+| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.73 | -4.36 | -3.62 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 2.56 | -4.78 | -2.22 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.18 | -1.89 | -1.71 |
 | Will India’s Unemployment Rate increase in December? | 2.60 | -3.35 | -0.75 |
@@ -69,4 +70,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico GDP growth in Q4 2026 be between 2.5% and 3.0%? | 2.01 | 0.76 | 2.77 |
 | Will the median home value in NYC be between $445,000 and $458,000 on December 3 | 0.73 | 2.30 | 3.03 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.57 | 0.00 | 3.57 |
-| Will Spider-Man die in Avengers: Doomsday? | 17.22 | 57.38 | 74.60 |
+| Will Spider-Man die in Avengers: Doomsday? | 17.44 | 60.28 | 77.72 |
