@@ -366,6 +366,18 @@ def select_reward_tail(http: Http, now: float, max_markets: int) -> list[dict]:
     return rows[:max_markets]
 
 
+# Mode "rewards_small" (2026-12-21): the small pools that the profitable reward farmers quote (median pool rate
+# $5-15 a day, data/state/wallets_1221 in the research repo): every live pool paying SMALL_LO to SMALL_HI a day,
+# biggest first, live-data markets included (the farmers quote them too; a replay can filter them out).
+SMALL_LO = 4.0
+SMALL_HI = 20.0
+
+
+def select_reward_small(http: Http, now: float, max_markets: int) -> list[dict]:
+    rows = select_reward_markets(http, now, 20_000, pages=20)
+    return [r for r in rows if SMALL_LO <= r["rate_per_day"] <= SMALL_HI][:max_markets]
+
+
 def plan_shards(current: list[set[str]], wanted: set[str], size: int = SHARD_TOKENS) -> tuple[list[int], list[set[str]]]:
     """Return (indexes of shards to close, new shards to open). A shard closes only when none
     of its tokens are wanted any more; new tokens go into new shards of at most `size`."""
@@ -489,6 +501,8 @@ class Recorder:
                     rows = await asyncio.to_thread(select_reward_markets, self.http, time.time(), self.max_markets)
                 elif self.mode == "rewards_tail":
                     rows = await asyncio.to_thread(select_reward_tail, self.http, time.time(), self.max_markets)
+                elif self.mode == "rewards_small":
+                    rows = await asyncio.to_thread(select_reward_small, self.http, time.time(), self.max_markets)
                 else:
                     rows = await asyncio.to_thread(select_markets, self.http, time.time(), self.horizon_h,
                                                    self.lookback_h, self.max_markets)
