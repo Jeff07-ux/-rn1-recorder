@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 52 (44.6 h of data).
-- **Reward:** $346.65 (pessimistic $145.10, optimistic $530.89).
-- **Fill PnL** (marked to mid): $-269.34 on 426 fills, $11,454 traded.
-- **Net:** $77.31, pessimistic $-124.23. That is about $42 per day (pessimistic $-67).
-- **Hours with a positive net:** 32 of 52.
+- **Hours replayed:** 54 (45.7 h of data).
+- **Reward:** $354.66 (pessimistic $148.18, optimistic $543.61).
+- **Fill PnL** (marked to mid): $-288.99 on 430 fills, $11,687 traded.
+- **Net:** $65.68, pessimistic $-140.81. That is about $35 per day (pessimistic $-74).
+- **Hours with a positive net:** 32 of 54.
 
-- **Open inventory now:** $2,671.29 across 49 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1.11, pessimistic $-200.43. Inventory at liquidation $2,595.09 against $2,671.29 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +1.55% (pessimistic -2.48%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 34 markets with about $4,100 of bids.
+- **Open inventory now:** $2,784.96 across 49 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-16.41, pessimistic $-222.90. Inventory at liquidation $2,702.87 against $2,784.96 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +1.31% (pessimistic -2.82%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 34 markets with about $4,200 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $142.41 (pessimistic $61.03, optimistic $222.30).
-- **Fill PnL** (marked to mid): $-210.98 on 228 fills, $5,948 traded.
-- **Net:** $-68.57, pessimistic $-149.95. That is about $-77 per day (pessimistic $-169).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $137.08 (pessimistic $58.29, optimistic $215.37).
+- **Fill PnL** (marked to mid): $-236.96 on 225 fills, $5,986 traded.
+- **Net:** $-99.88, pessimistic $-178.66. That is about $-118 per day (pessimistic $-211).
+- **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261219/18 | 37 | 12 | 9.10 | -10.89 | -1.79 | -7.19 | -0.09 | 657 |
-| 20261219/19 | 36 | 10 | 12.08 | -21.34 | -9.27 | -18.26 | -0.31 | 738 |
 | 20261219/20 | 36 | 2 | 10.14 | 2.28 | 12.42 | 7.08 | +0.38 | 787 |
 | 20261219/21 | 38 | 3 | 7.79 | -1.80 | 5.99 | 1.47 | +1.60 | 861 |
 | 20261219/21 | 37 | 3 | 5.01 | -3.05 | 1.96 | -0.90 | -0.11 | 909 |
@@ -73,24 +71,26 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/12 | 31 | 18 | 5.63 | -5.51 | 0.12 | -3.38 | -0.46 | 2,266 |
 | 20261221/13 | 32 | 17 | 5.44 | -10.86 | -5.43 | -8.80 | -2.56 | 2,474 |
 | 20261221/14 | 34 | 14 | 7.98 | 3.57 | 11.56 | 6.74 | -2.22 | 2,671 |
+| 20261221/15 | 37 | 1 | 4.40 | -13.74 | -9.34 | -12.00 | +1.00 | 2,790 |
+| 20261221/15 | 34 | 3 | 3.62 | -5.91 | -2.30 | -4.58 | +0.33 | 2,785 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Spider-Man die in Avengers: Doomsday? | 19.76 | -58.83 | -39.07 |
-| Anthropic announces its own chip before 2028? | 5.43 | -29.00 | -23.57 |
+| Anthropic announces its own chip before 2028? | 5.47 | -31.00 | -25.53 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 3.79 | -26.48 | -22.69 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 1.97 | -19.00 | -17.03 |
-| Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 4.83 | -20.80 | -15.97 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 14.40 | -29.81 | -15.41 |
+| Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 4.89 | -20.80 | -15.91 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 18.89 | -34.53 | -15.64 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 14.40 | -29.13 | -14.73 |
 | Teyonah Parris as Monica Rambeau? | 2.59 | -16.56 | -13.97 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.87 | -17.15 | -12.29 |
-| Will Aaron Rodgers not sign with a team by January 11, 2027? | 9.83 | 2.96 | 12.79 |
-| Will the average Ornn H100 rental price in January 2027 be above $2.70? | 2.89 | 10.75 | 13.63 |
-| Will the average Ornn B200 rental price in January 2027 be above $8.50? | 4.03 | 9.78 | 13.81 |
-| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 8.18 | 6.39 | 14.57 |
+| Will Anthropic have the best AI model at the end of December 2026? | 1.24 | 11.56 | 12.81 |
+| Will Aaron Rodgers not sign with a team by January 11, 2027? | 10.03 | 2.96 | 12.99 |
+| Will the average Ornn H100 rental price in January 2027 be above $2.70? | 3.06 | 10.75 | 13.81 |
+| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 8.37 | 6.39 | 14.76 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 10.93 | 4.96 | 15.88 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 5.90 | 14.20 | 20.11 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 4.80 | 19.39 | 24.19 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 12.54 | 16.42 | 28.96 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 4.97 | 19.39 | 24.36 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 13.44 | 11.72 | 25.16 |
