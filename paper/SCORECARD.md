@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 108 (93.2 h of data).
-- **Reward:** $7,327.07 (pessimistic $3,411.18, optimistic $9,862.48).
-- **Fill PnL** (marked to mid): $-4,057.22 on 10,313 fills, $206,604 traded.
-- **Net:** $3,269.85, pessimistic $-646.04. That is about $842 per day (pessimistic $-166).
-- **Hours with a positive net:** 69 of 108.
+- **Hours replayed:** 109 (94.2 h of data).
+- **Reward:** $7,385.54 (pessimistic $3,435.96, optimistic $9,938.98).
+- **Fill PnL** (marked to mid): $-4,300.07 on 10,414 fills, $208,018 traded.
+- **Net:** $3,085.47, pessimistic $-864.11. That is about $786 per day (pessimistic $-220).
+- **Hours with a positive net:** 69 of 109.
 
-- **Open inventory now:** $53,658.83 across 944 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $983.77, pessimistic $-2,932.12. Inventory at liquidation $51,372.75 against $53,658.83 at mid.
-- **Resting bids:** about $59,500 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $53,207.33 across 948 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $789.34, pessimistic $-3,160.24. Inventory at liquidation $50,911.20 against $53,207.33 at mid.
+- **Resting bids:** about $57,800 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $1,206.13 (pessimistic $557.80, optimistic $1,624.42).
-- **Fill PnL** (marked to mid): $-1,945.32 on 2,143 fills, $41,938 traded.
-- **Net:** $-739.19, pessimistic $-1,387.52. That is about $-873 per day (pessimistic $-1,638).
-- **Hours with a positive net:** 12 of 24.
+- **Reward:** $1,150.18 (pessimistic $528.92, optimistic $1,554.93).
+- **Fill PnL** (marked to mid): $-2,257.43 on 2,176 fills, $41,485 traded.
+- **Net:** $-1,107.25, pessimistic $-1,728.52. That is about $-1,308 per day (pessimistic $-2,041).
+- **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261219/21 | 323 | 35 | 31.04 | -100.42 | -69.39 | -87.22 | -1.40 | 36,160 |
 | 20261219/21 | 328 | 34 | 23.00 | 107.78 | 130.78 | 117.58 | +0.16 | 36,626 |
 | 20261219/22 | 355 | 91 | 82.14 | -135.45 | -53.31 | -90.58 | -0.71 | 36,785 |
 | 20261219/23 | 353 | 52 | 73.49 | 125.88 | 199.37 | 161.78 | -2.43 | 36,526 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/15 | 339 | 42 | 26.91 | -74.65 | -47.74 | -63.46 | -1.98 | 53,097 |
 | 20261221/15 | 349 | 42 | 24.06 | -301.77 | -277.71 | -290.28 | -1.32 | 53,276 |
 | 20261221/16 | 376 | 104 | 66.33 | -309.80 | -243.47 | -281.17 | -2.56 | 53,659 |
+| 20261221/17 | 377 | 101 | 58.47 | -242.85 | -184.38 | -218.07 | -3.48 | 53,207 |
 
 ## Worst and best markets since start
 
@@ -83,9 +83,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Browns vs. Giants | 6.32 | -398.39 | -392.06 |
 | Lions vs. Vikings: O/U 46.5 | 9.60 | -356.47 | -346.87 |
+| Appalachian State vs. Middle Tennessee: O/U 50.5 | 5.98 | -318.37 | -312.39 |
 | Appalachian State vs. Middle Tennessee | 1.26 | -281.50 | -280.24 |
 | Will the highest temperature in Amsterdam be 9°C on December 20? | 5.39 | -260.57 | -255.18 |
-| Spread: Arsenal FC (-1.5) | 3.94 | -248.22 | -244.28 |
 | Spread: Packers (-14.5) | 23.85 | 286.00 | 309.84 |
 | Spread: Bills (-3.5) | 23.86 | 328.18 | 352.04 |
 | Spread: AFC Bournemouth (-1.5) | 7.86 | 356.25 | 364.11 |

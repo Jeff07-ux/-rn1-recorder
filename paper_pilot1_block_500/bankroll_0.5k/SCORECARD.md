@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $40.87 (pessimistic $19.26, optimistic $57.69).
-- **Fill PnL** (marked to mid): $7.82 on 130 fills, $2,663 traded.
-- **Net:** $48.69, pessimistic $27.09. That is about $57 per day (pessimistic $32).
-- **Hours with a positive net:** 11 of 24.
+- **Hours replayed:** 25 (21.3 h of data).
+- **Reward:** $43.95 (pessimistic $20.59, optimistic $61.57).
+- **Fill PnL** (marked to mid): $-6.87 on 132 fills, $2,707 traded.
+- **Net:** $37.07, pessimistic $13.72. That is about $42 per day (pessimistic $15).
+- **Hours with a positive net:** 11 of 25.
 
-- **Open inventory now:** $232.28 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $43.74, pessimistic $22.14. Inventory at liquidation $227.33 against $232.28 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +9.74% (pessimistic +5.42%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
+- **Open inventory now:** $261.79 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $32.30, pessimistic $8.95. Inventory at liquidation $257.02 against $261.79 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.41% (pessimistic +2.74%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $40.87 (pessimistic $19.26, optimistic $57.69).
-- **Fill PnL** (marked to mid): $7.82 on 130 fills, $2,663 traded.
-- **Net:** $48.69, pessimistic $27.09. That is about $57 per day (pessimistic $32).
-- **Hours with a positive net:** 11 of 24.
+- **Reward:** $39.22 (pessimistic $18.34, optimistic $55.46).
+- **Fill PnL** (marked to mid): $-7.84 on 126 fills, $2,601 traded.
+- **Net:** $31.37, pessimistic $10.50. That is about $37 per day (pessimistic $12).
+- **Hours with a positive net:** 10 of 24.
 
 ## By hour
 
@@ -49,24 +49,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/15 | 5 | 2 | 1.22 | -0.86 | 0.36 | -0.41 | +0.63 | 303 |
 | 20261221/15 | 6 | 2 | 0.60 | 0.99 | 1.59 | 1.22 | -0.01 | 257 |
 | 20261221/16 | 6 | 14 | 1.64 | -3.65 | -2.01 | -2.92 | -1.91 | 232 |
+| 20261221/17 | 6 | 2 | 3.07 | -14.69 | -11.62 | -13.37 | -20.83 | 262 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 3.04 | -9.87 | -6.83 |
+| Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 1.41 | -11.80 | -10.39 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 4.48 | -12.76 | -8.28 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 2.17 | -8.14 | -5.97 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 3.65 | -9.00 | -5.35 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 0.31 | -4.84 | -4.53 |
-| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.89 | -4.36 | -3.47 |
+| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.94 | -4.36 | -3.41 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.18 | -1.89 | -1.71 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 4.90 | -5.04 | -0.14 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.07 | 0.00 | 0.07 |
-| Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 0.82 | 0.00 | 0.82 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.96 | 0.00 | 0.96 |
 | Will the average Ornn H200 rental price in January 2027 be above $5.50? | 0.29 | 0.69 | 0.98 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.56 | 0.00 | 1.56 |
 | Anthropic announces its own chip before 2028? | 1.60 | 0.00 | 1.60 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 2.47 | 0.00 | 2.47 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 2.30 | 0.23 | 2.53 |
-| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 3.86 | 5.11 | 8.98 |
-| Will Spider-Man die in Avengers: Doomsday? | 12.21 | 46.51 | 58.72 |
+| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 4.00 | 5.11 | 9.11 |
+| Will Spider-Man die in Avengers: Doomsday? | 12.32 | 46.51 | 58.83 |

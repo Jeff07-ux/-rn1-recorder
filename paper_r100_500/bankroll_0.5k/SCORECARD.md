@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 41 (35.1 h of data).
-- **Reward:** $54.79 (pessimistic $26.10, optimistic $69.04).
-- **Fill PnL** (marked to mid): $-51.78 on 75 fills, $1,642 traded.
-- **Net:** $3.00, pessimistic $-25.68. That is about $2 per day (pessimistic $-18).
-- **Hours with a positive net:** 22 of 41.
+- **Hours replayed:** 42 (36.1 h of data).
+- **Reward:** $54.80 (pessimistic $26.11, optimistic $69.06).
+- **Fill PnL** (marked to mid): $-50.84 on 75 fills, $1,642 traded.
+- **Net:** $3.96, pessimistic $-24.73. That is about $3 per day (pessimistic $-16).
+- **Hours with a positive net:** 23 of 42.
 
-- **Open inventory now:** $529.76 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-26.85, pessimistic $-55.53. Inventory at liquidation $499.91 against $529.76 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.60% (pessimistic -5.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
+- **Open inventory now:** $530.70 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-25.57, pessimistic $-54.26. Inventory at liquidation $501.17 against $530.70 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.79% (pessimistic -4.95%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $23.44 (pessimistic $11.81, optimistic $30.43).
-- **Fill PnL** (marked to mid): $-44.39 on 46 fills, $902 traded.
-- **Net:** $-20.95, pessimistic $-32.58. That is about $-25 per day (pessimistic $-38).
+- **Reward:** $21.43 (pessimistic $10.96, optimistic $27.57).
+- **Fill PnL** (marked to mid): $-55.60 on 43 fills, $845 traded.
+- **Net:** $-34.18, pessimistic $-44.64. That is about $-40 per day (pessimistic $-53).
 - **Hours with a positive net:** 10 of 24.
 
 ## By hour
@@ -66,6 +66,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/09 | 1 | 3 | 1.01 | -5.73 | -4.72 | -5.25 | +0.50 | 520 |
 | 20261221/10 | 1 | 0 | 0.10 | -1.09 | -1.00 | -1.04 | +nan | 519 |
 | 20261221/10 | 1 | 0 | 0.22 | 10.93 | 11.16 | 11.04 | +nan | 530 |
+| 20261221/17 | 1 | 0 | 0.01 | 0.94 | 0.96 | 0.95 | +nan | 531 |
 
 ## Worst and best markets since start
 
@@ -77,7 +78,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.21 | -6.69 | -4.48 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
-| Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.25 | -1.89 | -1.64 |
+| Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.26 | -0.94 | -0.68 |
 | Will the Bank of Korea make no change to the base rate at the February meeting? | 0.38 | 0.00 | 0.38 |
 | Will the median home value in the US be less than $403,000 on December 31? | 0.85 | 0.00 | 0.85 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.96 | 0.00 | 0.96 |
