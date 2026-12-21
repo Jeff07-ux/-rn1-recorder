@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 11 (9.2 h of data).
-- **Reward:** $51.62 (pessimistic $23.52, optimistic $66.59).
-- **Fill PnL** (marked to mid): $-75.15 on 60 fills, $1,158 traded.
-- **Net:** $-23.53, pessimistic $-51.63. That is about $-61 per day (pessimistic $-135).
-- **Hours with a positive net:** 5 of 11.
+- **Hours replayed:** 12 (10.2 h of data).
+- **Reward:** $60.33 (pessimistic $27.36, optimistic $77.50).
+- **Fill PnL** (marked to mid): $-77.77 on 68 fills, $1,276 traded.
+- **Net:** $-17.44, pessimistic $-50.41. That is about $-41 per day (pessimistic $-119).
+- **Hours with a positive net:** 6 of 12.
 
-- **Open inventory now:** $153.14 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-27.47, pessimistic $-55.57. Inventory at liquidation $149.20 against $153.14 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -2.35% (pessimistic -5.16%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
+- **Open inventory now:** $202.47 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-23.41, pessimistic $-56.38. Inventory at liquidation $196.50 against $202.47 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.74% (pessimistic -5.04%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 11 (9.2 h of data).
-- **Reward:** $51.62 (pessimistic $23.52, optimistic $66.59).
-- **Fill PnL** (marked to mid): $-75.15 on 60 fills, $1,158 traded.
-- **Net:** $-23.53, pessimistic $-51.63. That is about $-61 per day (pessimistic $-135).
-- **Hours with a positive net:** 5 of 11.
+- **Hours replayed:** 12 (10.2 h of data).
+- **Reward:** $60.33 (pessimistic $27.36, optimistic $77.50).
+- **Fill PnL** (marked to mid): $-77.77 on 68 fills, $1,276 traded.
+- **Net:** $-17.44, pessimistic $-50.41. That is about $-41 per day (pessimistic $-119).
+- **Hours with a positive net:** 6 of 12.
 
 ## By hour
 
@@ -36,6 +36,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/23 | 8 | 0 | 1.95 | -9.95 | -8.00 | -9.02 | +nan | 280 |
 | 20261220/23 | 9 | 4 | 5.59 | -15.56 | -9.97 | -12.44 | -8.88 | 337 |
 | 20261221/00 | 8 | 9 | 6.53 | 22.05 | 28.58 | 24.54 | -0.30 | 153 |
+| 20261221/01 | 11 | 8 | 8.71 | -2.61 | 6.09 | 1.22 | -0.50 | 202 |
 
 ## Worst and best markets since start
 
@@ -43,17 +44,17 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Will Spider-Man die in Avengers: Doomsday? | 14.76 | -32.27 | -17.52 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.35 | -12.57 | -10.21 |
-| Anthropic announces its own chip before 2028? | 2.93 | -7.00 | -4.07 |
+| Anthropic announces its own chip before 2028? | 3.09 | -7.00 | -3.91 |
 | Will the US national average gas price be between $3.3300 and $3.3399 on Decembe | 1.00 | -3.56 | -2.56 |
-| Will Canada's annual inflation increase by ≤2.2% in December? | 4.31 | -5.60 | -1.29 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 1.59 | -2.35 | -0.75 |
 | Will the Ornn H200 Index be between $5.50 and $6.00 on December 31, 2026? | 0.01 | 0.00 | 0.01 |
 | Will JOLTS Job Openings be below 7.4M in November? | 0.02 | 0.00 | 0.02 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.18 | 0.00 | 0.18 |
-| Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.22 | 0.00 | 1.22 |
-| Will Édouard Philippe win the most votes in the first round of the 2027 French p | 1.30 | 0.00 | 1.30 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.71 | -0.60 | 0.11 |
 | Will Mexico GDP growth in Q4 2026 be between 2.5% and 3.0%? | 0.64 | 0.76 | 1.40 |
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 0.79 | 0.78 | 1.56 |
+| Will Aaron Rodgers not sign with a team by January 11, 2027? | 1.75 | 0.00 | 1.75 |
 | Will Mexico GDP growth in Q4 2026 be between 2.0% and 2.5%? | 1.25 | 0.64 | 1.88 |
-| Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.17 | 0.00 | 2.17 |
+| Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 1.99 | 0.00 | 1.99 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 1.53 | 0.51 | 2.05 |
+| Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.99 | 0.00 | 2.99 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 3.10 | 0.00 | 3.10 |
-| Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.72 | 0.00 | 3.72 |
+| Will the next governing coalition of New Zealand include National + ACT + NZF? | 5.32 | 0.00 | 5.32 |

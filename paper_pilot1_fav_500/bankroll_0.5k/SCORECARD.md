@@ -4,40 +4,41 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 1 (1.0 h of data).
-- **Reward:** $4.33 (pessimistic $1.99, optimistic $6.02).
-- **Fill PnL** (marked to mid): $8.41 on 12 fills, $294 traded.
-- **Net:** $12.74, pessimistic $10.40. That is about $306 per day (pessimistic $249).
-- **Hours with a positive net:** 1 of 1.
+- **Hours replayed:** 2 (2.0 h of data).
+- **Reward:** $6.75 (pessimistic $3.11, optimistic $9.88).
+- **Fill PnL** (marked to mid): $-18.43 on 32 fills, $786 traded.
+- **Net:** $-11.68, pessimistic $-15.32. That is about $-140 per day (pessimistic $-184).
+- **Hours with a positive net:** 1 of 2.
 
-- **Open inventory now:** $102.25 across 2 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $3.57, pessimistic $1.23. Inventory at liquidation $93.08 against $102.25 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +2.55% (pessimistic +2.08%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $167.12 across 2 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-16.81, pessimistic $-20.45. Inventory at liquidation $161.99 against $167.12 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -2.34% (pessimistic -3.06%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 1 (1.0 h of data).
-- **Reward:** $4.33 (pessimistic $1.99, optimistic $6.02).
-- **Fill PnL** (marked to mid): $8.41 on 12 fills, $294 traded.
-- **Net:** $12.74, pessimistic $10.40. That is about $306 per day (pessimistic $249).
-- **Hours with a positive net:** 1 of 1.
+- **Hours replayed:** 2 (2.0 h of data).
+- **Reward:** $6.75 (pessimistic $3.11, optimistic $9.88).
+- **Fill PnL** (marked to mid): $-18.43 on 32 fills, $786 traded.
+- **Net:** $-11.68, pessimistic $-15.32. That is about $-140 per day (pessimistic $-184).
+- **Hours with a positive net:** 1 of 2.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
 | 20261221/00 | 5 | 12 | 4.33 | 8.41 | 12.74 | 10.40 | -0.34 | 102 |
+| 20261221/01 | 3 | 20 | 2.41 | -26.84 | -24.43 | -25.72 | +0.55 | 167 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Canada's annual inflation increase by ≤2.2% in December? | 1.47 | -3.00 | -1.53 |
+| Will Canada's annual inflation increase by ≤2.2% in December? | 2.54 | -11.24 | -8.69 |
+| Will Spider-Man die in Avengers: Doomsday? | 1.84 | -7.19 | -5.35 |
 | Will 2 Fed rate hikes happen in 2027? | 0.07 | 0.00 | 0.07 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 0.25 | 0.00 | 0.25 |
-| Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 1.21 | 0.00 | 1.21 |
-| Will Spider-Man die in Avengers: Doomsday? | 1.32 | 11.41 | 12.73 |
-| Will Canada's annual inflation increase by ≤2.2% in December? | 1.47 | -3.00 | -1.53 |
+| Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.03 | 0.00 | 2.03 |
+| Will Canada's annual inflation increase by ≤2.2% in December? | 2.54 | -11.24 | -8.69 |
+| Will Spider-Man die in Avengers: Doomsday? | 1.84 | -7.19 | -5.35 |
 | Will 2 Fed rate hikes happen in 2027? | 0.07 | 0.00 | 0.07 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 0.25 | 0.00 | 0.25 |
-| Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 1.21 | 0.00 | 1.21 |
-| Will Spider-Man die in Avengers: Doomsday? | 1.32 | 11.41 | 12.73 |
+| Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.03 | 0.00 | 2.03 |
