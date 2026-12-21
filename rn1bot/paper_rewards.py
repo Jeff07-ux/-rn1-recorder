@@ -280,6 +280,18 @@ def _tape(h0: int, h1: int, first_of: dict) -> pd.DataFrame:
     return _WT["tape"]
 
 
+# research override (2026-12-21, event fair price): PAPER_LEAN_FILE=json {first-token id: {"bid": [[start_ms, end_ms],
+# ...], "ask": [...]}} puts that side 1 tick further back during the windows (mmsim.LEAN_BID / LEAN_ASK), unless it
+# pairs off inventory. Built by data/state/fills_1220/ideas/basket_lean.py.
+if os.getenv("PAPER_LEAN_FILE"):
+    from . import mmsim as _mm
+    for _t, _d in json.loads(Path(os.getenv("PAPER_LEAN_FILE")).read_text()).items():
+        if _d.get("bid"):
+            _mm.LEAN_BID[str(_t)] = _merged(_d["bid"])
+        if _d.get("ask"):
+            _mm.LEAN_ASK[str(_t)] = _merged(_d["ask"])
+
+
 # research override (2026-12-20, informed wallets): PAPER_PULL_SIDE_FILE=json {first-token id: {"bid": [[start_ms,
 # end_ms], ...], "ask": [...]}} makes that side pair-only during the windows (mmsim.PULL_BID / PULL_ASK)
 if os.getenv("PAPER_PULL_SIDE_FILE"):

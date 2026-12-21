@@ -128,6 +128,8 @@ PULL_WIN: dict = {}
 # off unpaired YES. The other side quotes as usual. Empty by default (paper_rewards: PAPER_PULL_SIDE_FILE).
 PULL_BID: dict = {}
 PULL_ASK: dict = {}
+LEAN_BID: dict = {}     # first token -> (starts, ends) ms: that side quotes 1 more tick back (event fair price)
+LEAN_ASK: dict = {}
 
 
 def _in_pull(win, t: int) -> bool:
@@ -573,6 +575,13 @@ class MakerEngine:
                 tka += prm.fav_ticks
             if 1 - prm.fav_hi <= mid <= 1 - prm.fav_lo and net > -1:  # NO is the favourite: the bid buys the longshot
                 tbk += prm.fav_ticks
+        if LEAN_BID or LEAN_ASK:                 # event fair price (basket): lean away from the rich side
+            w = LEAN_BID.get(tid)
+            if w is not None and net > -1 and _in_pull(w, t):
+                tbk += 1
+            w = LEAN_ASK.get(tid)
+            if w is not None and net < 1 and _in_pull(w, t):
+                tka += 1
         tb = round(bb - tbk * tk - (prm.skew_ticks * tk if net > 0 else 0)
                    + (ex * tk if net <= -1 else 0), 4)
         ta = round(ba + tka * tk + (prm.skew_ticks * tk if net < 0 else 0)
