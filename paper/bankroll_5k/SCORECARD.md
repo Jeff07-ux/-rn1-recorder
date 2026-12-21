@@ -4,29 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 86 (74.9 h of data).
-- **Reward:** $1,881.80 (pessimistic $897.10, optimistic $2,405.87).
-- **Fill PnL** (marked to mid): $-752.98 on 2,581 fills, $44,676 traded.
-- **Net:** $1,128.82, pessimistic $144.12. That is about $362 per day (pessimistic $46).
-- **Hours with a positive net:** 58 of 86.
+- **Hours replayed:** 88 (76.0 h of data).
+- **Reward:** $1,900.96 (pessimistic $906.92, optimistic $2,429.05).
+- **Fill PnL** (marked to mid): $-789.59 on 2,603 fills, $45,010 traded.
+- **Net:** $1,111.37, pessimistic $117.33. That is about $351 per day (pessimistic $37).
+- **Hours with a positive net:** 58 of 88.
 
-- **Open inventory now:** $4,351.53 across 115 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $759.80, pessimistic $-224.90. Inventory at liquidation $3,982.51 against $4,351.53 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +22.58% (pessimistic +2.88%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 29 markets with about $3,400 of bids.
+- **Open inventory now:** $4,446.15 across 116 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $763.81, pessimistic $-230.23. Inventory at liquidation $4,098.59 against $4,446.15 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +22.23% (pessimistic +2.35%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $400.85 (pessimistic $180.30, optimistic $495.74).
-- **Fill PnL** (marked to mid): $-307.40 on 483 fills, $8,185 traded.
-- **Net:** $93.45, pessimistic $-127.10. That is about $106 per day (pessimistic $-144).
-- **Hours with a positive net:** 15 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $382.38 (pessimistic $171.78, optimistic $467.76).
+- **Fill PnL** (marked to mid): $-399.23 on 463 fills, $7,692 traded.
+- **Net:** $-16.85, pessimistic $-227.45. That is about $-20 per day (pessimistic $-269).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261219/02 | 36 | 29 | 28.13 | 62.99 | 91.12 | 77.18 | +1.34 | 3,256 |
-| 20261219/03 | 39 | 23 | 27.71 | -60.88 | -33.17 | -45.70 | -0.34 | 3,250 |
 | 20261219/04 | 36 | 17 | 21.30 | -42.52 | -21.21 | -31.51 | -1.80 | 3,271 |
 | 20261219/05 | 33 | 7 | 6.93 | 29.26 | 36.20 | 32.18 | -0.57 | 3,286 |
 | 20261219/05 | 42 | 24 | 22.64 | 19.80 | 42.44 | 31.09 | -0.94 | 3,300 |
@@ -73,24 +71,26 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/20 | 29 | 11 | 17.75 | -83.53 | -65.78 | -76.84 | -0.17 | 4,431 |
 | 20261220/21 | 29 | 16 | 17.57 | 8.28 | 25.85 | 13.92 | +0.47 | 4,387 |
 | 20261220/22 | 29 | 42 | 17.97 | -21.67 | -3.70 | -14.41 | -0.75 | 4,352 |
+| 20261220/23 | 22 | 5 | 3.00 | -17.64 | -14.63 | -16.21 | -4.57 | 4,309 |
+| 20261220/23 | 25 | 17 | 16.15 | -18.97 | -2.82 | -10.57 | -2.86 | 4,446 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 68.22 | -186.81 | -118.59 |
-| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 53.11 | -161.83 | -108.72 |
+| Will Spider-Man: Brand New Day have the best domestic opening weekend in 2026? | 68.31 | -186.84 | -118.53 |
+| Will Avengers: Doomsday have the best domestic opening weekend in 2026? | 53.11 | -155.74 | -102.63 |
 | Will "Avengers: Doomsday" score at least 40 on the Rotten Tomatoes Tomatometer? | 32.35 | -132.98 | -100.63 |
 | Will "Zero A.D." gross at least $4M on its 2nd weekend? | 17.48 | -75.61 | -58.13 |
 | Will the highest temperature in Paris be 11°C on December 18? | 1.58 | -54.57 | -52.99 |
 | Will the highest temperature in Tel Aviv be 20°C on December 20? | 4.20 | -52.94 | -48.74 |
 | Will the highest temperature in New York City be between 48-49°F on December 18? | 0.85 | -42.62 | -41.77 |
 | Will the highest temperature in Miami be between 70°F and 71°F on December 20? | 0.77 | -38.26 | -37.49 |
-| Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 13.87 | 66.20 | 80.07 |
-| Will Professor X die in Avengers: Doomsday? | 15.77 | 79.35 | 95.12 |
+| Will "Dr. Seuss' The Grinch" be the top US Netflix movie this week? | 15.83 | 63.78 | 79.60 |
+| Will Professor X die in Avengers: Doomsday? | 16.04 | 79.28 | 95.32 |
 | Will Elon Musk post 300-319 tweets from December 11 to December 18, 2026? | 4.93 | 90.87 | 95.80 |
-| Will Spider-Man die in Avengers: Doomsday? | 89.85 | 6.67 | 96.52 |
+| Will Spider-Man die in Avengers: Doomsday? | 93.20 | 3.36 | 96.55 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 173.61 | -73.90 | 99.71 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 91.31 | 18.35 | 109.66 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 94.33 | 20.72 | 115.06 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m and 400m? | 226.43 | -19.08 | 207.35 |
-| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 94.83 | 143.55 | 238.38 |
+| Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 97.15 | 140.27 | 237.42 |

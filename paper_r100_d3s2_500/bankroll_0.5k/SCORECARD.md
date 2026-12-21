@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 28 (24.3 h of data).
-- **Reward:** $27.17 (pessimistic $11.18, optimistic $45.46).
-- **Fill PnL** (marked to mid): $-24.39 on 17 fills, $634 traded.
-- **Net:** $2.78, pessimistic $-13.21. That is about $3 per day (pessimistic $-13).
-- **Hours with a positive net:** 22 of 28.
+- **Hours replayed:** 30 (25.4 h of data).
+- **Reward:** $28.57 (pessimistic $11.76, optimistic $47.82).
+- **Fill PnL** (marked to mid): $-37.39 on 18 fills, $686 traded.
+- **Net:** $-8.82, pessimistic $-25.63. That is about $-8 per day (pessimistic $-24).
+- **Hours with a positive net:** 23 of 30.
 
-- **Open inventory now:** $128.65 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $0.30, pessimistic $-15.69. Inventory at liquidation $126.17 against $128.65 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.56% (pessimistic -2.64%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Open inventory now:** $167.65 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-12.70, pessimistic $-29.51. Inventory at liquidation $163.77 against $167.65 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.76% (pessimistic -5.13%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $25.62 (pessimistic $10.55, optimistic $42.77).
-- **Fill PnL** (marked to mid): $-20.80 on 14 fills, $546 traded.
-- **Net:** $4.82, pessimistic $-10.26. That is about $5 per day (pessimistic $-12).
-- **Hours with a positive net:** 20 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $25.42 (pessimistic $10.52, optimistic $42.55).
+- **Fill PnL** (marked to mid): $-33.80 on 15 fills, $598 traded.
+- **Net:** $-8.38, pessimistic $-23.28. That is about $-10 per day (pessimistic $-28).
+- **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
@@ -53,24 +53,26 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/20 | 6 | 1 | 1.09 | -3.00 | -1.91 | -2.62 | +1.50 | 129 |
 | 20261220/21 | 5 | 1 | 1.38 | -0.03 | 1.35 | 0.54 | +0.50 | 180 |
 | 20261220/22 | 5 | 2 | 2.00 | -10.89 | -8.89 | -9.94 | -3.00 | 129 |
+| 20261220/23 | 5 | 0 | 0.40 | 0.00 | 0.40 | 0.18 | +nan | 129 |
+| 20261220/23 | 5 | 1 | 1.00 | -13.00 | -12.00 | -12.60 | -11.50 | 168 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
+| Will Canada's annual inflation increase by ≤2.2% in December? | 1.55 | -13.00 | -11.45 |
 | Will Spider-Man die in Avengers: Doomsday? | 1.09 | -10.42 | -9.33 |
 | Will PPI YoY be 5.2% or less in December? | 0.57 | -7.00 | -6.43 |
-| Will UK annual inflation be between 3.2% and 3.4% in December? | 0.83 | -4.00 | -3.17 |
 | Teyonah Parris as Monica Rambeau? | 0.55 | -3.59 | -3.04 |
-| Anthropic announces its own chip before 2028? | 1.39 | -3.50 | -2.11 |
+| Will UK annual inflation be between 3.2% and 3.4% in December? | 1.09 | -4.00 | -2.91 |
+| Anthropic announces its own chip before 2028? | 1.79 | -3.50 | -1.71 |
 | Will the Ornn H100 Index be between $2.50 and $3.00 on December 31, 2026? | 0.02 | 0.00 | 0.02 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 0.02 | 0.00 | 0.02 |
-| Howard Lutnick out as Secretary of Commerce by March 31, 2027? | 0.12 | 0.00 | 0.12 |
-| Will Canada's annual inflation increase by ≤2.2% in December? | 1.13 | 0.00 | 1.13 |
+| Will the median home value in Miami be between $851,000 and $870,000 on December | 1.04 | 0.00 | 1.04 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 1.13 | 0.00 | 1.13 |
 | Will India’s Unemployment Rate increase in December? | 1.39 | 0.00 | 1.39 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 1.57 | 0.00 | 1.57 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 1.61 | 0.00 | 1.61 |
 | Will the median home value in the US be less than $403,000 on December 31? | 2.08 | 0.00 | 2.08 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 2.52 | 0.00 | 2.52 |
-| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 4.14 | 4.12 | 8.26 |
+| Will the average Ornn B200 rental price in December 2026 be above $8.40? | 4.46 | 4.12 | 8.58 |

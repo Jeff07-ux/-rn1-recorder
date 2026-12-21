@@ -4,29 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 86 (74.9 h of data).
-- **Reward:** $6,355.83 (pessimistic $2,965.69, optimistic $8,538.90).
-- **Fill PnL** (marked to mid): $-2,247.61 on 8,327 fills, $170,049 traded.
-- **Net:** $4,108.22, pessimistic $718.08. That is about $1,316 per day (pessimistic $230).
-- **Hours with a positive net:** 58 of 86.
+- **Hours replayed:** 88 (76.0 h of data).
+- **Reward:** $6,473.49 (pessimistic $3,027.45, optimistic $8,693.94).
+- **Fill PnL** (marked to mid): $-1,839.89 on 8,441 fills, $172,938 traded.
+- **Net:** $4,633.60, pessimistic $1,187.56. That is about $1,464 per day (pessimistic $375).
+- **Hours with a positive net:** 60 of 88.
 
-- **Open inventory now:** $46,759.52 across 811 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $2,388.38, pessimistic $-1,001.76. Inventory at liquidation $45,039.68 against $46,759.52 at mid.
-- **Resting bids:** about $57,200 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $47,533.02 across 817 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $2,874.45, pessimistic $-571.59. Inventory at liquidation $45,773.87 against $47,533.02 at mid.
+- **Resting bids:** about $58,900 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $2,043.40 (pessimistic $974.80, optimistic $2,718.93).
-- **Fill PnL** (marked to mid): $-3,210.48 on 2,192 fills, $55,127 traded.
-- **Net:** $-1,167.08, pessimistic $-2,235.69. That is about $-1,320 per day (pessimistic $-2,529).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $2,005.43 (pessimistic $955.78, optimistic $2,652.22).
+- **Fill PnL** (marked to mid): $-2,793.19 on 2,163 fills, $54,696 traded.
+- **Net:** $-787.76, pessimistic $-1,837.41. That is about $-932 per day (pessimistic $-2,173).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261219/02 | 366 | 99 | 91.39 | 214.89 | 306.27 | 258.39 | -1.44 | 21,502 |
-| 20261219/03 | 360 | 93 | 80.75 | 135.81 | 216.57 | 175.50 | -0.50 | 21,798 |
 | 20261219/04 | 360 | 80 | 64.66 | -41.12 | 23.54 | -10.37 | -1.19 | 22,430 |
 | 20261219/05 | 311 | 31 | 18.15 | -3.50 | 14.64 | 4.10 | -0.87 | 22,597 |
 | 20261219/05 | 352 | 73 | 43.44 | -18.44 | 25.00 | 1.59 | -2.28 | 22,717 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261220/20 | 360 | 105 | 161.67 | -1,156.74 | -995.07 | -1,080.17 | +0.12 | 45,270 |
 | 20261220/21 | 361 | 68 | 114.42 | 69.27 | 183.69 | 122.93 | -1.57 | 45,689 |
 | 20261220/22 | 359 | 89 | 120.47 | -204.98 | -84.50 | -146.33 | -0.98 | 46,760 |
+| 20261220/23 | 312 | 37 | 32.27 | 33.43 | 65.70 | 51.55 | -3.13 | 46,869 |
+| 20261220/23 | 374 | 77 | 85.39 | 374.30 | 459.68 | 417.93 | +0.72 | 47,533 |
 
 ## Worst and best markets since start
 
@@ -86,9 +86,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Colts vs. Titans | 11.94 | -243.88 | -231.94 |
 | Will Newcastle United FC win on 2026-12-19? | 9.71 | -240.85 | -231.14 |
 | Will Arsenal FC win on 2026-12-20? | 0.54 | -225.63 | -225.09 |
-| Will Brentford FC win on 2026-12-19? | 2.48 | 251.21 | 253.69 |
 | Spread: Packers (-14.5) | 23.85 | 286.00 | 309.84 |
 | Spread: Bills (-3.5) | 23.86 | 328.18 | 352.04 |
+| Cowboys vs. Rams: O/U 50.5 | 10.45 | 344.72 | 355.17 |
 | Spread: AFC Bournemouth (-1.5) | 7.86 | 356.25 | 364.11 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
 | Indiana vs. BYU | 1.87 | 461.65 | 463.52 |
