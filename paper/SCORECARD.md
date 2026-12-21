@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 109 (94.2 h of data).
-- **Reward:** $7,385.54 (pessimistic $3,435.96, optimistic $9,938.98).
-- **Fill PnL** (marked to mid): $-4,300.07 on 10,414 fills, $208,018 traded.
-- **Net:** $3,085.47, pessimistic $-864.11. That is about $786 per day (pessimistic $-220).
-- **Hours with a positive net:** 69 of 109.
+- **Hours replayed:** 110 (95.2 h of data).
+- **Reward:** $7,436.82 (pessimistic $3,458.49, optimistic $10,011.49).
+- **Fill PnL** (marked to mid): $-4,098.44 on 10,543 fills, $210,147 traded.
+- **Net:** $3,338.38, pessimistic $-639.95. That is about $841 per day (pessimistic $-161).
+- **Hours with a positive net:** 70 of 110.
 
-- **Open inventory now:** $53,207.33 across 948 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $789.34, pessimistic $-3,160.24. Inventory at liquidation $50,911.20 against $53,207.33 at mid.
-- **Resting bids:** about $57,800 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $53,501.47 across 958 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,231.78, pessimistic $-2,746.55. Inventory at liquidation $51,394.87 against $53,501.47 at mid.
+- **Resting bids:** about $56,600 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $1,150.18 (pessimistic $528.92, optimistic $1,554.93).
-- **Fill PnL** (marked to mid): $-2,257.43 on 2,176 fills, $41,485 traded.
-- **Net:** $-1,107.25, pessimistic $-1,728.52. That is about $-1,308 per day (pessimistic $-2,041).
-- **Hours with a positive net:** 11 of 24.
+- **Reward:** $1,080.99 (pessimistic $492.80, optimistic $1,472.59).
+- **Fill PnL** (marked to mid): $-1,850.83 on 2,216 fills, $40,098 traded.
+- **Net:** $-769.83, pessimistic $-1,358.03. That is about $-909 per day (pessimistic $-1,604).
+- **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261219/21 | 328 | 34 | 23.00 | 107.78 | 130.78 | 117.58 | +0.16 | 36,626 |
 | 20261219/22 | 355 | 91 | 82.14 | -135.45 | -53.31 | -90.58 | -0.71 | 36,785 |
 | 20261219/23 | 353 | 52 | 73.49 | 125.88 | 199.37 | 161.78 | -2.43 | 36,526 |
 | 20261220/00 | 365 | 64 | 65.46 | 31.89 | 97.35 | 59.44 | -2.31 | 36,756 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/15 | 349 | 42 | 24.06 | -301.77 | -277.71 | -290.28 | -1.32 | 53,276 |
 | 20261221/16 | 376 | 104 | 66.33 | -309.80 | -243.47 | -281.17 | -2.56 | 53,659 |
 | 20261221/17 | 377 | 101 | 58.47 | -242.85 | -184.38 | -218.07 | -3.48 | 53,207 |
+| 20261221/18 | 369 | 129 | 51.29 | 201.63 | 252.92 | 224.16 | -1.02 | 53,501 |
 
 ## Worst and best markets since start
 
@@ -80,10 +80,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Falcons vs. Commanders | 20.53 | -920.34 | -899.81 |
 | Spread: Vikings (-4.5) | 6.37 | -455.47 | -449.10 |
+| Appalachian State vs. Middle Tennessee: O/U 50.5 | 6.59 | -437.36 | -430.77 |
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Browns vs. Giants | 6.32 | -398.39 | -392.06 |
 | Lions vs. Vikings: O/U 46.5 | 9.60 | -356.47 | -346.87 |
-| Appalachian State vs. Middle Tennessee: O/U 50.5 | 5.98 | -318.37 | -312.39 |
 | Appalachian State vs. Middle Tennessee | 1.26 | -281.50 | -280.24 |
 | Will the highest temperature in Amsterdam be 9°C on December 20? | 5.39 | -260.57 | -255.18 |
 | Spread: Packers (-14.5) | 23.85 | 286.00 | 309.84 |
