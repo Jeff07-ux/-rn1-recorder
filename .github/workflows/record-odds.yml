@@ -1,0 +1,70 @@
+name: record-odds
+
+# Read-only recorder for the Flaznorp fair-value study (2026-12-21). Two processes in one job:
+#   - Polymarket sports order books (record.py --mode sports, the in-play games by 24h volume),
+#   - free outside prices and scores (rn1bot/oddsrec.py): Kalshi game markets and ESPN live scoreboards.
+# Places no orders and uses no secrets or accounts. Hours go to releases odds-YYYYMMDD. A push of this file
+# starts one chain of 16 runs (about 3.7 days); later chains are started by hand (workflow_dispatch).
+
+on:
+  push:
+    paths:
+      - .github/workflows/record-odds.yml
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hours to record in this run (max about 5.6)"
+        default: "5.5"
+      chain:
+        description: "Further runs to start after this one (15 = about 3.7 days in total)"
+        default: "15"
+      max_markets:
+        description: "Polymarket sports markets to record"
+        default: "600"
+
+permissions:
+  contents: write  # hourly uploads to GitHub Releases
+  actions: write   # needed to start the next run in the chain
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          allow-prereleases: true
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Record (and start the next run near the end)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours || '5.5' }}
+          CHAIN: ${{ inputs.chain || '15' }}
+          MAXM: ${{ inputs.max_markets || '600' }}
+          REC_TAG_PREFIX: odds
+        run: |
+          if [ "$CHAIN" -gt 0 ]; then
+            lead=$(python -c "print(max(60, int(float('$HOURS') * 3600) - 300))")
+            ( sleep "$lead" && gh workflow run record-odds.yml --ref "$GITHUB_REF_NAME" \
+                -f hours="$HOURS" -f chain=$((CHAIN - 1)) -f max_markets="$MAXM" \
+              && echo "next run started" ) &
+          fi
+          ( while sleep 600; do python upload_hours.py; done ) &
+          python -m rn1bot.oddsrec --hours "$HOURS" --root data/recorder > oddsrec.log 2>&1 &
+          odds_pid=$!
+          python record.py --mode sports --max-markets "$MAXM" --hours "$HOURS"
+          wait "$odds_pid" || true
+          tail -5 oddsrec.log
+
+      - name: Upload last hours to the release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REC_TAG_PREFIX: odds
+        run: python upload_hours.py --all
