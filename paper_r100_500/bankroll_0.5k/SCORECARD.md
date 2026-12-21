@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 43 (37.1 h of data).
-- **Reward:** $54.99 (pessimistic $26.17, optimistic $69.29).
-- **Fill PnL** (marked to mid): $-20.88 on 75 fills, $1,642 traded.
-- **Net:** $34.11, pessimistic $5.29. That is about $22 per day (pessimistic $3).
-- **Hours with a positive net:** 24 of 43.
+- **Hours replayed:** 44 (38.1 h of data).
+- **Reward:** $55.11 (pessimistic $26.21, optimistic $69.45).
+- **Fill PnL** (marked to mid): $-16.81 on 76 fills, $1,647 traded.
+- **Net:** $38.29, pessimistic $9.39. That is about $24 per day (pessimistic $6).
+- **Hours with a positive net:** 25 of 44.
 
-- **Open inventory now:** $560.66 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $7.50, pessimistic $-21.32. Inventory at liquidation $534.05 against $560.66 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.82% (pessimistic +1.06%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Open inventory now:** $559.94 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $9.76, pessimistic $-19.14. Inventory at liquidation $531.41 against $559.94 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.66% (pessimistic +1.88%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $20.62 (pessimistic $10.49, optimistic $26.33).
-- **Fill PnL** (marked to mid): $-21.41 on 43 fills, $845 traded.
-- **Net:** $-0.79, pessimistic $-10.92. That is about $-1 per day (pessimistic $-13).
-- **Hours with a positive net:** 11 of 24.
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $20.11 (pessimistic $10.27, optimistic $25.77).
+- **Fill PnL** (marked to mid): $-15.27 on 39 fills, $754 traded.
+- **Net:** $4.85, pessimistic $-5.00. That is about $6 per day (pessimistic $-6).
+- **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
@@ -68,6 +68,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/10 | 1 | 0 | 0.22 | 10.93 | 11.16 | 11.04 | +nan | 530 |
 | 20261221/17 | 1 | 0 | 0.01 | 0.94 | 0.96 | 0.95 | +nan | 531 |
 | 20261221/18 | 3 | 0 | 0.19 | 29.96 | 30.15 | 30.02 | +nan | 561 |
+| 20261221/19 | 2 | 1 | 0.12 | 4.07 | 4.18 | 4.10 | -7.50 | 560 |
 
 ## Worst and best markets since start
 
@@ -76,7 +77,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Spider-Man die in Avengers: Doomsday? | 22.86 | -32.00 | -9.15 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 2.74 | -9.29 | -6.55 |
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
-| Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.21 | -7.97 | -5.76 |
+| Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.21 | -7.60 | -5.39 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.33 | -0.94 | -0.61 |
 | Will the Bank of Korea make no change to the base rate at the February meeting? | 0.38 | 0.00 | 0.38 |
@@ -88,4 +89,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 5.86 | 14.20 | 20.06 |
-| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 7.23 | 16.92 | 24.15 |
+| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 7.35 | 20.61 | 27.96 |
