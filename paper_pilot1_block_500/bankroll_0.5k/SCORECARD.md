@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 14 (12.2 h of data).
-- **Reward:** $29.68 (pessimistic $14.71, optimistic $41.29).
-- **Fill PnL** (marked to mid): $36.07 on 85 fills, $1,833 traded.
-- **Net:** $65.75, pessimistic $50.77. That is about $130 per day (pessimistic $100).
-- **Hours with a positive net:** 6 of 14.
+- **Hours replayed:** 16 (13.3 h of data).
+- **Reward:** $31.20 (pessimistic $15.40, optimistic $43.56).
+- **Fill PnL** (marked to mid): $33.63 on 88 fills, $1,877 traded.
+- **Net:** $64.83, pessimistic $49.03. That is about $117 per day (pessimistic $88).
+- **Hours with a positive net:** 7 of 16.
 
-- **Open inventory now:** $395.08 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $60.02, pessimistic $45.04. Inventory at liquidation $389.35 against $395.08 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.15% (pessimistic +10.15%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $336.64 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $59.84, pessimistic $44.04. Inventory at liquidation $331.65 against $336.64 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +12.97% (pessimistic +9.81%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 14 (12.2 h of data).
-- **Reward:** $29.68 (pessimistic $14.71, optimistic $41.29).
-- **Fill PnL** (marked to mid): $36.07 on 85 fills, $1,833 traded.
-- **Net:** $65.75, pessimistic $50.77. That is about $130 per day (pessimistic $100).
-- **Hours with a positive net:** 6 of 14.
+- **Hours replayed:** 16 (13.3 h of data).
+- **Reward:** $31.20 (pessimistic $15.40, optimistic $43.56).
+- **Fill PnL** (marked to mid): $33.63 on 88 fills, $1,877 traded.
+- **Net:** $64.83, pessimistic $49.03. That is about $117 per day (pessimistic $88).
+- **Hours with a positive net:** 7 of 16.
 
 ## By hour
 
@@ -39,13 +39,15 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/06 | 3 | 0 | 0.73 | 3.85 | 4.59 | 4.12 | +nan | 350 |
 | 20261221/07 | 4 | 6 | 1.71 | -2.56 | -0.85 | -1.81 | -3.48 | 404 |
 | 20261221/08 | 5 | 1 | 1.23 | -5.32 | -4.09 | -4.78 | -0.50 | 395 |
+| 20261221/09 | 4 | 3 | 1.40 | -2.44 | -1.04 | -1.80 | -0.50 | 337 |
+| 20261221/10 | 3 | 0 | 0.12 | 0.00 | 0.12 | 0.06 | +nan | 337 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 1.91 | -7.50 | -5.59 |
-| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.60 | -4.36 | -3.75 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 3.19 | -9.00 | -5.81 |
+| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.62 | -4.36 | -3.73 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.18 | -1.89 | -1.71 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 4.90 | -5.04 | -0.14 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 0.35 | 0.00 | 0.35 |
@@ -58,5 +60,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Anthropic announces its own chip before 2028? | 1.60 | 0.00 | 1.60 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 2.47 | 0.00 | 2.47 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 2.30 | 0.23 | 2.53 |
-| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 2.54 | 4.09 | 6.63 |
-| Will Spider-Man die in Avengers: Doomsday? | 10.78 | 50.11 | 60.89 |
+| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 2.62 | 4.09 | 6.71 |
+| Will Spider-Man die in Avengers: Doomsday? | 10.92 | 49.17 | 60.09 |

@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 10 (9.1 h of data).
-- **Reward:** $16.97 (pessimistic $7.67, optimistic $25.58).
-- **Fill PnL** (marked to mid): $-45.76 on 79 fills, $1,819 traded.
-- **Net:** $-28.78, pessimistic $-38.09. That is about $-76 per day (pessimistic $-101).
-- **Hours with a positive net:** 2 of 10.
+- **Hours replayed:** 12 (10.2 h of data).
+- **Reward:** $18.07 (pessimistic $8.13, optimistic $27.15).
+- **Fill PnL** (marked to mid): $-50.41 on 82 fills, $1,863 traded.
+- **Net:** $-32.34, pessimistic $-42.28. That is about $-76 per day (pessimistic $-99).
+- **Hours with a positive net:** 2 of 12.
 
-- **Open inventory now:** $339.49 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-40.91, pessimistic $-50.22. Inventory at liquidation $327.36 against $339.49 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -5.76% (pessimistic -7.62%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $278.83 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-38.75, pessimistic $-48.69. Inventory at liquidation $272.42 against $278.83 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -6.47% (pessimistic -8.46%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 10 (9.1 h of data).
-- **Reward:** $16.97 (pessimistic $7.67, optimistic $25.58).
-- **Fill PnL** (marked to mid): $-45.76 on 79 fills, $1,819 traded.
-- **Net:** $-28.78, pessimistic $-38.09. That is about $-76 per day (pessimistic $-101).
-- **Hours with a positive net:** 2 of 10.
+- **Hours replayed:** 12 (10.2 h of data).
+- **Reward:** $18.07 (pessimistic $8.13, optimistic $27.15).
+- **Fill PnL** (marked to mid): $-50.41 on 82 fills, $1,863 traded.
+- **Net:** $-32.34, pessimistic $-42.28. That is about $-76 per day (pessimistic $-99).
+- **Hours with a positive net:** 2 of 12.
 
 ## By hour
 
@@ -35,19 +35,21 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/06 | 3 | 2 | 1.29 | -9.33 | -8.04 | -8.81 | -11.00 | 253 |
 | 20261221/07 | 4 | 8 | 2.28 | -7.10 | -4.82 | -6.04 | -3.41 | 256 |
 | 20261221/08 | 4 | 10 | 2.23 | -6.15 | -3.92 | -5.07 | -4.10 | 339 |
+| 20261221/09 | 2 | 3 | 1.04 | -4.30 | -3.26 | -3.86 | -0.50 | 279 |
+| 20261221/10 | 3 | 0 | 0.06 | -0.36 | -0.30 | -0.33 | +nan | 279 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 2.21 | -16.87 | -14.66 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 3.14 | -20.54 | -17.40 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.54 | -11.24 | -8.69 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.37 | -6.00 | -5.63 |
 | Will India’s Unemployment Rate increase in December? | 1.58 | -3.35 | -1.77 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.16 | -1.89 | -1.73 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 3.45 | -4.73 | -1.28 |
-| Will the Fed increase interest rates by 25 bps after the June 2027 meeting? | 0.05 | 0.00 | 0.05 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.50? | 0.05 | 0.00 | 0.05 |
+| Will PPI YoY be 5.2% or less in December? | 0.02 | 0.00 | 0.02 |
+| Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 0.02 | 0.00 | 0.02 |
 | Will the Fed increase interest rates by 25 bps after the June 2027 meeting? | 0.05 | 0.00 | 0.05 |
 | Will the average Ornn H200 rental price in January 2027 be above $5.50? | 0.05 | 0.00 | 0.05 |
 | Will 2 Fed rate hikes happen in 2027? | 0.07 | 0.00 | 0.07 |
@@ -55,4 +57,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.44 | 0.00 | 0.44 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 0.63 | 0.00 | 0.63 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.03 | 0.00 | 2.03 |
-| Will Spider-Man die in Avengers: Doomsday? | 3.13 | 2.40 | 5.53 |
+| Will Spider-Man die in Avengers: Doomsday? | 3.26 | 1.41 | 4.68 |
