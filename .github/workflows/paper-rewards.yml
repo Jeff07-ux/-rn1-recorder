@@ -21,6 +21,11 @@ jobs:
   paper:
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    # Cash limit (2026-12-21, about 12:00 UTC, user approved): every bankroll account's resting buys must fit in its
+    # cash (bankroll minus the inventory it holds at the hour's start), as the exchange enforces. Pairing orders are
+    # sales and need no cash. Hours before this push ran without the limit. Order sizes are rounded to 0.01 shares.
+    env:
+      PAPER_CASH_LIMIT: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

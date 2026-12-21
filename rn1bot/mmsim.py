@@ -121,6 +121,12 @@ class Params:
     big_pull_ms: int = 7_200_000   # side they point against pair-only in that market for big_pull_ms
     fav_one: float = 0.0           # > 0: while the favourite trades fav_lo-fav_hi, quote only the side that buys the
                                    # favourite, at fav_one x size; the longshot-buying side only pairs off
+    dip_lo: float = 0.0            # buy the dip: prints in one direction adding up to dip_lo..big_usd (or dip_hi) $
+    dip_hi: float = 5000.0         # within 2 s make the side that trades against them quote at the best (no ticks
+    dip_ms: int = 7_200_000        # back) for dip_ms: the price push of medium trades mostly fades
+    as_gamma: float = 0.0          # inventory shift (Avellaneda-Stoikov style): both quotes move by
+                                   # as_gamma x (unpaired shares / size) x 1-minute mid variance (c^2) x 60 cents,
+                                   # down when long YES, up when long NO, at most 2 ticks, never past the best
 
 
 # Research hook (2026-12-20, weather test): first-token id -> (starts, ends) numpy arrays of sorted, non-overlapping
@@ -202,6 +208,11 @@ class MarketState:
     pr_t: int = 0             # last print time, direction and summed $ (big_usd)
     pr_dir: int = 0
     pr_usd: float = 0.0
+    dip_bid: int = 0          # dip_lo: until this time the side quotes at the best
+    dip_ask: int = 0
+    vol_t: int = 0            # as_gamma: minute of the last variance update, mid then, EWMA variance (c^2)
+    vol_mid: float = float("nan")
+    vol_var: float = 0.0
 
     def best(self):
         bb = max(self.bids) if self.bids else np.nan
@@ -333,8 +344,16 @@ class MakerEngine:
     on_intent: optional callback, called with a dict for every order placement and cancel request."""
 
     def __init__(self, prm: Params, firsts: dict, prints: dict | None = None, init: dict | None = None,
-                 reduce_only: set | None = None, on_intent=None):
+                 reduce_only: set | None = None, on_intent=None, cash: float | None = None):
         self.prm = prm
+        # cash limit (2026-12-21): with cash given, every resting buy reserves its cost (bid: price x size, ask: the
+        # second token at 1 - price), and an order is placed only while the reserves of all markets fit in the cash
+        # left (fills spend it, merges pay $1 a pair). The part of an order that pairs off held shares is a sale and
+        # needs no cash. Pairing orders go first and may shrink to fit (5 shares or more); adding orders that do not
+        # fit are not placed. None = no limit (the old behaviour).
+        self.cash_free = cash
+        self.reserved = 0.0
+        self.r_of: dict = defaultdict(float)
         self.reduce_only = set(reduce_only or ())
         self.prints = prints if prints is not None else defaultdict(lambda: defaultdict(list))
         self.on_intent = on_intent
@@ -480,6 +499,26 @@ class MakerEngine:
         if self.on_intent is not None:
             self.on_intent({"t": t, "token": tid, "side": "bid" if side == "yes" else "ask", "action": "fill",
                             "oid": oid, "price": price, "size": q, "merged": m if m > 0 else 0.0})
+        if self.cash_free is not None:
+            self.cash_free += (m if m > 0 else 0.0) - cost * q
+            self._reserve(tid, s)
+
+    @staticmethod
+    def _side_cost(s: MarketState, side: str) -> float:
+        """Cash a side's orders hold on the exchange: the live order (also while its cancel is in flight) or its
+        replacement waiting behind that cancel, whichever is larger. The part that pairs off held shares is a sale of
+        those shares (a bid that pairs NO sells NO at 1 - p, an ask that pairs YES sells YES at p) and holds no cash."""
+        out = 0.0
+        held = s.no if side == "bid" else s.yes
+        for o in (getattr(s, side), getattr(s, "pend_" + side)):
+            if o is not None and o.left > 0:
+                out = max(out, (o.price if side == "bid" else 1 - o.price) * max(o.left - held, 0.0))
+        return out
+
+    def _reserve(self, tid: str, s: MarketState) -> None:
+        r = self._side_cost(s, "bid") + self._side_cost(s, "ask")
+        self.reserved += r - self.r_of[tid]
+        self.r_of[tid] = r
 
     def set_side(self, s: MarketState, side: str, t: int, new, tid: str = "") -> None:
         """Replace or cancel our order on one side. A live order is not removed at once: the cancel
@@ -516,6 +555,11 @@ class MakerEngine:
 
     # ------------------------------------------------ quoting rules
     def decide(self, s: MarketState, tid: str, t: int) -> None:
+        self._decide(s, tid, t)
+        if self.cash_free is not None:
+            self._reserve(tid, s)
+
+    def _decide(self, s: MarketState, tid: str, t: int) -> None:
         prm = self.prm
         set_side = self.set_side
         ev_of = self.ev_of
@@ -579,6 +623,11 @@ class MakerEngine:
             if s.asks.get(ba, 0.0) < prm.front_q or (o is not None and abs(o.price - ba) < 1e-9 and o.ahead == o.ahead
                                                       and o.ahead < prm.front_q):
                 tka = 0
+        if prm.dip_lo:
+            if t < s.dip_bid:
+                tbk = 0
+            if t < s.dip_ask:
+                tka = 0
         if prm.fav_ticks:
             if prm.fav_lo <= mid <= prm.fav_hi and net < 1:          # YES is the favourite: the ask buys the longshot
                 tka += prm.fav_ticks
@@ -595,6 +644,18 @@ class MakerEngine:
                    + (ex * tk if net <= -1 else 0), 4)
         ta = round(ba + tka * tk + (prm.skew_ticks * tk if net < 0 else 0)
                    - (ex * tk if net >= 1 else 0), 4)
+        if prm.as_gamma:
+            m_ = t // 60000
+            if m_ != s.vol_t:
+                if s.vol_mid == s.vol_mid:
+                    d_ = (mid - s.vol_mid) * 100
+                    s.vol_var = 0.9 * s.vol_var + 0.1 * d_ * d_ / max(m_ - s.vol_t, 1)
+                s.vol_t, s.vol_mid = m_, mid
+            sh = prm.as_gamma * (net / max(self.size_of[tid], 1.0)) * s.vol_var * 60 / (tk * 100)
+            sh = int(round(max(-2.0, min(2.0, sh))))
+            if sh:
+                tb = round(min(tb - sh * tk, bb), 4)
+                ta = round(max(ta - sh * tk, ba), 4)
         if ex:                                 # the exit quote may reach the best but never cross the book
             tb, ta = min(tb, round(ba - tk, 4)), max(ta, round(bb + tk, 4))
         cap = prm.inv_cap
@@ -708,6 +769,36 @@ class MakerEngine:
             q_bid = size_of[tid] * prm.fav_one
         elif one == -1 and not cap_ask:
             q_ask = size_of[tid] * prm.fav_one
+        # the exchange takes sizes in 0.01 shares: pairing orders after partial fills are rounded down (2026-12-21)
+        q_bid = int(q_bid * 100 + 1e-6) / 100
+        q_ask = int(q_ask * 100 + 1e-6) / 100
+        want_bid = want_bid and q_bid >= 0.01
+        want_ask = want_ask and q_ask >= 0.01
+        if self.cash_free is not None:
+            free = self.cash_free - (self.reserved - self.r_of[tid])
+            for side in (("bid", "ask") if net <= -1 else ("ask", "bid")):   # the pairing side first
+                if side == "bid":
+                    want, unit, q, held = want_bid, tb, q_bid, s.no
+                else:
+                    want, unit, q, held = want_ask, 1 - ta, q_ask, s.yes
+                if not want:
+                    continue
+                need = unit * max(q - held, 0.0)            # selling held shares needs no cash
+                if need > free + 1e-9 and held < 1:            # an adding order that does not fit: not placed
+                    want = False
+                elif need > free + 1e-9:                      # a pairing order: shrink it to what the cash allows
+                    q2 = held + (int(max(free, 0.0) / unit * 100) / 100 if unit > 0 else 0.0)
+                    q2 = int(min(q, q2) * 100 + 1e-6) / 100
+                    if q2 >= 5.0:
+                        q = q2
+                    else:
+                        want = False
+                if want:
+                    free -= unit * max(q - held, 0.0)
+                if side == "bid":
+                    want_bid, q_bid = want, q
+                else:
+                    want_ask, q_ask = want, q
         for side, want, px, q in (("bid", want_bid, tb, q_bid), ("ask", want_ask, ta, q_ask)):
             o = self.current(s, side)
             if not want:
@@ -756,7 +847,7 @@ class MakerEngine:
                 elif p < s.last_mid - 1e-9:
                     s.flow.append((t, -q))
                     s.flow_s += q
-            if prm.big_usd and s.last_mid == s.last_mid and abs(p - s.last_mid) > 1e-9:
+            if (prm.big_usd or prm.dip_lo) and s.last_mid == s.last_mid and abs(p - s.last_mid) > 1e-9:
                 dr = 1 if p > s.last_mid else -1          # 1 = YES bought
                 usd = q * (p if dr > 0 else 1 - p)
                 if dr == s.pr_dir and t - s.pr_t <= 2000:
@@ -764,7 +855,13 @@ class MakerEngine:
                 else:
                     s.pr_dir, s.pr_usd = dr, usd
                 s.pr_t = t
-                if s.pr_usd >= prm.big_usd:
+                if prm.dip_lo and prm.dip_lo <= s.pr_usd < (prm.big_usd or prm.dip_hi):
+                    if dr > 0:
+                        s.dip_ask = t + prm.dip_ms         # YES bought (medium): our ask sells into the push
+                    else:
+                        s.dip_bid = t + prm.dip_ms
+                if prm.big_usd and s.pr_usd >= prm.big_usd:
+                    s.dip_ask = s.dip_bid = 0
                     if dr > 0:
                         s.big_ask = t + prm.big_pull_ms    # YES bought big: our ask (buys NO) only pairs off
                     else:
@@ -836,7 +933,7 @@ class MakerEngine:
 
 
 def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | None = None,
-             reduce_only: set | None = None, on_intent=None) -> tuple[pd.DataFrame, pd.DataFrame]:
+             reduce_only: set | None = None, on_intent=None, cash: float | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """init: first-token id -> (yes shares, no shares, mid) carried in from the previous window. The carried
     inventory is booked at that mid, so pnl_mark is the mark-to-market PnL of this window only.
     reduce_only: markets (first-token ids) that may only quote the side that pairs off their unpaired
@@ -859,7 +956,7 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
     pc["price"] = 1 - pc["price"].astype(float)
     ev = pd.concat([ev, pf, pc]).sort_values(["ts_ms", "kind"], kind="stable")
     eng = MakerEngine(prm, {tid: firsts[tid] for tid in have}, prints=prints, init=init, reduce_only=reduce_only,
-                      on_intent=on_intent)
+                      on_intent=on_intent, cash=cash)
     ts_a, tok_a = ev["ts_ms"].to_numpy(), ev["token_id"].to_numpy()
     kind_a, side_a = ev["kind"].to_numpy(), ev["side"].to_numpy()
     px_a = np.round(ev["price"].to_numpy().astype(float), 4)

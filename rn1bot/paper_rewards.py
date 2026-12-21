@@ -217,6 +217,17 @@ _WT: dict = {"tape": None, "start": 0, "end": 0, "cids": set()}
 # whose takers won more than max_c cents per $ (30-minute mark-out) over the 7 days before the hour, counting markets
 # with min_n or more such trades (rn1bot/wallets.toxicity). Same tape as PAPER_WALLET_PULL.
 TOX = tuple(float(x) for x in os.getenv("PAPER_TOX").split(",")) if os.getenv("PAPER_TOX") else None
+# cash limit (2026-12-21): PAPER_CASH_LIMIT=1 makes a bankroll account's resting buys fit in its cash (bankroll minus
+# the inventory it holds at the hour's start), as the exchange enforces; without it the replay can rest more bids than
+# the bankroll (about $700 at $500). See mmsim.MakerEngine (cash).
+CASH_LIMIT = os.getenv("PAPER_CASH_LIMIT", "0") not in ("", "0")
+# PAPER_CASH_USD=x (2026-12-21): with the cash limit, the cash is x instead of the bankroll; the market choice, guards
+# and caps still follow the bankroll. Measures how much cash a bankroll's quoting really needs.
+CASH_USD = float(os.getenv("PAPER_CASH_USD") or 0) or None
+# wide-spread filter (2026-12-21, after arXiv 2606.04217: wide-spread niche markets draw informed specialists):
+# PAPER_MAX_SPREAD_C=x leaves out of the market choice every market whose spread at the hour's start (recorder
+# markets file, Gamma's spread) is above x cents.
+MAX_SPREAD_C = float(os.getenv("PAPER_MAX_SPREAD_C")) if os.getenv("PAPER_MAX_SPREAD_C") else None
 TOX_SKIP: set = set()
 
 
@@ -370,13 +381,13 @@ def _inv_liq(state: dict) -> float:
 
 
 def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, tokens: set | None = None,
-         reduce_only: set | None = None):
+         reduce_only: set | None = None, cash: float | None = None):
     """Replay one hour for one account, update its inventory in state; returns (ledger row, per-market result).
     reduce_only: held markets that may only pair off their inventory (blocked by the "_safe" filter)."""
     ex_pnl, ex_n = _exit_unrecorded(rec, state) if EXIT_UNREC_H else (0.0, 0)
     init = {t: tuple(v) for t, v in state["pos"].items()}
     res, fl = simulate(rec, PAPER_PARAMS, init=init, tokens=None if tokens is None else set(tokens) | set(init),
-                       reduce_only=reduce_only)
+                       reduce_only=reduce_only, cash=cash)
     if not res.empty:
         res = res[(res.rate_per_day > 0) | res.token.isin(set(init))]
     if res.empty:                  # an hour with no quotable market (e.g. a few minutes at a recorder restart)
@@ -596,6 +607,8 @@ def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | Non
             continue
         if t in TOX_SKIP:
             continue
+        if MAX_SPREAD_C is not None and meta is not None and float((meta.get(t) or {}).get("spread") or 0) * 100 > MAX_SPREAD_C + 1e-9:
+            continue
         if safe:
             m = meta.get(t)
             if m is None or t in (skip or set()) or cap > SAFE_MAX_CAPITAL or LIVE_DATA.search(str(m.get("question") or "") + " " + str(m.get("event_slug") or "")):
@@ -702,7 +715,8 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                 keep = set(pick) | set(bstate["pos"]) | set(blocked or ())
                 keep |= {comp[t] for t in keep if t in comp}
                 rec = load(root, only=key, keep_tokens=keep, extras=False, markets=(comp, meta))
-                brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked)
+                cash = max((CASH_USD or BANKROLL) - _inv_usd(bstate), 0.0) if CASH_LIMIT else None
+                brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked, cash=cash)
                 _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
             state["done"].append(tag)
             bstate["done"].append(tag)

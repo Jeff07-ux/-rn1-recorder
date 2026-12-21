@@ -181,8 +181,9 @@ class Account:
         self.state = json.loads(f.read_text()) if f.exists() else {}
         for k, v in (("done", []), ("pos", {}), ("liq", {}), ("started", None), ("usdc_flow", 0.0)):
             self.state.setdefault(k, v)
-        self.eng = MakerEngine(self.prm, {}, on_intent=self._on_intent)
+        self.eng = MakerEngine(self.prm, {}, on_intent=self._on_intent, cash=0.0)
         self.cash0: dict[str, float] = {}       # market -> cash right after the hour's rebase
+        self.eng.cash_free = self.usdc()         # cash limit from the start; refreshed every minute
         self.hour: str | None = None
         self.t0 = 0
         self.rank_tag = None
@@ -207,10 +208,20 @@ class Account:
             self._intent_key = key
         self._intent_f.write(json.dumps(rec, separators=(",", ":")) + "\n")
 
-    def order_spec(self, tid: str, side: str, price: float) -> tuple[str | None, float]:
-        """The real order of a quote: a bid buys the first token at p, an ask buys the second token at 1 - p."""
+    def order_spec(self, tid: str, side: str, price: float, size: float = 0.0) -> tuple[str | None, float, str]:
+        """The real order of a quote: a bid buys the first token at p, an ask buys the second token at 1 - p.
+        When the order only pairs off shares held (size <= the held NO for a bid, the held YES for an ask), it is sent
+        as a sale of those shares instead (same price and result, no cash held): a bid sells NO at 1 - p, an ask
+        sells YES at p."""
         toks = (self.eng.firsts.get(tid) or {}).get("tokens") or [tid, None]
-        return (toks[0], round(price, 4)) if side == "bid" else (toks[1], round(1 - price, 4))
+        s = self.eng.st.get(tid)
+        if side == "bid":
+            if s is not None and size > 0 and s.no + 1e-9 >= size:
+                return toks[1], round(1 - price, 4), "SELL"
+            return toks[0], round(price, 4), "BUY"
+        if s is not None and size > 0 and s.yes + 1e-9 >= size:
+            return toks[0], round(price, 4), "SELL"
+        return toks[1], round(1 - price, 4), "BUY"
 
     def check_order(self, tid: str, token: str | None, price: float, size: float) -> list[str]:
         feed = self.feed
@@ -232,10 +243,10 @@ class Account:
     def _on_intent(self, d: dict) -> None:
         tid, side, act = d["token"], d["side"], d["action"]
         m = self.eng.firsts.get(tid) or {}
-        token, price = self.order_spec(tid, side, d["price"])
+        token, price, buy_sell = self.order_spec(tid, side, d["price"], float(d.get("size") or 0))
         rec = {"t": d["t"], "wall": round(time.time(), 3), "acct": self.name, "action": act, "oid": d["oid"],
                "market": m.get("condition_id"), "first": tid, "q": side, "p_first": d["price"], "question": str(m.get("question") or "")[:90],
-               "order": {"token_id": token, "side": "BUY", "price": price, "size": round(float(d["size"]), 6),
+               "order": {"token_id": token, "side": buy_sell, "price": price, "size": round(float(d["size"]), 6),
                          "post_only": True}}
         if act == "place":
             iss = self.check_order(tid, token, price, float(d["size"]))
@@ -247,7 +258,7 @@ class Account:
                 self.hour_counts["invalid"] += 1
             if float(d["size"]) + 1e-9 < float(m.get("rewards_min_size") or 0):
                 rec["reward_eligible"] = False
-            self.open[d["oid"]] = [tid, side, token, price, float(d["size"])]
+            self.open[d["oid"]] = [tid, side, token, price, float(d["size"]), buy_sell]
         elif act == "cancel":
             if self.open.pop(d["oid"], None) is None:
                 rec["note"] = "not_open"
@@ -271,9 +282,9 @@ class Account:
             self.hour_counts["merge"] += 1
 
     def cancel_all(self, t: int, why: str) -> None:
-        for oid, (tid, side, token, price, size) in list(self.open.items()):
+        for oid, (tid, side, token, price, size, buy_sell) in list(self.open.items()):
             self._write({"t": t, "wall": round(time.time(), 3), "acct": self.name, "action": "cancel", "oid": oid,
-                         "first": tid, "q": side, "why": why, "order": {"token_id": token, "side": "BUY", "price": price,
+                         "first": tid, "q": side, "why": why, "order": {"token_id": token, "side": buy_sell, "price": price,
                                                            "size": round(size, 6)}})
             self.counts["cancel"] += 1
         self.open.clear()
@@ -282,7 +293,7 @@ class Account:
 
     # ------------------------------------------------ money
     def reserved_usd(self) -> float:
-        return float(sum(p * z for _, _, _, p, z in self.open.values()))
+        return float(sum(p * z for _, _, _, p, z, bs in self.open.values() if bs == "BUY"))   # sales hold no cash
 
     def usdc(self) -> float:
         """Shadow USDC balance: the bankroll plus every cash flow so far (fills paid, merges received)."""
@@ -798,6 +809,7 @@ class LiveMaker:
                "rtt_ms": round(self.rtt_ms, 1) if getattr(self, "rtt_ms", None) else None, "accounts": {}}
         for a in self.accounts:
             res, usdc = a.reserved_usd(), a.usdc()
+            a.eng.cash_free = usdc                       # cash limit: resting buys must fit in the (shadow) balance
             if res > usdc + 1e-6:
                 a.counts["over_balance_min"] += 1
                 a.hour_counts["over_balance_min"] += 1
