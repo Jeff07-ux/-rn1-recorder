@@ -1,3 +1,5 @@
 time,account,coin,side,level,market,bought,price,shares,fair,gain_10min
 2026-12-22T21:12:07Z,level_2c,bitcoin,high,55000.0,year,no,0.862,50.0,0.8811,0.008
 2026-12-22T21:12:07Z,level_2c_twin,bitcoin,high,55000.0,year,no,0.862,50.0,0.8811,0.008
+2026-12-22T22:30:50Z,level_2c,bitcoin,high,55000.0,year,yes,0.219,50.0,0.2426,-0.0325
+2026-12-22T22:30:50Z,level_2c_twin,bitcoin,high,55000.0,year,yes,0.219,50.0,0.2426,-0.0325
