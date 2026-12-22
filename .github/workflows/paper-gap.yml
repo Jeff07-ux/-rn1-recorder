@@ -1,0 +1,68 @@
+name: paper-gap
+
+# Three $500 paper accounts (50, 300 and 800 ms) that buy sets of Polymarket answers which cost less than they must pay (2026-12-22, approved by the user).
+# See gap_bot.py. Reads the public price stream, places no orders, uses no secrets. Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
+
+on:
+  push:                      # a push of this file starts the first run
+    paths:
+      - .github/workflows/paper-gap.yml
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hours in this run (max about 5.6)"
+        default: "5.5"
+
+permissions:
+  contents: write
+  actions: write   # needed to start the next run in the chain
+
+concurrency:
+  group: paper-gap
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install -r requirements.txt numpy
+      - name: Watch the gaps, commit every 30 minutes, start the next run near the end
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours || '5.5' }}
+          UNTIL: "2026-12-29T14:00:00Z"   # keep the same value in watchdog.yml
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          work="$RUNNER_TEMP/gap"   # the bot writes here; only finished files are copied into the repository
+          mkdir -p "$work"
+          [ -d paper_gap ] && cp -r paper_gap "$work/"
+          save() {
+            [ -f "$work/paper_gap/state.json" ] || return 0
+            mkdir -p paper_gap && cp "$work"/paper_gap/*.csv "$work"/paper_gap/*.json "$work"/paper_gap/*.md paper_gap/
+            git add paper_gap
+            git diff --cached --quiet && return 0
+            git commit -q -m "paper-gap: $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && return 0; sleep 7; done
+            return 1
+          }
+          secs=$(python -c "print(int(float('$HOURS') * 3600))")
+          if [ $(( $(date -u +%s) + secs )) -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+            ( sleep $(( secs > 420 ? secs - 300 : 60 )) && gh workflow run paper-gap.yml --ref "$GITHUB_REF_NAME" -f hours="$HOURS" && echo "next run started" ) &
+          fi
+          python -u gap_bot.py --hours "$HOURS" --out "$work" &
+          bot=$!
+          ( sleep 700; while kill -0 "$bot" 2>/dev/null; do save || echo "commit failed, next try in 30 minutes"; sleep 1800; done ) &
+          loop=$!
+          code=0; wait "$bot" || code=$?
+          kill "$loop" 2>/dev/null || true
+          sleep 5
+          git rebase --abort 2>/dev/null || true
+          save
+          exit "$code"
