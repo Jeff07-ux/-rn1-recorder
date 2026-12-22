@@ -203,3 +203,30 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-22T18:12:38.399,number,Will the average Ornn H200 rental price in December 2026 be above $6.50?,2,54.216,0.1,49.95
 2026-12-22T18:18:17.310,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,2.729,0.2,49.9
 2026-12-22T18:18:36.033,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,50.716,0.2,49.9
+2026-12-22T17:52:08.088,number,Printr FDV above $100M one day after launch?,2,2125.18351,0.18809,19.96238
+2026-12-22T17:52:08.088,number,Printr FDV above $100M one day after launch?,2,2125.18351,1.08026,23.93858
+2026-12-22T17:52:08.088,number,Printr FDV above $500M one day after launch?,2,2125.18351,1.09612,1.59235
+2026-12-22T17:52:08.088,number,Printr FDV above $500M one day after launch?,2,2125.18351,1.9883,1.57799
+2026-12-22T18:20:27.796,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,6.696,0.2,49.9
+2026-12-22T18:21:03.659,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,30.455,0.2,49.9
+2026-12-22T18:21:44.860,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,44.758,0.2,49.9
+2026-12-22T18:22:35.729,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,55.148,0.2,49.9
+2026-12-22T18:26:11.245,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,101.325,0.2,49.9
+2026-12-22T18:27:57.164,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.004,0.03615,69.99819
+2026-12-22T18:29:21.587,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,9.266,0.2,39.92
+2026-12-22T18:30:05.970,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,13.249,0.2,49.9
+2026-12-22T18:30:11.920,exclusive,Highest temperature in Beijing on December 23?,7,0.004,2.79817,29.86009
+2026-12-22T18:32:23.191,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.006,0.13449,69.99328
+2026-12-22T18:37:00.993,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.005,0.03581,20.99946
+2026-12-22T18:37:02.582,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.004,0.13493,0.0
+2026-12-22T18:40:11.433,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.005,0.03941,279.99212
+2026-12-22T18:12:49.748,date,"Interim UN Secretary-General appointed by January 31, 2027?",2,1826.969,0.06176,63.41081
+2026-12-22T18:41:47.420,exclusive,"Elon Musk # tweets December 21 - December 23, 2026?",7,0.004,0.02195,47.99824
+2026-12-22T18:41:54.897,exclusive,"Elon Musk # tweets December 21 - December 23, 2026?",7,0.005,0.1211,0.0
+2026-12-22T18:42:02.243,exclusive,"Elon Musk # tweets December 21 - December 23, 2026?",7,0.62,0.02146,0.0
+2026-12-22T18:42:02.964,exclusive,"Elon Musk # tweets December 21 - December 23, 2026?",7,0.274,0.02146,4.48195
+2026-12-22T18:42:45.499,exclusive,"Elon Musk # tweets December 21 - December 23, 2026?",7,0.005,1.60931,83.9978
+2026-12-22T18:42:45.518,exclusive,"Elon Musk # tweets December 21 - December 23, 2026?",7,0.024,1.51154,17.95465
+2026-12-22T18:44:13.569,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.004,0.03413,195.99522
+2026-12-22T18:44:41.268,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.005,0.13462,125.98788
+2026-12-22T18:49:04.745,exclusive,Largest Company end of December 2026?,2,0.006,0.01572,50.77912
