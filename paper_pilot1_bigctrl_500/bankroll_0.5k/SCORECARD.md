@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/13.
 
 ## Since start
-- **Hours replayed:** 19 (16.9 h of data).
-- **Reward:** $46.10 (pessimistic $18.74, optimistic $64.21).
-- **Fill PnL** (marked to mid): $-104.99 on 90 fills, $1,827 traded.
-- **Net:** $-58.89, pessimistic $-86.25. That is about $-84 per day (pessimistic $-123).
-- **Hours with a positive net:** 7 of 19.
+- **Hours replayed:** 20 (17.9 h of data).
+- **Reward:** $49.06 (pessimistic $19.79, optimistic $68.24).
+- **Fill PnL** (marked to mid): $-112.47 on 100 fills, $1,952 traded.
+- **Net:** $-63.41, pessimistic $-92.68. That is about $-85 per day (pessimistic $-124).
+- **Hours with a positive net:** 7 of 20.
 
-- **Open inventory now:** $115.09 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-64.25, pessimistic $-91.61. Inventory at liquidation $109.73 against $115.09 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -11.78% (pessimistic -17.25%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Open inventory now:** $232.90 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-74.44, pessimistic $-103.71. Inventory at liquidation $221.87 against $232.90 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -12.68% (pessimistic -18.54%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 19 (16.9 h of data).
-- **Reward:** $46.10 (pessimistic $18.74, optimistic $64.21).
-- **Fill PnL** (marked to mid): $-104.99 on 90 fills, $1,827 traded.
-- **Net:** $-58.89, pessimistic $-86.25. That is about $-84 per day (pessimistic $-123).
-- **Hours with a positive net:** 7 of 19.
+- **Hours replayed:** 20 (17.9 h of data).
+- **Reward:** $49.06 (pessimistic $19.79, optimistic $68.24).
+- **Fill PnL** (marked to mid): $-112.47 on 100 fills, $1,952 traded.
+- **Net:** $-63.41, pessimistic $-92.68. That is about $-85 per day (pessimistic $-124).
+- **Hours with a positive net:** 7 of 20.
 
 ## By hour
 
@@ -44,6 +44,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/05 | 4 | 9 | 2.83 | 3.51 | 6.34 | 4.74 | +0.82 | 154 |
 | 20261222/06 | 5 | 3 | 2.48 | 4.58 | 7.05 | 5.68 | +0.83 | 147 |
 | 20261222/07 | 5 | 3 | 2.05 | -5.07 | -3.02 | -4.25 | -2.50 | 115 |
+| 20261222/08 | 6 | 10 | 2.96 | -7.48 | -4.52 | -6.43 | -0.23 | 233 |
 
 ## Worst and best markets since start
 
@@ -51,17 +52,17 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 15.95 | -55.54 | -39.58 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 7.70 | -40.48 | -32.78 |
+| Italy Election: PD & M5S Run in Same Coalition? | 2.09 | -14.31 | -12.23 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 1.63 | -13.00 | -11.37 |
-| Italy Election: PD & M5S Run in Same Coalition? | 0.80 | -9.00 | -8.20 |
+| US x Iran effective ceasefire continues through December 25, 2026? | 0.22 | -1.50 | -1.28 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 2.94 | -3.83 | -0.89 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.07 | 0.00 | 0.07 |
 | Will Reflection AI be acquired or acquihired before 2028? | 0.11 | 0.00 | 0.11 |
-| Will Spider-Man die in Avengers: Doomsday? | 0.12 | 0.00 | 0.12 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.85 | 0.00 | 0.85 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.95 | 0.00 | 0.95 |
 | Daniel Ortega out as leader of Nicaragua by December 31, 2027? | 1.11 | 0.00 | 1.11 |
+| Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 0.79 | 0.50 | 1.29 |
 | Will South Korea’s 2026 Annual Inflation be between 2.7% and 2.9%? | 2.49 | -1.19 | 1.30 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.74 | 0.00 | 1.74 |
 | Liu Guoliang purged by December 31, 2027? | 2.12 | 1.40 | 3.52 |
-| Liu Guoliang purged by March 31, 2027? | 3.59 | 6.63 | 10.23 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 3.17 | 13.64 | 16.82 |
+| Liu Guoliang purged by March 31, 2027? | 3.95 | 6.54 | 10.49 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 3.48 | 12.57 | 16.05 |
