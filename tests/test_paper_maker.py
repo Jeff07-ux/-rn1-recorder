@@ -127,8 +127,20 @@ def test_only_accounts_that_have_started_are_run(tmp_path, monkeypatch):
     monkeypatch.setattr(K, "play", lambda p, prm, *a: seen.append(prm) or None)
     monkeypatch.setattr(K, "report", lambda d: None)
     part = lambda key: dict(key=key, ms=[], books={}, spot={}, span=(0, 0))
-    K.run_hour([part("2026122213") | dict(ms=[dict(condition_id="a", event_slug="e")])], tmp_path, None)
+    K.run_hour([part("2026122213") | dict(ms=[dict(condition_id="a", coin="bitcoin", event_slug="e")])], tmp_path, None)
     assert seen == [K.ACCOUNTS[n] for n in ("main", "slow_5s", "edge_1c", "day_week")]
     seen.clear()
-    K.run_hour([part("2026122214") | dict(ms=[dict(condition_id="a", event_slug="e")])], tmp_path, None)
+    K.run_hour([part("2026122214") | dict(ms=[dict(condition_id="a", coin="bitcoin", event_slug="e")])], tmp_path, None)
     assert len(seen) == 6
+
+
+def test_the_accounts_do_not_trade_solana(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(K, "results", lambda http, slugs: seen.append(set(slugs)) or {})
+    monkeypatch.setattr(K, "play", lambda d, *a, **k: seen.append([m["coin"] for m in d["ms"]]))
+    ms = [dict(condition_id=c, coin=c, event_slug=c) for c in ("bitcoin", "ethereum", "solana")]
+    try:
+        K.run_hour([dict(key="2026122220", ms=ms, books={}, spot={}, span=(0, 1))], tmp_path, None)
+    except Exception:                                      # nothing was played, so there may be nothing to report
+        pass
+    assert seen[0] == {"bitcoin", "ethereum"} and len(seen) > 1 and all(x == ["bitcoin", "ethereum"] for x in seen[1:])

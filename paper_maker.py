@@ -306,6 +306,7 @@ def run_hour(parts: list, out: Path, http: Http) -> None:
     """All accounts through the parts of one hour; the state is written once, after every account has finished."""
     d = out / NAME
     d.mkdir(parents=True, exist_ok=True)
+    parts = [p | {"ms": [m for m in p["ms"] if m["coin"] in P.COINS]} for p in parts]
     sf = d / "state.json"
     S = json.loads(sf.read_text()) if sf.exists() else {"started": parts[0]["key"], "done_to": 0.0, "acc": {}, "last": {}, "event": {}}
     S["event"] |= {m["condition_id"]: m["event_slug"] for p in parts for m in p["ms"]}

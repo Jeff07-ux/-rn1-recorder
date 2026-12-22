@@ -91,4 +91,5 @@ def test_market_choice():
           dict(slug="what-price-will-bitcoin-hit-on-december-22-2026", markets=[mk("Will Bitcoin reach $47,000 on December 22?")]),
           dict(slug="what-price-will-solana-hit-in-december-2026", markets=[mk("Will Solana reach $70 in December?")])]
     r = level_rows(ev, 1797900000.0)
-    assert [(x["kind"], x["coin"], x["side"], x["level"]) for x in r] == [("year", "bitcoin", "low", 35000.0), ("week", "ethereum", "high", 1600.0), ("day", "bitcoin", "high", 47000.0)]
+    assert [(x["kind"], x["coin"], x["side"], x["level"]) for x in r] == [("year", "bitcoin", "low", 35000.0), ("week", "ethereum", "high", 1600.0), ("day", "bitcoin", "high", 47000.0),
+                                                                         ("month", "solana", "high", 70.0)]

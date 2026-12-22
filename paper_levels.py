@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parent
 NAME, BANK, START, STEP, LAG, SMOOTH, MAX_SPREAD, SNAP_GAP = "paper_levels", 500.0, "2026122205", 1.0, 3.0, 300, .06, 600
 BASE = dict(delay=2.0, step=STEP, size=50.0, max_net=100.0, skew=.002, kinds=("month", "year"), overcommit=True)      # skew: per 20 shares
 ACCOUNTS = {"level_2c": dict(BASE, edge=.02), "level_3c": dict(BASE, edge=.03), "level_2c_twin": dict(BASE, edge=.02, twin=True)}
-EVENTS = [f"what-price-will-{c}-hit-{p}" for c in ("bitcoin", "ethereum") for p in ("before-2027", "in-december-2026")]
+COINS = ("bitcoin", "ethereum")                           # the recording also has Solana since 2026-12-22; the accounts of this file and paper_maker.py do not trade it
+EVENTS = [f"what-price-will-{c}-hit-{p}" for c in COINS for p in ("before-2027", "in-december-2026")]
 _Z = np.linspace(-4.5, 0, 9001)
 _P = 2 * np.array([NormalDist().cdf(z) for z in _Z])
 
@@ -48,7 +49,7 @@ def jl(root: Path, day: str, hh: str, name: str) -> list:
 
 def read_hour(root: Path, day: str, hh: str) -> tuple[list, dict, dict, tuple]:
     """(markets, {coin: (times, mid)}, books in the format of paper_btc.simulate, (first, last) moment recorded), all on the exchange's clock."""
-    ms = {m["condition_id"]: m for m in jl(root, day, hh, "markets") if m.get("kind") in ("month", "year")}
+    ms = {m["condition_id"]: m for m in jl(root, day, hh, "markets") if m.get("kind") in ("month", "year") and m["coin"] in COINS}
     by = {}
     for m in ms.values():
         by.setdefault((m["coin"], m["side"], m["level"]), {})[m["kind"]] = m

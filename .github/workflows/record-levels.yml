@@ -1,7 +1,7 @@
 name: record-levels
 
-# Read-only recorder for the price-level study (2026-12-22, approved by the user): order books of every open "What price will Bitcoin / Ethereum hit"
-# market plus the Binance spot price of both coins (record.py --mode levels). Places no orders, uses no secrets.
+# Read-only recorder for the price-level study (2026-12-22, approved by the user): order books of every open "What price will Bitcoin / Ethereum / Solana hit"
+# market plus the Binance spot price of the coins (record.py --mode levels). Places no orders, uses no secrets.
 # Hours go to releases lvl-YYYYMMDD. Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
 
 on:
@@ -51,7 +51,7 @@ jobs:
           CHAIN: ${{ inputs.chain || '0' }}
           MAXM: ${{ inputs.max_markets || '300' }}
           REC_TAG_PREFIX: lvl
-          UNTIL: "2026-12-29T03:00:00Z"   # keep the same value in watchdog.yml
+          UNTIL: "2027-01-15T03:00:00Z"   # keep the same value in watchdog.yml
         run: |
           end=$(( $(date -u +%s) + $(python -c "print(int(float('$HOURS') * 3600))") ))
           if [ "$CHAIN" -gt 0 ] || [ "$end" -lt "$(date -u -d "$UNTIL" +%s)" ]; then

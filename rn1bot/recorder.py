@@ -442,12 +442,12 @@ def select_btc(http: Http, now: float, max_markets: int) -> list[dict]:
     return rows[:max_markets]
 
 
-# Mode "levels" (2026-12-22): every open "what price will Bitcoin / Ethereum hit" market (day, week, month, year), Binance best bid / ask of both
+# Mode "levels" (2026-12-22): every open "what price will Bitcoin / Ethereum / Solana hit" market (day, week, month, year; Solana since the evening of 2026-12-22), Binance best bid / ask of the
 # coins (stream `spot`, field `s`), and a full book snapshot of each market every LEVELS_SNAP_S (an hour file must not start with unknown queues).
-LEVELS_RX = re.compile(r"^what-price-will-(bitcoin|ethereum)-hit-(on-|in-|before-)?")
+LEVELS_RX = re.compile(r"^what-price-will-(bitcoin|ethereum|solana)-hit-(on-|in-|before-)?")
 LEVELS_Q = re.compile(r"(dip to|reach) \$([\d,]+(?:\.\d+)?)")
 LEVELS_KIND = {"on-": "day", None: "week", "in-": "month", "before-": "year"}
-LEVELS_SPOT_URL = "wss://data-stream.binance.vision/stream?streams=btcusdt@bookTicker/ethusdt@bookTicker"
+LEVELS_SPOT_URL = "wss://data-stream.binance.vision/stream?streams=btcusdt@bookTicker/ethusdt@bookTicker/solusdt@bookTicker"
 LEVELS_SNAP_S = 120.0
 LEVELS_SPOT_S = 0.2          # at most one spot line per coin in this many seconds
 
@@ -477,7 +477,7 @@ def select_levels(http: Http, now: float, max_markets: int) -> list[dict]:
         if len(body) < 100:
             break
     rows = level_rows(out, now)
-    rows.sort(key=lambda x: (x["kind"] not in ("month", "year"), -x["volume24h"]))
+    rows.sort(key=lambda x: (x["coin"] == "solana", x["kind"] not in ("month", "year"), -x["volume24h"]))     # Solana never pushes out the other two
     return rows[:max_markets]
 
 
@@ -753,7 +753,7 @@ class Recorder:
                 backoff = min(backoff * 2, 30)
 
     async def _levels_spot_loop(self) -> None:
-        """Mode "levels" only: Binance best bid / ask of BTCUSDT and ETHUSDT."""
+        """Mode "levels" only: Binance best bid / ask of BTCUSDT, ETHUSDT and SOLUSDT."""
         import websockets
         last, last_w, backoff = {}, {}, 1.0
         while not self.stopping.is_set():
@@ -762,7 +762,7 @@ class Recorder:
                     async for raw in ws:
                         rt = time.time()
                         d = _loads(raw).get("data") or {}
-                        s = {"BTCUSDT": "bitcoin", "ETHUSDT": "ethereum"}.get(d.get("s"))
+                        s = {"BTCUSDT": "bitcoin", "ETHUSDT": "ethereum", "SOLUSDT": "solana"}.get(d.get("s"))
                         if s is None or (d["b"], d["a"]) == last.get(s) or rt - last_w.get(s, 0) < LEVELS_SPOT_S:
                             continue
                         backoff, last[s], last_w[s] = 1.0, (d["b"], d["a"]), rt

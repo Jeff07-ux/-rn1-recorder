@@ -1,6 +1,6 @@
 """Paper test of the twin-market pairs of wallet 0xcac5 (2026-12-22, approved by the user). Paper only: no real orders, no secrets.
 
-Twins: two Bitcoin / Ethereum price-level markets on the same level and side that end at the same time, both already running and still open, such as
+Twins: two Bitcoin / Ethereum / Solana (recorded since the evening of 2026-12-22) price-level markets on the same level and side that end at the same time, both already running and still open, such as
 "dip to $40,000 in December" and "... by December 31, 2026". From now on both can only end the same way, so Yes in one plus No in the other pays $1.
 Buy both when they cost at most BUY after fees, sell both when they bring at least SELL after fees (and more than they cost), otherwise wait for the $1.
 Every decision takes LAG seconds. Each side is its own order at the price that was seen: when only one side fills, the other is tried
