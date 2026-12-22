@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write             # to start the two tests below
 
 concurrency:
   group: paper-levels
@@ -41,3 +42,9 @@ jobs:
           git commit -q -m "paper-levels: $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
           exit 1
+      - name: Start the tests that use the same recording
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: for w in paper-maker paper-twins; do gh workflow run $w.yml --ref "$GITHUB_REF_NAME" || true; done

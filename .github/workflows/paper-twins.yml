@@ -7,10 +7,7 @@ on:
   push:                      # a push of this file proves that it runs
     paths:
       - .github/workflows/paper-twins.yml
-  workflow_dispatch:         # the watchdog starts it when it has not run for 90 minutes
-  workflow_run:              # after each paper-levels run: the same new hour is ready
-    workflows: [paper-levels]
-    types: [completed]
+  workflow_dispatch:         # paper-levels starts it after each new hour; the watchdog when it has not run for 90 minutes
   schedule:
     - cron: "49 * * * *"     # backup: GitHub often delays or skips scheduled runs
 
