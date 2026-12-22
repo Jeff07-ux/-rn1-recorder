@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 47 (41.2 h of data).
-- **Reward:** $95.12 (pessimistic $39.67, optimistic $137.61).
-- **Fill PnL** (marked to mid): $-203.05 on 260 fills, $5,020 traded.
-- **Net:** $-107.93, pessimistic $-163.38. That is about $-63 per day (pessimistic $-95).
-- **Hours with a positive net:** 14 of 47.
+- **Hours replayed:** 48 (42.2 h of data).
+- **Reward:** $97.81 (pessimistic $40.68, optimistic $141.05).
+- **Fill PnL** (marked to mid): $-199.48 on 271 fills, $5,061 traded.
+- **Net:** $-101.67, pessimistic $-158.80. That is about $-58 per day (pessimistic $-90).
+- **Hours with a positive net:** 15 of 48.
 
-- **Open inventory now:** $230.97 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-117.86, pessimistic $-173.31. Inventory at liquidation $221.04 against $230.97 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -21.59% (pessimistic -32.68%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $900 of bids.
+- **Open inventory now:** $68.77 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-110.32, pessimistic $-167.45. Inventory at liquidation $60.12 against $68.77 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -20.33% (pessimistic -31.76%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.9 h of data).
-- **Reward:** $54.25 (pessimistic $22.22, optimistic $77.96).
-- **Fill PnL** (marked to mid): $-102.19 on 126 fills, $2,183 traded.
-- **Net:** $-47.94, pessimistic $-79.96. That is about $-55 per day (pessimistic $-92).
-- **Hours with a positive net:** 8 of 24.
+- **Hours replayed:** 24 (21.0 h of data).
+- **Reward:** $54.04 (pessimistic $22.05, optimistic $77.68).
+- **Fill PnL** (marked to mid): $-94.90 on 126 fills, $2,133 traded.
+- **Net:** $-40.85, pessimistic $-72.85. That is about $-47 per day (pessimistic $-83).
+- **Hours with a positive net:** 9 of 24.
 
 ## By hour
 
@@ -72,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/16 | 6 | 9 | 2.94 | 29.70 | 32.64 | 30.97 | -1.58 | 225 |
 | 20261222/17 | 7 | 12 | 3.67 | -5.63 | -1.95 | -4.13 | -0.20 | 132 |
 | 20261222/18 | 8 | 4 | 4.29 | -7.36 | -3.06 | -5.63 | -1.50 | 231 |
+| 20261222/19 | 7 | 11 | 2.69 | 3.57 | 6.26 | 4.58 | -7.05 | 69 |
 
 ## Worst and best markets since start
 
@@ -85,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.54 | -11.24 | -8.69 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.37 | -6.00 | -5.63 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 4.49 | -9.07 | -4.58 |
-| Will Brazil's Q4 2026 GDP growth rate (QoQ) be between 0.1% and 0.3%? | 1.59 | 0.00 | 1.59 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.74 | 0.00 | 1.74 |
+| Will Jake Paul win by decision? | 1.93 | 0.10 | 2.03 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 2.15 | 0.00 | 2.15 |
 | Liu Guoliang purged by December 31, 2027? | 2.12 | 1.40 | 3.52 |
-| Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 3.63 | 1.10 | 4.73 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.63 | 1.84 | 7.47 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 5.89 | 3.38 | 9.27 |
+| Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 4.07 | 4.86 | 8.93 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 5.99 | 3.34 | 9.32 |
 | Liu Guoliang purged by March 31, 2027? | 3.95 | 6.54 | 10.49 |
