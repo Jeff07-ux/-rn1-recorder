@@ -1,0 +1,49 @@
+name: paper-maker
+
+# Four $500 paper accounts that post at the best bid and ask of the Bitcoin / Ethereum price-level markets (2026-12-22, approved by the user).
+# See paper_maker.py. No real orders, no secrets. Forward test from hour 2026122213, on the recordings of record-levels.
+
+on:
+  push:                      # a push of this file proves that it runs
+    paths:
+      - .github/workflows/paper-maker.yml
+  workflow_dispatch:         # the watchdog starts it when it has not run for 90 minutes
+  workflow_run:              # after each paper-levels run: the same new hour is ready
+    workflows: [paper-levels]
+    types: [completed]
+  schedule:
+    - cron: "44 * * * *"     # backup: GitHub often delays or skips scheduled runs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-maker
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install requests pyarrow pandas numpy
+      - name: Replay new hours
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_maker.py hourly
+      - name: Commit ledgers and scorecards
+        if: always()
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          for d in paper_maker; do [ -d "$d" ] && git add "$d"; done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "paper-maker: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1
