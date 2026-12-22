@@ -4,22 +4,22 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 32 (28.0 h of data).
-- **Reward:** $499.98 (pessimistic $237.58, optimistic $635.15).
-- **Fill PnL** (marked to mid): $-19.95 on 1,270 fills, $14,833 traded.
-- **Net:** $480.03, pessimistic $217.63. That is about $411 per day (pessimistic $186).
-- **Hours with a positive net:** 22 of 32.
+- **Hours replayed:** 33 (29.0 h of data).
+- **Reward:** $511.07 (pessimistic $242.13, optimistic $650.41).
+- **Fill PnL** (marked to mid): $23.92 on 1,278 fills, $15,092 traded.
+- **Net:** $535.00, pessimistic $266.05. That is about $442 per day (pessimistic $220).
+- **Hours with a positive net:** 23 of 33.
 
-- **Open inventory now:** $3,341.36 across 101 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $221.86, pessimistic $-40.54. Inventory at liquidation $3,083.19 against $3,341.36 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +9.60% (pessimistic +4.35%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 29 markets with about $3,000 of bids.
+- **Open inventory now:** $3,378.17 across 101 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $253.92, pessimistic $-15.03. Inventory at liquidation $3,097.09 against $3,378.17 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.70% (pessimistic +5.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $370.20 (pessimistic $177.75, optimistic $479.36).
-- **Fill PnL** (marked to mid): $-25.16 on 907 fills, $10,416 traded.
-- **Net:** $345.04, pessimistic $152.60. That is about $395 per day (pessimistic $175).
-- **Hours with a positive net:** 16 of 24.
+- **Reward:** $366.67 (pessimistic $175.66, optimistic $474.79).
+- **Fill PnL** (marked to mid): $83.47 on 865 fills, $10,108 traded.
+- **Net:** $450.14, pessimistic $259.13. That is about $516 per day (pessimistic $297).
+- **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
@@ -57,6 +57,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/04 | 26 | 12 | 4.28 | 34.00 | 38.28 | 35.91 | -0.11 | 3,045 |
 | 20261222/05 | 29 | 78 | 15.63 | -42.71 | -27.08 | -35.74 | -3.81 | 3,184 |
 | 20261222/06 | 29 | 40 | 23.25 | 135.89 | 159.13 | 145.98 | -0.35 | 3,341 |
+| 20261222/07 | 22 | 8 | 11.09 | 43.88 | 54.97 | 48.43 | -2.16 | 3,378 |
 
 ## Worst and best markets since start
 
@@ -68,9 +69,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 11.22 | -47.13 | -35.91 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 18.88 | -51.64 | -32.76 |
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 3.08 | -32.48 | -29.40 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 3.27 | -21.24 | -17.98 |
 | Will the highest temperature in Atlanta be between 62°F and 63°F on December 21? | 1.87 | -19.36 | -17.50 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 29.32 | 14.85 | 44.16 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 29.73 | 15.65 | 45.38 |
 | Will the highest temperature in London be 10°C on December 21? | 2.41 | 43.76 | 46.17 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
 | Will the highest temperature in London be 9°C on December 21? | 8.08 | 59.35 | 67.43 |
