@@ -362,9 +362,9 @@ def report(d: Path) -> None:
     (d / "SCORECARD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-def hourly(out: Path, start: str, most: int) -> None:
+def hourly(out: Path, start: str, most: int, name: str = NAME, run=None) -> None:
     """Replay the recorded hours that are new since the last run (releases lvl-YYYYMMDD of record-levels)."""
-    now, sf = datetime.now(timezone.utc), out / NAME / "state.json"
+    now, sf = datetime.now(timezone.utc), out / name / "state.json"
     last = json.loads(sf.read_text())["hour"] if sf.exists() else ""
     head = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.getenv("GITHUB_TOKEN") else {}
     A, day = {}, P.start_of(max(start, last))
@@ -383,20 +383,20 @@ def hourly(out: Path, start: str, most: int) -> None:
             break
         shutil.rmtree(work, ignore_errors=True)
         parts = []
-        for name, url in A[key]:
-            dst = work / name[:-4]
+        for file, url in A[key]:
+            dst = work / file[:-4]
             dst.mkdir(parents=True)
-            with requests.get(url, stream=True, timeout=120) as q, open(work / name, "wb") as f:
+            with requests.get(url, stream=True, timeout=120) as q, open(work / file, "wb") as f:
                 q.raise_for_status()
                 for c in q.iter_content(1 << 20):
                     f.write(c)
-            with tarfile.open(work / name) as z:
+            with tarfile.open(work / file) as z:
                 z.extractall(dst, filter="data")
-            (work / name).unlink()
+            (work / file).unlink()
             if list((dst / "recorder").glob(f"{key[:8]}/{key[8:]}_book_*.parquet")):
                 parts.append(read_part(dst / "recorder", key[:8], key[8:]))
         if parts:
-            run_hour(sorted(parts, key=lambda p: p["span"][0]), out, http)
+            (run or run_hour)(sorted(parts, key=lambda p: p["span"][0]), out, http)
             n += 1
     shutil.rmtree(work, ignore_errors=True)
     print(f"{n} hours replayed", flush=True)
