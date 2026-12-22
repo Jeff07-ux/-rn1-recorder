@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 47 (41.2 h of data).
-- **Reward:** $689.97 (pessimistic $321.22, optimistic $903.88).
-- **Fill PnL** (marked to mid): $-186.08 on 1,662 fills, $21,612 traded.
-- **Net:** $503.89, pessimistic $135.14. That is about $294 per day (pessimistic $79).
-- **Hours with a positive net:** 30 of 47.
+- **Hours replayed:** 49 (42.2 h of data).
+- **Reward:** $703.76 (pessimistic $327.37, optimistic $923.17).
+- **Fill PnL** (marked to mid): $-193.48 on 1,675 fills, $22,114 traded.
+- **Net:** $510.28, pessimistic $133.89. That is about $290 per day (pessimistic $76).
+- **Hours with a positive net:** 31 of 49.
 
-- **Open inventory now:** $3,650.59 across 121 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $173.73, pessimistic $-195.02. Inventory at liquidation $3,320.43 against $3,650.59 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.08% (pessimistic +2.70%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 35 markets with about $3,900 of bids.
+- **Open inventory now:** $3,547.85 across 122 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $204.18, pessimistic $-172.21. Inventory at liquidation $3,241.75 against $3,547.85 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.21% (pessimistic +2.68%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 33 markets with about $3,700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $324.97 (pessimistic $141.89, optimistic $446.27).
-- **Fill PnL** (marked to mid): $-87.25 on 620 fills, $10,170 traded.
-- **Net:** $237.72, pessimistic $54.64. That is about $272 per day (pessimistic $63).
-- **Hours with a positive net:** 13 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $311.35 (pessimistic $137.03, optimistic $428.54).
+- **Fill PnL** (marked to mid): $-2.80 on 595 fills, $10,159 traded.
+- **Net:** $308.56, pessimistic $134.23. That is about $365 per day (pessimistic $159).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/01 | 23 | 40 | 17.40 | 8.06 | 25.46 | 15.79 | +0.11 | 441 |
 | 20261221/02 | 30 | 22 | 15.94 | -14.02 | 1.91 | -7.37 | -2.93 | 661 |
 | 20261221/03 | 27 | 33 | 18.99 | 66.19 | 85.18 | 74.53 | -4.08 | 1,027 |
 | 20261221/04 | 33 | 23 | 12.21 | -16.31 | -4.10 | -10.80 | -1.69 | 989 |
@@ -72,12 +71,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/17 | 36 | 25 | 20.54 | -33.58 | -13.04 | -23.75 | -0.97 | 3,638 |
 | 20261222/18 | 36 | 25 | 15.91 | -46.13 | -30.22 | -39.36 | -3.51 | 3,675 |
 | 20261222/19 | 35 | 40 | 14.50 | -77.86 | -63.36 | -71.58 | -3.01 | 3,651 |
+| 20261222/20 | 33 | 12 | 13.49 | -6.63 | 6.86 | -0.61 | +0.08 | 3,550 |
+| 20261222/20 | 33 | 1 | 0.31 | -0.78 | -0.47 | -0.63 | +1.25 | 3,548 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 10.82 | -100.29 | -89.47 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 11.13 | -100.40 | -89.27 |
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 2.75 | -72.64 | -69.89 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 14.77 | -84.50 | -69.73 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.92 | -69.58 | -67.66 |
