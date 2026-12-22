@@ -261,3 +261,19 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-22T19:16:33.859,exclusive,What will be the #2 US Netflix movie this week? (December 22),5,1.074,0.09301,19.99535
 2026-12-22T19:17:11.298,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,0.004,0.35708,63.8774
 2026-12-22T19:17:45.451,exclusive,What will be the top global Netflix show this week? (December 22),6,12.052,0.19201,164.58677
+2026-12-22T18:08:22.479,number,"Will the price of Bitcoin be above $52,000 on December 24?",2,4699.815,0.08511,0.74549
+2026-12-22T19:25:11.135,exclusive,Highest temperature in Los Angeles on December 24?,9,0.16,0.02399,39.9988
+2026-12-22T19:26:42.347,number,"Will the price of Bitcoin be above $52,000 on December 24?",2,0.037,0.08511,0.74549
+2026-12-22T19:26:44.485,exclusive,Highest temperature in Houston on December 24?,9,0.063,0.73351,39.96332
+2026-12-22T19:26:45.062,exclusive,Where will 2026 rank among the hottest years on record?,2,0.004,0.05601,395.77819
+2026-12-22T19:23:04.676,number,Printr FDV above $100M one day after launch?,2,923.47235,1.08026,23.93858
+2026-12-22T19:23:04.676,number,Printr FDV above $500M one day after launch?,2,923.47235,1.9883,1.57799
+2026-12-22T19:26:15.182,number,Will the price of XRP be above $1.00 on December 24?,2,477.419,0.08118,4.99594
+2026-12-22T19:34:06.895,exclusive,Highest temperature in Amsterdam on December 24?,11,0.005,0.00514,0.0
+2026-12-22T19:35:35.374,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,0.021,1.15349,42.21033
+2026-12-22T18:40:22.508,number,"Will the price of Bitcoin be above $56,000 on December 26?",2,3663.515,0.07922,0.99021
+2026-12-22T19:40:58.392,exclusive,Highest temperature in Manila on December 24?,9,0.006,0.08929,95.98929
+2026-12-22T19:41:37.664,exclusive,Highest temperature in Munich on December 24?,11,1.713,0.54006,2.29876
+2026-12-22T19:44:37.649,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,2.779,0.3,49.85
+2026-12-22T19:46:39.833,exclusive,Highest temperature in Moscow on December 22?,2,0.004,0.17824,83.54115
+2026-12-22T19:49:40.307,exclusive,Highest temperature in Moscow on December 22?,2,0.004,0.07922,4.99604
