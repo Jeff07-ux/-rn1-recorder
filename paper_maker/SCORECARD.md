@@ -1,12 +1,12 @@
 # Maker at the best bid and ask, 6 paper accounts of $500
 
-No real orders. Hours 2026122213 to 2026122220 UTC. Rules fixed on 2026-12-22 (paper_maker.py). Judge first by the gain 10 minutes after a fill: it must be more than twice its error (in brackets). Without direction = profit at mid price minus what the coins' own moves gave: that is the skill of the bot. Rebates are left out: an account of this size gets none.
+No real orders. Hours 2026122213 to 2026122221 UTC. Rules fixed on 2026-12-22 (paper_maker.py). Judge first by the gain 10 minutes after a fill: it must be more than twice its error (in brackets). Without direction = profit at mid price minus what the coins' own moves gave: that is the skill of the bot. Rebates are left out: an account of this size gets none.
 
 | Account | Hours | Fills | Bought $ | Profit if sold now $ | Profit at mid price $ | Without direction $ | Largest exposure $ | Worst drop $ | 10 s c | 60 s c | 10 min c |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| main | 8.0 | 266 | 1,826 | -84.03 | -80.96 | +2.24 | 15,889 | 84.03 | -0.39 (0.17) | -0.59 (0.29) | -0.00 (0.35) |
-| slow_5s | 8.0 | 310 | 1,964 | -77.91 | -74.08 | +139.11 | 88,441 | 77.91 | -0.31 (0.12) | -0.43 (0.17) | -0.52 (0.35) |
-| edge_1c | 8.0 | 134 | 919 | -33.88 | -31.52 | -32.91 | 12,480 | 33.88 | -0.53 (0.27) | -0.59 (0.46) | -0.85 (0.54) |
-| day_week | 8.0 | 178 | 1,242 | -78.23 | -75.97 | +2.62 | 15,729 | 78.23 | -0.61 (0.25) | -0.93 (0.42) | -0.25 (0.55) |
-| safe_fast | 7.0 | 89 | 588 | -8.16 | -6.56 | -16.09 | 4,665 | 8.16 | -0.30 (0.21) | +0.07 (0.35) | +0.07 (0.51) |
-| safe_now | 7.0 | 63 | 459 | -22.74 | -21.39 | -5.30 | 3,881 | 22.74 | -0.41 (0.23) | -0.38 (0.42) | -0.44 (0.43) |
+| main | 9.0 | 421 | 2,760 | -119.35 | -115.69 | -5.31 | 15,889 | 119.35 | -0.31 (0.13) | -0.46 (0.21) | +0.00 (0.24) |
+| slow_5s | 9.0 | 436 | 2,770 | -142.21 | -138.49 | +130.37 | 88,441 | 142.21 | -0.30 (0.10) | -0.41 (0.14) | -0.37 (0.30) |
+| edge_1c | 9.0 | 232 | 1,511 | -68.87 | -65.09 | -40.07 | 12,480 | 68.87 | -0.43 (0.20) | -0.41 (0.33) | -0.43 (0.42) |
+| day_week | 9.0 | 307 | 1,990 | -105.19 | -101.81 | -5.09 | 15,729 | 105.19 | -0.45 (0.18) | -0.66 (0.30) | -0.24 (0.35) |
+| safe_fast | 8.0 | 118 | 716 | -14.04 | -11.32 | -18.26 | 4,665 | 14.04 | -0.26 (0.21) | -0.07 (0.30) | -0.21 (0.48) |
+| safe_now | 8.0 | 63 | 459 | -41.86 | -41.01 | -10.72 | 3,881 | 41.86 | -0.41 (0.23) | -0.38 (0.42) | -0.44 (0.43) |
