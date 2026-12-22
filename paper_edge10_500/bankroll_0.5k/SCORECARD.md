@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 12 (12.1 h of data).
-- **Reward:** $13.25 (pessimistic $4.31, optimistic $17.55).
-- **Fill PnL** (marked to mid): $-10.55 on 12 fills, $210 traded.
-- **Net:** $2.69, pessimistic $-6.24. That is about $5 per day (pessimistic $-12).
-- **Hours with a positive net:** 8 of 12.
+- **Hours replayed:** 13 (13.1 h of data).
+- **Reward:** $13.81 (pessimistic $4.53, optimistic $18.48).
+- **Fill PnL** (marked to mid): $-9.60 on 12 fills, $210 traded.
+- **Net:** $4.21, pessimistic $-5.07. That is about $8 per day (pessimistic $-9).
+- **Hours with a positive net:** 9 of 13.
 
-- **Open inventory now:** $99.65 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-0.61, pessimistic $-9.54. Inventory at liquidation $96.35 against $99.65 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.54% (pessimistic -1.25%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
+- **Open inventory now:** $100.61 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $2.00, pessimistic $-7.28. Inventory at liquidation $98.40 against $100.61 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.84% (pessimistic -1.01%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 12 (12.1 h of data).
-- **Reward:** $13.25 (pessimistic $4.31, optimistic $17.55).
-- **Fill PnL** (marked to mid): $-10.55 on 12 fills, $210 traded.
-- **Net:** $2.69, pessimistic $-6.24. That is about $5 per day (pessimistic $-12).
-- **Hours with a positive net:** 8 of 12.
+- **Hours replayed:** 13 (13.1 h of data).
+- **Reward:** $13.81 (pessimistic $4.53, optimistic $18.48).
+- **Fill PnL** (marked to mid): $-9.60 on 12 fills, $210 traded.
+- **Net:** $4.21, pessimistic $-5.07. That is about $8 per day (pessimistic $-9).
+- **Hours with a positive net:** 9 of 13.
 
 ## By hour
 
@@ -37,13 +37,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/12 | 4 | 0 | 1.48 | 0.49 | 1.97 | 0.78 | +nan | 186 |
 | 20261222/13 | 6 | 0 | 0.55 | -2.53 | -1.97 | -2.35 | +nan | 184 |
 | 20261222/14 | 4 | 4 | 0.85 | 0.37 | 1.22 | 0.67 | +0.45 | 100 |
+| 20261222/15 | 5 | 0 | 0.57 | 0.95 | 1.52 | 1.17 | +nan | 101 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 0.87 | -7.20 | -6.33 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.75? | 0.92 | -3.74 | -2.82 |
+| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 0.89 | -6.80 | -5.91 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.75? | 0.97 | -3.74 | -2.77 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
 | Will Édouard Philippe win the most votes in the first round of the 2027 French p | 0.03 | 0.00 | 0.03 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.05 | 0.00 | 0.05 |
@@ -57,4 +58,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 1.49 | 0.00 | 1.49 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 1.50 | 0.00 | 1.50 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.57 | 0.00 | 1.57 |
-| Will Jugoslav Gašić be the next Prime Minister of Serbia? | 1.83 | 0.39 | 2.21 |
+| Will Jugoslav Gašić be the next Prime Minister of Serbia? | 2.00 | 0.94 | 2.94 |
