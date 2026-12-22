@@ -59,6 +59,7 @@ except ImportError:  # pragma: no cover
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from .finance import HL_COIN, STOCKS, parse_question
 from .http import DATA_API, GAMMA_API, Http
 from .paths import DATA, STATE, TARGET_WALLET
 
@@ -503,6 +504,45 @@ class Stats:
     errors: dict = field(default_factory=dict)
 
 
+# Mode "finance" (2026-12-22): stock, index, metal and energy markets (touches a level, closes above it, up or down on the day), full book snapshots as in
+# mode "levels", and the live price of each asset from Hyperliquid: best bid / ask (stream `spot`) and its oracle price (stream `feeds`).
+FIN_TAGS = ("stocks", "commodities", "finance")
+FIN_WS_URL = "wss://api.hyperliquid.xyz/ws"
+FIN_SPOT_S = 0.2
+
+
+def finance_rows(events: list, now: float) -> list[dict]:
+    rows = {}
+    for ev in events:
+        for m in ev.get("markets") or []:
+            p, end, toks = parse_question(m.get("question")), _ts(m.get("endDate")), _jl(m.get("clobTokenIds")) or []
+            if p is None or end is None or end <= now or len(toks) != 2 or m.get("closed") or not m.get("acceptingOrders"):
+                continue
+            c = (m.get("conditionId") or "").lower()
+            rows[c] = {"condition_id": c, "tokens": toks, "kind": p[1], "asset": p[0], "level": p[2], "question": m.get("question"), "slug": m.get("slug"),
+                       "event_slug": ev.get("slug"), "outcomes": _jl(m.get("outcomes")), "start_date": m.get("startDate"), "end_ts": end,
+                       "volume24h": float(m.get("volume24hr") or 0), "tick": m.get("orderPriceMinTickSize"), "min_size": m.get("orderMinSize"),
+                       "fee_schedule": m.get("feeSchedule"), "source": m.get("resolutionSource"),
+                       "rewards_max_spread": m.get("rewardsMaxSpread"), "rewards_min_size": m.get("rewardsMinSize")}
+    return list(rows.values())
+
+
+def select_finance(http: Http, now: float, max_markets: int) -> list[dict]:
+    """Metals, energy, indices and EWY first, then single stocks; in each group the markets that end within 30 hours (new ones have no volume yet), then by volume."""
+    iso = datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = []
+    for tag in FIN_TAGS:
+        for off in range(0, 1000, 100):
+            body = http.get(GAMMA_API + "/events", {"tag_slug": tag, "closed": "false", "active": "true", "limit": 100, "offset": off, "order": "endDate",
+                                                    "ascending": "true", "end_date_min": iso}, limiter="gamma") or []
+            out += body
+            if len(body) < 100:
+                break
+    rows = finance_rows(out, now)
+    rows.sort(key=lambda x: (x["asset"] in STOCKS and x["asset"] != "EWY", x["end_ts"] > now + 108000, -x["volume24h"]))
+    return rows[:max_markets]
+
+
 class Recorder:
     def __init__(self, max_markets: int = 150, horizon_h: float = 12.0, lookback_h: float = 6.0,
                  hours: float | None = None, root: Path = REC_DIR, odds_source=None, window: float = 0.10,
@@ -522,7 +562,7 @@ class Recorder:
         self.rn1_watermark = time.time() - 120
         self.odds_source = odds_source
         self.stopping = asyncio.Event()
-        self.snap_tokens: list[str] = []           # mode "levels": first outcome of every recorded market
+        self.snap_tokens: list[str] = []           # modes "levels" and "finance": first outcome of every recorded market
 
     # ------------------------------------------------ websocket shard
     async def _shard(self, tokens: set[str]) -> None:
@@ -611,6 +651,9 @@ class Recorder:
                 elif self.mode == "levels":
                     rows = await asyncio.to_thread(select_levels, self.http, time.time(), self.max_markets)
                     self.snap_tokens = [r["tokens"][0] for r in rows]
+                elif self.mode == "finance":
+                    rows = await asyncio.to_thread(select_finance, self.http, time.time(), self.max_markets)
+                    self.snap_tokens = [r["tokens"][0] for r in rows]
                 else:
                     rows = await asyncio.to_thread(select_markets, self.http, time.time(), self.horizon_h,
                                                    self.lookback_h, self.max_markets)
@@ -627,7 +670,7 @@ class Recorder:
             except Exception as e:  # noqa: BLE001
                 self.w.write("health", {"rt": time.time(), "event": "refresh_error", "error": str(e)[:300]})
                 print(f"[{_now()}] refresh error: {e}", flush=True)
-            await self._sleep(BTC_REFRESH_S if self.mode in ("btc", "levels") else REFRESH_S)
+            await self._sleep(BTC_REFRESH_S if self.mode in ("btc", "levels", "finance") else REFRESH_S)
 
     def _poll_rn1(self) -> list[dict]:
         # Fixed 15-minute lookback: the Data API can publish fills late and out of order,
@@ -643,7 +686,7 @@ class Recorder:
         return out
 
     async def _rn1_loop(self) -> None:
-        if self.mode in ("btc", "levels"):
+        if self.mode in ("btc", "levels", "finance"):
             return
         while not self.stopping.is_set():
             try:
@@ -731,6 +774,49 @@ class Recorder:
             await self._sleep(backoff)
             backoff = min(backoff * 2, 30)
 
+    async def _finance_spot_loop(self) -> None:
+        """Mode "finance" only: Hyperliquid best bid / ask and oracle price of every asset in HL_COIN, stamped with our receive time and, for quotes, its own."""
+        import websockets
+        backoff, last, last_w = 1.0, {}, {}
+        while not self.stopping.is_set():
+            try:
+                async with websockets.connect(FIN_WS_URL, max_size=2 ** 22) as ws:
+                    for c in sorted(set(HL_COIN.values())):
+                        for kind in ("bbo", "activeAssetCtx"):
+                            await ws.send(json.dumps({"method": "subscribe", "subscription": {"type": kind, "coin": f"xyz:{c}"}}))
+                    pinged = time.time()
+                    while not self.stopping.is_set():
+                        raw = await asyncio.wait_for(ws.recv(), 60)      # a silent connection is opened again
+                        rt = time.time()
+                        if rt - pinged > 30:                             # the server closes a connection that sends nothing for a minute
+                            pinged = rt
+                            await ws.send('{"method":"ping"}')
+                        x = _loads(raw)
+                        d, ch = x.get("data") or {}, x.get("channel")
+                        if ch not in ("bbo", "activeAssetCtx"):
+                            continue
+                        s = d["coin"].split(":")[-1]
+                        if ch == "bbo":
+                            b, a = d["bbo"]
+                            if not b or not a:
+                                continue
+                            v, line = (b["px"], a["px"]), {"s": s, "b": float(b["px"]), "a": float(a["px"]), "ts": d["time"]}
+                        else:
+                            v = d["ctx"].get("oraclePx")
+                            if v is None:
+                                continue
+                            line = {"s": s, "oracle": float(v)}
+                        if v == last.get((ch, s)) or rt - last_w.get((ch, s), 0) < FIN_SPOT_S:
+                            continue
+                        backoff, last[ch, s], last_w[ch, s] = 1.0, v, rt
+                        self.w.write("spot" if ch == "bbo" else "feeds", {"rt": round(rt, 3), **line})
+            except asyncio.CancelledError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                self.w.write("health", {"rt": time.time(), "event": "spot_error", "error": f"{type(e).__name__} {e}"[:200]})
+            await self._sleep(backoff)
+            backoff = min(backoff * 2, 30)
+
     def _fetch_books(self, toks: list[str]) -> list[dict]:
         import requests
         out = []
@@ -741,7 +827,7 @@ class Recorder:
         return out
 
     async def _snap_loop(self) -> None:
-        """Mode "levels" only: full books over HTTP, stored like the snapshots of the socket (kind 1), stamped with our receive time
+        """Modes "levels" and "finance": full books over HTTP, stored like the snapshots of the socket (kind 1), stamped with our receive time
         on the exchange's clock: a quiet book carries an old time of its own."""
         while not self.stopping.is_set():
             if self.snap_tokens:
@@ -834,6 +920,8 @@ class Recorder:
             jobs += [asyncio.create_task(self._feed_loop(n, *x)) for n, x in BTC_FEEDS.items()]
         if self.mode == "levels":
             jobs += [asyncio.create_task(self._levels_spot_loop()), asyncio.create_task(self._snap_loop())]
+        if self.mode == "finance":
+            jobs += [asyncio.create_task(self._finance_spot_loop()), asyncio.create_task(self._snap_loop())]
         try:
             await self.stopping.wait()
         finally:

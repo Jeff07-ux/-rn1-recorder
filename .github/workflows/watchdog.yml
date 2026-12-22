@@ -132,3 +132,17 @@ jobs:
             gh workflow run paper-levels.yml --ref "$GITHUB_REF_NAME"
             echo "paper-levels started"
           fi
+      - name: Restart the stock and commodity recorder if it has stopped (until 2027-01-05)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UNTIL: "2027-01-05T14:00:00Z"   # keep the same value in record-finance.yml
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          active=$(gh run list --workflow record-finance.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting")] | length')
+          echo "active record-finance runs: $active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run record-finance.yml --ref "$GITHUB_REF_NAME" -f hours=5.5 -f chain=0
+            echo "record-finance restarted"
+          fi

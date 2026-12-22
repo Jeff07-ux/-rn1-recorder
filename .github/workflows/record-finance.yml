@@ -1,0 +1,71 @@
+name: record-finance
+
+# Read-only recorder for the stock, index, metal and energy price markets (2026-12-22, approved by the user): order books of the markets that touch a level,
+# close above it or go up or down on the day, plus live prices from Hyperliquid (record.py --mode finance). Places no orders, uses no secrets.
+# Hours go to releases fin-YYYYMMDD. Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
+
+on:
+  push:                      # a push of this file starts the first run
+    paths:
+      - .github/workflows/record-finance.yml
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hours to record in this run (max about 5.6)"
+        default: "5.5"
+      chain:
+        description: "Further runs to start after this one (only matters after UNTIL)"
+        default: "0"
+      max_markets:
+        description: "Markets to record"
+        default: "1000"
+
+permissions:
+  contents: write  # hourly uploads to GitHub Releases
+  actions: write   # needed to start the next run in the chain
+
+# One recording at a time: the next run waits until this one has ended (a gap of about 2 minutes every 5.5 hours).
+concurrency:
+  group: record-finance
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          allow-prereleases: true
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Record (and start the next run near the end)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours || '5.5' }}
+          CHAIN: ${{ inputs.chain || '0' }}
+          MAXM: ${{ inputs.max_markets || '1000' }}
+          REC_TAG_PREFIX: fin
+          UNTIL: "2027-01-05T14:00:00Z"   # keep the same value in watchdog.yml
+        run: |
+          end=$(( $(date -u +%s) + $(python -c "print(int(float('$HOURS') * 3600))") ))
+          if [ "$CHAIN" -gt 0 ] || [ "$end" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+            lead=$(python -c "print(max(60, int(float('$HOURS') * 3600) - 300))")
+            ( sleep "$lead" && gh workflow run record-finance.yml --ref "$GITHUB_REF_NAME" \
+                -f hours="$HOURS" -f chain=$((CHAIN > 0 ? CHAIN - 1 : 0)) -f max_markets="$MAXM" \
+              && echo "next run started" ) &
+          fi
+          ( while sleep 600; do python upload_hours.py; done ) &
+          python record.py --mode finance --window 0.15 --max-markets "$MAXM" --hours "$HOURS"
+
+      - name: Upload last hours to the release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REC_TAG_PREFIX: fin
+        run: python upload_hours.py --all
