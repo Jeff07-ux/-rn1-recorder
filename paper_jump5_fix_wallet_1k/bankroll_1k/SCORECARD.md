@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 41 (35.2 h of data).
-- **Reward:** $171.50 (pessimistic $73.88, optimistic $243.62).
-- **Fill PnL** (marked to mid): $-56.64 on 371 fills, $7,991 traded.
-- **Net:** $114.86, pessimistic $17.24. That is about $78 per day (pessimistic $12).
-- **Hours with a positive net:** 23 of 41.
+- **Hours replayed:** 42 (36.2 h of data).
+- **Reward:** $175.93 (pessimistic $75.64, optimistic $250.56).
+- **Fill PnL** (marked to mid): $-54.27 on 373 fills, $8,037 traded.
+- **Net:** $121.67, pessimistic $21.38. That is about $81 per day (pessimistic $14).
+- **Hours with a positive net:** 24 of 42.
 
-- **Open inventory now:** $449.99 across 10 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $106.09, pessimistic $8.47. Inventory at liquidation $441.22 against $449.99 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +11.49% (pessimistic +1.72%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,300 of bids.
+- **Open inventory now:** $268.37 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $114.28, pessimistic $13.99. Inventory at liquidation $260.98 against $268.37 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +12.17% (pessimistic +2.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $900 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $106.92 (pessimistic $43.71, optimistic $155.18).
-- **Fill PnL** (marked to mid): $-62.26 on 215 fills, $5,125 traded.
-- **Net:** $44.66, pessimistic $-18.54. That is about $51 per day (pessimistic $-21).
+- **Reward:** $108.57 (pessimistic $44.34, optimistic $157.88).
+- **Fill PnL** (marked to mid): $-57.99 on 213 fills, $5,072 traded.
+- **Net:** $50.58, pessimistic $-13.65. That is about $58 per day (pessimistic $-16).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
@@ -66,6 +66,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/09 | 9 | 5 | 3.18 | 25.18 | 28.36 | 26.30 | -1.35 | 319 |
 | 20261222/10 | 10 | 3 | 1.16 | -5.35 | -4.18 | -4.82 | -0.12 | 442 |
 | 20261222/10 | 10 | 6 | 4.51 | -4.45 | 0.06 | -2.71 | -0.85 | 450 |
+| 20261222/11 | 7 | 2 | 4.43 | 2.38 | 6.81 | 4.14 | -3.10 | 268 |
 
 ## Worst and best markets since start
 
@@ -81,9 +82,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liu Guoliang purged by June 30, 2027? | 2.54 | -5.00 | -2.46 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 1.93 | 2.33 | 4.26 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.89 | 0.80 | 4.69 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 21.08 | -15.31 | 5.76 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 22.03 | -15.31 | 6.72 |
 | Liu Guoliang purged by March 31, 2027? | 3.32 | 5.74 | 9.06 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 21.89 | -11.64 | 10.26 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 4.06 | 8.59 | 12.65 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 14.70 | 6.58 | 21.27 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 22.90 | -9.59 | 13.32 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 4.69 | 11.24 | 15.93 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 15.05 | 5.86 | 20.91 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.53 | 54.63 | 67.16 |

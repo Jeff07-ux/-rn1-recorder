@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 38 (33.1 h of data).
-- **Reward:** $159.62 (pessimistic $67.67, optimistic $226.34).
-- **Fill PnL** (marked to mid): $-170.52 on 293 fills, $5,896 traded.
-- **Net:** $-10.90, pessimistic $-102.85. That is about $-8 per day (pessimistic $-75).
-- **Hours with a positive net:** 22 of 38.
+- **Hours replayed:** 39 (34.1 h of data).
+- **Reward:** $162.69 (pessimistic $68.84, optimistic $231.23).
+- **Fill PnL** (marked to mid): $-178.85 on 295 fills, $5,943 traded.
+- **Net:** $-16.16, pessimistic $-110.01. That is about $-11 per day (pessimistic $-77).
+- **Hours with a positive net:** 22 of 39.
 
-- **Open inventory now:** $494.07 across 10 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-25.35, pessimistic $-117.30. Inventory at liquidation $479.62 against $494.07 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.09% (pessimistic -10.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,300 of bids.
+- **Open inventory now:** $361.10 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-29.18, pessimistic $-123.03. Inventory at liquidation $348.08 against $361.10 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.62% (pessimistic -11.00%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $103.09 (pessimistic $42.18, optimistic $149.17).
-- **Fill PnL** (marked to mid): $-95.12 on 152 fills, $3,519 traded.
-- **Net:** $7.98, pessimistic $-52.94. That is about $9 per day (pessimistic $-61).
-- **Hours with a positive net:** 13 of 24.
+- **Reward:** $103.15 (pessimistic $42.07, optimistic $149.32).
+- **Fill PnL** (marked to mid): $-106.14 on 152 fills, $3,508 traded.
+- **Net:** $-2.99, pessimistic $-64.07. That is about $-3 per day (pessimistic $-73).
+- **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
@@ -63,6 +63,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/09 | 10 | 1 | 3.34 | -2.65 | 0.69 | -1.47 | +0.50 | 475 |
 | 20261222/10 | 10 | 3 | 0.95 | -1.48 | -0.53 | -1.05 | -0.12 | 550 |
 | 20261222/10 | 10 | 5 | 3.29 | -10.96 | -7.67 | -9.65 | -1.50 | 494 |
+| 20261222/11 | 9 | 2 | 3.06 | -8.32 | -5.26 | -7.16 | -3.10 | 361 |
 
 ## Worst and best markets since start
 
@@ -81,6 +82,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liu Guoliang purged by March 31, 2027? | 2.97 | 1.60 | 4.57 |
 | Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 4.96 | -0.01 | 4.95 |
 | Daniel Ortega out as leader of Nicaragua by December 31, 2027? | 2.59 | 3.07 | 5.67 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 18.37 | -9.33 | 9.04 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 4.11 | 5.03 | 9.14 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 15.19 | 7.85 | 23.04 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 19.38 | -12.22 | 7.17 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 4.74 | 7.40 | 12.13 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 15.32 | 6.24 | 21.56 |

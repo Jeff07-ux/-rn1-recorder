@@ -4,21 +4,21 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 38 (33.1 h of data).
-- **Reward:** $556.24 (pessimistic $258.54, optimistic $701.89).
-- **Fill PnL** (marked to mid): $8.70 on 1,385 fills, $17,234 traded.
-- **Net:** $564.93, pessimistic $267.23. That is about $410 per day (pessimistic $194).
-- **Hours with a positive net:** 30 of 38.
+- **Hours replayed:** 39 (34.1 h of data).
+- **Reward:** $567.46 (pessimistic $263.93, optimistic $717.81).
+- **Fill PnL** (marked to mid): $3.59 on 1,419 fills, $17,532 traded.
+- **Net:** $571.05, pessimistic $267.52. That is about $402 per day (pessimistic $188).
+- **Hours with a positive net:** 31 of 39.
 
-- **Open inventory now:** $3,651.06 across 108 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $314.45, pessimistic $16.75. Inventory at liquidation $3,400.58 against $3,651.06 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.30% (pessimistic +5.34%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,900 of bids.
+- **Open inventory now:** $3,514.45 across 110 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $332.05, pessimistic $28.52. Inventory at liquidation $3,275.45 against $3,514.45 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.42% (pessimistic +5.35%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $330.83 (pessimistic $151.09, optimistic $432.09).
-- **Fill PnL** (marked to mid): $29.95 on 844 fills, $10,610 traded.
-- **Net:** $360.78, pessimistic $181.04. That is about $413 per day (pessimistic $207).
+- **Reward:** $324.97 (pessimistic $146.80, optimistic $424.34).
+- **Fill PnL** (marked to mid): $31.38 on 834 fills, $10,603 traded.
+- **Net:** $356.35, pessimistic $178.18. That is about $408 per day (pessimistic $204).
 - **Hours with a positive net:** 19 of 24.
 
 ## By hour
@@ -63,18 +63,19 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/09 | 22 | 18 | 8.20 | 2.09 | 10.29 | 5.16 | -1.12 | 3,476 |
 | 20261222/10 | 19 | 4 | 2.44 | 3.72 | 6.17 | 4.75 | -0.06 | 3,495 |
 | 20261222/10 | 25 | 45 | 11.67 | -4.31 | 7.36 | 0.67 | -1.29 | 3,651 |
+| 20261222/11 | 23 | 34 | 11.22 | -5.10 | 6.12 | 0.29 | -0.94 | 3,514 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.77 | -69.58 | -67.81 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 4.29 | -61.47 | -57.18 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 22.26 | -78.28 | -56.02 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 16.16 | -72.04 | -55.88 |
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 3.39 | -49.54 | -46.14 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 12.48 | -50.52 | -38.04 |
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 3.82 | -31.45 | -27.64 |
 | Will the highest temperature in Atlanta be between 62°F and 63°F on December 21? | 1.82 | -19.36 | -17.54 |
 | Will the highest temperature in London be 10°C on December 21? | 2.19 | 43.76 | 45.95 |
 | Will MrBeast's next video get between 70 and 80 million views on week 1? | 30.71 | 20.12 | 50.83 |

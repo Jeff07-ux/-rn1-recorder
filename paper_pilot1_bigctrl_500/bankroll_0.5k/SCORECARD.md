@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/13.
 
 ## Since start
-- **Hours replayed:** 23 (20.0 h of data).
-- **Reward:** $52.27 (pessimistic $21.00, optimistic $72.96).
-- **Fill PnL** (marked to mid): $-120.30 on 104 fills, $2,081 traded.
-- **Net:** $-68.02, pessimistic $-99.30. That is about $-82 per day (pessimistic $-119).
-- **Hours with a positive net:** 8 of 23.
+- **Hours replayed:** 24 (21.0 h of data).
+- **Reward:** $53.98 (pessimistic $21.65, optimistic $75.80).
+- **Fill PnL** (marked to mid): $-122.31 on 104 fills, $2,081 traded.
+- **Net:** $-68.33, pessimistic $-100.65. That is about $-78 per day (pessimistic $-115).
+- **Hours with a positive net:** 8 of 24.
 
-- **Open inventory now:** $230.07 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-77.03, pessimistic $-108.31. Inventory at liquidation $221.06 against $230.07 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -13.60% (pessimistic -19.86%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $700 of bids.
+- **Open inventory now:** $222.21 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-73.97, pessimistic $-106.29. Inventory at liquidation $216.57 against $222.21 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -13.67% (pessimistic -20.13%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 23 (20.0 h of data).
-- **Reward:** $52.27 (pessimistic $21.00, optimistic $72.96).
-- **Fill PnL** (marked to mid): $-120.30 on 104 fills, $2,081 traded.
-- **Net:** $-68.02, pessimistic $-99.30. That is about $-82 per day (pessimistic $-119).
-- **Hours with a positive net:** 8 of 23.
+- **Hours replayed:** 24 (21.0 h of data).
+- **Reward:** $53.98 (pessimistic $21.65, optimistic $75.80).
+- **Fill PnL** (marked to mid): $-122.31 on 104 fills, $2,081 traded.
+- **Net:** $-68.33, pessimistic $-100.65. That is about $-78 per day (pessimistic $-115).
+- **Hours with a positive net:** 8 of 24.
 
 ## By hour
 
@@ -48,6 +48,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/09 | 5 | 0 | 1.31 | -3.04 | -1.73 | -2.59 | +nan | 230 |
 | 20261222/10 | 5 | 1 | 0.36 | -7.13 | -6.76 | -6.99 | -1.00 | 266 |
 | 20261222/10 | 5 | 3 | 1.53 | 2.34 | 3.88 | 2.96 | -1.50 | 230 |
+| 20261222/11 | 5 | 0 | 1.71 | -2.01 | -0.30 | -1.35 | +nan | 222 |
 
 ## Worst and best markets since start
 
@@ -61,11 +62,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.36 | -1.00 | -0.64 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.07 | 0.00 | 0.07 |
 | Will Reflection AI be acquired or acquihired before 2028? | 0.11 | 0.00 | 0.11 |
-| Daniel Ortega out as leader of Nicaragua by December 31, 2027? | 1.11 | 0.00 | 1.11 |
+| Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 1.13 | 0.00 | 1.13 |
 | Will South Korea’s 2026 Annual Inflation be between 2.7% and 2.9%? | 2.49 | -1.19 | 1.30 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 1.42 | 0.00 | 1.42 |
-| Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 1.19 | 0.50 | 1.69 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.74 | 0.00 | 1.74 |
+| Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 1.52 | 0.25 | 1.77 |
 | Liu Guoliang purged by December 31, 2027? | 2.12 | 1.40 | 3.52 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 4.04 | 6.44 | 10.48 |
 | Liu Guoliang purged by March 31, 2027? | 3.95 | 6.54 | 10.49 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 4.27 | 9.49 | 13.76 |
