@@ -4,21 +4,21 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 35 (30.1 h of data).
-- **Reward:** $541.83 (pessimistic $259.07, optimistic $675.48).
-- **Fill PnL** (marked to mid): $-43.58 on 1,267 fills, $16,174 traded.
-- **Net:** $498.25, pessimistic $215.49. That is about $397 per day (pessimistic $172).
-- **Hours with a positive net:** 26 of 35.
+- **Hours replayed:** 36 (31.1 h of data).
+- **Reward:** $564.19 (pessimistic $268.36, optimistic $702.56).
+- **Fill PnL** (marked to mid): $6.15 on 1,305 fills, $16,931 traded.
+- **Net:** $570.34, pessimistic $274.51. That is about $440 per day (pessimistic $212).
+- **Hours with a positive net:** 27 of 36.
 
-- **Open inventory now:** $3,350.24 across 98 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $228.61, pessimistic $-54.15. Inventory at liquidation $3,080.60 against $3,350.24 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +9.97% (pessimistic +4.31%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 28 markets with about $2,900 of bids.
+- **Open inventory now:** $3,490.60 across 99 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $337.68, pessimistic $41.85. Inventory at liquidation $3,257.94 against $3,490.60 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.41% (pessimistic +5.49%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 28 markets with about $2,900 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $329.47 (pessimistic $156.87, optimistic $430.09).
-- **Fill PnL** (marked to mid): $-118.98 on 894 fills, $10,128 traded.
-- **Net:** $210.49, pessimistic $37.89. That is about $241 per day (pessimistic $43).
+- **Reward:** $333.86 (pessimistic $157.43, optimistic $434.35).
+- **Fill PnL** (marked to mid): $-99.21 on 851 fills, $10,075 traded.
+- **Net:** $234.65, pessimistic $58.22. That is about $269 per day (pessimistic $67).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
@@ -60,6 +60,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/04 | 20 | 6 | 6.21 | 33.90 | 40.10 | 36.04 | -2.32 | 3,192 |
 | 20261222/04 | 24 | 11 | 4.04 | 29.73 | 33.76 | 31.48 | -0.14 | 3,202 |
 | 20261222/05 | 28 | 75 | 15.44 | -42.48 | -27.03 | -35.60 | -3.82 | 3,350 |
+| 20261222/06 | 28 | 38 | 22.35 | 49.74 | 72.09 | 59.02 | -0.82 | 3,491 |
 
 ## Worst and best markets since start
 
@@ -73,11 +74,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 3.07 | -32.48 | -29.41 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 5.06 | -21.32 | -16.26 |
 | Will the highest temperature in Chengdu be 9°C on December 21? | 0.90 | -16.00 | -15.10 |
-| Will the highest temperature in Helsinki be 6°C on December 21? | 7.70 | 19.99 | 27.69 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 28.10 | 8.44 | 36.54 |
 | Will the highest temperature in London be 10°C on December 21? | 2.24 | 36.82 | 39.06 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 29.11 | 14.85 | 43.95 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.20 | 51.28 | 63.48 |
 | Will the highest temperature in London be 9°C on December 21? | 7.90 | 59.35 | 67.26 |
+| Will the highest temperature in Shanghai be 13°C on December 22? | 1.99 | 68.16 | 70.15 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.43 | 107.39 | 111.82 |

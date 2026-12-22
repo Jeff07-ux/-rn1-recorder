@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 68 (58.5 h of data).
-- **Reward:** $172.24 (pessimistic $80.32, optimistic $242.58).
-- **Fill PnL** (marked to mid): $-67.04 on 289 fills, $4,829 traded.
-- **Net:** $105.20, pessimistic $13.28. That is about $43 per day (pessimistic $5).
-- **Hours with a positive net:** 44 of 68.
+- **Hours replayed:** 69 (59.5 h of data).
+- **Reward:** $174.31 (pessimistic $81.18, optimistic $246.13).
+- **Fill PnL** (marked to mid): $-66.10 on 300 fills, $5,079 traded.
+- **Net:** $108.20, pessimistic $15.08. That is about $44 per day (pessimistic $6).
+- **Hours with a positive net:** 45 of 69.
 
-- **Open inventory now:** $797.18 across 22 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $77.93, pessimistic $-13.99. Inventory at liquidation $769.91 against $797.18 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +10.52% (pessimistic +1.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
+- **Open inventory now:** $916.99 across 23 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $77.60, pessimistic $-15.52. Inventory at liquidation $886.39 against $916.99 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +10.82% (pessimistic +1.51%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $33.43 (pessimistic $14.38, optimistic $50.86).
-- **Fill PnL** (marked to mid): $55.99 on 82 fills, $1,188 traded.
-- **Net:** $89.42, pessimistic $70.37. That is about $102 per day (pessimistic $81).
+- **Reward:** $33.06 (pessimistic $13.98, optimistic $51.03).
+- **Fill PnL** (marked to mid): $49.89 on 82 fills, $1,282 traded.
+- **Net:** $82.96, pessimistic $63.88. That is about $95 per day (pessimistic $73).
 - **Hours with a positive net:** 21 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261220/07 | 5 | 0 | 2.44 | -4.39 | -1.95 | -3.30 | +nan | 700 |
 | 20261220/08 | 4 | 0 | 0.90 | 0.19 | 1.09 | 0.56 | +nan | 701 |
 | 20261220/08 | 4 | 2 | 1.91 | -2.88 | -0.97 | -2.04 | -2.00 | 731 |
 | 20261220/09 | 5 | 2 | 4.84 | -17.61 | -12.77 | -15.62 | +0.02 | 780 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/04 | 6 | 0 | 1.66 | -0.76 | 0.90 | -0.28 | +nan | 795 |
 | 20261222/04 | 5 | 1 | 1.03 | 6.28 | 7.30 | 6.70 | -1.50 | 792 |
 | 20261222/05 | 6 | 12 | 2.73 | -1.02 | 1.72 | 0.10 | -1.98 | 797 |
+| 20261222/06 | 5 | 11 | 2.06 | 0.94 | 3.00 | 1.79 | -0.50 | 917 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Bank of Mexico make no change to the target for the overnight interbank | 1.67 | -5.50 | -3.83 |
 | Will "ELDEN RING" win Hall of Fame at the 2026 Steam Awards? | 6.29 | -8.27 | -1.98 |
 | Will India’s Unemployment Rate increase in December? | 1.89 | -3.35 | -1.46 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 5.99 | 3.93 | 9.92 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 6.76 | 3.16 | 9.92 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.98 | 9.00 | 9.98 |
 | Democratic 2028 presidential odds up or down this week? | 10.19 | 0.00 | 10.19 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 9.60 | 1.96 | 11.56 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 5.90 | 14.20 | 20.11 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 10.33 | 12.88 | 23.22 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 10.69 | 16.13 | 26.81 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 8.27 | 25.16 | 33.43 |

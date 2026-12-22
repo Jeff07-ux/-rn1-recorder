@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 32 (28.0 h of data).
-- **Reward:** $60.96 (pessimistic $25.36, optimistic $89.24).
-- **Fill PnL** (marked to mid): $-87.70 on 167 fills, $3,692 traded.
-- **Net:** $-26.74, pessimistic $-62.34. That is about $-23 per day (pessimistic $-53).
-- **Hours with a positive net:** 13 of 32.
+- **Hours replayed:** 33 (29.0 h of data).
+- **Reward:** $65.26 (pessimistic $27.09, optimistic $95.06).
+- **Fill PnL** (marked to mid): $-89.51 on 174 fills, $4,078 traded.
+- **Net:** $-24.25, pessimistic $-62.42. That is about $-20 per day (pessimistic $-52).
+- **Hours with a positive net:** 14 of 33.
 
-- **Open inventory now:** $108.68 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-30.20, pessimistic $-65.80. Inventory at liquidation $105.22 against $108.68 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -5.35% (pessimistic -12.47%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Open inventory now:** $237.86 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-29.22, pessimistic $-67.39. Inventory at liquidation $232.89 against $237.86 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -4.85% (pessimistic -12.48%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $48.51 (pessimistic $19.84, optimistic $70.65).
-- **Fill PnL** (marked to mid): $-55.19 on 106 fills, $2,210 traded.
-- **Net:** $-6.68, pessimistic $-35.35. That is about $-8 per day (pessimistic $-40).
-- **Hours with a positive net:** 11 of 24.
+- **Reward:** $50.52 (pessimistic $20.50, optimistic $72.66).
+- **Fill PnL** (marked to mid): $-49.90 on 105 fills, $2,421 traded.
+- **Net:** $0.62, pessimistic $-29.40. That is about $1 per day (pessimistic $-34).
+- **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
@@ -57,6 +57,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/04 | 5 | 3 | 1.32 | 6.83 | 8.15 | 7.31 | -3.04 | 233 |
 | 20261222/04 | 5 | 3 | 1.22 | 6.93 | 8.16 | 7.43 | -0.25 | 179 |
 | 20261222/05 | 5 | 9 | 3.28 | 2.52 | 5.80 | 3.87 | +0.83 | 109 |
+| 20261222/06 | 5 | 7 | 4.30 | -1.81 | 2.49 | -0.08 | +0.38 | 238 |
 
 ## Worst and best markets since start
 
@@ -72,9 +73,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 3.45 | -4.73 | -1.28 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 0.63 | 0.00 | 0.63 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.01 | 0.00 | 1.01 |
-| Liu Guoliang purged by December 31, 2027? | 1.33 | -0.10 | 1.23 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 14.57 | -13.00 | 1.57 |
+| Liu Guoliang purged by December 31, 2027? | 1.83 | 0.30 | 2.13 |
 | Will South Korea’s 2026 Annual Inflation be between 2.7% and 2.9%? | 1.56 | 0.63 | 2.19 |
-| Liu Guoliang purged by March 31, 2027? | 1.98 | 0.90 | 2.88 |
+| Liu Guoliang purged by March 31, 2027? | 2.33 | 0.80 | 3.13 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 17.07 | -12.96 | 4.11 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 2.65 | 9.75 | 12.40 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.04 | 7.81 | 12.85 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 2.30 | 10.69 | 12.99 |
