@@ -4,22 +4,22 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 39 (34.1 h of data).
-- **Reward:** $575.34 (pessimistic $269.61, optimistic $736.66).
-- **Fill PnL** (marked to mid): $0.31 on 1,427 fills, $17,782 traded.
-- **Net:** $575.65, pessimistic $269.93. That is about $405 per day (pessimistic $190).
-- **Hours with a positive net:** 28 of 39.
+- **Hours replayed:** 40 (35.1 h of data).
+- **Reward:** $591.19 (pessimistic $277.27, optimistic $757.48).
+- **Fill PnL** (marked to mid): $-50.17 on 1,476 fills, $18,572 traded.
+- **Net:** $541.02, pessimistic $227.11. That is about $370 per day (pessimistic $155).
+- **Hours with a positive net:** 28 of 40.
 
-- **Open inventory now:** $3,633.67 across 112 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $300.07, pessimistic $-5.65. Inventory at liquidation $3,358.09 against $3,633.67 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.51% (pessimistic +5.40%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 30 markets with about $3,400 of bids.
+- **Open inventory now:** $3,786.36 across 115 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $278.63, pessimistic $-35.28. Inventory at liquidation $3,523.97 against $3,786.36 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.82% (pessimistic +4.54%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 30 markets with about $3,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $338.14 (pessimistic $152.93, optimistic $440.31).
-- **Fill PnL** (marked to mid): $74.45 on 778 fills, $10,774 traded.
-- **Net:** $412.59, pessimistic $227.38. That is about $473 per day (pessimistic $260).
-- **Hours with a positive net:** 17 of 24.
+- **Reward:** $333.12 (pessimistic $151.09, optimistic $432.69).
+- **Fill PnL** (marked to mid): $42.15 on 773 fills, $10,981 traded.
+- **Net:** $375.27, pessimistic $193.24. That is about $430 per day (pessimistic $221).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
@@ -64,6 +64,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/10 | 26 | 54 | 12.06 | 20.05 | 32.11 | 25.23 | -1.10 | 3,678 |
 | 20261222/11 | 23 | 34 | 11.80 | -36.41 | -24.60 | -30.69 | -0.16 | 3,638 |
 | 20261222/12 | 30 | 20 | 16.60 | -13.50 | 3.10 | -5.58 | -0.60 | 3,634 |
+| 20261222/13 | 30 | 49 | 15.85 | -50.48 | -34.63 | -42.82 | -1.20 | 3,786 |
 
 ## Worst and best markets since start
 
@@ -72,12 +73,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 2.75 | -72.64 | -69.89 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 14.77 | -84.50 | -69.73 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.92 | -69.58 | -67.66 |
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 4.85 | -62.90 | -58.05 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 5.02 | -64.05 | -59.03 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 11.22 | -47.13 | -35.91 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 18.88 | -51.64 | -32.76 |
-| Will the highest temperature in Atlanta be between 62°F and 63°F on December 21? | 1.87 | -19.36 | -17.50 |
-| Will the highest temperature in London be 10°C on December 21? | 2.41 | 43.76 | 46.17 |
+| Will Donald Trump post 80-99 Truth Social posts from December 15 to December 22, | 12.05 | -31.64 | -19.59 |
+| Will "Ultimate Christmas - Bing Crosby" be the Billboard 200 #1 album for the we | 6.54 | 39.79 | 46.34 |
 | Will MrBeast's next video get between 70 and 80 million views on week 1? | 31.17 | 20.12 | 51.29 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
 | Will the highest temperature in London be 9°C on December 21? | 8.08 | 59.35 | 67.43 |

@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 40 (35.1 h of data).
-- **Reward:** $76.84 (pessimistic $31.44, optimistic $112.02).
-- **Fill PnL** (marked to mid): $-122.13 on 192 fills, $5,079 traded.
-- **Net:** $-45.29, pessimistic $-90.69. That is about $-31 per day (pessimistic $-62).
-- **Hours with a positive net:** 16 of 40.
+- **Hours replayed:** 41 (36.1 h of data).
+- **Reward:** $78.90 (pessimistic $32.48, optimistic $114.88).
+- **Fill PnL** (marked to mid): $-143.89 on 202 fills, $5,205 traded.
+- **Net:** $-64.99, pessimistic $-111.41. That is about $-43 per day (pessimistic $-74).
+- **Hours with a positive net:** 16 of 41.
 
-- **Open inventory now:** $369.03 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-55.58, pessimistic $-100.98. Inventory at liquidation $358.74 against $369.03 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -9.06% (pessimistic -18.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $600 of bids.
+- **Open inventory now:** $143.53 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-68.82, pessimistic $-115.24. Inventory at liquidation $139.70 against $143.53 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -13.00% (pessimistic -22.28%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $54.90 (pessimistic $21.81, optimistic $79.55).
-- **Fill PnL** (marked to mid): $-52.59 on 96 fills, $2,917 traded.
-- **Net:** $2.31, pessimistic $-30.77. That is about $3 per day (pessimistic $-35).
-- **Hours with a positive net:** 12 of 24.
+- **Reward:** $53.88 (pessimistic $21.66, optimistic $78.28).
+- **Fill PnL** (marked to mid): $-76.36 on 98 fills, $2,910 traded.
+- **Net:** $-22.49, pessimistic $-54.70. That is about $-26 per day (pessimistic $-63).
+- **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
@@ -65,12 +65,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/10 | 4 | 0 | 1.28 | -3.19 | -1.91 | -2.78 | +nan | 301 |
 | 20261222/11 | 4 | 2 | 1.97 | 4.61 | 6.57 | 5.41 | -3.04 | 122 |
 | 20261222/12 | 4 | 4 | 3.33 | -33.28 | -29.95 | -32.07 | -1.42 | 369 |
+| 20261222/13 | 4 | 10 | 2.06 | -21.77 | -19.71 | -20.73 | +1.86 | 144 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 16.02 | -35.98 | -19.97 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 16.13 | -51.92 | -35.79 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 3.31 | -16.92 | -13.61 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 3.08 | -13.00 | -9.92 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.54 | -11.24 | -8.69 |
@@ -80,9 +81,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.16 | -1.89 | -1.73 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.01 | 0.00 | 1.01 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 1.41 | 0.00 | 1.41 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 19.89 | -18.05 | 1.84 |
+| Will Brazil's Q4 2026 GDP growth rate (QoQ) be between 0.1% and 0.3%? | 1.59 | 0.00 | 1.59 |
 | Liu Guoliang purged by December 31, 2027? | 1.83 | 0.30 | 2.13 |
 | Will South Korea’s 2026 Annual Inflation be between 2.7% and 2.9%? | 1.56 | 0.63 | 2.19 |
 | Liu Guoliang purged by March 31, 2027? | 3.05 | 0.80 | 3.84 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 5.25 | 7.09 | 12.34 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 5.61 | 4.15 | 9.76 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.04 | 7.81 | 12.85 |
