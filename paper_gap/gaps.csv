@@ -306,3 +306,69 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-22T20:12:54.161,exclusive,How many gifts will Santa deliver in 2026?,7,0.005,0.04424,133.97012
 2026-12-22T20:14:19.152,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,33.996,0.3,49.85
 2026-12-22T20:18:18.243,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,0.005,0.16274,34.61395
+2026-12-22T19:27:12.381,number,"Will the price of Bitcoin be above $52,000 on December 24?",2,3524.77,0.08511,0.74549
+2026-12-22T19:58:05.414,number,"Will the price of Bitcoin be above $56,000 on December 26?",2,1815.582,0.07922,0.99021
+2026-12-22T20:20:54.330,number,Pacifica FDV above $1B one day after launch?,2,318.224,0.28315,4.98584
+2026-12-22T20:21:03.908,number,"Will Dogecoin reach $0.16 by December 31, 2026?",2,308.919,0.28315,4.98584
+2026-12-22T20:21:03.908,number,"Will Dogecoin reach $0.28 by December 31, 2026?",2,308.919,0.48513,4.97574
+2026-12-22T20:21:03.908,number,"Will Dogecoin reach $0.32 by December 31, 2026?",2,308.919,0.48513,4.97574
+2026-12-22T20:21:03.908,number,"Will Dogecoin reach $0.40 by December 31, 2026?",2,42.76,0.28315,4.98584
+2026-12-22T20:21:03.921,number,"Will Dogecoin reach $0.16 by December 31, 2026?",2,308.899,0.28315,4.98584
+2026-12-22T20:21:03.921,number,"Will Dogecoin reach $0.28 by December 31, 2026?",2,308.899,0.48513,4.97574
+2026-12-22T20:21:03.921,number,"Will Dogecoin reach $0.32 by December 31, 2026?",2,308.899,0.48513,4.97574
+2026-12-22T20:21:03.921,number,"Will Dogecoin reach $0.40 by December 31, 2026?",2,42.747,0.28315,4.98584
+2026-12-22T20:21:04.748,number,"Will Dogecoin reach $0.16 by December 31, 2026?",2,308.536,0.28315,4.98584
+2026-12-22T20:21:04.748,number,"Will Dogecoin reach $0.28 by December 31, 2026?",2,308.536,0.48513,4.97574
+2026-12-22T20:21:04.748,number,"Will Dogecoin reach $0.32 by December 31, 2026?",2,308.536,0.48513,4.97574
+2026-12-22T20:21:07.004,number,StandX FDV above $2B one day after launch?,2,306.28,0.38414,4.98079
+2026-12-22T20:21:12.070,number,StandX FDV above $2B one day after launch?,2,301.059,0.38414,4.98079
+2026-12-22T20:21:29.636,number,"Will Pump.fun reach $0.0080 by December 31, 2026?",2,283.648,0.38414,4.98079
+2026-12-22T20:21:29.636,number,"Will Pump.fun reach $0.0090 by December 31, 2026?",2,283.648,0.58612,4.97069
+2026-12-22T20:21:31.739,exclusive,Elon Musk # tweets in December 2026?,4,395.003,0.1022,2.87902
+2026-12-22T20:21:58.067,number,"Will Dogecoin reach $0.40 by December 31, 2026?",2,177.897,0.18216,4.99594
+2026-12-22T20:21:58.067,number,"Will Dogecoin reach $0.40 by December 31, 2026?",2,177.897,0.18216,4.99594
+2026-12-22T20:25:06.926,number,"Will Dogecoin reach $0.40 by December 31, 2026?",2,65.894,0.28315,4.98584
+2026-12-22T20:25:06.926,number,"Will Dogecoin reach $0.40 by December 31, 2026?",2,65.901,0.28315,4.98584
+2026-12-22T20:26:54.447,number,"Will Bitcoin reach $62,500 in December?",2,13.276,0.07727,132.83728
+2026-12-22T20:27:07.773,number,"Will Bitcoin reach $62,500 in December?",2,0.259,0.07727,199.84547
+2026-12-22T20:27:08.075,number,"Will Bitcoin reach $62,500 in December?",2,0.16,0.07727,0.0
+2026-12-22T20:27:08.260,number,"Will Bitcoin reach $62,500 in December?",2,0.158,0.17629,199.84547
+2026-12-22T20:27:08.451,number,"Will Bitcoin reach $62,500 in December?",2,0.148,0.07727,0.0
+2026-12-22T20:27:08.628,number,"Will Bitcoin reach $62,500 in December?",2,0.197,0.07727,199.84547
+2026-12-22T20:27:08.862,number,"Will Bitcoin reach $62,500 in December?",2,0.153,0.07727,0.0
+2026-12-22T20:27:09.059,number,"Will Bitcoin reach $62,500 in December?",2,0.173,0.07727,199.84547
+2026-12-22T20:27:09.275,number,"Will Bitcoin reach $62,500 in December?",2,0.172,0.07727,132.83728
+2026-12-22T20:27:09.474,number,"Will Bitcoin reach $62,500 in December?",2,0.327,0.07727,199.84547
+2026-12-22T20:27:09.871,number,"Will Bitcoin reach $62,500 in December?",2,0.207,0.07727,0.0
+2026-12-22T20:27:10.132,number,"Will Bitcoin reach $62,500 in December?",2,0.179,0.17629,199.84547
+2026-12-22T20:27:10.379,number,"Will Bitcoin reach $62,500 in December?",2,0.164,0.07727,132.83728
+2026-12-22T20:27:10.573,number,"Will Bitcoin reach $62,500 in December?",2,0.179,0.07727,199.84547
+2026-12-22T20:27:10.819,number,"Will Bitcoin reach $62,500 in December?",2,0.201,0.07727,0.0
+2026-12-22T20:27:11.059,number,"Will Bitcoin reach $62,500 in December?",2,0.143,0.07727,199.84547
+2026-12-22T20:27:11.243,number,"Will Bitcoin reach $62,500 in December?",2,0.183,0.07727,0.0
+2026-12-22T20:27:11.449,number,"Will Bitcoin reach $62,500 in December?",2,0.145,0.07727,199.84547
+2026-12-22T20:27:11.630,number,"Will Bitcoin reach $62,500 in December?",2,0.162,0.07727,0.0
+2026-12-22T20:27:11.820,number,"Will Bitcoin reach $62,500 in December?",2,0.171,0.07727,199.84547
+2026-12-22T20:27:12.027,number,"Will Bitcoin reach $62,500 in December?",2,0.187,0.07727,0.0
+2026-12-22T20:27:12.242,number,"Will Bitcoin reach $62,500 in December?",2,0.163,0.07727,199.84547
+2026-12-22T20:27:12.448,number,"Will Bitcoin reach $62,500 in December?",2,0.159,0.07727,0.0
+2026-12-22T20:27:12.633,number,"Will Bitcoin reach $62,500 in December?",2,0.155,0.17629,199.84547
+2026-12-22T20:27:12.792,number,"Will Bitcoin reach $62,500 in December?",2,0.0,0.17629,0.0
+2026-12-22T20:35:39.947,exclusive,Lowest temperature in Moscow on December 22?,6,0.005,0.09102,249.95449
+2026-12-22T20:35:45.059,exclusive,Lowest temperature in Moscow on December 22?,6,0.004,0.09102,49.9909
+2026-12-22T20:36:11.825,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",16,0.005,0.03194,74.9984
+2026-12-22T20:36:12.771,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",16,0.005,0.03234,112.12174
+2026-12-22T20:36:15.473,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",16,0.005,0.03312,25.49944
+2026-12-22T20:36:15.762,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",16,0.005,0.03324,132.14707
+2026-12-22T20:36:39.004,exclusive,"Elon Musk # tweets December 21 - December 23, 2026?",7,0.022,0.32387,0.0
+2026-12-22T20:38:08.720,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",16,0.005,0.1289,239.97938
+2026-12-22T20:40:22.591,exclusive,Highest temperature in Chicago on December 22?,3,0.005,0.018,46.19584
+2026-12-22T20:40:22.618,exclusive,Highest temperature in Chicago on December 22?,3,0.004,0.018,9.9991
+2026-12-22T19:36:23.740,number,"Will ""The Angry Birds Movie 3"" score at least 50 on the Rotten Tomatoes Tomatometer?",2,4363.695,0.08906,4.99555
+2026-12-22T20:43:57.522,exclusive,"Elon Musk # tweets December 22 - December 29, 2026?",23,0.004,0.07464,40.91861
+2026-12-22T20:44:54.118,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,2.461,0.3,48.73336
+2026-12-22T20:45:18.348,exclusive,Highest temperature in Istanbul on December 22?,2,0.006,0.097,8.98126
+2026-12-22T20:45:42.667,exclusive,"Elon Musk # tweets December 22 - December 29, 2026?",23,16.326,0.37286,12.97955
+2026-12-22T20:49:07.825,number,"Will ""The Angry Birds Movie 3"" score at least 50 on the Rotten Tomatoes Tomatometer?",2,33.358,0.09104,4.99545
+2026-12-22T20:49:07.825,number,"Will ""The Angry Birds Movie 3"" score at least 50 on the Rotten Tomatoes Tomatometer?",2,33.358,0.09104,4.99545
+2026-12-22T20:49:07.825,number,"Will ""The Angry Birds Movie 3"" score at least 50 on the Rotten Tomatoes Tomatometer?",2,33.358,0.19005,4.9905
