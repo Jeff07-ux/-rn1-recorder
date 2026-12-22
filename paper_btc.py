@@ -276,6 +276,7 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: di
     pos, delay, step = st["pos"], prm["delay"], prm.get("step", STEP)
     size, max_net, skew, pull = prm.get("size", SIZE), prm.get("max_net", MAX_NET), prm.get("skew", 0.0), prm.get("pull", 0.0)
     one, hold = int(round(1 / step)), int(round(2 / step))
+    over, twin = prm.get("overcommit", False), prm.get("twin", False)      # paper_levels.py only
     until = {m["condition_id"]: [-1, -1] for m in ms}     # q2_pull: no order on this side before this step
     M = [m for m in sorted(ms, key=lambda x: x["end_ts"]) if m["condition_id"] in F and m["kind"] in prm.get("kinds", FAST + SLOW)]
     O = {m["condition_id"]: ([], []) for m in M}          # resting orders per side: [price, left, ahead, active from, cancelled at]
@@ -320,6 +321,9 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: di
                         o[2] = min(o[2], level(b, side, o[0], tt - .001))
                         x = min(o[1], max(q - o[2], 0.0))
                         o[2] = max(o[2] - q, 0.0)
+                    if over:                              # no cash is reserved across markets: closing shares are free, new ones need cash
+                        q0 = pos.get(c)
+                        x = min(x, (q0[1 - side] if q0 else 0.0) + max(st["cash"], 0.0) / cost_of(side, o[0]))
                     x = math.floor(x * 100 + 1e-6) / 100
                     if x <= 0:
                         continue
@@ -352,6 +356,8 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: di
             bb, ba = (b["bb"][j], b["ba"][j]) if j >= 0 and t - b["bt"][j] < 600 else (np.nan, np.nan)
             p = pos.get(c)
             net = p[0] - p[1] if p else 0.0
+            if twin and (w := pos.get(m.get("twin"))):
+                net += w[0] - w[1]                        # both markets on the same level count as one position
             if f == f and "blend" in prm and bb == bb and 0 < ba - bb <= .1:
                 f = (1 - prm["blend"]) * f + prm["blend"] * (bb + ba) / 2
             base = prm["edge"] + (prm["move"] * math.sqrt(delay) * mv[c][k] if "move" in prm and f == f else 0.0)
@@ -379,7 +385,11 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: di
                 if cur is not None:
                     continue                              # the new order goes in once the cancel has landed
                 need = cost_of(side, want) * size
-                if need > st["cash"] - res + 1e-9:
+                if over:
+                    opp = p[1 - side] if p else 0.0
+                    if cost_of(side, want) * max(size - opp, 0) + sum(cost_of(s, o[0]) * o[1] for s in (0, 1) for o in od[s]) > st["cash"] + opp + 1e-9:
+                        continue
+                elif need > st["cash"] - res + 1e-9:
                     continue
                 ta = t + delay
                 jj = np.searchsorted(b["bt"], ta, side="right") - 1

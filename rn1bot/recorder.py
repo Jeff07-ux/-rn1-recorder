@@ -441,6 +441,45 @@ def select_btc(http: Http, now: float, max_markets: int) -> list[dict]:
     return rows[:max_markets]
 
 
+# Mode "levels" (2026-12-22): every open "what price will Bitcoin / Ethereum hit" market (day, week, month, year), Binance best bid / ask of both
+# coins (stream `spot`, field `s`), and a full book snapshot of each market every LEVELS_SNAP_S (an hour file must not start with unknown queues).
+LEVELS_RX = re.compile(r"^what-price-will-(bitcoin|ethereum)-hit-(on-|in-|before-)?")
+LEVELS_Q = re.compile(r"(dip to|reach) \$([\d,]+(?:\.\d+)?)")
+LEVELS_KIND = {"on-": "day", None: "week", "in-": "month", "before-": "year"}
+LEVELS_SPOT_URL = "wss://data-stream.binance.vision/stream?streams=btcusdt@bookTicker/ethusdt@bookTicker"
+LEVELS_SNAP_S = 120.0
+LEVELS_SPOT_S = 0.2          # at most one spot line per coin in this many seconds
+
+
+def level_rows(events: list, now: float) -> list[dict]:
+    rows = {}
+    for ev in events:
+        k = LEVELS_RX.search(str(ev.get("slug")))
+        for m in (ev.get("markets") or []) if k else ():
+            q, end, toks = LEVELS_Q.search(str(m.get("question"))), _ts(m.get("endDate")), _jl(m.get("clobTokenIds"))
+            if not q or end is None or end <= now or len(toks) != 2 or m.get("closed") or not m.get("acceptingOrders"):
+                continue
+            c = (m.get("conditionId") or "").lower()
+            rows[c] = {"condition_id": c, "tokens": toks, "kind": LEVELS_KIND[k[2]], "coin": k[1], "side": "low" if q[1] == "dip to" else "high",
+                       "level": float(q[2].replace(",", "")), "question": m.get("question"), "slug": m.get("slug"), "event_slug": ev["slug"],
+                       "outcomes": _jl(m.get("outcomes")), "end_ts": end, "volume24h": float(m.get("volume24hr") or 0),
+                       "tick": m.get("orderPriceMinTickSize"), "min_size": m.get("orderMinSize"), "fee_schedule": m.get("feeSchedule")}
+    return list(rows.values())
+
+
+def select_levels(http: Http, now: float, max_markets: int) -> list[dict]:
+    out = []
+    for off in range(0, 600, 100):
+        body = http.get(GAMMA_API + "/events", {"tag_slug": "hit-price", "closed": "false", "active": "true", "limit": 100, "offset": off},
+                        limiter="gamma") or []
+        out += body
+        if len(body) < 100:
+            break
+    rows = level_rows(out, now)
+    rows.sort(key=lambda x: (x["kind"] not in ("month", "year"), -x["volume24h"]))
+    return rows[:max_markets]
+
+
 def plan_shards(current: list[set[str]], wanted: set[str], size: int = SHARD_TOKENS) -> tuple[list[int], list[set[str]]]:
     """Return (indexes of shards to close, new shards to open). A shard closes only when none
     of its tokens are wanted any more; new tokens go into new shards of at most `size`."""
@@ -483,6 +522,7 @@ class Recorder:
         self.rn1_watermark = time.time() - 120
         self.odds_source = odds_source
         self.stopping = asyncio.Event()
+        self.snap_tokens: list[str] = []           # mode "levels": first outcome of every recorded market
 
     # ------------------------------------------------ websocket shard
     async def _shard(self, tokens: set[str]) -> None:
@@ -568,6 +608,9 @@ class Recorder:
                     rows = await asyncio.to_thread(select_reward_small, self.http, time.time(), self.max_markets)
                 elif self.mode == "btc":
                     rows = await asyncio.to_thread(select_btc, self.http, time.time(), self.max_markets)
+                elif self.mode == "levels":
+                    rows = await asyncio.to_thread(select_levels, self.http, time.time(), self.max_markets)
+                    self.snap_tokens = [r["tokens"][0] for r in rows]
                 else:
                     rows = await asyncio.to_thread(select_markets, self.http, time.time(), self.horizon_h,
                                                    self.lookback_h, self.max_markets)
@@ -584,7 +627,7 @@ class Recorder:
             except Exception as e:  # noqa: BLE001
                 self.w.write("health", {"rt": time.time(), "event": "refresh_error", "error": str(e)[:300]})
                 print(f"[{_now()}] refresh error: {e}", flush=True)
-            await self._sleep(BTC_REFRESH_S if self.mode == "btc" else REFRESH_S)
+            await self._sleep(BTC_REFRESH_S if self.mode in ("btc", "levels") else REFRESH_S)
 
     def _poll_rn1(self) -> list[dict]:
         # Fixed 15-minute lookback: the Data API can publish fills late and out of order,
@@ -600,7 +643,7 @@ class Recorder:
         return out
 
     async def _rn1_loop(self) -> None:
-        if self.mode == "btc":
+        if self.mode in ("btc", "levels"):
             return
         while not self.stopping.is_set():
             try:
@@ -665,6 +708,52 @@ class Recorder:
                 self.w.write("health", {"rt": time.time(), "event": "spot_error", "error": str(e)[:200]})
                 await self._sleep(backoff)
                 backoff = min(backoff * 2, 30)
+
+    async def _levels_spot_loop(self) -> None:
+        """Mode "levels" only: Binance best bid / ask of BTCUSDT and ETHUSDT."""
+        import websockets
+        last, last_w, backoff = {}, {}, 1.0
+        while not self.stopping.is_set():
+            try:
+                async with websockets.connect(LEVELS_SPOT_URL, max_size=2 ** 22) as ws:
+                    async for raw in ws:
+                        rt = time.time()
+                        d = _loads(raw).get("data") or {}
+                        s = {"BTCUSDT": "bitcoin", "ETHUSDT": "ethereum"}.get(d.get("s"))
+                        if s is None or (d["b"], d["a"]) == last.get(s) or rt - last_w.get(s, 0) < LEVELS_SPOT_S:
+                            continue
+                        backoff, last[s], last_w[s] = 1.0, (d["b"], d["a"]), rt
+                        self.w.write("spot", {"rt": round(rt, 3), "s": s, "b": float(d["b"]), "a": float(d["a"])})
+            except asyncio.CancelledError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                self.w.write("health", {"rt": time.time(), "event": "spot_error", "error": str(e)[:200]})
+            await self._sleep(backoff)
+            backoff = min(backoff * 2, 30)
+
+    def _fetch_books(self, toks: list[str]) -> list[dict]:
+        import requests
+        out = []
+        for i in range(0, len(toks), 100):
+            r = requests.post(CLOB_API + "/books", json=[{"token_id": t} for t in toks[i:i + 100]], timeout=20)
+            r.raise_for_status()
+            out += r.json()
+        return out
+
+    async def _snap_loop(self) -> None:
+        """Mode "levels" only: full books over HTTP, stored like the snapshots of the socket (kind 1), stamped with our receive time
+        on the exchange's clock: a quiet book carries an old time of its own."""
+        while not self.stopping.is_set():
+            if self.snap_tokens:
+                try:
+                    bs = await asyncio.to_thread(self._fetch_books, list(self.snap_tokens))
+                    rt = time.time()
+                    lag = min((v[0] / v[1] for v in self.stats.shard_lag.values() if v[1]), default=0.0)
+                    for b in bs:
+                        self.book.add(rt, {**b, "event_type": "book", "timestamp": int((rt - lag) * 1000)})
+                except Exception as e:  # noqa: BLE001
+                    self.w.write("health", {"rt": time.time(), "event": "snap_error", "error": str(e)[:200]})
+            await self._sleep(LEVELS_SNAP_S if self.snap_tokens else 2)
 
     async def _feed_loop(self, name: str, url: str, sub: dict | None) -> None:
         """Mode "btc" only: one of BTC_FEEDS. A feed that is blocked where this runs only leaves a health line."""
@@ -743,6 +832,8 @@ class Recorder:
         jobs = [asyncio.create_task(j()) for j in (self._refresh_loop, self._rn1_loop, self._odds_loop, self._health_loop, self._spot_loop)]
         if self.mode == "btc":
             jobs += [asyncio.create_task(self._feed_loop(n, *x)) for n, x in BTC_FEEDS.items()]
+        if self.mode == "levels":
+            jobs += [asyncio.create_task(self._levels_spot_loop()), asyncio.create_task(self._snap_loop())]
         try:
             await self.stopping.wait()
         finally:
