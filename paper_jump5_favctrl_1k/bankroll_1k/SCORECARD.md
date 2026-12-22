@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 35 (31.0 h of data).
-- **Reward:** $152.04 (pessimistic $64.74, optimistic $215.39).
-- **Fill PnL** (marked to mid): $-155.43 on 284 fills, $5,573 traded.
-- **Net:** $-3.38, pessimistic $-90.68. That is about $-3 per day (pessimistic $-70).
-- **Hours with a positive net:** 21 of 35.
+- **Hours replayed:** 36 (32.0 h of data).
+- **Reward:** $155.39 (pessimistic $65.93, optimistic $219.66).
+- **Fill PnL** (marked to mid): $-158.08 on 285 fills, $5,659 traded.
+- **Net:** $-2.70, pessimistic $-92.15. That is about $-2 per day (pessimistic $-69).
+- **Hours with a positive net:** 22 of 36.
 
-- **Open inventory now:** $491.79 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-26.11, pessimistic $-113.41. Inventory at liquidation $469.06 against $491.79 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -0.34% (pessimistic -9.07%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,400 of bids.
+- **Open inventory now:** $475.44 across 12 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-23.25, pessimistic $-112.70. Inventory at liquidation $454.89 against $475.44 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -0.27% (pessimistic -9.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $101.68 (pessimistic $42.02, optimistic $147.40).
-- **Fill PnL** (marked to mid): $-82.22 on 158 fills, $3,381 traded.
-- **Net:** $19.45, pessimistic $-40.20. That is about $22 per day (pessimistic $-46).
+- **Hours replayed:** 24 (21.8 h of data).
+- **Reward:** $104.63 (pessimistic $43.03, optimistic $151.08).
+- **Fill PnL** (marked to mid): $-86.20 on 159 fills, $3,467 traded.
+- **Net:** $18.43, pessimistic $-43.17. That is about $20 per day (pessimistic $-48).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
@@ -60,6 +60,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/06 | 11 | 11 | 6.89 | 3.60 | 10.49 | 7.09 | +0.03 | 408 |
 | 20261222/07 | 12 | 6 | 5.96 | 0.67 | 6.64 | 2.92 | -3.44 | 361 |
 | 20261222/08 | 13 | 12 | 5.32 | -19.22 | -13.90 | -17.18 | -1.87 | 492 |
+| 20261222/09 | 10 | 1 | 3.34 | -2.65 | 0.69 | -1.47 | +0.50 | 475 |
 
 ## Worst and best markets since start
 
@@ -72,12 +73,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.61 | -11.24 | -8.63 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 16.37 | -23.91 | -7.55 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 4.64 | -9.59 | -4.95 |
-| Will Microsoft acquire or acquihire an AI lab before 2028? | 2.24 | -5.80 | -3.56 |
+| Will "Slay the Spire 2" win Best Handheld Game at the 2026 Steam Awards? | 0.45 | -3.60 | -3.15 |
 | Liu Guoliang purged by June 30, 2027? | 2.93 | 1.00 | 3.93 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 1.88 | 2.31 | 4.19 |
 | Liu Guoliang purged by March 31, 2027? | 2.97 | 1.60 | 4.57 |
 | Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 4.96 | -0.01 | 4.95 |
 | Daniel Ortega out as leader of Nicaragua by December 31, 2027? | 2.59 | 3.07 | 5.67 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 16.14 | -9.04 | 7.10 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 3.35 | 9.12 | 12.47 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 14.47 | 16.64 | 31.11 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 16.84 | -9.47 | 7.37 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 3.70 | 7.76 | 11.46 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 14.82 | 16.64 | 31.46 |
