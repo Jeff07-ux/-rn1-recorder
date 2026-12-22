@@ -4,21 +4,21 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 36 (32.0 h of data).
-- **Reward:** $496.19 (pessimistic $227.81, optimistic $624.11).
-- **Fill PnL** (marked to mid): $-227.57 on 1,241 fills, $16,013 traded.
-- **Net:** $268.62, pessimistic $0.24. That is about $201 per day (pessimistic $0).
-- **Hours with a positive net:** 27 of 36.
+- **Hours replayed:** 38 (33.1 h of data).
+- **Reward:** $510.11 (pessimistic $233.72, optimistic $643.61).
+- **Fill PnL** (marked to mid): $-209.81 on 1,284 fills, $16,776 traded.
+- **Net:** $300.30, pessimistic $23.90. That is about $218 per day (pessimistic $17).
+- **Hours with a positive net:** 29 of 38.
 
-- **Open inventory now:** $3,457.44 across 100 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $69.87, pessimistic $-198.51. Inventory at liquidation $3,258.69 against $3,457.44 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +5.37% (pessimistic +0.00%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,400 of bids.
+- **Open inventory now:** $3,634.42 across 105 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $69.96, pessimistic $-206.44. Inventory at liquidation $3,404.08 against $3,634.42 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +6.01% (pessimistic +0.48%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.8 h of data).
-- **Reward:** $320.99 (pessimistic $147.79, optimistic $418.36).
-- **Fill PnL** (marked to mid): $-207.74 on 778 fills, $10,039 traded.
-- **Net:** $113.25, pessimistic $-59.95. That is about $125 per day (pessimistic $-66).
+- **Hours replayed:** 24 (21.0 h of data).
+- **Reward:** $300.40 (pessimistic $135.23, optimistic $393.01).
+- **Fill PnL** (marked to mid): $-196.59 on 765 fills, $10,208 traded.
+- **Net:** $103.81, pessimistic $-61.36. That is about $119 per day (pessimistic $-70).
 - **Hours with a positive net:** 18 of 24.
 
 ## By hour
@@ -61,6 +61,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/07 | 22 | 8 | 10.69 | 27.66 | 38.35 | 32.03 | -2.16 | 3,365 |
 | 20261222/08 | 23 | 19 | 12.01 | -13.36 | -1.35 | -9.27 | -1.22 | 3,332 |
 | 20261222/09 | 23 | 18 | 8.06 | -4.23 | 3.83 | -1.22 | -1.12 | 3,457 |
+| 20261222/10 | 19 | 4 | 2.45 | 2.23 | 4.68 | 3.27 | -0.06 | 3,474 |
+| 20261222/10 | 25 | 39 | 11.48 | 15.52 | 27.00 | 20.39 | -1.35 | 3,634 |
 
 ## Worst and best markets since start
 
@@ -71,9 +73,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 22.15 | -78.28 | -56.13 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 16.10 | -72.04 | -55.94 |
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 3.23 | -50.63 | -47.40 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 24.95 | -71.64 | -46.68 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 26.99 | -67.41 | -40.42 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 10.96 | -49.02 | -38.07 |
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 3.51 | -28.06 | -24.54 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 3.82 | -31.45 | -27.63 |
 | Will Spider-Man die in Avengers: Doomsday? | 6.77 | 22.95 | 29.72 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.83 | 33.69 | 35.52 |
 | Will the highest temperature in London be 10°C on December 21? | 2.15 | 43.88 | 46.02 |
