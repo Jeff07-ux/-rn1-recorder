@@ -26,6 +26,12 @@ NAME, START = "paper_maker", "2026122213"
 BANK, STEP, STOP = 500.0, .5, 3600.0                      # STOP: no quotes in the last hour of a market
 BASE = dict(edge=.0025, lag=.3, delay=.5, size=20.0, max_net=60.0, skew=.0025, kinds=("day", "week", "month", "year"))
 ACCOUNTS = {"main": BASE, "slow_5s": dict(BASE, lag=3.0, delay=2.0), "edge_1c": dict(BASE, edge=.01), "day_week": dict(BASE, kinds=("day", "week"))}
+# Two accounts with limited direction risk (2026-12-22, approved by the user, from hour 2026122214). dir_cap: |Bitcoin| + |Ethereum| exposure in $ of coin that
+# an order may lead to; it shrinks to fit (at least MIN_ORDER shares), orders that reduce the exposure are always allowed. day_stop: no orders for the rest of
+# the UTC day after this loss at mid price. They differ only in reaction time: 0.3 s and 0.8 s.
+SAFE = dict(BASE, edge=.01, step=.1, dir_cap=300.0, day_stop=15.0, start="2026122214")
+ACCOUNTS |= {"safe_fast": dict(SAFE, lag=.1, delay=.2), "safe_now": dict(SAFE, lag=.3, delay=.5)}
+MIN_ORDER = 5.0
 MARKS = (10, 60, 600)
 LEDGER = "hour hours fills bought cash equity_mid equity_sold".split()
 FILLS = ["hour", "t", "coin", "kind", "dir", "level", "cid", "side", "px", "sh", "before", *[f"g{z}" for z in MARKS], "rebate"]
@@ -72,22 +78,55 @@ def read_part(root: Path, day: str, hh: str) -> dict:
     return dict(key=day + hh, ms=[m for c, m in ms.items() if c in books], books=books, spot=spot, span=span)
 
 
-def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, st: dict, prm: dict, res: dict) -> list:
+def deltas(m: dict, v: np.ndarray, spot: np.ndarray) -> np.ndarray:
+    """$ of coin that one Yes share behaves like: the change of its price for a small relative move of the coin, from the same one-touch formula as the fair price."""
+    u = np.log(m["level"] / spot) if m["side"] == "high" else np.log(spot / m["level"])
+    ok = (u > 1e-5) & (v > .004) & (v < .996)
+    z = np.where(ok, np.interp(np.where(ok, v, .5), P._P, P._Z), 0.0)
+    return np.where(ok, 2 * np.exp(-z * z / 2) / math.sqrt(2 * math.pi) * -z / np.where(ok, u, 1.0) * (1 if m["side"] == "high" else -1), 0.0)
+
+
+def fit(size: float, d: float, here: float, other: float, cap: float) -> float:
+    """Shares of an order that fit under the exposure cap. d: exposure per share, here: exposure of this coin now, other: |exposure| of the other coin."""
+    after = lambda x: abs(here + d * x) + other
+    if after(size) <= cap or after(size) < abs(here) + other:
+        return size
+    x = math.floor((cap - other - math.copysign(1, d) * here) / abs(d))
+    return float(x) if x >= MIN_ORDER else 0.0
+
+
+def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, st: dict, prm: dict, res: dict, risk: dict | None = None) -> list:
     """One part for one account. st = {"cash", "pos": {cid: [yes, no, cost]}}, res = {cid: (winner, closing time)}.
+    risk (accounts with dir_cap): {"delta": {cid: exposure per Yes share}, "value": {cid: price of Yes}, "coin": {cid: coin}}, one number per step, and
+    "rest": {cid: last price} for held markets that are not in this part.
     Returns fills [cid, side, time, price paid, shares]; side 0 buys Yes at the bid, side 1 buys No through the ask."""
     pos, fills = st["pos"], []
     tick = {m["condition_id"]: float(m.get("tick") or .01) for m in ms}
-    M = [m["condition_id"] for m in ms if m["condition_id"] in F]
+    M, known = [m["condition_id"] for m in ms if m["condition_id"] in F], -1
     fair = {c: F[c].tolist() for c in M}
     seen = {c: np.searchsorted(books[c]["bt"], grid - prm["lag"], side="right") - 1 for c in M}
     O, ptr = {c: ([], []) for c in M}, {c: 0 for c in M}  # orders per side: [price, left, ahead, active from, cancelled at]
     size, cap, edge, delay = prm["size"], prm["max_net"], prm["edge"], prm["delay"]
     cost = lambda side, p: p if side == 0 else 1 - p
+    every, expo, halted = max(1, round(1 / (grid[1] - grid[0]))) if len(grid) > 1 else 1, {}, False
+    gross = 0.0
     for k, t in enumerate(grid.tolist()):
         if k % 60 == 0:
             for c in [c for c in pos if c in res and res[c][1] <= t]:
                 y, n, _ = pos.pop(c)
                 st["cash"] += y * res[c][0] + n * (1 - res[c][0])
+        if risk and (k % every == 0 or len(fills) != known):       # exposure and the day's result: once a second and after a fill
+            known, expo, eq = len(fills), {}, st["cash"]
+            for c, (y, n, co) in pos.items():
+                if c in risk["delta"]:
+                    expo[risk["coin"][c]] = expo.get(risk["coin"][c], 0.0) + (y - n) * risk["delta"][c][k]
+                v = risk["value"][c][k] if c in risk["value"] else risk["rest"].get(c, math.nan)
+                eq += co if v != v else y * v + n * (1 - v)
+            if st.get("day", [None])[0] != int(t // 86400):
+                st["day"] = [int(t // 86400), eq, False]           # day, worth at its start, stopped
+            if eq < st["day"][1] - prm["day_stop"]:
+                st["day"][2] = True
+            halted, gross = st["day"][2], sum(abs(z) for z in expo.values())
         for c in M:
             f, od, b = fair[c][k], O[c], books[c]
             tr, i = b["tr"], ptr[c]
@@ -137,8 +176,17 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, st: dict, prm: di
                 want = None
                 if f == f and 0 < bb < ba:
                     x = min(bb, math.floor((e - edge) / tk + 1e-6) * tk) if side == 0 else max(ba, math.ceil((e + edge) / tk - 1e-6) * tk)
-                    if .02 <= x <= .98 and (net if side == 0 else -net) + size <= cap + 1e-9:
+                    if .02 <= x <= .98 and (net if side == 0 else -net) + prm["size"] <= cap + 1e-9:
                         want = round(x, 4)
+                size = prm["size"]
+                if risk and want is not None:
+                    d, here = risk["delta"][c][k] * (1 if side == 0 else -1), expo.get(risk["coin"][c], 0.0)
+                    rest = gross - abs(here)
+                    if halted or max(abs(here), abs(here + d * size)) + rest > prm["dir_cap"]:      # else it fits for sure
+                        size = 0.0 if halted else fit(size, d, here, rest, prm["dir_cap"])
+                        now = next((o[1] for o in od[side] if o[4] == math.inf), None)
+                        if size == 0 or now is not None and fit(now, d, here, rest, 1.1 * prm["dir_cap"]) < now:
+                            want = None                   # no order, and an order that no longer fits is cancelled
                 cur = next((o for o in od[side] if o[4] == math.inf), None)
                 if cur is not None:
                     room = (e - cur[0]) if side == 0 else (cur[0] - e)
@@ -170,16 +218,24 @@ def play(d: dict, prm: dict, st: dict, res: dict, last: dict, done_to: float) ->
     lo, hi = max(done_to, d["span"][0] + 5), d["span"][1]
     if hi - lo < 60:
         return None
-    fills, grid = [], math.ceil(lo) + STEP * np.arange(int((hi - math.ceil(lo)) / STEP))
-    F, V, info = {}, {}, {m["condition_id"]: m for m in d["ms"]}
+    step = prm.get("step", STEP)
+    fills, grid = [], math.ceil(lo) + step * np.arange(int((hi - math.ceil(lo)) / step))
+    F, V, info, before = {}, {}, {m["condition_id"]: m for m in d["ms"]}, {c: x[0] - x[1] for c, x in st["pos"].items()}
+    none = (np.array([0.0]), np.array([np.nan]))
     for c, m in info.items():
-        fv, v = P.fair(m, d["books"][c], d["spot"].get(m["coin"], (np.array([0.0]), np.array([np.nan]))), grid + P.LAG - prm["lag"], int(P.SMOOTH * P.STEP / STEP))
+        fv, v = P.fair(m, d["books"][c], d["spot"].get(m["coin"], none), grid + P.LAG - prm["lag"], int(P.SMOOTH * P.STEP / step))
         V[c] = v
-        if m["kind"] in prm["kinds"]:
+        if m["kind"] in prm["kinds"] and (d["books"][c]["tr"] or c in st["pos"]):      # without a trade in this part no order can fill
             F[c] = np.where(grid < min(m["end_ts"], res.get(c, (0, math.inf))[1]) - STOP, fv, np.nan)
         bb, ba = top_at(d["books"][c], hi)
         last[c] = (1.0, 1.0) if v[-1] == 1 else (bb, ba) if bb == bb else last.get(c, (np.nan, np.nan))
-    fl = simulate(d["ms"], d["books"], F, grid, st, prm, res)
+    risk = None
+    if "dir_cap" in prm:
+        S = {q: P.at(*d["spot"].get(q, none), grid - prm["lag"], 60.0) for q in {m["coin"] for m in d["ms"]}}
+        use = {c: pd.Series(V[c]).ffill().to_numpy() for c in set(F) | (set(st["pos"]) & set(info))}
+        risk = {"rest": {c: sum(last[c]) / 2 for c in st["pos"] if c in last}, "coin": {c: info[c]["coin"] for c in use}, "value": {c: v.tolist() for c, v in use.items()},
+                "delta": {c: pd.Series(np.where(np.isnan(S[info[c]["coin"]]), np.nan, deltas(info[c], v, S[info[c]["coin"]]))).ffill().fillna(0.0).tolist() for c, v in use.items()}}
+    fl = simulate(d["ms"], d["books"], F, grid, st, prm, res, risk)
     for c, side, t, pc, x in fl:
         m, r = info[c], []
         for z in (-5, *MARKS):
@@ -187,21 +243,39 @@ def play(d: dict, prm: dict, st: dict, res: dict, last: dict, done_to: float) ->
                 r.append(np.nan)
                 continue
             a, b = top_at(d["books"][c], t + z)
-            mid = 1.0 if z > 0 and V[c][min(int((t + z - grid[0]) / STEP), len(grid) - 1)] == 1 else (a + b) / 2
+            mid = 1.0 if z > 0 and V[c][min(int((t + z - grid[0]) / step), len(grid) - 1)] == 1 else (a + b) / 2
             r.append(((mid if side == 0 else 1 - mid) - pc) * 100)
         fee = m.get("fee_schedule") or {}
         fills.append([d["key"], t, m["coin"], m["kind"], m["side"], m["level"], c, side, pc, x, *r, fee.get("rate", 0) * fee.get("rebateRate", 0) * pc * (1 - pc) * x])
+    moved, top = direction(d, info, V, grid, step, before, fl, res, none)
     mid = sell = 0.0
     for c, (y, n, co) in st["pos"].items():
         bb, ba = last.get(c, (np.nan, np.nan))
         mid += co if bb != bb else y * (bb + ba) / 2 + n * (1 - (bb + ba) / 2)
         sell += co if bb != bb else y * bb + n * (1 - ba)
-    return [d["key"], len(grid) * STEP / 3600, len(fl), round(sum(x[3] * x[4] for x in fl), 2), round(st["cash"], 2), round(st["cash"] + mid, 2), round(st["cash"] + sell, 2)], fills, hi
+    return [d["key"], len(grid) * step / 3600, len(fl), round(sum(x[3] * x[4] for x in fl), 2), round(st["cash"], 2), round(st["cash"] + mid, 2), round(st["cash"] + sell, 2)], fills, hi, [d["key"], round(moved, 4), round(top, 2), int(bool(st.get("day", [0, 0, 0])[2]))]
+
+
+def direction(d: dict, info: dict, V: dict, grid: np.ndarray, step: float, before: dict, fl: list, res: dict, none: tuple) -> tuple:
+    """(profit that came only from the coins' own moves, largest |exposure| of both coins together in $), from the position at every fifth second."""
+    j = np.arange(0, len(grid), max(1, round(5 / step)))
+    g, by, E = grid[j], {}, {}
+    for c, side, t, _, x in fl:
+        by.setdefault(c, []).append((t, x if side == 0 else -x))
+    for c in (set(before) | set(by)) & set(info):
+        q = by.get(c, [])
+        net = before.get(c, 0.0) + np.concatenate([[0.0], np.cumsum([x for _, x in q])])[np.searchsorted([t for t, _ in q], g, side="right")]
+        net = np.where(g < res[c][1], net, 0.0) if c in res else net
+        s = P.at(*d["spot"].get(info[c]["coin"], none), g, 60.0)
+        E.setdefault(info[c]["coin"], np.zeros(len(g)))
+        E[info[c]["coin"]] += net * np.nan_to_num(deltas(info[c], pd.Series(V[c]).ffill().fillna(0.0).to_numpy()[j], np.nan_to_num(s, nan=info[c]["level"])))
+    moved = sum(float(np.nansum(e[:-1] * np.diff(np.log(pd.Series(P.at(*d["spot"].get(q, none), g, 60.0)).ffill().to_numpy())))) for q, e in E.items())
+    return moved, float(sum(np.abs(e) for e in E.values()).max()) if E else 0.0
 
 
 def run(name: str, out: Path) -> None:
     st, res = {"cash": BANK, "pos": {}}, pickle.loads((out / "results.pkl").read_bytes())
-    fills, led, last, done_to = [], [], {}, 0.0
+    fills, led, dirs, last, done_to = [], [], [], {}, 0.0
     for f in sorted((out / "prep").glob("*.pkl")):
         r = play(pickle.loads(f.read_bytes()), ACCOUNTS[name], st, res, last, done_to)
         if r is None:
@@ -209,9 +283,11 @@ def run(name: str, out: Path) -> None:
         led.append(r[0])
         fills += r[1]
         done_to = r[2]
-        print(name, *led[-1], flush=True)
+        dirs.append(r[3])
+        print(name, *led[-1], *r[3][1:], flush=True)
     pd.DataFrame(led, columns=LEDGER).to_csv(out / f"ledger_{name}.csv", index=False)
     pd.DataFrame(fills, columns=FILLS).to_csv(out / f"fills_{name}.csv", index=False)
+    pd.DataFrame(dirs, columns=["hour", "direction_usd", "largest_exposure_usd", "day_stopped"]).to_csv(out / f"direction_{name}.csv", index=False)
 
 
 def results(h: Http, slugs: set) -> dict:
@@ -235,8 +311,10 @@ def run_hour(parts: list, out: Path, http: Http) -> None:
     S["event"] |= {m["condition_id"]: m["event_slug"] for p in parts for m in p["ms"]}
     held = {c for a in S["acc"].values() for c in a["pos"]}
     res = results(http, {S["event"][c] for c in held if c in S["event"]} | {m["event_slug"] for p in parts for m in p["ms"]})
-    led, fills, done, last = [], [], S["done_to"], {}
+    led, fills, dirs, done, last = [], [], [], S["done_to"], {}
     for name, prm in ACCOUNTS.items():
+        if parts[0]["key"] < prm.get("start", ""):
+            continue
         st, last, done = S["acc"].setdefault(name, {"cash": BANK, "pos": {}}), {c: tuple(v) for c, v in S["last"].items()}, S["done_to"]
         for p in parts:
             r = play(p, prm, st, res, last, done)
@@ -245,24 +323,28 @@ def run_hour(parts: list, out: Path, http: Http) -> None:
             done = r[2]
             led.append([name, *r[0]])
             fills += [[name, *x] for x in r[1]]
+            dirs.append([name, *r[3]])
             print(name, *r[0], flush=True)
     keep = {c for a in S["acc"].values() for c in a["pos"]} | {m["condition_id"] for m in parts[-1]["ms"]}
     S |= {"done_to": done, "last": {c: v for c, v in last.items() if c in keep and v[0] == v[0]}, "event": {c: v for c, v in S["event"].items() if c in keep}, "hour": parts[-1]["key"]}
     P.append(d / "ledger.csv", ",".join(["account", *LEDGER]), led)
     P.append(d / "fills.csv", ",".join(["account", *FILLS]), [[round(v, 4) if isinstance(v, float) else v for v in x] for x in fills])
+    P.append(d / "direction.csv", "account,hour,direction_usd,largest_exposure_usd,day_stopped", dirs)
     sf.write_text(json.dumps(S))
     report(d)
 
 
 def report(d: Path) -> None:
-    l, f = (pd.read_csv(d / x, dtype={"hour": str}) for x in ("ledger.csv", "fills.csv"))
+    l, f, r = (pd.read_csv(d / x, dtype={"hour": str}) for x in ("ledger.csv", "fills.csv", "direction.csv"))
     if not len(l):
         return
     L = [f"# Maker at the best bid and ask, {len(ACCOUNTS)} paper accounts of ${BANK:g}", "", f"No real orders. Hours {l.hour.min()} to {l.hour.max()} UTC. Rules fixed on 2026-12-22 (paper_maker.py). "
-         "Judge first by the gain 10 minutes after a fill: it must be more than twice its error (in brackets). Rebates are not in the profit.", "",
-         "| Account | Hours | Fills | Bought $ | Profit if sold now $ | Profit at mid price $ | Worst drop $ | 10 s c | 60 s c | 10 min c | Rebate $ |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+         "Judge first by the gain 10 minutes after a fill: it must be more than twice its error (in brackets). "
+         "Without direction = profit at mid price minus what the coins' own moves gave: that is the skill of the bot. Rebates are left out: an account of this size gets none.", "",
+         "| Account | Hours | Fills | Bought $ | Profit if sold now $ | Profit at mid price $ | Without direction $ | Largest exposure $ | Worst drop $ | 10 s c | 60 s c | 10 min c |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for n in ACCOUNTS:
-        x, y = l[l.account == n], f[f.account == n]
+        x, y, w = l[l.account == n], f[f.account == n], r[r.account == n]
         if not len(x):
             continue
         e, g = pd.concat([pd.Series([BANK]), x.equity_sold]), []
@@ -274,8 +356,9 @@ def report(d: Path) -> None:
             m = (q[f"g{z}"] * q.sh).sum() / q.sh.sum()
             u = ((q[f"g{z}"] - m) * q.sh).groupby([q.hour, q.cid]).sum()
             g.append(f"{m:+.2f} ({math.sqrt((u ** 2).sum()) / q.sh.sum():.2f})")
-        L.append(f"| {n} | {x.hours.sum():.1f} | {x.fills.sum()} | {x.bought.sum():,.0f} | {x.equity_sold.iloc[-1] - BANK:+.2f} | {x.equity_mid.iloc[-1] - BANK:+.2f} | {(e.cummax() - e).max():.2f} | "
-                 + " | ".join(g) + f" | {y.rebate.sum():.2f} |")
+        L.append(f"| {n} | {x.hours.sum():.1f} | {x.fills.sum()} | {x.bought.sum():,.0f} | {x.equity_sold.iloc[-1] - BANK:+.2f} | {x.equity_mid.iloc[-1] - BANK:+.2f} | "
+                 f"{x.equity_mid.iloc[-1] - BANK - w.direction_usd.sum():+.2f} | {w.largest_exposure_usd.max():,.0f} | {(e.cummax() - e).max():.2f} | "
+                 + " | ".join(g) + " |")
     (d / "SCORECARD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 

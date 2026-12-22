@@ -1,6 +1,6 @@
 name: paper-maker
 
-# Four $500 paper accounts that post at the best bid and ask of the Bitcoin / Ethereum price-level markets (2026-12-22, approved by the user).
+# Six $500 paper accounts (two with limited direction risk, from hour 2026122214) that post at the best bid and ask of the Bitcoin / Ethereum price-level markets (2026-12-22, approved by the user).
 # See paper_maker.py. No real orders, no secrets. Forward test from hour 2026122213, on the recordings of record-levels.
 
 on:
