@@ -1,0 +1,71 @@
+name: record-btc
+
+# Read-only recorder for the Bitcoin price bot study (2026-12-22, approved by the user): order books of the Bitcoin Up / Down
+# (5 min to 1 day) and "above $X" markets plus Binance's best bid / ask (record.py --mode btc). Places no orders, uses no secrets.
+# Hours go to releases btc-YYYYMMDD. Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
+
+on:
+  push:                      # a push of this file starts the first run
+    paths:
+      - .github/workflows/record-btc.yml
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hours to record in this run (max about 5.6)"
+        default: "5.5"
+      chain:
+        description: "Further runs to start after this one (only matters after UNTIL)"
+        default: "0"
+      max_markets:
+        description: "Bitcoin markets to record"
+        default: "300"
+
+permissions:
+  contents: write  # hourly uploads to GitHub Releases
+  actions: write   # needed to start the next run in the chain
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          allow-prereleases: true
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Record (and start the next run near the end)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours || '5.5' }}
+          CHAIN: ${{ inputs.chain || '0' }}
+          MAXM: ${{ inputs.max_markets || '300' }}
+          REC_TAG_PREFIX: btc
+          UNTIL: "2026-12-29T03:00:00Z"   # keep the same value in watchdog.yml
+        run: |
+          end=$(( $(date -u +%s) + $(python -c "print(int(float('$HOURS') * 3600))") ))
+          if [ "$CHAIN" -gt 0 ] || [ "$end" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+            lead=$(python -c "print(max(60, int(float('$HOURS') * 3600) - 300))")
+            ( sleep "$lead" && gh workflow run record-btc.yml --ref "$GITHUB_REF_NAME" \
+                -f hours="$HOURS" -f chain=$((CHAIN > 0 ? CHAIN - 1 : 0)) -f max_markets="$MAXM" \
+              && echo "next run started" ) &
+          fi
+          # 11 minutes after each uploaded hour (its markets have settled by then), start the paper account
+          ( while sleep 600; do
+              if python upload_hours.py | tee /dev/stderr | grep -q " upload "; then
+                ( sleep 660; gh workflow run paper-btc.yml --ref "$GITHUB_REF_NAME" || true ) &
+              fi
+            done ) &
+          python record.py --mode btc --window 1.0 --max-markets "$MAXM" --hours "$HOURS"
+
+      - name: Upload last hours to the release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REC_TAG_PREFIX: btc
+        run: python upload_hours.py --all

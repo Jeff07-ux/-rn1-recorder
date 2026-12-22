@@ -70,7 +70,7 @@ PING_S = 10.0               # the market channel expects a text PING about every
 REFRESH_S = 600.0
 RN1_POLL_S = 3.0
 FLUSH_S = 30.0
-STREAMS = ("book", "markets", "rn1", "odds", "health")
+STREAMS = ("book", "markets", "rn1", "odds", "health", "spot")
 BOOK_FLUSH_S = 300.0
 BOOK_FLUSH_ROWS = 1_000_000
 BOOK_COLS = ("rt", "ts_ms", "tok", "kind", "side", "price", "size", "best_bid", "best_ask", "seq")
@@ -378,6 +378,44 @@ def select_reward_small(http: Http, now: float, max_markets: int) -> list[dict]:
     return [r for r in rows if SMALL_LO <= r["rate_per_day"] <= SMALL_HI][:max_markets]
 
 
+# Mode "btc" (2026-12-22): the Bitcoin price markets that settle on a price anyone can follow for free, plus Binance's best
+# bid / ask (stream `spot`). kind -> how many seconds before its end a market is recorded (well before it starts trading live).
+BTC_KINDS = (("5m", r"^btc-updown-5m-", 900), ("15m", r"^btc-updown-15m-", 2700), ("1h", r"^btc-updown-1h-", 9000),
+             ("4h", r"^btc-updown-4h-", 21600), ("day_updown", r"^bitcoin-up-or-down-on-", 129600),
+             ("above_1h", r"^bitcoin-above-on-.*[ap]m-et$", 9000), ("above_day", r"^bitcoin-above-on-", 129600))
+BTC_REFRESH_S = 120.0
+SPOT_URL = "wss://data-stream.binance.vision/stream?streams=btcusdt@bookTicker"      # public market-data host, no region block
+
+
+def select_btc(http: Http, now: float, max_markets: int) -> list[dict]:
+    iso = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = []
+    for lo, hi in ((0, 9000), (9000, 129600)):
+        for off in range(0, 400, 100):
+            body = http.get(GAMMA_API + "/events", {"tag_slug": "bitcoin", "closed": "false", "limit": 100, "offset": off,
+                                                    "order": "endDate", "ascending": "true", "end_date_min": iso(now + lo),
+                                                    "end_date_max": iso(now + hi)}, limiter="gamma") or []
+            for ev in body:
+                slug = str(ev.get("slug"))
+                kind = next(((k, w) for k, rx, w in BTC_KINDS if re.search(rx, slug)), None)
+                for m in (ev.get("markets") or []) if kind else ():
+                    end, toks = _ts(m.get("endDate")), _jl(m.get("clobTokenIds"))
+                    if end is None or not now < end < now + kind[1] or len(toks) != 2 or not m.get("acceptingOrders"):
+                        continue
+                    rows.append({"condition_id": (m.get("conditionId") or "").lower(), "tokens": toks, "kind": kind[0],
+                                 "question": m.get("question"), "slug": m.get("slug"), "event_slug": slug, "outcomes": _jl(m.get("outcomes")),
+                                 "twap": "TWAP" in str(m.get("description") or ev.get("description") or ""), "end_ts": end,
+                                 "rewards_max_spread": m.get("rewardsMaxSpread"), "rewards_min_size": m.get("rewardsMinSize"),
+                                 "end_date": m.get("endDate"), "volume24h": float(m.get("volume24hr") or 0),
+                                 "tick": m.get("orderPriceMinTickSize"), "min_size": m.get("orderMinSize"),
+                                 "fee_schedule": m.get("feeSchedule")})
+            if len(body) < 100:
+                break
+    rows = list({x["condition_id"]: x for x in rows}.values())
+    rows.sort(key=lambda x: x["end_ts"])
+    return rows[:max_markets]
+
+
 def plan_shards(current: list[set[str]], wanted: set[str], size: int = SHARD_TOKENS) -> tuple[list[int], list[set[str]]]:
     """Return (indexes of shards to close, new shards to open). A shard closes only when none
     of its tokens are wanted any more; new tokens go into new shards of at most `size`."""
@@ -503,6 +541,8 @@ class Recorder:
                     rows = await asyncio.to_thread(select_reward_tail, self.http, time.time(), self.max_markets)
                 elif self.mode == "rewards_small":
                     rows = await asyncio.to_thread(select_reward_small, self.http, time.time(), self.max_markets)
+                elif self.mode == "btc":
+                    rows = await asyncio.to_thread(select_btc, self.http, time.time(), self.max_markets)
                 else:
                     rows = await asyncio.to_thread(select_markets, self.http, time.time(), self.horizon_h,
                                                    self.lookback_h, self.max_markets)
@@ -519,7 +559,7 @@ class Recorder:
             except Exception as e:  # noqa: BLE001
                 self.w.write("health", {"rt": time.time(), "event": "refresh_error", "error": str(e)[:300]})
                 print(f"[{_now()}] refresh error: {e}", flush=True)
-            await self._sleep(REFRESH_S)
+            await self._sleep(BTC_REFRESH_S if self.mode == "btc" else REFRESH_S)
 
     def _poll_rn1(self) -> list[dict]:
         # Fixed 15-minute lookback: the Data API can publish fills late and out of order,
@@ -535,6 +575,8 @@ class Recorder:
         return out
 
     async def _rn1_loop(self) -> None:
+        if self.mode == "btc":
+            return
         while not self.stopping.is_set():
             try:
                 rows = await asyncio.to_thread(self._poll_rn1)
@@ -573,6 +615,30 @@ class Recorder:
             except Exception as e:  # noqa: BLE001
                 self.w.write("health", {"rt": time.time(), "event": "odds_error", "error": str(e)[:300]})
             await self._sleep(getattr(self.odds_source, "interval_s", 30))
+
+    async def _spot_loop(self) -> None:
+        """Mode "btc" only: Binance best bid / ask of BTCUSDT, one line per price change."""
+        if self.mode != "btc":
+            return
+        import websockets
+        last, backoff = None, 1.0
+        while not self.stopping.is_set():
+            try:
+                async with websockets.connect(SPOT_URL, max_size=2 ** 22) as ws:
+                    backoff = 1.0
+                    async for raw in ws:
+                        rt = time.time()
+                        d = _loads(raw).get("data") or {}
+                        if "b" not in d or (d["b"], d["a"]) == last:
+                            continue
+                        last = (d["b"], d["a"])
+                        self.w.write("spot", {"rt": round(rt, 3), "b": float(d["b"]), "a": float(d["a"])})
+            except asyncio.CancelledError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                self.w.write("health", {"rt": time.time(), "event": "spot_error", "error": str(e)[:200]})
+                await self._sleep(backoff)
+                backoff = min(backoff * 2, 30)
 
     async def _health_loop(self) -> None:
         last_msgs, last_bytes, last_rows, last_drop = 0, 0, 0, 0
@@ -618,7 +684,7 @@ class Recorder:
                 pass  # Windows: KeyboardInterrupt ends asyncio.run instead
         self.w.write("health", {"rt": time.time(), "event": "start", "max_markets": self.max_markets,
                                 "horizon_h": self.horizon_h, "lookback_h": self.lookback_h})
-        jobs = [asyncio.create_task(j()) for j in (self._refresh_loop, self._rn1_loop, self._odds_loop, self._health_loop)]
+        jobs = [asyncio.create_task(j()) for j in (self._refresh_loop, self._rn1_loop, self._odds_loop, self._health_loop, self._spot_loop)]
         try:
             await self.stopping.wait()
         finally:

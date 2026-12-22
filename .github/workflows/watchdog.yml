@@ -74,3 +74,32 @@ jobs:
             gh workflow run paper-edge.yml --ref "$GITHUB_REF_NAME"
             echo "paper-edge started"
           fi
+      - name: Restart the Bitcoin recorder if it has stopped (until 2026-12-29)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UNTIL: "2026-12-29T03:00:00Z"   # keep the same value in record-btc.yml
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          active=$(gh run list --workflow record-btc.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting")] | length')
+          echo "active record-btc runs: $active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run record-btc.yml --ref "$GITHUB_REF_NAME" -f hours=5.5 -f chain=0
+            echo "record-btc restarted"
+          fi
+      - name: Start paper-btc if it has not run for 90 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          last=$(gh run list --workflow paper-btc.yml --limit 1 --json createdAt --jq '.[0].createdAt // ""')
+          busy=$(gh run list --workflow paper-btc.yml --limit 5 --json status \
+                 --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')
+          age=999999
+          [ -n "$last" ] && age=$(( $(date -u +%s) - $(date -u -d "$last" +%s) ))
+          echo "last paper-btc run: ${last:-none}, ${age}s ago, busy: $busy"
+          if [ "$busy" -eq 0 ] && [ "$age" -gt 5400 ]; then
+            gh workflow run paper-btc.yml --ref "$GITHUB_REF_NAME"
+            echo "paper-btc started"
+          fi
