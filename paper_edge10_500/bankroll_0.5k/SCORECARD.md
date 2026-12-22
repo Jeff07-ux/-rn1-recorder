@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 15 (15.1 h of data).
-- **Reward:** $15.52 (pessimistic $5.25, optimistic $20.89).
-- **Fill PnL** (marked to mid): $-21.71 on 21 fills, $595 traded.
-- **Net:** $-6.19, pessimistic $-16.46. That is about $-10 per day (pessimistic $-26).
-- **Hours with a positive net:** 9 of 15.
+- **Hours replayed:** 16 (16.1 h of data).
+- **Reward:** $18.20 (pessimistic $6.00, optimistic $23.52).
+- **Fill PnL** (marked to mid): $-15.36 on 33 fills, $726 traded.
+- **Net:** $2.84, pessimistic $-9.36. That is about $4 per day (pessimistic $-14).
+- **Hours with a positive net:** 10 of 16.
 
-- **Open inventory now:** $173.35 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-9.27, pessimistic $-19.54. Inventory at liquidation $170.27 against $173.35 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.24% (pessimistic -3.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
+- **Open inventory now:** $168.07 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $0.05, pessimistic $-12.15. Inventory at liquidation $165.28 against $168.07 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.57% (pessimistic -1.87%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 15 (15.1 h of data).
-- **Reward:** $15.52 (pessimistic $5.25, optimistic $20.89).
-- **Fill PnL** (marked to mid): $-21.71 on 21 fills, $595 traded.
-- **Net:** $-6.19, pessimistic $-16.46. That is about $-10 per day (pessimistic $-26).
-- **Hours with a positive net:** 9 of 15.
+- **Hours replayed:** 16 (16.1 h of data).
+- **Reward:** $18.20 (pessimistic $6.00, optimistic $23.52).
+- **Fill PnL** (marked to mid): $-15.36 on 33 fills, $726 traded.
+- **Net:** $2.84, pessimistic $-9.36. That is about $4 per day (pessimistic $-14).
+- **Hours with a positive net:** 10 of 16.
 
 ## By hour
 
@@ -40,15 +40,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/15 | 5 | 0 | 0.57 | 0.95 | 1.52 | 1.17 | +nan | 101 |
 | 20261222/16 | 6 | 8 | 1.14 | -9.66 | -8.52 | -9.16 | -0.44 | 262 |
 | 20261222/17 | 7 | 1 | 0.57 | -2.45 | -1.88 | -2.22 | -1.00 | 173 |
+| 20261222/18 | 5 | 12 | 2.68 | 6.35 | 9.03 | 7.10 | -0.60 | 168 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Paul vs. Doumbe end in a draw or No Contest? | 0.80 | -11.50 | -10.70 |
-| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 0.95 | -7.55 | -6.60 |
+| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 0.97 | -7.45 | -6.48 |
+| Will Paul vs. Doumbe end in a draw or No Contest? | 1.06 | -6.13 | -5.06 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.49 | -3.00 | -2.51 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.75? | 0.99 | -1.90 | -0.92 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.75? | 1.07 | -1.90 | -0.83 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
 | Will Édouard Philippe win the most votes in the first round of the 2027 French p | 0.03 | 0.00 | 0.03 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.05 | 0.00 | 0.05 |
@@ -60,4 +61,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 1.49 | 0.00 | 1.49 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 1.50 | 0.00 | 1.50 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.57 | 0.00 | 1.57 |
-| Will Jugoslav Gašić be the next Prime Minister of Serbia? | 2.54 | 2.25 | 4.78 |
+| Will Jugoslav Gašić be the next Prime Minister of Serbia? | 4.69 | 3.12 | 7.81 |
