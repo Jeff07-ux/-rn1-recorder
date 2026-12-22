@@ -70,7 +70,7 @@ PING_S = 10.0               # the market channel expects a text PING about every
 REFRESH_S = 600.0
 RN1_POLL_S = 3.0
 FLUSH_S = 30.0
-STREAMS = ("book", "markets", "rn1", "odds", "health", "spot")
+STREAMS = ("book", "markets", "rn1", "odds", "health", "spot", "feeds")
 BOOK_FLUSH_S = 300.0
 BOOK_FLUSH_ROWS = 1_000_000
 BOOK_COLS = ("rt", "ts_ms", "tok", "kind", "side", "price", "size", "best_bid", "best_ask", "seq")
@@ -387,6 +387,31 @@ BTC_REFRESH_S = 120.0
 SPOT_URL = "wss://data-stream.binance.vision/stream?streams=btcusdt@bookTicker"      # public market-data host, no region block
 
 
+# Other free Bitcoin prices that may move before Binance spot (stream `feeds`, 2026-12-22): name -> (url, subscribe message).
+BTC_FEEDS = {
+    "binance_fut": ("wss://fstream.binance.com/stream?streams=btcusdt@bookTicker", None),
+    "coinbase": ("wss://ws-feed.exchange.coinbase.com", {"type": "subscribe", "product_ids": ["BTC-USD"], "channels": ["ticker"]}),
+    "okx_swap": ("wss://ws.okx.com:8443/ws/v5/public", {"op": "subscribe", "args": [{"channel": "bbo-tbt", "instId": "BTC-USDT-SWAP"}]}),
+    "bybit_perp": ("wss://stream.bybit.com/v5/public/linear", {"op": "subscribe", "args": ["orderbook.1.BTCUSDT"]}),
+}
+FEED_MIN_S = 0.05            # at most one line per feed in this many seconds
+
+
+def feed_quote(x: dict) -> tuple | None:
+    """(bid, bid size, ask, ask size) from a message of any BTC_FEEDS source; a side that did not change is None."""
+    d = x.get("data")
+    if x.get("type") == "ticker":                                       # Coinbase
+        return tuple(float(x[k]) for k in ("best_bid", "best_bid_size", "best_ask", "best_ask_size"))
+    if isinstance(d, list) and d and d[0].get("bids") and d[0].get("asks"):       # OKX
+        return float(d[0]["bids"][0][0]), float(d[0]["bids"][0][1]), float(d[0]["asks"][0][0]), float(d[0]["asks"][0][1])
+    if isinstance(d, dict) and str(x.get("topic", "")).startswith("orderbook"):   # Bybit
+        b, a = ([v for v in d.get(k) or [] if float(v[1]) > 0] for k in ("b", "a"))
+        return (*(map(float, b[0]) if b else (None, None)), *(map(float, a[0]) if a else (None, None)))
+    if isinstance(d, dict) and "B" in d and "A" in d:                   # Binance
+        return float(d["b"]), float(d["B"]), float(d["a"]), float(d["A"])
+    return None
+
+
 def select_btc(http: Http, now: float, max_markets: int) -> list[dict]:
     iso = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = []
@@ -621,7 +646,7 @@ class Recorder:
         if self.mode != "btc":
             return
         import websockets
-        last, backoff = None, 1.0
+        last, last_w, backoff = None, 0.0, 1.0
         while not self.stopping.is_set():
             try:
                 async with websockets.connect(SPOT_URL, max_size=2 ** 22) as ws:
@@ -629,16 +654,47 @@ class Recorder:
                     async for raw in ws:
                         rt = time.time()
                         d = _loads(raw).get("data") or {}
-                        if "b" not in d or (d["b"], d["a"]) == last:
+                        if "b" not in d or ((d["b"], d["a"]) == last and rt - last_w < 0.1):      # sizes: every 0.1 s
                             continue
-                        last = (d["b"], d["a"])
-                        self.w.write("spot", {"rt": round(rt, 3), "b": float(d["b"]), "a": float(d["a"])})
+                        last, last_w = (d["b"], d["a"]), rt
+                        self.w.write("spot", {"rt": round(rt, 3), "b": float(d["b"]), "a": float(d["a"]),
+                                              "bq": float(d["B"]), "aq": float(d["A"])})
             except asyncio.CancelledError:
                 raise
             except Exception as e:  # noqa: BLE001
                 self.w.write("health", {"rt": time.time(), "event": "spot_error", "error": str(e)[:200]})
                 await self._sleep(backoff)
                 backoff = min(backoff * 2, 30)
+
+    async def _feed_loop(self, name: str, url: str, sub: dict | None) -> None:
+        """Mode "btc" only: one of BTC_FEEDS. A feed that is blocked where this runs only leaves a health line."""
+        import websockets
+        backoff = 1.0
+        while not self.stopping.is_set():
+            try:
+                async with websockets.connect(url, max_size=2 ** 22) as ws:
+                    if sub:
+                        await ws.send(json.dumps(sub))
+                    q, last, last_w = [None] * 4, None, 0.0
+                    async for raw in ws:
+                        rt = time.time()
+                        if rt - last_w < FEED_MIN_S and name == "binance_fut":       # about 900 messages a second
+                            continue
+                        got = feed_quote(_loads(raw))
+                        if got is None:
+                            continue
+                        backoff = 1.0
+                        q = [n if n is not None else o for n, o in zip(got, q)]
+                        if None in q or q == last or rt - last_w < FEED_MIN_S:
+                            continue
+                        last, last_w = q, rt
+                        self.w.write("feeds", {"rt": round(rt, 3), "s": name, "b": q[0], "bq": q[1], "a": q[2], "aq": q[3]})
+            except asyncio.CancelledError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                self.w.write("health", {"rt": time.time(), "event": "feed_error", "feed": name, "error": str(e)[:200]})
+            await self._sleep(backoff)
+            backoff = min(backoff * 2, 300)
 
     async def _health_loop(self) -> None:
         last_msgs, last_bytes, last_rows, last_drop = 0, 0, 0, 0
@@ -685,6 +741,8 @@ class Recorder:
         self.w.write("health", {"rt": time.time(), "event": "start", "max_markets": self.max_markets,
                                 "horizon_h": self.horizon_h, "lookback_h": self.lookback_h})
         jobs = [asyncio.create_task(j()) for j in (self._refresh_loop, self._rn1_loop, self._odds_loop, self._health_loop, self._spot_loop)]
+        if self.mode == "btc":
+            jobs += [asyncio.create_task(self._feed_loop(n, *x)) for n, x in BTC_FEEDS.items()]
         try:
             await self.stopping.wait()
         finally:

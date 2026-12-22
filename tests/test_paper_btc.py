@@ -12,14 +12,14 @@ T0 = 1_000_000.0
 PRM = dict(edge=.02, delay=.5)
 
 
-def run(trades, levels=None, f=.50, bb=.47, ba=.53, secs=60, win=None, end=1e4, cash=500.0, f_path=None, prm=PRM):
+def run(trades, levels=None, f=.50, bb=.47, ba=.53, secs=60, win=None, end=1e4, cash=500.0, f_path=None, prm=PRM, mv=0.0):
     g = np.arange(T0, T0 + secs, B.STEP)
     m = dict(condition_id="c", kind="1h", end_ts=T0 + end, slug="s", tick=.01)
     lv = {k: (np.array([T0 - 5]), np.array([float(v)])) for k, v in (levels or {}).items()}
     book = dict(bt=np.array([T0 - 5, T0 + 30]), bb=np.array([bb, bb]), ba=np.array([ba, ba]), lv=lv, tr=[(T0 + t, s, p, q) for t, s, p, q in trades])
     st = {"cash": cash, "pos": {}}
     F = {"c": np.full(len(g), f) if f_path is None else f_path(g - T0)}
-    fills, done = B.simulate([m], {"c": book}, F, g, win or {}, st, prm)
+    fills, done = B.simulate([m], {"c": book}, F, g, win or {}, st, prm, {"c": np.full(len(g), mv)})
     return fills, done, st
 
 
@@ -90,3 +90,35 @@ def test_fair_price():
     up, flat = B.fair(FakePrices(100.0, 100.1), m, t), B.fair(FakePrices(100.0, 100.0), m, t)
     assert np.isnan(up[0]) and np.isnan(up[3])                               # not before the start, not in the last seconds
     assert flat[1] == pytest.approx(.5, abs=1e-6) and .5 < up[1] < up[2] > .99
+
+
+def test_distance_grows_with_the_typical_move():
+    f = run([(5, True, .30, 500)], prm=PRM | dict(edge=.01, move=1.0), mv=.04 / .5 ** .5)[0]      # 1c + 4c during the delay
+    assert f[0][4] == pytest.approx(.45)
+
+
+def test_pull_stops_the_side_that_is_being_hit():
+    drop = lambda t: np.where(t < 10, .50, .47)
+    hit = [(12, True, .30, 500)]
+    assert run(hit, f_path=drop)[0] and not run(hit, f_path=drop, prm=PRM | dict(pull=.01))[0]
+
+
+def test_inventory_moves_the_quotes():
+    f = run([(5, True, .30, 500), (10, True, .30, 500)], prm=PRM | dict(skew=.01))[0]
+    assert [x[4] for x in f] == pytest.approx([.48, .47])                    # 20 shares held: buys 1c lower
+
+
+def test_blend_uses_the_market_price():
+    assert run([(5, True, .30, 500)], bb=.55, ba=.57, prm=PRM | dict(blend=.5))[0][0][4] == pytest.approx(.51)
+
+
+def test_prediction_learns_only_from_the_past():
+    rng = np.random.default_rng(1)
+    t = T0 + B.FINE * np.arange(12000)
+    x = rng.normal(size=len(t))
+    r = np.zeros(len(t)); r[10:] = 1e-4 * x[:-10]                            # x moves the price 1 s later
+    P = type("P", (), {"live": lambda self, q: np.exp(np.interp(q, t, r))})()
+    X = np.column_stack([np.ones(len(t)), x])
+    full, cut = B.predict(P, X, t, {}), B.predict(P, X[:9000], t[:9000], {})
+    assert np.all(full[:3000] == 0) and np.corrcoef(full[6000:-20], x[6000:-20])[0, 1] > .95
+    assert np.allclose(full[:9000], cut)                                     # later data does not change earlier predictions

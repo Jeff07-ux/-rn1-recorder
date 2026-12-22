@@ -8,8 +8,8 @@ Fills: only from recorded taker trades. An order joins the back of the displayed
 trade goes through its price. Cancels of others count only when the level gets smaller than our place in it. Our orders do not change the market.
 Accounts ($500 each, own cash): MAIN is the declared test; the others only show how the result depends on distance and delay.
 Usage: python paper_btc.py [--local RECORDER_DIR] [--out DIR] [--start YYYYMMDDHH] [--max N]"""
-import argparse, csv, gzip, json, math, os, re, shutil, tarfile, time
-from concurrent.futures import ThreadPoolExecutor
+import argparse, csv, gzip, json, math, multiprocessing, os, re, shutil, tarfile, time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,14 +22,24 @@ from rn1bot.bookfills import REPO
 from rn1bot.http import GAMMA_API, Http
 
 ROOT = Path(__file__).resolve().parent
-BANK, SIZE, MAX_NET, STEP, LO, HI = 500.0, 20.0, 60.0, 0.5, 0.05, 0.95
+BANK, SIZE, MAX_NET, STEP, FINE, LO, HI = 500.0, 20.0, 60.0, 0.5, 0.1, 0.05, 0.95
 FAST, SLOW = ("5m", "15m"), ("1h", "4h", "day_updown", "above_1h", "above_day")
 MAIN = "main_2c_500ms"
 VARIANTS = {MAIN: dict(edge=.02, delay=.5), "edge_1c": dict(edge=.01, delay=.5), "edge_3c": dict(edge=.03, delay=.5),
             "edge_5c": dict(edge=.05, delay=.5), "delay_200ms": dict(edge=.02, delay=.2), "delay_1s": dict(edge=.02, delay=1.0),
             "delay_2s": dict(edge=.02, delay=2.0), "only_5m_15m": dict(edge=.02, delay=.5, kinds=FAST),
-            "only_1h_to_day": dict(edge=.02, delay=.5, kinds=SLOW)}
+            "only_1h_to_day": dict(edge=.02, delay=.5, kinds=SLOW),
+            # Quant ideas (2026-12-22), one at a time against MAIN, then together. Values were set before any result.
+            "q1_time_distance": dict(edge=.01, delay=.5, move=1.0),              # 1c + the fair price's typical move during our delay
+            "q2_pull": dict(edge=.02, delay=.5, pull=.01),                       # no order for 2 s on the side the fair price moved against by 1c in 1 s
+            "q3_predict": dict(edge=.02, delay=.5, pred=True),                   # fair price of the Bitcoin price expected in 1 s (other feeds, sizes)
+            "q4_inventory": dict(edge=.02, delay=.5, skew=.01),                  # Avellaneda-Stoikov: 1c wider / tighter per 20 unpaired shares
+            "q5_blend": dict(edge=.02, delay=.5, blend=.5),                      # half our fair price, half the market's mid price
+            "q6_small": dict(edge=.02, delay=.5, size=10.0, max_net=20.0),       # Kelly-sized limits
+            "q7_all": dict(edge=.01, delay=.5, move=1.0, pull=.01, pred=True, skew=.01, size=10.0, max_net=20.0),
+            "q8_all_fast": dict(edge=.01, delay=.2, move=1.0, pull=.01, pred=True, skew=.01, size=10.0, max_net=20.0, step=.1)}
 VOL, NOISE = 0.85, 0.6e-4
+FEEDS = ("binance_fut", "coinbase", "okx_swap", "bybit_perp")
 STOP = {"5m": 5, "15m": 5, "1h": 10, "4h": 10}          # seconds before the end at which quoting stops
 LEN = {"5m": 300, "15m": 900, "1h": 3600, "4h": 14400, "day_updown": 86400}
 
@@ -95,8 +105,9 @@ class Prices:
         return (VOL + (1 - VOL) * w / .7) ** 2 * ((1 - w) * fast + w * slow)      # x0.85 was fitted on 5/15 minutes only
 
 
-def fair(P: Prices, m: dict, t: np.ndarray) -> np.ndarray:
-    """Probability of the first outcome (Up / Yes) at times t; nan when it must not be quoted."""
+def fair(P: Prices, m: dict, t: np.ndarray, full: bool = False):
+    """Probability of the first outcome (Up / Yes) at times t; nan when it must not be quoted.
+    full: also its change per unit of log price (delta) and its typical move in one second."""
     end, kind = m["end_ts"], m["kind"]
     left, S = end - t, P.live(t)
     if kind.startswith("above"):
@@ -116,14 +127,68 @@ def fair(P: Prices, m: dict, t: np.ndarray) -> np.ndarray:
             n = np.maximum(e - (end - 60), 0)
             mean[z] = (P.avg(np.minimum(end - 60, e - 1), e) * n + S[z] * (60 - n)) / 60
             h[z] = np.maximum(left[z], 0) ** 3 / (3 * 3600)
-    sd = np.sqrt(P.var(t, left) * np.maximum(h, .05) + NOISE ** 2)
-    f = cdf(np.log(mean / ref) / sd)
+    v = P.var(t, left)
+    sd = np.sqrt(v * np.maximum(h, .05) + NOISE ** 2)
+    z = np.log(mean / ref) / sd
+    f = cdf(z)
     start = end - LEN[kind] if kind in LEN else -1e18
-    return np.where((t >= start + 1) & (left > STOP.get(kind, 30)), f, np.nan)
+    f = np.where((t >= start + 1) & (left > STOP.get(kind, 30)), f, np.nan)
+    if not full:
+        return f
+    delta = np.exp(-z * z / 2) / math.sqrt(2 * math.pi) / sd * (np.clip(left, 0, 60) / 60 if m["twap"] else 1.0)
+    return f, delta, delta * np.sqrt(v)
+
+
+# ------------------------------------------------------------------ expected Bitcoin move in the next second
+def features(spot: pd.DataFrame, feeds: pd.DataFrame, t: np.ndarray) -> np.ndarray:
+    """Known at time t: spot's own last moves and size imbalance; for each other feed its gap to spot against the last 30 s and its last moves."""
+    def at(d, c, tt):
+        return d[c].to_numpy(float)[np.maximum(np.searchsorted(d.rt.to_numpy(), tt, side="right") - 1, 0)]
+
+    def imb(d):
+        x, y = at(d, "bq", t), at(d, "aq", t)
+        return (x - y) / np.maximum(x + y, 1e-9)
+    lm = lambda d, tt: np.log((at(d, "a", tt) + at(d, "b", tt)) / 2)
+    sp = lm(spot, t)
+    X = [np.ones(len(t)), (sp - lm(spot, t - .2)) * 1e4, (sp - lm(spot, t - 1)) * 1e4, imb(spot)]
+    for k in FEEDS:
+        d = feeds[feeds.s == k] if len(feeds) else feeds
+        if len(d) < 100:
+            X += [np.zeros(len(t))] * 4                   # feed blocked or missing: no information
+            continue
+        x = lm(d, t)
+        gap = pd.Series((x - sp) * 1e4)
+        fresh = t - d.rt.to_numpy()[np.maximum(np.searchsorted(d.rt.to_numpy(), t, side="right") - 1, 0)] < 10
+        one = [(gap - gap.rolling(int(30 / FINE), min_periods=50).mean()).fillna(0).to_numpy(), (x - lm(d, t - .2)) * 1e4, (x - lm(d, t - 1)) * 1e4, imb(d)]
+        X += [np.where(fresh, np.clip(v, -20, 20), 0.0) for v in one]
+    return np.column_stack(X)
+
+
+def predict(P: "Prices", X: np.ndarray, t: np.ndarray, mem: dict) -> np.ndarray:
+    """Expected log move of spot over the next second. Ridge regression refitted every minute on finished seconds only;
+    mem carries the sums from earlier hours. No prediction before 5 minutes of data."""
+    k = X.shape[1]
+    A, b, n = np.array(mem.get("A", np.zeros((k, k)))), np.array(mem.get("b", np.zeros(k))), mem.get("n", 0)
+    if A.shape != (k, k):
+        A, b, n = np.zeros((k, k)), np.zeros(k), 0
+    y = np.log(P.live(t + 1) / P.live(t)) * 1e4
+    ok = np.isfinite(y) & np.isfinite(X).all(axis=1)
+    out, step, ahead = np.zeros(len(t)), int(60 / FINE), int(round(1 / FINE)) + 1
+    for i in range(0, len(t), step):
+        if n >= 3000:
+            w = np.linalg.solve(A + 10 * np.eye(k), b)
+            out[i:i + step] = np.nan_to_num(np.clip(X[i:i + step] @ w, -5, 5))
+        a, z = max(i - ahead, 0), max(min(i + step, len(t)) - ahead, 0)      # targets that are complete when the next minute starts
+        q = np.arange(a, z)[ok[a:z]]
+        A, b, n = A + X[q].T @ X[q], b + X[q].T @ y[q], n + len(q)
+    mem.update(A=A.tolist(), b=b.tolist(), n=int(n))
+    e = np.isfinite(y) & (out != 0)
+    mem["explained"] = round(float(1 - ((y[e] - out[e]) ** 2).sum() / (y[e] ** 2).sum()), 4) if e.any() else None
+    return out * 1e-4
 
 
 # ------------------------------------------------------------------ recorded hour
-def read_hour(root: Path, day: str, hh: str) -> tuple[list, pd.DataFrame, dict]:
+def read_hour(root: Path, day: str, hh: str) -> tuple[list, pd.DataFrame, dict, pd.DataFrame]:
     def jl(name):
         out = []
         for f in root.glob(f"{day}/{hh}_{name}.jsonl.gz"):
@@ -164,14 +229,18 @@ def read_hour(root: Path, day: str, hh: str) -> tuple[list, pd.DataFrame, dict]:
         t = tg.get(c)
         books[c] = dict(bt=d.ts_ms.to_numpy() / 1000, bb=d.best_bid.to_numpy(float).round(4), ba=d.best_ask.to_numpy(float).round(4), lv=lv,
                         tr=[] if t is None else list(zip(t.ts_ms / 1000, t.sell, t.px.astype(float), t["size"].astype(float))))
-    spot = pd.DataFrame(jl("spot"))
+    spot, feeds = pd.DataFrame(jl("spot")), pd.DataFrame(jl("feeds"))
     # Spot rows carry this machine's clock, book rows the exchange's. Put both on the exchange clock (0.05 s = normal network delay);
     # a slow local clock would otherwise show Bitcoin moves before they happened.
     live = b[b.kind == 0]
     off = float((live.rt - live.ts_ms / 1000).quantile(.05)) - .05
     spot["rt"] = spot.rt - off
+    if "bq" not in spot:
+        spot["bq"] = spot["aq"] = 1.0                     # first recorder version: no sizes
+    if len(feeds):
+        feeds["rt"] = feeds.rt - off
     print(f"{day}{hh}: machine clock minus exchange clock {off:+.2f} s", flush=True)
-    return list(ms.values()), spot, books
+    return list(ms.values()), spot, books, feeds
 
 
 def level(b: dict, side: int, p: float, t: float) -> float:
@@ -201,10 +270,13 @@ def winners(h: Http, ms: list) -> dict:
     return out
 
 
-def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: dict, prm: dict) -> tuple[list, list]:
+def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: dict, prm: dict, mv: dict | None = None) -> tuple[list, list]:
     """One hour of one account. st = {"cash", "pos": {cid: [first, second, cost, kind, end, slug]}}; returns (fills, settled markets)."""
     fills, done = [], []
-    pos, edge, delay = st["pos"], prm["edge"], prm["delay"]
+    pos, delay, step = st["pos"], prm["delay"], prm.get("step", STEP)
+    size, max_net, skew, pull = prm.get("size", SIZE), prm.get("max_net", MAX_NET), prm.get("skew", 0.0), prm.get("pull", 0.0)
+    one, hold = int(round(1 / step)), int(round(2 / step))
+    until = {m["condition_id"]: [-1, -1] for m in ms}     # q2_pull: no order on this side before this step
     M = [m for m in sorted(ms, key=lambda x: x["end_ts"]) if m["condition_id"] in F and m["kind"] in prm.get("kinds", FAST + SLOW)]
     O = {m["condition_id"]: ([], []) for m in M}          # resting orders per side: [price, left, ahead, active from, cancelled at]
     ptr = {c: 0 for c in O}
@@ -220,7 +292,7 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: di
             done.append([datetime.fromtimestamp(end, timezone.utc).strftime("%Y-%m-%dT%H:%M"), kind, slug, round(y, 2), round(n, 2), round(pay - cost, 4)])
     settle(grid[0])
     for k, t in enumerate(grid):
-        if k % 60 == 0:
+        if k % int(30 / step) == 0:
             settle(t)
         for m in M:
             c = m["condition_id"]
@@ -262,7 +334,7 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: di
                     if z > 0:                             # merge pairs: $1 back, the profit stays in the market's cost
                         p[0] -= z; p[1] -= z; p[2] -= z
                         st["cash"] += z
-                    j = min(k + int(10 / STEP), len(grid) - 1)
+                    j = min(k + int(10 / step), len(grid) - 1)
                     f0, f1 = F[c][max(k - 1, 0)], F[c][j]
                     fills.append([c, m["kind"], side, tt, pc, x, f0 if side == 0 else 1 - f0, f1 if side == 0 else 1 - f1])
             ptr[c] = i
@@ -280,13 +352,21 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: di
             bb, ba = (b["bb"][j], b["ba"][j]) if j >= 0 and t - b["bt"][j] < 600 else (np.nan, np.nan)
             p = pos.get(c)
             net = p[0] - p[1] if p else 0.0
+            if f == f and "blend" in prm and bb == bb and 0 < ba - bb <= .1:
+                f = (1 - prm["blend"]) * f + prm["blend"] * (bb + ba) / 2
+            base = prm["edge"] + (prm["move"] * math.sqrt(delay) * mv[c][k] if "move" in prm and f == f else 0.0)
+            if pull and k >= one and F[c][k] == F[c][k] and F[c][k - one] == F[c][k - one]:
+                df = F[c][k] - F[c][k - one]
+                if abs(df) > pull:
+                    until[c][0 if df < 0 else 1] = k + hold
             tk = float(m.get("tick") or .01)
             for side in (0, 1):
                 want = None
-                if f == f and bb == bb and bb < ba:
+                edge = max(base + skew * (net if side == 0 else -net) / 20, .005)
+                if f == f and bb == bb and bb < ba and k >= until[c][side]:
                     x = (math.floor((f - edge) / tk + 1e-6) if side == 0 else math.ceil((f + edge) / tk - 1e-6)) * tk
                     x = round(min(x, ba - tk) if side == 0 else max(x, bb + tk), 4)
-                    if LO <= cost_of(side, x) <= HI and (net if side == 0 else -net) + SIZE <= MAX_NET + 1e-9:
+                    if LO <= cost_of(side, x) <= HI and (net if side == 0 else -net) + size <= max_net + 1e-9:
                         want = x
                 cur = next((o for o in od[side] if o[4] == math.inf), None)
                 if cur is not None:
@@ -298,20 +378,44 @@ def simulate(ms: list, books: dict, F: dict, grid: np.ndarray, win: dict, st: di
                     continue                              # nothing to quote, or an old order is still being cancelled
                 if cur is not None:
                     continue                              # the new order goes in once the cancel has landed
-                need = cost_of(side, want) * SIZE
+                need = cost_of(side, want) * size
                 if need > st["cash"] - res + 1e-9:
                     continue
                 ta = t + delay
                 jj = np.searchsorted(b["bt"], ta, side="right") - 1
                 if (side == 0 and b["ba"][jj] <= want + 1e-9) or (side == 1 and b["bb"][jj] >= want - 1e-9):
                     continue                              # post-only: it would cross the book when it arrives
-                od[side].append([want, SIZE, None, ta, math.inf])
+                od[side].append([want, size, None, ta, math.inf])
                 res += need
     settle(grid[-1] + 1)
     return fills, done
 
 
 # ------------------------------------------------------------------ hourly job
+_CTX: tuple = ()
+
+
+def _init(ctx: tuple) -> None:
+    global _CTX
+    _CTX = ctx
+
+
+def _one(name: str, s: dict) -> tuple:
+    ms, books, FF, fine, every, win, MV = _CTX
+    prm = VARIANTS[name]
+    x = prm.get("step", STEP)
+    fl, dn = simulate(ms, books, FF[x, "pred" in prm], fine[::every[x]], win, s, prm, MV[x])
+    return fl, dn, s
+
+
+def run_all(ctx: tuple, start: dict) -> dict:
+    """Every account on the same data, in parallel (they share nothing). Two processes on Windows, one per core on GitHub."""
+    how = "fork" if "fork" in multiprocessing.get_all_start_methods() else "spawn"
+    with ProcessPoolExecutor(os.cpu_count() if how == "fork" else 2, multiprocessing.get_context(how), _init, (ctx,)) as ex:
+        job = {n: ex.submit(_one, n, s) for n, s in sorted(start.items(), key=lambda x: "step" not in VARIANTS[x[0]])}      # slowest first
+        return {n: j.result() for n, j in job.items()}
+
+
 def start_of(key: str) -> datetime:
     return datetime.strptime(key, "%Y%m%d%H").replace(tzinfo=timezone.utc)
 
@@ -324,10 +428,10 @@ def run_hour(key: str, roots: list, out: Path, http: Http) -> None:
     sf = d / "state.json"
     state = json.loads(sf.read_text()) if sf.exists() else {"started": key, "acc": {}}
     parts = [read_hour(r, day, hh) for r in roots if list(r.glob(f"{day}/{hh}_book_*.parquet"))]
-    parts = sorted((x for x in parts if len(x[1]) and any(len(b["bt"]) for b in x[2].values())), key=lambda x: x[1].rt.min())
+    parts = sorted((x for x in parts if len(x[1]) and any(len(b["bt"]) for b in x[2].values())), key=lambda x: (len(x[3]) == 0, x[1].rt.min()))      # parts with the extra feeds first
     a = int(start_of(key).timestamp())
     done_to, led, mkt = float(a), [], []
-    for ms, spot, books in parts:
+    for ms, spot, books, feeds in parts:
         t0 = time.time()
         for m in ms:
             if m["kind"].startswith("above"):
@@ -339,19 +443,24 @@ def run_hour(key: str, roots: list, out: Path, http: Http) -> None:
         if hi - lo < 60:
             continue
         done_to = hi
-        grid = np.arange(math.ceil(lo), hi, STEP)
+        fine = math.ceil(lo) + FINE * np.arange(int((hi - math.ceil(lo)) / FINE))
         P = Prices(a, a + 3600, spot)
-        F = {m["condition_id"]: fair(P, m, grid - .1) for m in ms}
+        G = {m["condition_id"]: fair(P, m, fine - .1, True) for m in ms}      # 0.1 s to receive and compute
+        up = predict(P, features(spot, feeds, fine - .1), fine - .1, state.setdefault("pred", {}))
+        every = {x: max(1, int(round(x / FINE))) for x in {p.get("step", STEP) for p in VARIANTS.values()}}
+        FF = {(x, q): {c: (np.clip(g[0] + g[1] * up, .001, .999) if q else g[0])[::e] for c, g in G.items()} for x, e in every.items() for q in (False, True)}
+        MV = {x: {c: g[2][::e] for c, g in G.items()} for x, e in every.items()}
+        grid, F = fine[::every[STEP]], FF[STEP, False]
         held = {x[6] for s in state["acc"].values() for x in s["pos"].values()}
         win = winners(http, [{"event_slug": s} for s in held | {m["event_slug"] for m in ms if m["end_ts"] < a + 3600}])
         ev = {m["condition_id"]: m["event_slug"] for m in ms}
         fq = {c: next(iter(x[~np.isnan(x)][-1:]), np.nan) for c, x in F.items()}      # last fair price of the part, values open shares
         n = 0
-        for name, prm in VARIANTS.items():
-            st = state["acc"].setdefault(name, {"cash": BANK, "pos": {}})
-            slug_of = {c: x[6] for c, x in st["pos"].items()} | ev
-            s = {"cash": st["cash"], "pos": {c: list(x[:6]) for c, x in st["pos"].items()}}
-            fl, dn = simulate(ms, books, F, grid, win, s, prm)
+        old = {v: state["acc"].get(v, {"cash": BANK, "pos": {}}) for v in VARIANTS}
+        res = run_all((ms, books, FF, fine, every, win, MV), {v: {"cash": o["cash"], "pos": {c: list(x[:6]) for c, x in o["pos"].items()}} for v, o in old.items()})
+        for name in VARIANTS:
+            slug_of = {c: x[6] for c, x in old[name]["pos"].items()} | ev
+            fl, dn, s = res[name]
             n += len(fl)
             val = sum(x[0] * f + x[1] * (1 - f) if (f := fq.get(c, np.nan)) == f else max(x[2], 0.0) for c, x in s["pos"].items())
             state["acc"][name] = {"cash": round(s["cash"], 6), "pos": {c: [*x, slug_of.get(c, "")] for c, x in s["pos"].items()}}
@@ -361,7 +470,7 @@ def run_hour(key: str, roots: list, out: Path, http: Http) -> None:
                         round(sum(x[5] for x in dn), 4), len(s["pos"]), round(s["cash"], 2), round(val, 2), round(s["cash"] + val, 2)])
             mkt += [[name, *x] for x in dn]
         print(f"{key}: {len(ms)} markets, {len(grid) * STEP / 60:.0f} min, {n} fills, {time.time() - t0:.0f} s | {MAIN} equity "
-              f"{next(x[12] for x in led[::-1] if x[1] == MAIN)}", flush=True)
+              f"{next(x[12] for x in led[::-1] if x[1] == MAIN)}, next-second move explained {state['pred'].get('explained')}", flush=True)
     for f, head, data in (("ledger.csv", "hour,account,hours,fills,bought_usd,edge_at_fill_c,edge_10s_later_c,settled,settled_pnl,open,cash,open_value,equity", led),
                           ("markets.csv", "account,end,kind,market,first_left,second_left,pnl", mkt)):
         new = not (d / f).exists()

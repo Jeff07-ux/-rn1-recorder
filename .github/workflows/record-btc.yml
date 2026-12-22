@@ -1,7 +1,7 @@
 name: record-btc
 
 # Read-only recorder for the Bitcoin price bot study (2026-12-22, approved by the user): order books of the Bitcoin Up / Down
-# (5 min to 1 day) and "above $X" markets plus Binance's best bid / ask (record.py --mode btc). Places no orders, uses no secrets.
+# (5 min to 1 day) and "above $X" markets plus free Bitcoin prices: Binance spot and futures, Coinbase, OKX, Bybit (record.py --mode btc). Places no orders, uses no secrets.
 # Hours go to releases btc-YYYYMMDD. Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
 
 on:
@@ -23,6 +23,11 @@ on:
 permissions:
   contents: write  # hourly uploads to GitHub Releases
   actions: write   # needed to start the next run in the chain
+
+# One recording at a time: the next run waits until this one has ended (a gap of about 2 minutes every 5.5 hours).
+concurrency:
+  group: record-btc
+  cancel-in-progress: false
 
 jobs:
   record:
