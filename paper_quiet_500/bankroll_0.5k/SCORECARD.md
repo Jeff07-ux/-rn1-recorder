@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 43 (37.2 h of data).
-- **Reward:** $58.21 (pessimistic $23.75, optimistic $77.91).
-- **Fill PnL** (marked to mid): $-9.24 on 27 fills, $684 traded.
-- **Net:** $48.97, pessimistic $14.51. That is about $32 per day (pessimistic $9).
-- **Hours with a positive net:** 33 of 43.
+- **Hours replayed:** 44 (38.2 h of data).
+- **Reward:** $59.19 (pessimistic $24.21, optimistic $79.57).
+- **Fill PnL** (marked to mid): $-4.36 on 30 fills, $796 traded.
+- **Net:** $54.83, pessimistic $19.85. That is about $34 per day (pessimistic $12).
+- **Hours with a positive net:** 34 of 44.
 
-- **Open inventory now:** $248.62 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $45.75, pessimistic $11.29. Inventory at liquidation $245.40 against $248.62 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +9.79% (pessimistic +2.90%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $600 of bids.
+- **Open inventory now:** $156.10 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $50.70, pessimistic $15.72. Inventory at liquidation $151.97 against $156.10 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.97% (pessimistic +3.97%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $33.10 (pessimistic $13.96, optimistic $45.43).
-- **Fill PnL** (marked to mid): $2.23 on 15 fills, $348 traded.
-- **Net:** $35.32, pessimistic $16.19. That is about $40 per day (pessimistic $19).
+- **Reward:** $32.29 (pessimistic $13.59, optimistic $44.47).
+- **Fill PnL** (marked to mid): $7.11 on 18 fills, $460 traded.
+- **Net:** $39.40, pessimistic $20.69. That is about $45 per day (pessimistic $24).
 - **Hours with a positive net:** 20 of 24.
 
 ## By hour
@@ -68,6 +68,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/10 | 4 | 0 | 0.62 | 1.76 | 2.38 | 2.05 | +nan | 158 |
 | 20261222/10 | 4 | 3 | 1.99 | 0.72 | 2.71 | 1.57 | -1.50 | 145 |
 | 20261222/11 | 4 | 5 | 1.58 | 1.73 | 3.31 | 2.40 | +1.12 | 249 |
+| 20261222/12 | 5 | 3 | 0.98 | 4.88 | 5.86 | 5.34 | -6.12 | 156 |
 
 ## Worst and best markets since start
 
@@ -83,9 +84,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.11 | 0.00 | 0.11 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.04 | 0.00 | 2.04 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 2.66 | 0.00 | 2.66 |
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.03 | 0.00 | 3.03 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.10 | 0.00 | 3.10 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.18 | 0.00 | 3.18 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.74 | 0.00 | 3.74 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 4.07 | 0.00 | 4.07 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 4.14 | 0.00 | 4.14 |
-| Cuban regime falls by December 31, 2027? | 3.07 | 1.46 | 4.52 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 3.13 | 1.40 | 4.53 |
+| Cuban regime falls by December 31, 2027? | 3.14 | 3.22 | 6.36 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 3.19 | 4.52 | 7.71 |

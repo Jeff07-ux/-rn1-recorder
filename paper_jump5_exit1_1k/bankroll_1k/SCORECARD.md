@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 74 (63.6 h of data).
-- **Reward:** $280.85 (pessimistic $127.89, optimistic $384.44).
-- **Fill PnL** (marked to mid): $-298.57 on 596 fills, $9,985 traded.
-- **Net:** $-17.72, pessimistic $-170.68. That is about $-7 per day (pessimistic $-64).
-- **Hours with a positive net:** 40 of 74.
+- **Hours replayed:** 75 (64.6 h of data).
+- **Reward:** $285.27 (pessimistic $129.61, optimistic $390.22).
+- **Fill PnL** (marked to mid): $-303.44 on 606 fills, $10,236 traded.
+- **Net:** $-18.17, pessimistic $-173.82. That is about $-7 per day (pessimistic $-65).
+- **Hours with a positive net:** 40 of 75.
 
-- **Open inventory now:** $664.22 across 31 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-48.95, pessimistic $-201.91. Inventory at liquidation $632.99 against $664.22 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.77% (pessimistic -17.07%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,300 of bids.
+- **Open inventory now:** $665.14 across 31 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-47.24, pessimistic $-202.89. Inventory at liquidation $636.07 against $665.14 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.82% (pessimistic -17.38%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $73.41 (pessimistic $30.09, optimistic $106.93).
-- **Fill PnL** (marked to mid): $-101.30 on 257 fills, $4,723 traded.
-- **Net:** $-27.89, pessimistic $-71.21. That is about $-32 per day (pessimistic $-82).
+- **Reward:** $76.03 (pessimistic $31.06, optimistic $110.00).
+- **Fill PnL** (marked to mid): $-100.35 on 262 fills, $4,714 traded.
+- **Net:** $-24.31, pessimistic $-69.29. That is about $-28 per day (pessimistic $-79).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261220/13 | 9 | 14 | 2.95 | -8.92 | -5.97 | -7.57 | +0.55 | 689 |
 | 20261220/17 | 5 | 0 | 0.19 | 1.75 | 1.93 | 1.81 | +nan | 691 |
 | 20261220/18 | 5 | 7 | 3.56 | -3.58 | -0.01 | -1.89 | -6.92 | 658 |
 | 20261220/19 | 5 | 4 | 5.13 | 17.38 | 22.51 | 19.55 | -2.55 | 618 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/10 | 11 | 1 | 0.43 | -1.23 | -0.80 | -1.07 | +0.65 | 654 |
 | 20261222/10 | 13 | 10 | 2.42 | -2.01 | 0.41 | -1.12 | +0.58 | 690 |
 | 20261222/11 | 11 | 19 | 2.67 | -9.46 | -6.79 | -8.42 | -0.74 | 664 |
+| 20261222/12 | 12 | 10 | 4.42 | -4.87 | -0.44 | -3.14 | +1.14 | 665 |
 
 ## Worst and best markets since start
 
@@ -88,9 +88,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.03 | -12.57 | -10.54 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 5.34 | 0.00 | 5.34 |
 | Will the US national average gas price be between $3.3400 and $3.3499 on Decembe | 6.19 | -0.08 | 6.11 |
+| Will Dejan Šoškić be the next Prime Minister of Serbia? | 15.14 | -8.41 | 6.73 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 5.81 | 1.25 | 7.06 |
 | Democratic 2028 presidential odds up or down this week? | 10.19 | 0.00 | 10.19 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 3.13 | 9.14 | 12.27 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 13.73 | -0.88 | 12.85 |
 | Will the median home value in the US be less than $403,000 on December 31? | 8.55 | 4.69 | 13.24 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 6.52 | 10.05 | 16.57 |
