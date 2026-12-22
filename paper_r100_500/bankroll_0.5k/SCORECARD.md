@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 46 (39.9 h of data).
-- **Reward:** $55.35 (pessimistic $26.30, optimistic $69.89).
-- **Fill PnL** (marked to mid): $-26.48 on 76 fills, $1,647 traded.
-- **Net:** $28.87, pessimistic $-0.18. That is about $17 per day (pessimistic $-0).
-- **Hours with a positive net:** 26 of 46.
+- **Hours replayed:** 47 (40.9 h of data).
+- **Reward:** $55.51 (pessimistic $26.38, optimistic $70.18).
+- **Fill PnL** (marked to mid): $-28.40 on 76 fills, $1,647 traded.
+- **Net:** $27.11, pessimistic $-2.02. That is about $16 per day (pessimistic $-1).
+- **Hours with a positive net:** 26 of 47.
 
-- **Open inventory now:** $550.27 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $14.30, pessimistic $-14.75. Inventory at liquidation $535.70 against $550.27 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.77% (pessimistic -0.04%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
+- **Open inventory now:** $548.35 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $15.60, pessimistic $-13.53. Inventory at liquidation $536.84 against $548.35 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.42% (pessimistic -0.40%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $17.59 (pessimistic $8.53, optimistic $22.99).
-- **Fill PnL** (marked to mid): $-28.89 on 35 fills, $659 traded.
-- **Net:** $-11.30, pessimistic $-20.35. That is about $-13 per day (pessimistic $-23).
-- **Hours with a positive net:** 11 of 24.
+- **Reward:** $16.39 (pessimistic $8.02, optimistic $21.49).
+- **Fill PnL** (marked to mid): $-36.23 on 34 fills, $624 traded.
+- **Net:** $-19.84, pessimistic $-28.22. That is about $-23 per day (pessimistic $-32).
+- **Hours with a positive net:** 10 of 24.
 
 ## By hour
 
@@ -71,12 +71,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/19 | 2 | 1 | 0.12 | 4.07 | 4.18 | 4.10 | -7.50 | 560 |
 | 20261221/20 | 2 | 0 | 0.12 | 1.48 | 1.60 | 1.51 | +nan | 561 |
 | 20261221/23 | 2 | 0 | 0.13 | -11.14 | -11.02 | -11.09 | +nan | 550 |
+| 20261222/00 | 2 | 0 | 0.16 | -1.92 | -1.76 | -1.84 | +nan | 548 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 2.84 | -26.78 | -23.95 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 2.95 | -26.78 | -23.83 |
 | Will Spider-Man die in Avengers: Doomsday? | 22.86 | -32.00 | -9.15 |
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.21 | -7.60 | -5.39 |
@@ -91,4 +92,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 5.86 | 14.20 | 20.06 |
-| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 7.50 | 28.44 | 35.94 |
+| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 7.54 | 26.52 | 34.06 |

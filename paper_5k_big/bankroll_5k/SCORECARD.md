@@ -4,22 +4,22 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $375.13 (pessimistic $183.16, optimistic $470.66).
-- **Fill PnL** (marked to mid): $-136.69 on 1,050 fills, $11,618 traded.
-- **Net:** $238.44, pessimistic $46.47. That is about $273 per day (pessimistic $53).
-- **Hours with a positive net:** 17 of 24.
+- **Hours replayed:** 25 (22.0 h of data).
+- **Reward:** $392.41 (pessimistic $190.35, optimistic $494.63).
+- **Fill PnL** (marked to mid): $-190.68 on 1,080 fills, $11,954 traded.
+- **Net:** $201.73, pessimistic $-0.34. That is about $221 per day (pessimistic $-0).
+- **Hours with a positive net:** 17 of 25.
 
-- **Open inventory now:** $2,605.85 across 79 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $32.37, pessimistic $-159.60. Inventory at liquidation $2,399.78 against $2,605.85 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.77% (pessimistic +0.93%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 21 markets with about $2,200 of bids.
+- **Open inventory now:** $2,756.03 across 85 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-15.17, pessimistic $-217.24. Inventory at liquidation $2,539.13 against $2,756.03 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.03% (pessimistic -0.01%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 28 markets with about $2,900 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $375.13 (pessimistic $183.16, optimistic $470.66).
-- **Fill PnL** (marked to mid): $-136.69 on 1,050 fills, $11,618 traded.
-- **Net:** $238.44, pessimistic $46.47. That is about $273 per day (pessimistic $53).
-- **Hours with a positive net:** 17 of 24.
+- **Reward:** $375.01 (pessimistic $182.62, optimistic $473.67).
+- **Fill PnL** (marked to mid): $-198.75 on 1,040 fills, $11,107 traded.
+- **Net:** $176.27, pessimistic $-16.12. That is about $202 per day (pessimistic $-18).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
@@ -49,6 +49,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/19 | 30 | 111 | 14.97 | 95.16 | 110.14 | 102.74 | -1.30 | 2,725 |
 | 20261221/20 | 29 | 41 | 19.71 | 2.10 | 21.81 | 12.29 | -1.19 | 2,659 |
 | 20261221/23 | 21 | 8 | 10.13 | -37.86 | -27.73 | -34.03 | -1.43 | 2,606 |
+| 20261222/00 | 28 | 30 | 17.28 | -54.00 | -36.72 | -46.81 | -3.15 | 2,756 |
 
 ## Worst and best markets since start
 
@@ -61,9 +62,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 11.22 | -47.13 | -35.91 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 18.88 | -51.64 | -32.76 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 2.93 | -27.70 | -24.78 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.34 | -24.31 | -19.97 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.59 | -24.31 | -19.71 |
 | Will the highest temperature in Helsinki be 6°C on December 21? | 7.66 | 19.99 | 27.65 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 18.69 | 18.85 | 37.54 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 20.93 | 18.05 | 38.98 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.61 | 35.74 | 41.35 |
 | Will the highest temperature in London be 10°C on December 21? | 2.41 | 43.76 | 46.17 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
