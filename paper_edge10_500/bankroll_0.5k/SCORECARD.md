@@ -4,40 +4,47 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 1 (1.0 h of data).
-- **Reward:** $0.93 (pessimistic $0.46, optimistic $1.86).
-- **Fill PnL** (marked to mid): $0.00 on 0 fills, $0 traded.
-- **Net:** $0.93, pessimistic $0.46. That is about $22 per day (pessimistic $11).
-- **Hours with a positive net:** 1 of 1.
+- **Hours replayed:** 2 (2.0 h of data).
+- **Reward:** $1.73 (pessimistic $0.76, optimistic $3.25).
+- **Fill PnL** (marked to mid): $-4.35 on 3 fills, $95 traded.
+- **Net:** $-2.62, pessimistic $-3.59. That is about $-31 per day (pessimistic $-43).
+- **Hours with a positive net:** 1 of 2.
 
-- **Open inventory now:** $0.00 across 0 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $0.93, pessimistic $0.46. Inventory at liquidation $0.00 against $0.00 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.19% (pessimistic +0.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $90.65 across 1 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-3.15, pessimistic $-4.12. Inventory at liquidation $90.12 against $90.65 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -0.52% (pessimistic -0.72%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 1 (1.0 h of data).
-- **Reward:** $0.93 (pessimistic $0.46, optimistic $1.86).
-- **Fill PnL** (marked to mid): $0.00 on 0 fills, $0 traded.
-- **Net:** $0.93, pessimistic $0.46. That is about $22 per day (pessimistic $11).
-- **Hours with a positive net:** 1 of 1.
+- **Hours replayed:** 2 (2.0 h of data).
+- **Reward:** $1.73 (pessimistic $0.76, optimistic $3.25).
+- **Fill PnL** (marked to mid): $-4.35 on 3 fills, $95 traded.
+- **Net:** $-2.62, pessimistic $-3.59. That is about $-31 per day (pessimistic $-43).
+- **Hours with a positive net:** 1 of 2.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
 | 20261222/03 | 5 | 0 | 0.93 | 0.00 | 0.93 | 0.46 | +nan | 0 |
+| 20261222/04 | 5 | 3 | 0.80 | -4.35 | -3.55 | -4.04 | -4.85 | 91 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
+| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 0.23 | -4.35 | -4.12 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
 | Will the median home value in Austin Metro be less than $397,000 on December 31? | 0.05 | 0.00 | 0.05 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.05 | 0.00 | 0.05 |
 | Will the average Ornn H200 rental price in February 2027 be above $7.00? | 0.07 | 0.00 | 0.07 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.74 | 0.00 | 0.74 |
+| Will Trump resign by end of 2027? | 0.21 | 0.00 | 0.21 |
+| Will Jugoslav Gašić be the next Prime Minister of Serbia? | 0.24 | 0.00 | 0.24 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.85 | 0.00 | 0.85 |
+| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 0.23 | -4.35 | -4.12 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
 | Will the median home value in Austin Metro be less than $397,000 on December 31? | 0.05 | 0.00 | 0.05 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.05 | 0.00 | 0.05 |
 | Will the average Ornn H200 rental price in February 2027 be above $7.00? | 0.07 | 0.00 | 0.07 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.74 | 0.00 | 0.74 |
+| Will Trump resign by end of 2027? | 0.21 | 0.00 | 0.21 |
+| Will Jugoslav Gašić be the next Prime Minister of Serbia? | 0.24 | 0.00 | 0.24 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.85 | 0.00 | 0.85 |
