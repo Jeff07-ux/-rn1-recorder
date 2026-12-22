@@ -1,0 +1,47 @@
+name: paper-edge
+
+# Near-0/1 paper accounts (2026-12-22, approved by the user): paper_edge10_500 ($500, big pools) and
+# paper_edge10_wide_2k ($2,000, big and small pools). See paper_edge.py. No real orders, no secrets.
+# Forward test: hour 2026122202 only builds the first ranking, both accounts trade from hour 2026122203.
+
+on:
+  workflow_run:              # after every paper-rewards run, which the recorder starts each hour
+    workflows: [paper-rewards]
+    types: [completed]
+  schedule:
+    - cron: "38 * * * *"     # backup: GitHub often delays or skips scheduled runs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-edge
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install requests pyarrow pandas numpy
+      - name: Replay new hours
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_edge.py
+      - name: Commit ledgers and scorecards
+        if: always()
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          for d in paper_edge paper_edge10_500 paper_edge10_wide_2k; do [ -d "$d" ] && git add "$d"; done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "paper-edge: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1

@@ -2,13 +2,11 @@ name: record-rewards-small
 
 # Read-only order-book recorder for the small liquidity-reward pools (mode rewards_small, 2026-12-21): every pool
 # paying $4-20 a day, up to 1,200, the band where the profitable reward farmers quote. Places no orders and uses
-# no secrets. Hours go to releases rws-YYYYMMDD (not read by paper-rewards). A push of this file starts one chain
-# of 4 runs (about 22 h); later chains are started by hand (workflow_dispatch).
+# no secrets. Hours go to releases rws-YYYYMMDD (read by paper-edge, not by paper-rewards). Each run starts the next one
+# until UNTIL (2026-12-22, user approved: 7 more days for the wide near-0/1 account); the watchdog restarts a broken chain.
+# After UNTIL only the `chain` input counts. A push of this file no longer starts a run.
 
 on:
-  push:
-    paths:
-      - .github/workflows/record-rewards-small.yml
   workflow_dispatch:
     inputs:
       hours:
@@ -47,11 +45,13 @@ jobs:
           CHAIN: ${{ inputs.chain || '3' }}
           MAXM: ${{ inputs.max_markets || '1200' }}
           REC_TAG_PREFIX: rws
+          UNTIL: "2026-12-29T02:00:00Z"   # keep the same value in watchdog.yml
         run: |
-          if [ "$CHAIN" -gt 0 ]; then
+          end=$(( $(date -u +%s) + $(python -c "print(int(float('$HOURS') * 3600))") ))
+          if [ "$CHAIN" -gt 0 ] || [ "$end" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
             lead=$(python -c "print(max(60, int(float('$HOURS') * 3600) - 300))")
             ( sleep "$lead" && gh workflow run record-rewards-small.yml --ref "$GITHUB_REF_NAME" \
-                -f hours="$HOURS" -f chain=$((CHAIN - 1)) -f max_markets="$MAXM" \
+                -f hours="$HOURS" -f chain=$((CHAIN > 0 ? CHAIN - 1 : 0)) -f max_markets="$MAXM" \
               && echo "next run started" ) &
           fi
           ( while sleep 600; do python upload_hours.py; done ) &

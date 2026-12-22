@@ -50,6 +50,11 @@ from .paths import REPORTS
 TRADE_WIN_MS = 1500
 
 
+# reward per quarter hour (2026-12-21, idea 6 research): when True, result rows carry reward_q0..q3 (the central
+# reward earned in minutes 0-14, 15-29, 30-44 and 45-59 of the hour). Off by default: results stay unchanged.
+QUARTER_REWARDS = False
+
+
 @dataclass(frozen=True)
 class Params:
     name: str = "rn1_clone"
@@ -124,6 +129,22 @@ class Params:
     dip_lo: float = 0.0            # buy the dip: prints in one direction adding up to dip_lo..big_usd (or dip_hi) $
     dip_hi: float = 5000.0         # within 2 s make the side that trades against them quote at the best (no ticks
     dip_ms: int = 7_200_000        # back) for dip_ms: the price push of medium trades mostly fades
+    no_add: bool = False           # one position a side (2026-12-22, farmer habits): a side never adds to unpaired shares
+    scratch_c: float = 0.0         # > 0: with unpaired shares, the pairing side improves the best by one tick (or joins it),
+                                   # for the unpaired size only, as long as that closes at most this many c below entry
+    # instant hedge (2026-12-21, imitating the profitable reward farmers, data/state/wallets_1221): hedge_ms after a
+    # fill, buy the other outcome at the best price on the book (walking levels up to hedge_max_c cents from the mid)
+    # and merge the pair, so the book stays flat. The hedge is a taker trade: it pays the market's taker fee,
+    # rate x p x (1 - p) per share (rate from FEE_RATE, hedge_fee_default where missing). Off by default.
+    hedge: bool = False
+    hedge_ms: int = 1000
+    hedge_max_c: float = 3.0
+    hedge_fee_default: float = 0.05
+    hedge_after_ms: int = 0        # > 0 (timed hedge, without Params.hedge): an unpaired position waits this long for
+                                   # passive pairing, then the rest is hedged as with Params.hedge (age counted from
+                                   # the start of the replayed hour for positions carried in)
+    hedge_cool_ms: int = 0         # > 0: after a fill the market quotes nothing for this long (busy markets churn
+                                   # fill + hedge over and over and pay the spread and the fee each time)
     as_gamma: float = 0.0          # inventory shift (Avellaneda-Stoikov style): both quotes move by
                                    # as_gamma x (unpaired shares / size) x 1-minute mid variance (c^2) x 60 cents,
                                    # down when long YES, up when long NO, at most 2 ticks, never past the best
@@ -138,6 +159,7 @@ PULL_WIN: dict = {}
 # off unpaired YES. The other side quotes as usual. Empty by default (paper_rewards: PAPER_PULL_SIDE_FILE).
 PULL_BID: dict = {}
 PULL_ASK: dict = {}
+FEE_RATE: dict = {}     # first token -> taker fee rate of the market (Gamma feeSchedule.rate), for Params.hedge
 LEAN_BID: dict = {}     # first token -> (starts, ends) ms: that side quotes 1 more tick back (event fair price)
 LEAN_ASK: dict = {}
 
@@ -196,6 +218,7 @@ class MarketState:
     rw: float = 0.0           # reward $ earned (central), optimistic, pessimistic
     rw_opt: float = 0.0
     rw_pes: float = 0.0
+    rw_q: list = field(default_factory=lambda: [0.0, 0.0, 0.0, 0.0])   # QUARTER_REWARDS: reward per quarter hour
     minutes: int = 0          # minutes sampled
     minutes_scored: int = 0   # minutes where we had a qualifying order
     flow: deque = field(default_factory=deque)     # (t, signed size) of prints, + = YES bought, for flow_imb
@@ -213,6 +236,13 @@ class MarketState:
     vol_t: int = 0            # as_gamma: minute of the last variance update, mid then, EWMA variance (c^2)
     vol_mid: float = float("nan")
     vol_var: float = 0.0
+    entry: float = float("nan")       # scratch_c: average price paid for the unpaired shares (their own side)
+    hedge_at: int = 0         # Params.hedge: time of the next hedge attempt (0 = nothing to hedge)
+    hedge_n: int = 0          # hedge trades, shares bought, taker fees paid, cost against the mid ($)
+    hedge_q: float = 0.0
+    hedge_fee: float = 0.0
+    hedge_slip: float = 0.0
+    unp_since: int = 0        # Params.hedge_after_ms: time the market's position became unpaired (0 = flat)
 
     def best(self):
         bb = max(self.bids) if self.bids else np.nan
@@ -344,8 +374,12 @@ class MakerEngine:
     on_intent: optional callback, called with a dict for every order placement and cancel request."""
 
     def __init__(self, prm: Params, firsts: dict, prints: dict | None = None, init: dict | None = None,
-                 reduce_only: set | None = None, on_intent=None, cash: float | None = None):
+                 reduce_only: set | None = None, on_intent=None, cash: float | None = None,
+                 cash_prio: dict | None = None, active_sched: list | None = None, entry: dict | None = None):
         self.prm = prm
+        # re-rank within the hour (2026-12-21, research switch, default off): active_sched = [(from_ms, set of first
+        # tokens), ...] in time order. A market outside the set in force at time t only pairs off what it holds.
+        self.active_sched = active_sched
         # cash limit (2026-12-21): with cash given, every resting buy reserves its cost (bid: price x size, ask: the
         # second token at 1 - price), and an order is placed only while the reserves of all markets fit in the cash
         # left (fills spend it, merges pay $1 a pair). The part of an order that pairs off held shares is a sale and
@@ -354,6 +388,11 @@ class MakerEngine:
         self.cash_free = cash
         self.reserved = 0.0
         self.r_of: dict = defaultdict(float)
+        # cash by reward rank (2026-12-21, research switch, default off): cash_prio maps a market (first token) to
+        # (rank, $ it needs). Before a market places an order, the part of the needs of every better-ranked market
+        # that is not yet reserved is held back for them, so busy low-ranked markets cannot take the cash first.
+        # Markets missing from cash_prio (held, not picked this hour) rank last.
+        self.cash_prio = cash_prio
         self.reduce_only = set(reduce_only or ())
         self.prints = prints if prints is not None else defaultdict(lambda: defaultdict(list))
         self.on_intent = on_intent
@@ -379,6 +418,8 @@ class MakerEngine:
                 st[tid].yes, st[tid].no = float(y), float(n)
                 st[tid].cash = -(y * m0 + n * (1 - m0))
                 st[tid].final_mid = m0
+                if y != n:          # scratch_c: carried average price, or the carried mid when it is not known
+                    st[tid].entry = float((entry or {}).get(tid, m0 if y > n else 1 - m0))
         for tid, m in firsts.items():
             self.add_market(tid, m, st[tid])
         if prm.burst_n:
@@ -484,6 +525,13 @@ class MakerEngine:
             s.no -= m
             s.cash += m
             s.pairs += m
+        net1 = s.yes - s.no
+        if abs(net1) < 1e-9:
+            s.entry = float("nan")
+        elif net0 * net1 <= 0:                                  # opened, or turned to the other side
+            s.entry = cost
+        elif abs(net1) > abs(net0):
+            s.entry = (s.entry * abs(net0) + cost * q) / abs(net1)
         prm = self.prm
         if (prm.fill_pause_ms or prm.family_pull_ms) and abs(s.yes - s.no) > abs(net0) + 1e-9:   # an adding fill
             if prm.fill_pause_ms:
@@ -502,6 +550,70 @@ class MakerEngine:
         if self.cash_free is not None:
             self.cash_free += (m if m > 0 else 0.0) - cost * q
             self._reserve(tid, s)
+        if prm.hedge and abs(s.yes - s.no) >= 0.01 and not s.hedge_at:
+            s.hedge_at = t + prm.hedge_ms
+        if prm.hedge_after_ms:
+            s.unp_since = (s.unp_since or t) if abs(s.yes - s.no) >= 0.01 else 0
+        if prm.hedge_cool_ms:
+            s.pulled_until = max(s.pulled_until, t + prm.hedge_cool_ms)
+
+    def _hedge(self, s: MarketState, tid: str, t: int) -> None:
+        """Params.hedge: buy the other outcome of the unpaired shares at the book's best prices and merge."""
+        prm = self.prm
+        net = s.yes - s.no
+        if abs(net) < 0.01:
+            s.hedge_at = 0
+            return
+        bb, ba = s.best()
+        if not (bb < ba):
+            s.hedge_at = t + 1000
+            return
+        mid = (bb + ba) / 2
+        lim = prm.hedge_max_c / 100 + 1e-9
+        want, got, cost, slip = abs(net), 0.0, 0.0, 0.0
+        if net > 0:      # long YES: buy NO, which takes the YES bids (NO costs 1 - bid)
+            for p in sorted(s.bids, reverse=True):
+                if mid - p > lim or got >= want - 1e-9:
+                    break
+                q = min(s.bids[p], want - got)
+                got, cost, slip = got + q, cost + (1 - p) * q, slip + (mid - p) * q
+        else:            # long NO: buy YES from the asks
+            for p in sorted(s.asks):
+                if p - mid > lim or got >= want - 1e-9:
+                    break
+                q = min(s.asks[p], want - got)
+                got, cost, slip = got + q, cost + p * q, slip + (p - mid) * q
+        q = int(got * 100 + 1e-6) / 100
+        if q < 0.01:
+            s.hedge_at = t + 1000
+            return
+        cost, slip = cost * q / got, slip * q / got
+        avg = cost / q
+        fee = FEE_RATE.get(tid, prm.hedge_fee_default) * avg * (1 - avg) * q
+        s.cash -= cost + fee
+        if net > 0:
+            s.no += q
+        else:
+            s.yes += q
+        m = min(s.yes, s.no)
+        if m > 0:
+            s.yes -= m
+            s.no -= m
+            s.cash += m
+            s.pairs += m
+        s.hedge_n += 1
+        s.hedge_q += q
+        s.hedge_fee += fee
+        s.hedge_slip += slip
+        if self.on_intent is not None:
+            self.on_intent({"t": t, "token": tid, "side": "ask" if net > 0 else "bid", "action": "hedge", "oid": 0,
+                            "price": avg, "size": q, "fee": fee, "merged": m if m > 0 else 0.0})
+        if self.cash_free is not None:
+            self.cash_free += (m if m > 0 else 0.0) - cost - fee
+            self._reserve(tid, s)
+        s.hedge_at = t + 1000 if abs(s.yes - s.no) >= 0.01 else 0
+        if not s.hedge_at:
+            s.unp_since = 0
 
     @staticmethod
     def _side_cost(s: MarketState, side: str) -> float:
@@ -558,6 +670,14 @@ class MakerEngine:
         self._decide(s, tid, t)
         if self.cash_free is not None:
             self._reserve(tid, s)
+
+    def _active(self, t: int) -> set:
+        cur = self.active_sched[0][1]
+        for t0, toks in self.active_sched:
+            if t0 > t:
+                break
+            cur = toks
+        return cur
 
     def _decide(self, s: MarketState, tid: str, t: int) -> None:
         prm = self.prm
@@ -674,11 +794,23 @@ class MakerEngine:
         # cap_*: the side may only pair off, so its order is cut to the unpaired size (fix 2026-12-19: a full-size
         # pairing order overshot, opened the opposite position, and the market churned back and forth)
         cap_bid = cap_ask = False
-        if prm.stop_add and prm.guard_usd and guard["on"]:
+        if prm.no_add or (prm.stop_add and prm.guard_usd and guard["on"]):
             want_bid = want_bid and net < 1    # bid buys YES: adds when YES is already unpaired
             want_ask = want_ask and net > -1   # ask buys NO: adds when NO is already unpaired
             cap_bid = cap_ask = True
+        if prm.scratch_c and abs(net) >= 1 and s.entry == s.entry:
+            if net > 0:                        # sell YES (our ask buys NO) at entry - scratch_c or better
+                lim = round(np.ceil((s.entry - prm.scratch_c / 100) / tk - 1e-6) * tk, 4)
+                if ba >= lim - 1e-9:
+                    ta = min(ta, round(max(bb + tk, ba - tk, lim), 4))
+                    cap_ask = True
+            else:                              # long NO at entry: YES bought at 1 - entry breaks even
+                lim = round(np.floor((1 - s.entry + prm.scratch_c / 100) / tk + 1e-6) * tk, 4)
+                if bb <= lim + 1e-9:
+                    tb = max(tb, round(min(ba - tk, bb + tk, lim), 4))
+                    cap_bid = True
         if tid in self.reduce_only or \
+                (self.active_sched and tid not in self._active(t)) or \
                 (prm.reduce_end_h and end_of[tid] - t / 1000 < prm.reduce_end_h * 3600) or \
                 (prm.mid_band and (mid < prm.mid_band or mid > 1 - prm.mid_band)) or \
                 (prm.pull_hod_lo >= 0 and prm.pull_hod_lo <= (t // 3600000) % 24 <= prm.pull_hod_hi) or \
@@ -776,6 +908,9 @@ class MakerEngine:
         want_ask = want_ask and q_ask >= 0.01
         if self.cash_free is not None:
             free = self.cash_free - (self.reserved - self.r_of[tid])
+            if self.cash_prio:
+                rk = self.cash_prio.get(tid, (1e9, 0.0))[0]
+                free -= sum(max(need - self.r_of[u], 0.0) for u, (r, need) in self.cash_prio.items() if r < rk)
             for side in (("bid", "ask") if net <= -1 else ("ask", "bid")):   # the pairing side first
                 if side == "bid":
                     want, unit, q, held = want_bid, tb, q_bid, s.no
@@ -823,6 +958,13 @@ class MakerEngine:
         for o, lv in ((s.bid, s.bids), (s.ask, s.asks)):
             if o is not None and o.ahead != o.ahead and t >= o.active_at:
                 o.ahead = lv.get(o.price, 0.0)
+        if prm.hedge_after_ms and not s.hedge_at and abs(s.yes - s.no) >= 0.01:
+            if not s.unp_since:
+                s.unp_since = t
+            elif t >= s.unp_since + prm.hedge_after_ms:
+                s.hedge_at = t
+        if s.hedge_at and t >= s.hedge_at:
+            self._hedge(s, tid, t)
         if prm.rewards and self.rate_of[tid] > 0 and self.vmax_of[tid] > 0:
             if not s.next_sample:
                 s.next_sample = (t // 60000 + 1) * 60000 + 30000
@@ -835,6 +977,8 @@ class MakerEngine:
                     s.rw += per_min * us / (us + cen)
                     s.rw_opt += per_min * us / (us + opt) if us + opt > 0 else 0
                     s.rw_pes += per_min * us / (us + pes)
+                    if QUARTER_REWARDS:
+                        s.rw_q[(s.next_sample // 900000) % 4] += per_min * us / (us + cen)
                     s.minutes_scored += 1
                 s.next_sample += 60000
         prints = self.prints
@@ -923,7 +1067,11 @@ class MakerEngine:
                 "rate_per_day": self.rate_of[tid], "reward": s.rw, "reward_opt": s.rw_opt, "reward_pes": s.rw_pes,
                 "minutes": s.minutes, "minutes_scored": s.minutes_scored, "final_mid": s.final_mid,
                 "liq_value": liq,
-                "capital": self.size_of[tid] * 1.0}
+                "capital": self.size_of[tid] * 1.0,
+                **({f"reward_q{i}": s.rw_q[i] for i in range(4)} if QUARTER_REWARDS else {}),
+                **({"hedge_n": s.hedge_n, "hedge_q": s.hedge_q, "hedge_fee": s.hedge_fee, "hedge_slip": s.hedge_slip}
+                   if prm.hedge or prm.hedge_after_ms else {}),
+                **({"entry": s.entry} if prm.scratch_c else {})}
 
     def results(self) -> pd.DataFrame:
         return pd.DataFrame([self.result_row(tid) for tid in self.st])
@@ -933,7 +1081,8 @@ class MakerEngine:
 
 
 def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | None = None,
-             reduce_only: set | None = None, on_intent=None, cash: float | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+             reduce_only: set | None = None, on_intent=None, cash: float | None = None,
+             cash_prio: dict | None = None, active_sched: list | None = None, entry: dict | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """init: first-token id -> (yes shares, no shares, mid) carried in from the previous window. The carried
     inventory is booked at that mid, so pnl_mark is the mark-to-market PnL of this window only.
     reduce_only: markets (first-token ids) that may only quote the side that pairs off their unpaired
@@ -956,7 +1105,7 @@ def simulate(rec: dict, prm: Params, init: dict | None = None, tokens: set | Non
     pc["price"] = 1 - pc["price"].astype(float)
     ev = pd.concat([ev, pf, pc]).sort_values(["ts_ms", "kind"], kind="stable")
     eng = MakerEngine(prm, {tid: firsts[tid] for tid in have}, prints=prints, init=init, reduce_only=reduce_only,
-                      on_intent=on_intent, cash=cash)
+                      on_intent=on_intent, cash=cash, cash_prio=cash_prio, active_sched=active_sched, entry=entry)
     ts_a, tok_a = ev["ts_ms"].to_numpy(), ev["token_id"].to_numpy()
     kind_a, side_a = ev["kind"].to_numpy(), ev["side"].to_numpy()
     px_a = np.round(ev["price"].to_numpy().astype(float), 4)

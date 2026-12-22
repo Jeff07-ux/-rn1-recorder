@@ -160,6 +160,11 @@ if os.getenv("PAPER_SET"):
             _t = type(getattr(PAPER_PARAMS, _k.strip()))
             _kw[_k.strip()] = (_v.strip().lower() in ("1", "true")) if _t is bool else _t(_v)
     PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, **_kw)
+# research override (2026-12-21, instant-hedge test): PAPER_FEE_FILE = json {first token: taker fee rate} for
+# Params.hedge (mmsim.FEE_RATE); markets missing from it pay hedge_fee_default
+if os.getenv("PAPER_FEE_FILE"):
+    from . import mmsim as _mm
+    _mm.FEE_RATE.update(json.loads(Path(os.getenv("PAPER_FEE_FILE")).read_text()))
 # research override (2026-12-20): PAPER_MO_SKIP="c,shares" also skips (and makes reduce-only) a market whose fills so
 # far average a 60 s mark-out below -c cents over at least `shares` shares (file markouts.csv of the account)
 MO_SKIP = tuple(float(x) for x in os.getenv("PAPER_MO_SKIP").split(",")) if os.getenv("PAPER_MO_SKIP") else None
@@ -167,11 +172,18 @@ MO_SKIP = tuple(float(x) for x in os.getenv("PAPER_MO_SKIP").split(",")) if os.g
 # market has been missing from the recording for N hours in a row (it left the reward pools, so the recorder dropped
 # it: without this the position stays frozen at its last mid and blocks the budget)
 EXIT_UNREC_H = int(os.getenv("PAPER_EXIT_UNREC_H") or 0)
+# research override (2026-12-21): PAPER_EXIT_FEE=1 charges those exits the taker fee (rate x p x (1 - p) per share,
+# rate from PAPER_FEE_FILE); before this, exits were booked fee-free
+EXIT_FEE = os.getenv("PAPER_EXIT_FEE") == "1"
 # research override (2026-12-20, "stop before the answer comes out"): PAPER_END_CUT_H=N pulls every quote of a market
 # from N hours before its end date on (Params.min_hours_to_end), and the bankroll account's market choice skips the
 # markets that reach that point during the hour, so their budget goes to other markets. The end date is in the
 # recorded metadata, known in advance. Small N (0.01) = stop at the end date only.
 END_CUT_H = float(os.getenv("PAPER_END_CUT_H") or 0)
+# research override (2026-12-21, prefer long-dated markets): PAPER_MIN_DAYS=N skips, in the market choice of a "_safe"
+# account, every market whose end date is less than N days away; held ones go pair-off only (_safe_blocked). Unlike
+# PAPER_END_CUT_H it does not pull the quotes that pair off held inventory.
+MIN_DAYS = float(os.getenv("PAPER_MIN_DAYS") or 0)
 if END_CUT_H:
     import dataclasses
     PAPER_PARAMS = dataclasses.replace(PAPER_PARAMS, min_hours_to_end=END_CUT_H)
@@ -229,6 +241,30 @@ CASH_USD = float(os.getenv("PAPER_CASH_USD") or 0) or None
 # markets file, Gamma's spread) is above x cents.
 MAX_SPREAD_C = float(os.getenv("PAPER_MAX_SPREAD_C")) if os.getenv("PAPER_MAX_SPREAD_C") else None
 TOX_SKIP: set = set()
+# farmer-study overrides (2026-12-22, research): PAPER_SKIP_FILE = json list of first tokens that are never picked (held
+# ones only pair off, like the "_safe" skips); PAPER_BOOST_FILE = json {hour key: {first token: factor}} multiplies the
+# ranking's reward per $ in the market choice of that hour. Built by data/state/fills_1220/ideas/sweep_edge.py.
+SKIP_TOKENS = set(json.loads(Path(os.getenv("PAPER_SKIP_FILE")).read_text())) if os.getenv("PAPER_SKIP_FILE") else set()
+# PAPER_ONLY_FILE = json {hour key: [first tokens]}: only these markets are picked in that hour; a held market that is not in
+# the list only pairs off (near-0/1 account: the list holds the markets whose mid is near 0 or 1 before the hour).
+ONLY_TOKENS = {k: set(v) for k, v in json.loads(Path(os.getenv("PAPER_ONLY_FILE")).read_text()).items()} \
+    if os.getenv("PAPER_ONLY_FILE") else None
+BOOST = json.loads(Path(os.getenv("PAPER_BOOST_FILE")).read_text()) if os.getenv("PAPER_BOOST_FILE") else {}
+
+# PAPER_THEME_CAP=x (2026-12-22): the markets picked or held on one theme get at most x of the bankroll in quotes. Theme =
+# mmsim.cluster_key of the event, with all GPU rental-price events as one theme.
+THEME_CAP = float(os.getenv("PAPER_THEME_CAP") or 0)
+GPU_RE = re.compile(r"\b[habg]b?\d{3}\b|gpu|ornn", re.I)
+
+
+def _theme(m: dict) -> str:
+    from .mmsim import cluster_key
+    return "gpu" if GPU_RE.search(f"{m.get('question')} {m.get('event_slug')}") else cluster_key(m.get("event_slug") or "")
+
+
+def _boosted(rank: dict, key: str) -> dict:
+    b = BOOST.get(key)
+    return {t: {**v, "y": v["y"] * b.get(t, 1.0)} for t, v in rank.items()} if b else rank
 
 
 def _hour_ts(key: str) -> int:
@@ -339,6 +375,10 @@ def _exit_unrecorded(rec: dict, state: dict) -> tuple[float, int]:
             y, no, m = state["pos"].pop(t)
             mark = y * m + no * (1 - m) if m == m else 0.0
             pnl += liq.pop(t, mark) - mark
+            if EXIT_FEE and m == m:       # the exit sells into the book: a taker trade that pays the market's fee
+                from .mmsim import FEE_RATE
+                r = FEE_RATE.get(t, PAPER_PARAMS.hedge_fee_default)
+                pnl -= r * m * (1 - m) * abs(y - no)
             unrec.pop(t)
             n += 1
     return pnl, n
@@ -381,13 +421,15 @@ def _inv_liq(state: dict) -> float:
 
 
 def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, tokens: set | None = None,
-         reduce_only: set | None = None, cash: float | None = None):
+         reduce_only: set | None = None, cash: float | None = None, cash_prio: dict | None = None,
+         active_sched: list | None = None):
     """Replay one hour for one account, update its inventory in state; returns (ledger row, per-market result).
     reduce_only: held markets that may only pair off their inventory (blocked by the "_safe" filter)."""
     ex_pnl, ex_n = _exit_unrecorded(rec, state) if EXIT_UNREC_H else (0.0, 0)
     init = {t: tuple(v) for t, v in state["pos"].items()}
     res, fl = simulate(rec, PAPER_PARAMS, init=init, tokens=None if tokens is None else set(tokens) | set(init),
-                       reduce_only=reduce_only, cash=cash)
+                       reduce_only=reduce_only, cash=cash, cash_prio=cash_prio, active_sched=active_sched,
+                       **({"entry": state.get("entry", {})} if PAPER_PARAMS.scratch_c else {}))
     if not res.empty:
         res = res[(res.rate_per_day > 0) | res.token.isin(set(init))]
     if res.empty:                  # an hour with no quotable market (e.g. a few minutes at a recorder restart)
@@ -399,6 +441,13 @@ def step(rec: dict, root: Path, key: str, state: dict, d: Path = PAPER_DIR, toke
                  "net_pes": round(ex_pnl, 4), "mo60_c": np.nan, "inventory_usd": round(inv, 2),
                  "inventory_liq": round(_inv_liq(state), 2), "open_positions": len(state["pos"]), "capital_bids": 0.0,
                  "exits": ex_n, "exit_pnl": round(ex_pnl, 4)}, res)
+    if PAPER_PARAMS.scratch_c:     # average price of the unpaired shares, carried to the next hour
+        ent = state.setdefault("entry", {})
+        for t, e in zip(res.token, res.entry):
+            if e == e:
+                ent[t] = float(e)
+            else:
+                ent.pop(t, None)
     liq = state.setdefault("liq", {})      # token -> liquidation value at the last hour it was replayed
     for r in res.itertuples():
         if r.left_yes > 1e-9 or r.left_no > 1e-9:
@@ -525,8 +574,10 @@ WIND_FROM = os.getenv("PAPER_WIND_FROM") or ""
 WIND_EXIT_TICKS = int(os.getenv("PAPER_WIND_EXIT_TICKS") or 0)
 # test override (2026-12-19): "_safe" variants quote only pools paying at least this many $ a day
 MIN_RATE = float(os.getenv("PAPER_MIN_RATE") or 0)
-SAFE_TOKEN_LOSS = -20.0       # $ of fill PnL so far: a market below this is not quoted again
-SAFE_CLUSTER_LOSS = -40.0     # the same for a subject (mmsim.cluster_key)
+SAFE_TOKEN_LOSS = float(os.getenv("PAPER_SAFE_TOKEN_LOSS") or -20.0)    # $ of fill PnL so far: a market below
+                                                                         # this is not quoted again
+SAFE_CLUSTER_LOSS = float(os.getenv("PAPER_SAFE_CLUSTER_LOSS") or -40.0)  # the same for a subject (cluster_key)
+# (2026-12-21: both thresholds can be overridden by env, to test how fast losing markets are dropped)
 SAFE_MAX_CAPITAL = 400.0      # $ of resting bids one market needs: skips markets with a huge minimum size
                               # (one fill of a 1,000-share minimum is a $1,000 position)
 
@@ -578,6 +629,30 @@ def _safe_blocked(state: dict, meta: dict, skip: set) -> set:
     return out
 
 
+# cash by reward rank (2026-12-21, research switch): PAPER_CASH_PRIO=1 with the cash limit holds back, for each
+# picked market, the unreserved part of the cash every better-ranked picked market needs (mmsim cash_prio). The need
+# is the ranking's capital scaled to the order size, as in _pick. Held markets that were not picked rank last.
+CASH_PRIO = os.getenv("PAPER_CASH_PRIO", "0") not in ("", "0")
+# re-rank every 15 minutes (2026-12-21, idea 6 research): PAPER_RANK_Q = json {tag: {"h": hourly ranking, "q": [4
+# quarter rankings]}} from data/state/fills_1220/ideas/rank15.py (fresh all-pools replays). Mode "q": quarter i of an
+# hour picks markets from the ranking of the quarter before it (quarter 0 from the previous hour's quarter 3); a market
+# out of the current pick only pairs off (mmsim active_sched). Mode "h" (control): one pick per hour from the fresh
+# hourly ranking of the previous hour.
+RANK_Q = json.loads(Path(os.getenv("PAPER_RANK_Q")).read_text()) if os.getenv("PAPER_RANK_Q") else None
+RANK_Q_MODE = os.getenv("PAPER_RANK_Q_MODE") or "q"
+
+
+def _cash_prio(rank: dict, pick: set, meta: dict, prm: Params | None = None) -> dict:
+    prm = prm or PAPER_PARAMS
+    out = {}
+    for i, t in enumerate(sorted(pick, key=lambda t: -rank.get(t, {}).get("y", 0.0))):
+        cap = float(rank.get(t, {}).get("capital", 0.0))
+        mins = float((meta.get(t) or {}).get("rewards_min_size") or 0)
+        cap *= max(prm.size, mins) / max(100.0, mins)
+        out[t] = (i, cap)
+    return out
+
+
 def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | None = None,
           held: set | None = None, skip: set | None = None, min_rate: float | None = None) -> set:
     """Best reward per $ first, as many markets as the budget holds. The ranking's capital is at the
@@ -600,6 +675,11 @@ def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | Non
             used += c
             per_event[m.get("event_slug") or t] += c
     safe = prm.name.endswith("_safe") and meta is not None
+    per_theme: dict = defaultdict(float)
+    if THEME_CAP and meta is not None:         # held markets keep quoting: they use up their theme's share first
+        for t in held or ():
+            if t in meta:
+                per_theme[_theme(meta[t])] += (rank.get(t) or {"capital": 100.0})["capital"]
     for t, v in sorted(rank.items(), key=lambda kv: -kv[1]["y"]):
         cap = v["capital"]
         ev = None
@@ -632,6 +712,11 @@ def _pick(rank: dict, budget: float, meta: dict | None = None, prm: Params | Non
             cap *= max(prm.size, mins) / max(100.0, mins)
         if t in out or v["y"] <= 0 or used + cap > budget:
             continue
+        if THEME_CAP and meta is not None and meta.get(t) is not None and t not in (held or ()):
+            th = _theme(meta[t])
+            if per_theme[th] + cap > max(THEME_CAP * BANKROLL, cap) + 1e-9:
+                continue
+            per_theme[th] += cap
         out.add(t)
         used += cap
         if ev is not None:
@@ -678,6 +763,7 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
     hist_f = PAPER_DIR / "ranking_hist.json"
     hist = json.loads(hist_f.read_text()) if hist_f.exists() else {}
     rank_from = os.getenv("PAPER_RANK_FROM")
+    prev_tag = None
     src = json.loads((Path(rank_from) / "ranking_hist.json").read_text()) if rank_from else None
     for sk, root, key in _hours(REC_DIR):
         tag = f"{root.parent.name}:{key}"
@@ -699,11 +785,28 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                 skip = _safe_skip(BANK_DIR, meta) if PAPER_PARAMS.name.endswith("_safe") else None
                 if skip is not None and END_CUT_H:
                     skip |= _near_end(meta, key, END_CUT_H)
+                if skip is not None and MIN_DAYS:
+                    skip |= _near_end(meta, key, MIN_DAYS * 24)
                 if skip is not None and EXCL_FROM:
                     skip |= _excluded(key)
+                if skip is not None and SKIP_TOKENS:
+                    skip |= SKIP_TOKENS
+                if skip is not None and ONLY_TOKENS is not None:
+                    skip |= (set(meta) | set(bstate["pos"])) - ONLY_TOKENS.get(key, set())
                 if TOX:
                     _tox_hour(key, meta)
-                pick = _pick(rank, BANKROLL - _inv_usd(bstate), meta, held=set(bstate["pos"]), skip=skip)
+                pick = _pick(_boosted(rank, key), BANKROLL - _inv_usd(bstate), meta, held=set(bstate["pos"]), skip=skip)
+                sched = None
+                if RANK_Q is not None and prev_tag in RANK_Q and tag in RANK_Q:
+                    budget, held0 = BANKROLL - _inv_usd(bstate), set(bstate["pos"])
+                    if RANK_Q_MODE == "h":               # control: fresh hourly ranking of the previous hour
+                        pick = _pick(RANK_Q[prev_tag]["h"], budget, meta, held=held0, skip=skip)
+                    else:                                # quarter re-rank: q0 from the previous hour's last quarter
+                        rs = [RANK_Q[prev_tag]["q"][3]] + RANK_Q[tag]["q"][:3]
+                        picks = [_pick(r, budget, meta, held=held0, skip=skip) for r in rs]
+                        h0 = int(pd.Timestamp(f"{key[:4]}-{key[4:6]}-{key[6:8]} {key[9:11]}:00", tz="UTC").value // 10**6)
+                        sched = [(h0 + i * 900_000, picks[i] | held0) for i in range(4)]
+                        pick = set().union(*picks)
                 blocked = _safe_blocked(bstate, meta, skip) if skip is not None else None
                 if WIND_FROM and key >= WIND_FROM:    # wind-down test: no new markets, held ones only pair off
                     pick, blocked = set(), set(bstate["pos"])
@@ -716,11 +819,14 @@ def run(do_fetch: bool = False, start_after: str | None = None) -> None:
                 keep |= {comp[t] for t in keep if t in comp}
                 rec = load(root, only=key, keep_tokens=keep, extras=False, markets=(comp, meta))
                 cash = max((CASH_USD or BANKROLL) - _inv_usd(bstate), 0.0) if CASH_LIMIT else None
-                brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked, cash=cash)
+                prio = _cash_prio(rank, pick, meta) if CASH_PRIO and CASH_LIMIT else None
+                brow, _ = step(rec, root, key, bstate, BANK_DIR, tokens=pick, reduce_only=blocked, cash=cash,
+                               cash_prio=prio, active_sched=sched)
                 _book(BANK_DIR, bstate, brow, key, f"bankroll {BANKROLL:,.0f}")
             state["done"].append(tag)
             bstate["done"].append(tag)
             rank = src[tag]
+            prev_tag = tag
             if os.getenv("PAPER_RANK_NET"):
                 rank = _net_rank(rank, key, int(os.getenv("PAPER_RANK_NET")), Path(rank_from))
         elif warm:                                        # used to choose the strategy: not part of the forward test
