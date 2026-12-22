@@ -4,29 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 117 (101.9 h of data).
-- **Reward:** $7,830.72 (pessimistic $3,636.16, optimistic $10,567.66).
-- **Fill PnL** (marked to mid): $-4,173.85 on 11,212 fills, $227,348 traded.
-- **Net:** $3,656.87, pessimistic $-537.70. That is about $861 per day (pessimistic $-127).
-- **Hours with a positive net:** 74 of 117.
+- **Hours replayed:** 119 (103.0 h of data).
+- **Reward:** $7,879.53 (pessimistic $3,655.91, optimistic $10,637.26).
+- **Fill PnL** (marked to mid): $-4,259.29 on 11,317 fills, $231,179 traded.
+- **Net:** $3,620.24, pessimistic $-603.38. That is about $844 per day (pessimistic $-141).
+- **Hours with a positive net:** 75 of 119.
 
-- **Open inventory now:** $57,720.59 across 1006 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,283.32, pessimistic $-2,911.25. Inventory at liquidation $55,347.04 against $57,720.59 at mid.
-- **Resting bids:** about $46,800 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $58,717.07 across 1015 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,396.11, pessimistic $-2,827.51. Inventory at liquidation $56,492.94 against $58,717.07 at mid.
+- **Resting bids:** about $41,900 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $1,118.95 (pessimistic $505.41, optimistic $1,552.64).
-- **Fill PnL** (marked to mid): $-1,388.39 on 2,366 fills, $42,186 traded.
-- **Net:** $-269.43, pessimistic $-882.98. That is about $-305 per day (pessimistic $-998).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (21.0 h of data).
+- **Reward:** $1,108.89 (pessimistic $497.56, optimistic $1,539.88).
+- **Fill PnL** (marked to mid): $-1,505.69 on 2,318 fills, $44,493 traded.
+- **Net:** $-396.80, pessimistic $-1,008.13. That is about $-455 per day (pessimistic $-1,155).
+- **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261220/04 | 369 | 133 | 66.43 | -58.64 | 7.79 | -24.92 | -2.96 | 38,771 |
-| 20261220/05 | 370 | 174 | 60.83 | -39.16 | 21.67 | -10.88 | -2.00 | 38,725 |
 | 20261220/06 | 421 | 167 | 70.91 | -130.86 | -59.95 | -100.25 | -0.58 | 38,819 |
 | 20261220/07 | 395 | 84 | 71.55 | -129.12 | -57.57 | -97.50 | -2.72 | 38,847 |
 | 20261220/08 | 329 | 44 | 25.50 | -74.06 | -48.56 | -62.18 | -2.36 | 39,093 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/01 | 344 | 65 | 64.74 | 2.10 | 66.84 | 34.36 | -1.80 | 56,406 |
 | 20261222/02 | 322 | 105 | 58.98 | -105.70 | -46.72 | -79.51 | -0.79 | 57,709 |
 | 20261222/03 | 330 | 71 | 66.36 | -96.48 | -30.12 | -66.16 | -1.85 | 57,721 |
+| 20261222/04 | 355 | 77 | 37.88 | -162.25 | -124.37 | -147.14 | -1.14 | 58,841 |
+| 20261222/04 | 313 | 28 | 10.94 | 76.81 | 87.75 | 81.46 | -1.22 | 58,717 |
 
 ## Worst and best markets since start
 
@@ -85,7 +85,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Browns vs. Giants | 6.32 | -398.39 | -392.06 |
 | Lions vs. Vikings: O/U 46.5 | 9.60 | -356.47 | -346.87 |
 | Will Chelsea FC win on 2026-12-21? | 2.86 | -325.00 | -322.14 |
-| Appalachian State vs. Middle Tennessee | 1.26 | -281.50 | -280.24 |
+| Spread: Chiefs (-10.5) | 7.00 | -320.56 | -313.55 |
 | Spread: Packers (-14.5) | 23.85 | 286.00 | 309.84 |
 | Spread: Bills (-3.5) | 23.86 | 328.18 | 352.04 |
 | Spread: AFC Bournemouth (-1.5) | 7.86 | 356.25 | 364.11 |
