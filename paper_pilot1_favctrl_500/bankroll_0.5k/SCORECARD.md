@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 31 (27.0 h of data).
-- **Reward:** $58.43 (pessimistic $24.44, optimistic $83.27).
-- **Fill PnL** (marked to mid): $-167.93 on 180 fills, $3,748 traded.
-- **Net:** $-109.50, pessimistic $-143.50. That is about $-97 per day (pessimistic $-127).
-- **Hours with a positive net:** 8 of 31.
+- **Hours replayed:** 32 (28.0 h of data).
+- **Reward:** $61.26 (pessimistic $25.67, optimistic $87.07).
+- **Fill PnL** (marked to mid): $-164.42 on 189 fills, $3,798 traded.
+- **Net:** $-103.16, pessimistic $-138.75. That is about $-88 per day (pessimistic $-119).
+- **Hours with a positive net:** 9 of 32.
 
-- **Open inventory now:** $231.62 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-115.83, pessimistic $-149.83. Inventory at liquidation $225.29 against $231.62 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -21.90% (pessimistic -28.70%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Open inventory now:** $153.58 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-110.86, pessimistic $-146.45. Inventory at liquidation $145.88 against $153.58 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -20.63% (pessimistic -27.75%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $46.37 (pessimistic $19.06, optimistic $65.27).
-- **Fill PnL** (marked to mid): $-143.75 on 120 fills, $2,310 traded.
-- **Net:** $-97.38, pessimistic $-124.69. That is about $-112 per day (pessimistic $-143).
-- **Hours with a positive net:** 6 of 24.
+- **Reward:** $47.88 (pessimistic $19.76, optimistic $67.10).
+- **Fill PnL** (marked to mid): $-130.92 on 127 fills, $2,315 traded.
+- **Net:** $-83.03, pessimistic $-111.15. That is about $-95 per day (pessimistic $-127).
+- **Hours with a positive net:** 7 of 24.
 
 ## By hour
 
@@ -56,6 +56,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/03 | 4 | 4 | 1.71 | -4.74 | -3.03 | -3.88 | +1.35 | 206 |
 | 20261222/04 | 4 | 2 | 0.73 | 4.71 | 5.44 | 4.97 | -4.01 | 284 |
 | 20261222/04 | 5 | 3 | 1.00 | 8.15 | 9.16 | 8.56 | -0.25 | 232 |
+| 20261222/05 | 4 | 9 | 2.83 | 3.51 | 6.34 | 4.74 | +0.82 | 154 |
 
 ## Worst and best markets since start
 
@@ -68,12 +69,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.54 | -11.24 | -8.69 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.37 | -6.00 | -5.63 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 4.49 | -9.07 | -4.58 |
-| Liu Guoliang purged by March 31, 2027? | 0.92 | -2.80 | -1.88 |
-| Will UK annual inflation be between 3.2% and 3.4% in December? | 0.63 | 0.00 | 0.63 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.85 | 0.00 | 0.85 |
+| Will India’s Unemployment Rate increase in December? | 1.58 | -3.35 | -1.77 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.95 | 0.00 | 0.95 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 1.16 | 0.00 | 1.16 |
 | Will South Korea’s 2026 Annual Inflation be between 2.7% and 2.9%? | 2.49 | -1.19 | 1.30 |
+| Liu Guoliang purged by December 31, 2027? | 1.55 | -0.10 | 1.45 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.74 | 0.00 | 1.74 |
+| Liu Guoliang purged by March 31, 2027? | 2.31 | 2.18 | 4.49 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.63 | 1.84 | 7.47 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 2.11 | 11.09 | 13.20 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 2.41 | 11.09 | 13.49 |
