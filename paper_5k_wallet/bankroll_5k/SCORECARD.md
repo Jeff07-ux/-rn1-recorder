@@ -4,22 +4,22 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 29 (25.0 h of data).
-- **Reward:** $462.32 (pessimistic $226.47, optimistic $571.81).
-- **Fill PnL** (marked to mid): $-100.03 on 1,104 fills, $13,809 traded.
-- **Net:** $362.30, pessimistic $126.45. That is about $347 per day (pessimistic $121).
-- **Hours with a positive net:** 24 of 29.
+- **Hours replayed:** 30 (26.0 h of data).
+- **Reward:** $478.92 (pessimistic $233.79, optimistic $595.78).
+- **Fill PnL** (marked to mid): $-118.47 on 1,122 fills, $14,042 traded.
+- **Net:** $360.45, pessimistic $115.32. That is about $332 per day (pessimistic $106).
+- **Hours with a positive net:** 24 of 30.
 
-- **Open inventory now:** $2,855.21 across 84 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $189.31, pessimistic $-46.54. Inventory at liquidation $2,682.22 against $2,855.21 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +7.25% (pessimistic +2.53%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 26 markets with about $2,700 of bids.
+- **Open inventory now:** $2,967.40 across 85 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $183.98, pessimistic $-61.15. Inventory at liquidation $2,790.93 against $2,967.40 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +7.21% (pessimistic +2.31%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $352.42 (pessimistic $172.52, optimistic $445.96).
-- **Fill PnL** (marked to mid): $-146.16 on 1,003 fills, $11,048 traded.
-- **Net:** $206.26, pessimistic $26.36. That is about $236 per day (pessimistic $30).
-- **Hours with a positive net:** 19 of 24.
+- **Reward:** $354.06 (pessimistic $173.60, optimistic $451.95).
+- **Fill PnL** (marked to mid): $-155.62 on 999 fills, $10,896 traded.
+- **Net:** $198.44, pessimistic $17.98. That is about $227 per day (pessimistic $21).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
@@ -54,6 +54,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261221/20 | 27 | 39 | 19.02 | -1.19 | 17.83 | 8.73 | -1.22 | 2,778 |
 | 20261221/23 | 18 | 6 | 7.27 | -25.18 | -17.92 | -22.39 | -1.62 | 2,721 |
 | 20261222/00 | 26 | 28 | 16.31 | -32.89 | -16.57 | -26.10 | -2.51 | 2,855 |
+| 20261222/01 | 25 | 18 | 16.59 | -18.44 | -1.85 | -11.12 | -1.71 | 2,967 |
 
 ## Worst and best markets since start
 
@@ -67,9 +68,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 2.92 | -27.70 | -24.79 |
 | Will the highest temperature in Atlanta be between 62°F and 63°F on December 21? | 1.83 | -19.36 | -17.53 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.40 | -21.61 | -17.21 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 9.98 | 15.27 | 25.24 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 17.28 | 6.94 | 24.22 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 16.65 | 9.84 | 26.49 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 20.93 | 18.05 | 38.98 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 22.28 | 18.05 | 40.33 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.65 | 54.71 | 57.36 |
 | Will the highest temperature in London be 9°C on December 21? | 7.41 | 56.17 | 63.59 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
