@@ -1,0 +1,5 @@
+account,hour,direction_usd,largest_exposure_usd,day_stopped
+main,2026122213,0.1713,450.62,0
+slow_5s,2026122213,0.0476,508.51,0
+edge_1c,2026122213,0,0.0,0
+day_week,2026122213,0.3828,454.66,0
