@@ -82,3 +82,84 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-22T17:13:18.031,exclusive,Lowest temperature in Warsaw on December 22?,5,0.091,0.10081,19.99991
 2026-12-22T17:13:21.827,number,Will the average Ornn H200 rental price in December 2026 be above $6.50?,2,413.173,0.1,49.95
 2026-12-22T17:19:03.272,exclusive,Highest temperature in Atlanta on December 22?,6,0.004,2.17026,24.89149
+2026-12-22T17:13:21.827,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,557.773,0.2,49.9
+2026-12-22T17:20:34.467,number,Will the average Ornn H200 rental price in December 2026 be above $6.50?,2,125.133,0.1,49.95
+2026-12-22T17:22:17.557,exclusive,Bank of Russia Decision in February?,5,0.005,0.25461,20.63239
+2026-12-22T17:22:44.973,number,Will the average Ornn H200 rental price in December 2026 be above $6.50?,2,406.027,0.1,49.95
+2026-12-22T17:23:56.479,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.005,0.02985,105.41775
+2026-12-22T17:24:08.036,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",15,0.004,0.12898,307.97162
+2026-12-22T17:28:28.515,exclusive,Solana price on December 23?,5,3.165,0.18263,2.20439
+2026-12-22T17:29:44.240,number,USA500 ETF closes above $730 on December 22?,2,0.054,0.1468,99.8532
+2026-12-22T17:29:44.343,number,USA500 ETF closes above $730 on December 22?,2,0.05,0.62333,99.37667
+2026-12-22T17:29:44.436,number,USA500 ETF closes above $730 on December 22?,2,0.044,0.71866,57.50044
+2026-12-22T17:29:44.533,number,USA500 ETF closes above $730 on December 22?,2,0.036,0.81401,99.18269
+2026-12-22T17:22:44.973,number,Will the average Ornn H200 rental price in December 2026 be above $6.25?,2,604.13,0.2,49.9
+2026-12-22T17:32:09.155,number,Will the average Ornn H200 rental price in December 2026 be above $6.50?,2,39.948,0.1,49.95
+2026-12-22T17:32:17.482,exclusive,Highest temperature in Amsterdam on December 24?,11,0.054,0.27586,49.98621
+2026-12-22T17:32:32.425,exclusive,Highest temperature in Manila on December 24?,9,0.078,0.16781,39.99161
+2026-12-22T17:34:03.995,exclusive,Highest temperature in Miami on December 24?,11,0.217,0.60918,49.96954
+2026-12-22T17:36:27.845,number,Will the price of XRP be above $0.90 on December 25?,2,4.611,0.08118,4.99594
+2026-12-22T17:36:27.845,number,Will the price of XRP be above $0.90 on December 25?,2,4.611,0.08118,4.99594
+2026-12-22T17:36:27.845,number,Will the price of XRP be above $0.90 on December 25?,2,4.611,0.08118,4.99594
+2026-12-22T17:36:50.867,number,Will the price of XRP be above $0.90 on December 25?,2,3.309,0.08118,4.99594
+2026-12-22T17:36:50.867,number,Will the price of XRP be above $0.90 on December 25?,2,3.309,0.08118,4.99594
+2026-12-22T17:36:50.867,number,Will the price of XRP be above $0.90 on December 25?,2,3.309,0.08118,4.99594
+2026-12-22T17:36:54.191,number,Will the price of XRP be above $0.90 on December 25?,2,0.979,0.08118,4.99594
+2026-12-22T17:36:54.191,number,Will the price of XRP be above $0.90 on December 25?,2,0.979,0.08118,4.99594
+2026-12-22T17:36:54.191,number,Will the price of XRP be above $0.90 on December 25?,2,0.979,0.08118,4.99594
+2026-12-22T17:36:56.081,number,Will the price of XRP be above $0.90 on December 25?,2,0.193,0.08118,4.99594
+2026-12-22T17:36:56.081,number,Will the price of XRP be above $0.90 on December 25?,2,0.193,0.08118,4.99594
+2026-12-22T17:36:56.081,number,Will the price of XRP be above $0.90 on December 25?,2,0.193,0.08118,4.99594
+2026-12-22T17:37:18.293,exclusive,How much will the Doomsday Clock move?,8,0.005,0.63262,82.24897
+2026-12-22T17:38:19.610,number,Will the price of XRP be above $0.90 on December 25?,2,0.481,0.08118,4.99594
+2026-12-22T17:38:19.610,number,Will the price of XRP be above $0.90 on December 25?,2,0.481,0.08118,4.99594
+2026-12-22T17:38:19.610,number,Will the price of XRP be above $0.90 on December 25?,2,0.481,0.08118,4.99594
+2026-12-22T17:39:03.129,number,Will the price of XRP be above $0.90 on December 25?,2,0.175,0.08118,4.99594
+2026-12-22T17:39:03.129,number,Will the price of XRP be above $0.90 on December 25?,2,0.175,0.08118,4.99594
+2026-12-22T17:39:03.129,number,Will the price of XRP be above $0.90 on December 25?,2,0.175,0.08118,4.99594
+2026-12-22T17:39:05.400,number,Will the price of XRP be above $0.90 on December 25?,2,0.156,0.08118,4.99594
+2026-12-22T17:39:05.400,number,Will the price of XRP be above $0.90 on December 25?,2,0.156,0.08118,4.99594
+2026-12-22T17:39:05.400,number,Will the price of XRP be above $0.90 on December 25?,2,0.156,0.08118,4.99594
+2026-12-22T17:39:05.602,number,Will the price of XRP be above $0.90 on December 25?,2,0.107,0.08118,4.99594
+2026-12-22T17:39:05.602,number,Will the price of XRP be above $0.90 on December 25?,2,0.107,0.08118,4.99594
+2026-12-22T17:39:05.602,number,Will the price of XRP be above $0.90 on December 25?,2,0.107,0.08118,4.99594
+2026-12-22T17:39:51.669,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,0.0,0.65328,63.85036
+2026-12-22T17:39:52.971,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,0.0,0.55427,63.8594
+2026-12-22T17:39:53.162,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,0.005,0.35797,49.2548
+2026-12-22T17:40:16.179,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,0.005,0.26143,69.97386
+2026-12-22T17:38:46.479,number,"Will Robinhood Markets, Inc. (HOOD) hit (HIGH) $87.50 Week of December 21 2026?",2,316.461,0.21575,4.98921
+2026-12-22T17:40:40.205,number,Will the price of XRP be above $0.90 on December 25?,2,0.477,0.08118,4.99594
+2026-12-22T17:40:40.205,number,Will the price of XRP be above $0.90 on December 25?,2,0.477,0.08118,4.99594
+2026-12-22T17:40:40.205,number,Will the price of XRP be above $0.90 on December 25?,2,0.477,0.08118,4.99594
+2026-12-22T17:40:41.399,number,Will the price of XRP be above $0.90 on December 25?,2,0.095,0.08118,4.99594
+2026-12-22T17:40:41.399,number,Will the price of XRP be above $0.90 on December 25?,2,0.095,0.08118,4.99594
+2026-12-22T17:40:41.399,number,Will the price of XRP be above $0.90 on December 25?,2,0.095,0.08118,4.99594
+2026-12-22T17:40:41.528,number,Will the price of XRP be above $0.90 on December 25?,2,0.154,0.08118,4.99594
+2026-12-22T17:40:41.528,number,Will the price of XRP be above $0.90 on December 25?,2,0.154,0.08118,4.99594
+2026-12-22T17:40:41.528,number,Will the price of XRP be above $0.90 on December 25?,2,0.154,0.08118,4.99594
+2026-12-22T17:40:41.707,number,Will the price of XRP be above $0.90 on December 25?,2,0.82,0.08118,4.99594
+2026-12-22T17:40:41.707,number,Will the price of XRP be above $0.90 on December 25?,2,0.82,0.08118,4.99594
+2026-12-22T17:40:41.707,number,Will the price of XRP be above $0.90 on December 25?,2,0.82,0.08118,4.99594
+2026-12-22T17:40:42.560,number,Will the price of XRP be above $0.90 on December 25?,2,0.291,0.08118,4.99594
+2026-12-22T17:40:42.560,number,Will the price of XRP be above $0.90 on December 25?,2,0.291,0.08118,4.99594
+2026-12-22T17:40:42.560,number,Will the price of XRP be above $0.90 on December 25?,2,0.291,0.08118,4.99594
+2026-12-22T17:40:43.503,number,Will the price of XRP be above $0.90 on December 25?,2,0.198,0.08118,4.99594
+2026-12-22T17:40:43.503,number,Will the price of XRP be above $0.90 on December 25?,2,0.198,0.08118,4.99594
+2026-12-22T17:40:43.503,number,Will the price of XRP be above $0.90 on December 25?,2,0.198,0.08118,4.99594
+2026-12-22T17:40:53.958,number,"Will an Anthropic AI model reach 1520 Overall Arena Score by March 31, 2027?",2,0.011,0.401,80.42619
+2026-12-22T17:41:05.366,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,15.425,0.25883,41.98447
+2026-12-22T17:41:26.172,number,Will the price of XRP be above $0.90 on December 25?,2,4.224,0.08118,4.99594
+2026-12-22T17:41:26.172,number,Will the price of XRP be above $0.90 on December 25?,2,4.224,0.08118,4.99594
+2026-12-22T17:41:26.172,number,Will the price of XRP be above $0.90 on December 25?,2,4.224,0.08118,4.99594
+2026-12-22T17:41:28.662,exclusive,Highest temperature in Milan on December 23?,9,0.015,1.28251,95.8461
+2026-12-22T17:41:47.788,number,Will the price of XRP be above $1.00 on December 25?,2,457.667,0.18216,4.99594
+2026-12-22T17:41:47.788,number,Will the price of XRP be above $1.00 on December 25?,2,457.667,0.18216,4.99594
+2026-12-22T17:41:47.788,number,Will the price of XRP be above $1.00 on December 25?,2,457.667,0.18216,4.99594
+2026-12-22T17:43:10.112,number,Will the average Ornn B300 rental price in December 2026 be above $11.50?,2,247.159,0.1,99.9
+2026-12-22T17:43:34.526,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,0.468,0.25367,5.19457
+2026-12-22T17:43:35.209,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,1.54,0.15465,5.19531
+2026-12-22T17:44:02.996,number,"Will Robinhood Markets, Inc. (HOOD) hit (HIGH) $87.50 Week of December 21 2026?",2,334.746,0.11082,4.99446
+2026-12-22T17:44:08.837,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,2.038,0.15465,0.0
+2026-12-22T17:47:32.699,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,40.357,1.35119,5.19234
+2026-12-22T17:48:28.286,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,4.245,0.15961,5.19527
+2026-12-22T17:48:34.994,exclusive,"""Jumanji: Open World"" Opening Weekend Box Office?",8,20.768,0.15961,0.0
