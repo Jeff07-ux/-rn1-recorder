@@ -5,12 +5,9 @@ name: paper-edge
 # Forward test: hour 2026122202 only builds the first ranking, both accounts trade from hour 2026122203.
 
 on:
-  workflow_run:              # after every paper-rewards run, which the recorder starts each hour
-    workflows: [paper-rewards]
-    types: [completed]
+  workflow_dispatch:         # record-rewards-small starts it after each uploaded hour
   schedule:
     - cron: "38 * * * *"     # backup: GitHub often delays or skips scheduled runs
-  workflow_dispatch:
 
 permissions:
   contents: write

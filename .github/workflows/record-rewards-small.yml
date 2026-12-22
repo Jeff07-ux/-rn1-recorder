@@ -54,7 +54,12 @@ jobs:
                 -f hours="$HOURS" -f chain=$((CHAIN > 0 ? CHAIN - 1 : 0)) -f max_markets="$MAXM" \
               && echo "next run started" ) &
           fi
-          ( while sleep 600; do python upload_hours.py; done ) &
+          # 11 minutes after each uploaded hour (the big-pool recorder has uploaded it by then), start the near-0/1 paper step
+          ( while sleep 600; do
+              if python upload_hours.py | tee /dev/stderr | grep -q " upload "; then
+                ( sleep 660; gh workflow run paper-edge.yml --ref "$GITHUB_REF_NAME" || true ) &
+              fi
+            done ) &
           python record.py --mode rewards_small --max-markets "$MAXM" --hours "$HOURS"
 
       - name: Upload last hours to the release
