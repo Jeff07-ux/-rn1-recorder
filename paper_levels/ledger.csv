@@ -1,0 +1,4 @@
+hour,account,hours,fills,bought_usd,edge_at_fill_c,edge_10min_later_c,shares,open,cash,open_value,equity
+2026122205,level_2c,0.985,0,0,0.0,0.0,0,0,500.0,0,500.0
+2026122205,level_3c,0.985,0,0,0.0,0.0,0,0,500.0,0,500.0
+2026122205,level_2c_twin,0.985,0,0,0.0,0.0,0,0,500.0,0,500.0
