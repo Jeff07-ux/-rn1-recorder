@@ -4,21 +4,21 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 31 (27.0 h of data).
-- **Reward:** $498.18 (pessimistic $241.68, optimistic $621.18).
-- **Fill PnL** (marked to mid): $-59.82 on 1,162 fills, $14,558 traded.
-- **Net:** $438.37, pessimistic $181.86. That is about $389 per day (pessimistic $161).
-- **Hours with a positive net:** 23 of 31.
+- **Hours replayed:** 32 (28.0 h of data).
+- **Reward:** $516.15 (pessimistic $248.30, optimistic $641.50).
+- **Fill PnL** (marked to mid): $-64.73 on 1,175 fills, $14,760 traded.
+- **Net:** $451.42, pessimistic $183.57. That is about $386 per day (pessimistic $157).
+- **Hours with a positive net:** 24 of 32.
 
-- **Open inventory now:** $3,161.85 across 86 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $222.13, pessimistic $-34.38. Inventory at liquidation $2,945.61 against $3,161.85 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +8.77% (pessimistic +3.64%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 21 markets with about $3,100 of bids.
+- **Open inventory now:** $3,124.81 across 89 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $198.47, pessimistic $-69.38. Inventory at liquidation $2,871.86 against $3,124.81 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +9.03% (pessimistic +3.67%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $3,400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $343.92 (pessimistic $167.43, optimistic $444.51).
-- **Fill PnL** (marked to mid): $-158.20 on 989 fills, $10,654 traded.
-- **Net:** $185.72, pessimistic $9.22. That is about $213 per day (pessimistic $11).
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $349.83 (pessimistic $168.61, optimistic $450.91).
+- **Fill PnL** (marked to mid): $-161.74 on 976 fills, $10,576 traded.
+- **Net:** $188.09, pessimistic $6.88. That is about $213 per day (pessimistic $8).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
@@ -56,6 +56,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/00 | 25 | 20 | 15.91 | -21.33 | -5.42 | -14.74 | -1.47 | 2,971 |
 | 20261222/01 | 23 | 15 | 15.14 | -18.09 | -2.94 | -11.34 | -1.62 | 3,061 |
 | 20261222/02 | 21 | 12 | 12.77 | -6.53 | 6.24 | -0.60 | -0.76 | 3,162 |
+| 20261222/03 | 23 | 13 | 17.96 | -4.91 | 13.05 | 1.70 | -0.85 | 3,125 |
 
 ## Worst and best markets since start
 
@@ -71,7 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the highest temperature in Chengdu be 9°C on December 21? | 0.90 | -16.00 | -15.10 |
 | Will the highest temperature in Helsinki be 6°C on December 21? | 7.70 | 19.99 | 27.69 |
 | Will the highest temperature in London be 10°C on December 21? | 2.24 | 36.82 | 39.06 |
-| Will MrBeast's next video get between 70 and 80 million views on week 1? | 22.28 | 18.05 | 40.33 |
+| Will MrBeast's next video get between 70 and 80 million views on week 1? | 27.69 | 18.05 | 45.74 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.20 | 51.28 | 63.48 |
 | Will the highest temperature in London be 9°C on December 21? | 7.90 | 59.35 | 67.26 |
