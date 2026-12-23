@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 57 (49.3 h of data).
-- **Reward:** $79.08 (pessimistic $33.00, optimistic $112.13).
-- **Fill PnL** (marked to mid): $-12.55 on 86 fills, $2,268 traded.
-- **Net:** $66.53, pessimistic $20.45. That is about $32 per day (pessimistic $10).
-- **Hours with a positive net:** 41 of 57.
+- **Hours replayed:** 58 (50.3 h of data).
+- **Reward:** $80.34 (pessimistic $33.48, optimistic $114.18).
+- **Fill PnL** (marked to mid): $-14.65 on 94 fills, $2,509 traded.
+- **Net:** $65.68, pessimistic $18.83. That is about $31 per day (pessimistic $9).
+- **Hours with a positive net:** 41 of 58.
 
-- **Open inventory now:** $150.99 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $62.90, pessimistic $16.82. Inventory at liquidation $147.36 against $150.99 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.31% (pessimistic +4.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $600 of bids.
+- **Open inventory now:** $283.27 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $56.28, pessimistic $9.43. Inventory at liquidation $273.87 against $283.27 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.14% (pessimistic +3.77%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $35.16 (pessimistic $14.97, optimistic $52.97).
-- **Fill PnL** (marked to mid): $1.66 on 72 fills, $1,901 traded.
-- **Net:** $36.83, pessimistic $16.63. That is about $44 per day (pessimistic $20).
-- **Hours with a positive net:** 16 of 24.
+- **Hours replayed:** 24 (20.5 h of data).
+- **Reward:** $34.43 (pessimistic $14.84, optimistic $52.99).
+- **Fill PnL** (marked to mid): $0.56 on 80 fills, $2,142 traded.
+- **Net:** $34.99, pessimistic $15.40. That is about $41 per day (pessimistic $18).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/04 | 5 | 0 | 0.51 | -1.52 | -1.01 | -1.32 | +nan | 94 |
 | 20261221/05 | 5 | 1 | 1.24 | 13.05 | 14.29 | 13.52 | +0.50 | 171 |
 | 20261221/06 | 5 | 0 | 1.71 | -17.68 | -15.97 | -16.85 | +nan | 154 |
 | 20261221/07 | 5 | 0 | 0.82 | 0.75 | 1.58 | 1.08 | +nan | 155 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/21 | 5 | 2 | 1.49 | -1.60 | -0.11 | -0.99 | +0.75 | 176 |
 | 20261222/22 | 5 | 7 | 2.28 | -6.12 | -3.85 | -5.02 | -1.37 | 136 |
 | 20261222/23 | 4 | 4 | 0.96 | -1.96 | -1.01 | -1.59 | +0.70 | 151 |
+| 20261223/00 | 3 | 8 | 1.26 | -2.10 | -0.85 | -1.62 | -0.16 | 283 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 4.07 | 0.00 | 4.07 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 4.23 | 0.00 | 4.23 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 5.28 | 0.00 | 5.28 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 13.30 | -4.81 | 8.50 |
-| US x Iran effective ceasefire continues through December 25, 2026? | 4.90 | 5.92 | 10.82 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 14.22 | -6.98 | 7.25 |
+| US x Iran effective ceasefire continues through December 25, 2026? | 5.16 | 5.99 | 11.15 |
