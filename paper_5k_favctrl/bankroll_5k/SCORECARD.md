@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 54 (47.2 h of data).
-- **Reward:** $782.68 (pessimistic $361.82, optimistic $1,024.96).
-- **Fill PnL** (marked to mid): $-252.34 on 1,831 fills, $25,683 traded.
-- **Net:** $530.34, pessimistic $109.48. That is about $270 per day (pessimistic $56).
-- **Hours with a positive net:** 37 of 54.
+- **Hours replayed:** 55 (48.2 h of data).
+- **Reward:** $792.06 (pessimistic $365.50, optimistic $1,038.01).
+- **Fill PnL** (marked to mid): $-273.45 on 1,845 fills, $25,911 traded.
+- **Net:** $518.60, pessimistic $92.05. That is about $258 per day (pessimistic $46).
+- **Hours with a positive net:** 37 of 55.
 
-- **Open inventory now:** $3,652.93 across 131 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $238.74, pessimistic $-182.12. Inventory at liquidation $3,361.33 against $3,652.93 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.61% (pessimistic +2.19%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 42 markets with about $4,500 of bids.
+- **Open inventory now:** $3,636.07 across 131 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $229.11, pessimistic $-197.44. Inventory at liquidation $3,346.58 against $3,636.07 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.37% (pessimistic +1.84%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 27 markets with about $3,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.5 h of data).
-- **Reward:** $315.88 (pessimistic $140.26, optimistic $439.83).
-- **Fill PnL** (marked to mid): $-87.49 on 671 fills, $12,093 traded.
-- **Net:** $228.40, pessimistic $52.78. That is about $267 per day (pessimistic $62).
-- **Hours with a positive net:** 14 of 24.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $320.96 (pessimistic $142.04, optimistic $446.93).
+- **Fill PnL** (marked to mid): $-134.87 on 673 fills, $12,194 traded.
+- **Net:** $186.08, pessimistic $7.16. That is about $211 per day (pessimistic $8).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/05 | 38 | 68 | 22.67 | -0.90 | 21.77 | 9.49 | -0.11 | 1,592 |
 | 20261221/06 | 32 | 65 | 17.60 | -25.58 | -7.98 | -16.46 | -2.73 | 2,011 |
 | 20261221/07 | 30 | 81 | 18.35 | -16.29 | 2.06 | -7.42 | -1.97 | 1,929 |
 | 20261221/08 | 28 | 50 | 14.62 | -70.04 | -55.42 | -63.39 | -1.76 | 2,119 |
@@ -73,12 +72,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/22 | 33 | 37 | 16.99 | -19.25 | -2.26 | -11.59 | -1.26 | 3,815 |
 | 20261222/23 | 35 | 35 | 17.45 | -19.00 | -1.55 | -10.81 | -1.17 | 3,736 |
 | 20261223/00 | 42 | 17 | 15.57 | -7.85 | 7.72 | -0.96 | -0.89 | 3,653 |
+| 20261223/01 | 27 | 14 | 9.37 | -21.11 | -11.74 | -17.43 | -1.16 | 3,636 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 14.00 | -85.57 | -71.57 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 14.21 | -84.43 | -70.22 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.77 | -69.58 | -67.81 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 22.26 | -78.28 | -56.02 |
