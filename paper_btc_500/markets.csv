@@ -3582,3 +3582,6 @@ edge_5c,2026-12-23T12:45,5m,btc-updown-5m-1798029600,0.0,20.0,-1.64
 only_1h_to_day,2026-12-23T12:00,1h,btc-updown-1h-1798023600,1.41,0.0,-50.6315
 only_1h_to_day,2026-12-23T12:00,above_1h,bitcoin-above-47000-on-december-23-2026-7am-et,60.0,0.0,5.54
 only_1h_to_day,2026-12-23T12:00,above_1h,bitcoin-above-47400-on-december-23-2026-7am-et,0.0,20.0,2.0
+only_1h_to_day,2026-12-23T13:00,4h,btc-updown-4h-1798016400,0.0,36.55,9.8692
+only_1h_to_day,2026-12-23T13:00,1h,btc-updown-1h-1798027200,0.0,19.29,-4.1665
+only_1h_to_day,2026-12-23T13:00,above_1h,bitcoin-above-47400-on-december-23-2026-8am-et,17.0,0.0,-6.329
