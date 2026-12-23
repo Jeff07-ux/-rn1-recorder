@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 39 (39.2 h of data).
-- **Reward:** $99.55 (pessimistic $31.16, optimistic $119.41).
-- **Fill PnL** (marked to mid): $-99.70 on 178 fills, $4,070 traded.
-- **Net:** $-0.15, pessimistic $-68.54. That is about $-0 per day (pessimistic $-42).
-- **Hours with a positive net:** 22 of 39.
+- **Hours replayed:** 40 (40.2 h of data).
+- **Reward:** $102.57 (pessimistic $32.00, optimistic $122.30).
+- **Fill PnL** (marked to mid): $-100.77 on 181 fills, $4,197 traded.
+- **Net:** $1.80, pessimistic $-68.77. That is about $1 per day (pessimistic $-41).
+- **Hours with a positive net:** 23 of 40.
 
-- **Open inventory now:** $903.94 across 16 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-19.28, pessimistic $-87.67. Inventory at liquidation $884.81 against $903.94 at mid.
-- **Bankroll:** $2,000, fixed (profits not reinvested). Net since start = -0.01% (pessimistic -3.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,400 of bids.
+- **Open inventory now:** $930.18 across 16 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-15.54, pessimistic $-86.11. Inventory at liquidation $912.84 against $930.18 at mid.
+- **Bankroll:** $2,000, fixed (profits not reinvested). Net since start = +0.09% (pessimistic -3.44%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (24.1 h of data).
-- **Reward:** $59.23 (pessimistic $18.09, optimistic $69.05).
-- **Fill PnL** (marked to mid): $-64.63 on 132 fills, $2,776 traded.
-- **Net:** $-5.39, pessimistic $-46.54. That is about $-5 per day (pessimistic $-46).
+- **Hours replayed:** 24 (24.2 h of data).
+- **Reward:** $57.48 (pessimistic $17.56, optimistic $66.89).
+- **Fill PnL** (marked to mid): $-72.94 on 121 fills, $2,664 traded.
+- **Net:** $-15.46, pessimistic $-55.38. That is about $-15 per day (pessimistic $-55).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
@@ -64,24 +64,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/15 | 23 | 1 | 1.44 | -30.83 | -29.39 | -30.36 | -3.00 | 859 |
 | 20261223/16 | 22 | 4 | 1.81 | -3.64 | -1.83 | -2.79 | -0.90 | 908 |
 | 20261223/17 | 23 | 0 | 1.50 | -3.75 | -2.25 | -3.17 | +nan | 904 |
+| 20261223/18 | 25 | 3 | 3.02 | -1.07 | 1.95 | -0.24 | +0.15 | 930 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Anthropic's valuation hit (HIGH) $2.25T by December 31? | 1.79 | -40.56 | -38.77 |
+| Will Anthropic's valuation hit (HIGH) $2.25T by December 31? | 1.84 | -43.88 | -42.04 |
 | Will Artemis III launch by June 30, 2027? | 0.69 | -9.19 | -8.50 |
-| US x Iran effective ceasefire continues through December 25, 2026? | 2.47 | -8.79 | -6.32 |
+| US x Iran effective ceasefire continues through December 25, 2026? | 2.52 | -8.79 | -6.27 |
 | Will Thinking Machines Lab be acquired or acquihired before 2028? | 0.22 | -5.00 | -4.78 |
 | Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.91 | -6.52 | -4.60 |
-| Will the average Ornn H200 rental price in February 2027 be above $7.00? | 0.69 | -4.50 | -3.81 |
-| Will Trump sign the chip export bill from January 1 to 8? | 0.73 | -4.49 | -3.77 |
-| Will the US nationalize AI compute by December 31, 2027? | 0.99 | -4.66 | -3.68 |
-| Will the Ornn B200 Index be at least $7.00 on December 31, 2026? | 2.35 | -0.08 | 2.27 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.98 | 1.50 | 2.48 |
+| Will the average Ornn H200 rental price in February 2027 be above $7.00? | 0.70 | -4.50 | -3.80 |
+| Will Catherine Pollard be the interim UN Secretary-General? | 0.91 | -4.57 | -3.66 |
+| Will the US nationalize AI compute by December 31, 2027? | 1.02 | -4.66 | -3.64 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.03 | 1.50 | 2.53 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 3.05 | 0.00 | 3.05 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 9.88 | -5.51 | 4.37 |
-| Will Paul vs. Doumbe end in a draw or No Contest? | 9.75 | -4.66 | 5.09 |
+| Will Anthropic have the best AI model at the end of December 2026? | 0.46 | 4.00 | 4.46 |
+| Will Paul vs. Doumbe end in a draw or No Contest? | 9.87 | -4.59 | 5.28 |
 | Will Miloš Pavlović (former dean of FDU) be the next Prime Minister of Serbia? | 0.65 | 5.39 | 6.04 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.75? | 6.39 | 1.87 | 8.26 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.75? | 6.45 | 1.66 | 8.11 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 5.04 | 4.58 | 9.62 |
