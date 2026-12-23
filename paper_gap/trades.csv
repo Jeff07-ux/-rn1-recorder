@@ -9,3 +9,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-22T17:29:44.943,ms300,number,undone,USA500 ETF closes above $730 on December 22?,2,99,0.0,-1.55095
 2026-12-22T17:29:45.943,ms800,number,undone,USA500 ETF closes above $730 on December 22?,2,99,0.0,-1.55095
 2026-12-23T02:42:17.886,ms50,number,paid,USA500 ETF closes above $730 on December 22?,2,100,1.0,0.62332
+2026-12-23T06:49:24.492,ms50,exclusive,undone,Highest temperature in Madrid on December 23?,8,11,0.0,-0.31203
+2026-12-23T06:49:24.992,ms300,exclusive,undone,Highest temperature in Madrid on December 23?,8,11,0.0,-0.0832
+2026-12-23T06:49:25.992,ms800,exclusive,undone,Highest temperature in Madrid on December 23?,8,11,0.0,-0.06098
