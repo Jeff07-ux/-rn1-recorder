@@ -1,0 +1,39 @@
+name: french-backtest
+
+# One-time backtest of the frozen French-market rule on every recorded big-pool hour (2026-12-23, asked by the user).
+# See french_backtest.py. No real orders, no secrets. Result: french_test/SUMMARY.md.
+
+on:
+  push:
+    paths:
+      - .github/workflows/french-backtest.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install requests pyarrow pandas numpy
+      - name: Replay the four accounts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: |
+          python french_backtest.py replay
+          python french_backtest.py summary
+      - name: Commit the result
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add french_test
+          git commit -q -m "french-backtest: result"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1
