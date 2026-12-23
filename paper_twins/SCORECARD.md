@@ -1,10 +1,10 @@
 # Twin markets, one paper account of $500
 
-No real orders. Hours 2026122215 to 2026122315 UTC. Rules fixed on 2026-12-22 (paper_twins.py): buy Yes + No in two markets that must end the same way for at most $0.994 after fees, sell both for at least $0.997, otherwise wait for $1.
+No real orders. Hours 2026122215 to 2026122316 UTC. Rules fixed on 2026-12-22 (paper_twins.py): buy Yes + No in two markets that must end the same way for at most $0.994 after fees, sell both for at least $0.997, otherwise wait for $1.
 
 | | |
 |---|---|
-| Hours | 24.9 |
+| Hours | 25.9 |
 | Pairs bought / sold / missed | 56 / 63 / 3 |
 | Only one side filled (cost $) | 51 (-13.28) |
 | Bought $ | 3,206 |
