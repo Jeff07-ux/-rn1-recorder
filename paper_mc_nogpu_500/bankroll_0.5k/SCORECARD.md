@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 5 (4.0 h of data).
-- **Reward:** $20.37 (pessimistic $11.85, optimistic $25.28).
-- **Fill PnL** (marked to mid): $-9.33 on 18 fills, $168 traded.
-- **Net:** $11.04, pessimistic $2.52. That is about $65 per day (pessimistic $15).
-- **Hours with a positive net:** 3 of 5.
+- **Hours replayed:** 6 (5.0 h of data).
+- **Reward:** $23.82 (pessimistic $13.19, optimistic $29.50).
+- **Fill PnL** (marked to mid): $-7.24 on 20 fills, $203 traded.
+- **Net:** $16.58, pessimistic $5.95. That is about $79 per day (pessimistic $28).
+- **Hours with a positive net:** 4 of 6.
 
-- **Open inventory now:** $102.24 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $5.44, pessimistic $-3.08. Inventory at liquidation $96.64 against $102.24 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +2.21% (pessimistic +0.50%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Open inventory now:** $133.08 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $9.71, pessimistic $-0.92. Inventory at liquidation $126.21 against $133.08 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +3.32% (pessimistic +1.19%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 5 (4.0 h of data).
-- **Reward:** $20.37 (pessimistic $11.85, optimistic $25.28).
-- **Fill PnL** (marked to mid): $-9.33 on 18 fills, $168 traded.
-- **Net:** $11.04, pessimistic $2.52. That is about $65 per day (pessimistic $15).
-- **Hours with a positive net:** 3 of 5.
+- **Hours replayed:** 6 (5.0 h of data).
+- **Reward:** $23.82 (pessimistic $13.19, optimistic $29.50).
+- **Fill PnL** (marked to mid): $-7.24 on 20 fills, $203 traded.
+- **Net:** $16.58, pessimistic $5.95. That is about $79 per day (pessimistic $28).
+- **Hours with a positive net:** 4 of 6.
 
 ## By hour
 
@@ -30,24 +30,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/18 | 5 | 1 | 5.43 | 0.85 | 6.28 | 3.58 | +5.50 | 63 |
 | 20261223/19 | 5 | 6 | 4.28 | -5.83 | -1.55 | -3.90 | -2.81 | 102 |
 | 20261223/19 | 3 | 0 | 0.06 | 0.00 | 0.06 | 0.02 | +nan | 102 |
+| 20261223/20 | 5 | 2 | 3.45 | 2.09 | 5.54 | 3.43 | +3.44 | 133 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Trump tries to fire Warsh by December 31, 2027? | 1.05 | -6.00 | -4.95 |
+| Trump tries to fire Warsh by December 31, 2027? | 1.38 | -6.00 | -4.62 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Will the US national average gas price be $3.3800+ on December 24? | 0.03 | 0.00 | 0.03 |
 | Will Eurozone annual GDP growth in 2026 be between 1.0% and 2.0%? | 0.06 | 0.00 | 0.06 |
+| Trump tries to fire Warsh by June 30, 2027? | 0.51 | 0.00 | 0.51 |
 | Cuba leader Miguel Diaz-Canel in US custody by June 30, 2027? | 0.51 | 0.00 | 0.51 |
 | DOJ criminally charges NVIDIA by December 31, 2027? | 0.67 | 0.00 | 0.67 |
-| O/U 7.5 Rounds | 1.08 | 0.00 | 1.08 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 1.16 | 0.00 | 1.16 |
-| Will Eurozone annual GDP growth in 2026 be between 1.0% and 2.0%? | 0.06 | 0.00 | 0.06 |
+| Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 1.00 | 0.00 | 1.00 |
 | Cuba leader Miguel Diaz-Canel in US custody by June 30, 2027? | 0.51 | 0.00 | 0.51 |
 | DOJ criminally charges NVIDIA by December 31, 2027? | 0.67 | 0.00 | 0.67 |
+| Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 1.00 | 0.00 | 1.00 |
 | O/U 7.5 Rounds | 1.08 | 0.00 | 1.08 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 1.16 | 0.00 | 1.16 |
 | O/U 5.5 Rounds | 1.60 | 0.00 | 1.60 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 2.18 | 0.00 | 2.18 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
-| Will Trump veto the chip export bill? | 8.45 | 2.17 | 10.62 |
+| Will Trump veto the chip export bill? | 9.04 | 4.25 | 13.30 |
