@@ -190,3 +190,21 @@ jobs:
             gh workflow run record-finance.yml --ref "$GITHUB_REF_NAME" -f hours=5.5 -f chain=0
             echo "record-finance restarted"
           fi
+      - name: Restart rustbot if it has stopped (until 2026-12-30, then fetch the last results for 36 hours)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UNTIL: "2026-12-30T15:27:00Z"   # keep the same value in rustbot.yml
+        run: |
+          now=$(date -u +%s); until=$(date -u -d "$UNTIL" +%s)
+          [ "$now" -lt $(( until + 129600 )) ] || exit 0
+          active=$(gh run list --workflow rustbot.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting" or .status == "pending")] | length')
+          last=$(gh run list --workflow rustbot.yml --limit 1 --json createdAt --jq '.[0].createdAt // ""')
+          age=999999
+          [ -n "$last" ] && age=$(( now - $(date -u -d "$last" +%s) ))
+          echo "active rustbot runs: $active, last started ${age}s ago"
+          if [ "$active" -eq 0 ] && { [ "$now" -lt "$until" ] || [ "$age" -gt 18000 ]; }; then
+            gh workflow run rustbot.yml --ref "$GITHUB_REF_NAME"
+            echo "rustbot restarted"
+          fi

@@ -1,0 +1,49 @@
+city,station,utc_offset_seconds_winter
+Amsterdam,EHAM,3600
+Ankara,LTAC,10800
+Atlanta,KATL,-18000
+Austin,KAUS,-21600
+Beijing,ZBAA,28800
+Buenos Aires,SAEZ,-10800
+Busan,RKPK,32400
+Cape Town,FACT,7200
+Chengdu,ZUUU,28800
+Chicago,KORD,-21600
+Chongqing,ZUCK,28800
+Dallas,KDAL,-21600
+Denver,KDEN,-25200
+Guangzhou,ZGGG,28800
+Helsinki,EFHK,7200
+Houston,KHOU,-21600
+Istanbul,LTFM,10800
+Jeddah,OEJN,10800
+Karachi,OPKC,18000
+Kuala Lumpur,WMKK,28800
+London,EGLC,0
+Los Angeles,KLAX,-28800
+Lucknow,VILK,19800
+Madrid,LEMD,3600
+Manila,RPLL,28800
+Mexico City,MMMX,-21600
+Miami,KMIA,-18000
+Milan,LIMC,3600
+Moscow,UUWW,10800
+Munich,EDDM,3600
+New York City,KLGA,-18000
+Panama City,MPMG,-18000
+Paris,LFPB,3600
+Qingdao,ZSQD,28800
+San Francisco,KSFO,-28800
+Sao Paulo,SBGR,-10800
+Seattle,KSEA,-28800
+Seoul (Incheon),RKSI,32400
+Shanghai,ZSPD,28800
+Shenzhen,ZGSZ,28800
+Singapore,WSSS,28800
+Taipei,RCSS,28800
+Tel Aviv,LLBG,7200
+Tokyo,RJTT,32400
+Toronto,CYYZ,-18000
+Warsaw,EPWA,3600
+Wellington,NZWN,46800
+Wuhan,ZHHH,28800
