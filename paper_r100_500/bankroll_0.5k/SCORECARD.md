@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 74 (64.8 h of data).
-- **Reward:** $62.53 (pessimistic $29.26, optimistic $81.52).
-- **Fill PnL** (marked to mid): $-26.80 on 119 fills, $2,435 traded.
-- **Net:** $35.73, pessimistic $2.46. That is about $13 per day (pessimistic $1).
-- **Hours with a positive net:** 39 of 74.
+- **Hours replayed:** 75 (65.3 h of data).
+- **Reward:** $62.60 (pessimistic $29.29, optimistic $81.64).
+- **Fill PnL** (marked to mid): $-26.97 on 119 fills, $2,435 traded.
+- **Net:** $35.63, pessimistic $2.32. That is about $13 per day (pessimistic $1).
+- **Hours with a positive net:** 39 of 75.
 
-- **Open inventory now:** $437.49 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $27.71, pessimistic $-5.56. Inventory at liquidation $429.47 against $437.49 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.15% (pessimistic +0.49%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Open inventory now:** $437.33 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $27.60, pessimistic $-5.71. Inventory at liquidation $429.30 against $437.33 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.13% (pessimistic +0.46%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $6.70 (pessimistic $2.76, optimistic $10.79).
-- **Fill PnL** (marked to mid): $2.08 on 42 fills, $774 traded.
-- **Net:** $8.78, pessimistic $4.84. That is about $10 per day (pessimistic $6).
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $6.77 (pessimistic $2.78, optimistic $10.91).
+- **Fill PnL** (marked to mid): $1.91 on 42 fills, $774 traded.
+- **Net:** $8.69, pessimistic $4.70. That is about $10 per day (pessimistic $5).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261220/23 | 1 | 0 | 0.01 | -6.53 | -6.52 | -6.53 | +nan | 415 |
 | 20261220/23 | 1 | 0 | 1.24 | -2.80 | -1.56 | -1.95 | +nan | 412 |
 | 20261221/00 | 1 | 4 | 0.41 | 12.91 | 13.32 | 13.07 | -1.88 | 336 |
 | 20261221/01 | 1 | 2 | 1.07 | -2.74 | -1.67 | -2.27 | -1.00 | 375 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/23 | 1 | 2 | 0.17 | -1.38 | -1.21 | -1.33 | -1.55 | 425 |
 | 20261223/00 | 3 | 5 | 0.17 | 7.99 | 8.16 | 8.06 | -1.34 | 438 |
 | 20261223/01 | 3 | 0 | 0.20 | -0.12 | 0.08 | -0.05 | +nan | 437 |
+| 20261223/02 | 2 | 0 | 0.07 | -0.17 | -0.10 | -0.14 | +nan | 437 |
 
 ## Worst and best markets since start
 
@@ -83,7 +83,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.21 | -7.60 | -5.39 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
-| Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.50 | -0.94 | -0.44 |
+| Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.55 | -0.94 | -0.40 |
 | Will the Bank of Korea make no change to the base rate at the February meeting? | 0.38 | 0.00 | 0.38 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 0.47 | 0.00 | 0.47 |
 | Will Aaron Rodgers not sign with a team by January 11, 2027? | 0.96 | 0.00 | 0.96 |
@@ -93,4 +93,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 6.56 | 13.02 | 19.58 |
-| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 10.46 | 28.58 | 39.05 |
+| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 10.49 | 28.41 | 38.91 |

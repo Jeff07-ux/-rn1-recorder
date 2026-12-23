@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 55 (48.2 h of data).
-- **Reward:** $792.06 (pessimistic $365.50, optimistic $1,038.01).
-- **Fill PnL** (marked to mid): $-273.45 on 1,845 fills, $25,911 traded.
-- **Net:** $518.60, pessimistic $92.05. That is about $258 per day (pessimistic $46).
-- **Hours with a positive net:** 37 of 55.
+- **Hours replayed:** 56 (48.7 h of data).
+- **Reward:** $797.62 (pessimistic $367.83, optimistic $1,045.95).
+- **Fill PnL** (marked to mid): $-277.14 on 1,853 fills, $26,166 traded.
+- **Net:** $520.48, pessimistic $90.69. That is about $257 per day (pessimistic $45).
+- **Hours with a positive net:** 38 of 56.
 
-- **Open inventory now:** $3,636.07 across 131 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $229.11, pessimistic $-197.44. Inventory at liquidation $3,346.58 against $3,636.07 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.37% (pessimistic +1.84%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 27 markets with about $3,000 of bids.
+- **Open inventory now:** $3,694.34 across 131 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $227.82, pessimistic $-201.97. Inventory at liquidation $3,401.68 against $3,694.34 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +10.41% (pessimistic +1.81%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 32 markets with about $3,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $320.96 (pessimistic $142.04, optimistic $446.93).
-- **Fill PnL** (marked to mid): $-134.87 on 673 fills, $12,194 traded.
-- **Net:** $186.08, pessimistic $7.16. That is about $211 per day (pessimistic $8).
-- **Hours with a positive net:** 13 of 24.
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $310.91 (pessimistic $137.40, optimistic $433.74).
+- **Fill PnL** (marked to mid): $-97.40 on 603 fills, $11,590 traded.
+- **Net:** $213.51, pessimistic $40.00. That is about $248 per day (pessimistic $46).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/06 | 32 | 65 | 17.60 | -25.58 | -7.98 | -16.46 | -2.73 | 2,011 |
 | 20261221/07 | 30 | 81 | 18.35 | -16.29 | 2.06 | -7.42 | -1.97 | 1,929 |
 | 20261221/08 | 28 | 50 | 14.62 | -70.04 | -55.42 | -63.39 | -1.76 | 2,119 |
 | 20261221/09 | 28 | 26 | 19.41 | -14.42 | 4.99 | -3.20 | +0.08 | 2,213 |
@@ -73,12 +72,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/23 | 35 | 35 | 17.45 | -19.00 | -1.55 | -10.81 | -1.17 | 3,736 |
 | 20261223/00 | 42 | 17 | 15.57 | -7.85 | 7.72 | -0.96 | -0.89 | 3,653 |
 | 20261223/01 | 27 | 14 | 9.37 | -21.11 | -11.74 | -17.43 | -1.16 | 3,636 |
+| 20261223/02 | 32 | 8 | 5.57 | -3.69 | 1.88 | -1.36 | -1.53 | 3,694 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Avengers: Doomsday have the best domestic opening week in 2026? | 14.21 | -84.43 | -70.22 |
+| Will Avengers: Doomsday have the best domestic opening week in 2026? | 14.37 | -86.23 | -71.87 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.77 | -69.58 | -67.81 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 355m and 365m? | 22.26 | -78.28 | -56.02 |
