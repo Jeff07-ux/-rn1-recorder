@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 22 (22.1 h of data).
-- **Reward:** $29.48 (pessimistic $8.88, optimistic $35.19).
-- **Fill PnL** (marked to mid): $-20.54 on 64 fills, $1,493 traded.
-- **Net:** $8.94, pessimistic $-11.65. That is about $10 per day (pessimistic $-13).
-- **Hours with a positive net:** 14 of 22.
+- **Hours replayed:** 23 (23.2 h of data).
+- **Reward:** $30.34 (pessimistic $9.24, optimistic $36.67).
+- **Fill PnL** (marked to mid): $-21.27 on 64 fills, $1,493 traded.
+- **Net:** $9.07, pessimistic $-12.03. That is about $9 per day (pessimistic $-12).
+- **Hours with a positive net:** 15 of 23.
 
-- **Open inventory now:** $187.32 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $6.68, pessimistic $-13.91. Inventory at liquidation $185.06 against $187.32 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +1.79% (pessimistic -2.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $182.21 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $7.49, pessimistic $-13.61. Inventory at liquidation $180.63 against $182.21 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +1.81% (pessimistic -2.41%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 22 (22.1 h of data).
-- **Reward:** $29.48 (pessimistic $8.88, optimistic $35.19).
-- **Fill PnL** (marked to mid): $-20.54 on 64 fills, $1,493 traded.
-- **Net:** $8.94, pessimistic $-11.65. That is about $10 per day (pessimistic $-13).
-- **Hours with a positive net:** 14 of 22.
+- **Hours replayed:** 23 (23.2 h of data).
+- **Reward:** $30.34 (pessimistic $9.24, optimistic $36.67).
+- **Fill PnL** (marked to mid): $-21.27 on 64 fills, $1,493 traded.
+- **Net:** $9.07, pessimistic $-12.03. That is about $9 per day (pessimistic $-12).
+- **Hours with a positive net:** 15 of 23.
 
 ## By hour
 
@@ -47,19 +47,20 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261222/22 | 4 | 4 | 4.74 | 4.03 | 8.77 | 4.67 | +0.56 | 172 |
 | 20261222/23 | 5 | 0 | 1.37 | -2.94 | -1.57 | -2.51 | +nan | 167 |
 | 20261223/00 | 5 | 6 | 0.81 | 0.29 | 1.09 | 0.62 | +0.14 | 187 |
+| 20261223/01 | 5 | 0 | 0.86 | -0.73 | 0.13 | -0.38 | +nan | 182 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.05 | -6.75 | -5.70 |
+| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.07 | -6.70 | -5.63 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.49 | -3.00 | -2.51 |
-| Will Paul vs. Doumbe end in a draw or No Contest? | 4.35 | -6.61 | -2.26 |
+| Will Paul vs. Doumbe end in a draw or No Contest? | 4.92 | -6.61 | -1.69 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.02 | 0.00 | 0.02 |
 | Will Édouard Philippe win the most votes in the first round of the 2027 French p | 0.03 | 0.00 | 0.03 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.05 | 0.00 | 0.05 |
 | Will the median home value in Austin Metro be less than $397,000 on December 31? | 0.05 | 0.00 | 0.05 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.05 | 0.00 | 0.05 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 0.73 | 0.00 | 0.73 |
 | Will Édouard Philippe win the most votes in the first round of the 2027 French p | 0.85 | 0.00 | 0.85 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.85 | 0.00 | 0.85 |
