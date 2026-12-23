@@ -18,3 +18,10 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-23T07:58:57.425,ms50,exclusive,missed,Highest temperature in Karachi on December 24?,7,21,0.0,0.0
 2026-12-23T07:58:57.675,ms300,exclusive,missed,Highest temperature in Karachi on December 24?,7,21,0.0,0.0
 2026-12-23T07:58:58.175,ms800,exclusive,missed,Highest temperature in Karachi on December 24?,7,21,0.0,0.0
+2026-12-23T14:03:33.996,ms50,exclusive,undone,Miyazaki Gubernatorial Election Winner,2,45,0.0,-1.00827
+2026-12-23T14:03:34.496,ms300,exclusive,undone,Miyazaki Gubernatorial Election Winner,2,45,0.0,-1.45489
+2026-12-23T14:03:35.496,ms800,exclusive,undone,Miyazaki Gubernatorial Election Winner,2,45,0.0,-1.00827
+2026-12-23T14:13:40.554,ms50,exclusive,undone,Highest temperature in Seoul (Incheon) on December 24?,6,5,0.0,-0.30318
+2026-12-23T14:13:41.054,ms300,exclusive,repaired,Highest temperature in Seoul (Incheon) on December 24?,6,5,4.99768,0.0
+2026-12-23T14:13:42.054,ms800,exclusive,undone,Highest temperature in Seoul (Incheon) on December 24?,6,5,0.0,-0.47841
+2026-12-23T14:19:42.492,ms300,exclusive,paid,Highest temperature in Seoul (Incheon) on December 24?,6,5,5.0,0.01158
