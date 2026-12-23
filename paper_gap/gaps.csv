@@ -722,3 +722,13 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-23T14:04:34.672,number,Printr FDV above $500M one day after launch?,2,603.34874,1.9883,1.57799
 2026-12-23T14:15:45.595,exclusive,Highest temperature in Seoul (Incheon) on December 24?,6,0.063,0.1555,31.89008
 2026-12-23T14:19:12.717,exclusive,Highest temperature in Seoul (Incheon) on December 24?,6,0.054,0.85767,17.42007
+2026-12-23T14:27:29.997,exclusive,Highest temperature in Seoul (Incheon) on December 24?,6,0.004,1.0579,24.94711
+2026-12-23T14:29:45.652,exclusive,Highest temperature in Seoul (Incheon) on December 24?,6,0.032,1.80146,24.90993
+2026-12-23T13:44:20.983,number,Abstract FDV above $800M one day after launch?,2,3060.82624,0.44842,129.54583
+2026-12-23T14:35:21.165,exclusive,Highest temperature in Seoul (Incheon) on December 24?,5,0.241,0.51154,0.0
+2026-12-23T14:42:58.829,exclusive,Highest temperature in London on December 23?,3,0.005,0.26582,0.0
+2026-12-23T14:43:19.711,exclusive,Highest temperature in Seoul (Incheon) on December 24?,5,0.004,1.08915,19.94554
+2026-12-23T14:37:48.599,number,Abstract FDV above $800M one day after launch?,2,523.204,0.15125,18.59029
+2026-12-23T14:46:44.991,number,Abstract FDV above $800M one day after launch?,2,76.833,0.34936,19.35144
+2026-12-23T14:48:10.688,number,Abstract FDV above $800M one day after launch?,2,211.117,0.44842,17.13991
+2026-12-23T14:52:24.105,exclusive,Highest temperature in Seoul (Incheon) on December 24?,5,0.004,0.99235,30.16498
