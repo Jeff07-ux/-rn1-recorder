@@ -434,9 +434,83 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RN1_ROOT: ${{ github.workspace }}
         run: python paper_rewards.py
+      # Market-choice test (2026-12-23, approved by the user): four $500 accounts with the same start (first ranking from
+      # hour 2026122315 or the first hour after this push). The control has the rules of paper_pilot1_fix_500. Each other
+      # account changes one thing. Reasons, from the all-pools account without live-data markets, 158 hours:
+      #  - french: French 2027 first-round markets only, the one group still positive with pessimistic rewards (+$139, error
+      #    126). No $100/day pool floor (most of these pools pay less). They are all one subject, so the -$40 subject ban
+      #    is off here: it would end the account.
+      #  - nogpu: no Ornn GPU rental markets (net -$121).
+      #  - noban: markets are never dropped for past fill losses (markets under -$20 made +$144 and +$527 afterwards).
+      # Judge by the pessimistic net if sold, against the control, not before 2026-12-30.
+      - name: Replay market-choice control ($500, start 2026-12-23)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_mc_ctrl_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "100"
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122315"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+
+      - name: Replay French first round only ($500, start 2026-12-23)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_mc_french_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "0"
+          PAPER_ONLY_RE: 'first round of the 2027 french'
+          PAPER_SAFE_CLUSTER_LOSS: "-1000000"
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122315"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+
+      - name: Replay no GPU rental markets ($500, start 2026-12-23)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_mc_nogpu_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "100"
+          PAPER_ONLY_RE: '^(?!.*ornn)'
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122315"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+
+      - name: Replay no loss ban ($500, start 2026-12-23)
+        continue-on-error: true
+        env:
+          PAPER_DIR: paper_mc_noban_500
+          PAPER_VARIANT: ev_cap300_cl400_safe
+          PAPER_BANKROLL: "500"
+          PAPER_MIN_RATE: "100"
+          PAPER_SAFE_TOKEN_LOSS: "-1000000"
+          PAPER_SAFE_CLUSTER_LOSS: "-1000000"
+          PAPER_SET: "guard_usd=250;stop_add=true;exit_ticks=1"
+          PAPER_EXIT_UNREC_H: "2"
+          PAPER_RANK_FROM: paper
+          PAPER_START_AFTER: "2026122315"
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_rewards.py
+
       - name: Commit ledger and scorecard
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 paper_jump5_fix_wallet_1k paper_5k_wallet paper_jump5_fix_ctrl_1k paper_5k_ctrl paper_pilot1_fav_500 paper_pilot1_favctrl_500 paper_jump5_fav_1k paper_jump5_favctrl_1k paper_5k_fav paper_5k_favctrl paper_jump5_favbig_1k paper_jump5_bigctrl_1k paper_5k_big paper_5k_bigctrl paper_pilot1_big_500 paper_pilot1_bigctrl_500 2>/dev/null)
+          git add paper $(ls -d paper_safe paper_r100_500 paper_jump5_1k paper_jump5_exit1_1k paper_r100_5k paper_r100_j5_5k paper_r100_d3s2_500 paper_jump5_d3s2_1k paper_pilot1_fix_500 paper_jump5_fix_1k paper_quiet_500 paper_pilot1_block_500 paper_jump5_fix_wallet_1k paper_5k_wallet paper_jump5_fix_ctrl_1k paper_5k_ctrl paper_pilot1_fav_500 paper_pilot1_favctrl_500 paper_jump5_fav_1k paper_jump5_favctrl_1k paper_5k_fav paper_5k_favctrl paper_jump5_favbig_1k paper_jump5_bigctrl_1k paper_5k_big paper_5k_bigctrl paper_pilot1_big_500 paper_pilot1_bigctrl_500 paper_mc_ctrl_500 paper_mc_french_500 paper_mc_nogpu_500 paper_mc_noban_500 2>/dev/null)
           git diff --cached --quiet || { git commit -q -m "paper-rewards: $(date -u +%Y-%m-%dT%H:%MZ)"; git pull -q --rebase; git push -q; }
