@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 77 (66.6 h of data).
-- **Reward:** $62.67 (pessimistic $29.31, optimistic $81.76).
-- **Fill PnL** (marked to mid): $-26.68 on 119 fills, $2,435 traded.
-- **Net:** $35.99, pessimistic $2.64. That is about $13 per day (pessimistic $1).
-- **Hours with a positive net:** 40 of 77.
+- **Hours replayed:** 78 (67.6 h of data).
+- **Reward:** $63.14 (pessimistic $29.50, optimistic $82.54).
+- **Fill PnL** (marked to mid): $-23.51 on 120 fills, $2,447 traded.
+- **Net:** $39.63, pessimistic $5.98. That is about $14 per day (pessimistic $2).
+- **Hours with a positive net:** 41 of 78.
 
-- **Open inventory now:** $437.62 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $28.68, pessimistic $-4.67. Inventory at liquidation $430.31 against $437.62 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.20% (pessimistic +0.53%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 1 markets with about $100 of bids.
+- **Open inventory now:** $368.39 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $33.07, pessimistic $-0.58. Inventory at liquidation $361.83 against $368.39 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.93% (pessimistic +1.20%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.0 h of data).
-- **Reward:** $6.79 (pessimistic $2.79, optimistic $10.94).
-- **Fill PnL** (marked to mid): $-0.78 on 37 fills, $691 traded.
-- **Net:** $6.02, pessimistic $2.01. That is about $7 per day (pessimistic $2).
+- **Reward:** $7.27 (pessimistic $2.97, optimistic $11.72).
+- **Fill PnL** (marked to mid): $1.81 on 38 fills, $703 traded.
+- **Net:** $9.07, pessimistic $4.78. That is about $11 per day (pessimistic $6).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/01 | 1 | 2 | 1.07 | -2.74 | -1.67 | -2.27 | -1.00 | 375 |
 | 20261221/02 | 2 | 0 | 1.07 | -9.62 | -8.55 | -9.18 | +nan | 366 |
 | 20261221/03 | 1 | 0 | 0.28 | 0.00 | 0.28 | 0.12 | +nan | 366 |
 | 20261221/04 | 1 | 0 | 0.13 | 0.00 | 0.13 | 0.06 | +nan | 366 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/02 | 2 | 0 | 0.07 | -0.17 | -0.10 | -0.14 | +nan | 437 |
 | 20261223/03 | 1 | 0 | 0.02 | -0.46 | -0.45 | -0.46 | +nan | 437 |
 | 20261223/04 | 1 | 0 | 0.05 | 0.76 | 0.81 | 0.78 | +nan | 438 |
+| 20261223/05 | 2 | 1 | 0.47 | 3.17 | 3.64 | 3.35 | -2.10 | 368 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
-| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 6.56 | 13.02 | 19.58 |
-| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 10.56 | 28.71 | 39.27 |
+| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 6.82 | 15.56 | 22.38 |
+| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 10.77 | 29.33 | 40.11 |
