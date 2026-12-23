@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 71 (61.2 h of data).
-- **Reward:** $940.92 (pessimistic $428.93, optimistic $1,261.71).
-- **Fill PnL** (marked to mid): $-373.66 on 2,209 fills, $31,359 traded.
-- **Net:** $567.25, pessimistic $55.27. That is about $223 per day (pessimistic $22).
-- **Hours with a positive net:** 44 of 71.
+- **Hours replayed:** 72 (62.2 h of data).
+- **Reward:** $953.16 (pessimistic $434.89, optimistic $1,279.07).
+- **Fill PnL** (marked to mid): $-366.97 on 2,213 fills, $31,439 traded.
+- **Net:** $586.19, pessimistic $67.91. That is about $226 per day (pessimistic $26).
+- **Hours with a positive net:** 45 of 72.
 
-- **Open inventory now:** $3,927.66 across 136 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $269.11, pessimistic $-242.87. Inventory at liquidation $3,629.52 against $3,927.66 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.35% (pessimistic +1.11%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 35 markets with about $3,800 of bids.
+- **Open inventory now:** $3,893.75 across 136 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $301.08, pessimistic $-217.20. Inventory at liquidation $3,608.64 against $3,893.75 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.72% (pessimistic +1.36%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 34 markets with about $3,700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.0 h of data).
-- **Reward:** $250.95 (pessimistic $107.71, optimistic $357.83).
-- **Fill PnL** (marked to mid): $-187.59 on 547 fills, $9,748 traded.
-- **Net:** $63.36, pessimistic $-79.87. That is about $76 per day (pessimistic $-96).
+- **Reward:** $249.71 (pessimistic $107.66, optimistic $356.33).
+- **Fill PnL** (marked to mid): $-174.27 on 539 fills, $9,333 traded.
+- **Net:** $75.44, pessimistic $-66.61. That is about $91 per day (pessimistic $-80).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/23 | 21 | 8 | 10.13 | -37.86 | -27.73 | -34.03 | -1.43 | 2,606 |
 | 20261222/00 | 28 | 30 | 17.28 | -54.00 | -36.72 | -46.81 | -3.15 | 2,756 |
 | 20261222/01 | 28 | 18 | 17.31 | -6.58 | 10.73 | 1.00 | -1.71 | 2,767 |
 | 20261222/02 | 24 | 18 | 18.06 | 3.19 | 21.25 | 11.25 | -0.44 | 2,863 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/14 | 33 | 29 | 5.21 | 29.36 | 34.57 | 31.74 | -0.01 | 4,031 |
 | 20261223/15 | 36 | 37 | 11.57 | -52.99 | -41.42 | -47.92 | -4.13 | 3,868 |
 | 20261223/16 | 35 | 45 | 13.23 | -0.19 | 13.04 | 5.65 | -2.14 | 3,928 |
+| 20261223/17 | 34 | 4 | 12.24 | 6.69 | 18.93 | 12.65 | -1.91 | 3,894 |
 
 ## Worst and best markets since start
 
@@ -83,14 +83,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 14.77 | -84.50 | -69.73 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.92 | -69.58 | -67.66 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 53.34 | -95.94 | -42.59 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 26.30 | -67.14 | -40.84 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 54.13 | -104.77 | -50.64 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 26.55 | -66.84 | -40.29 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 11.22 | -47.13 | -35.91 |
 | Will MrBeast's next video get between 70 and 80 million views on week 1? | 31.17 | 20.12 | 51.29 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
 | Will the highest temperature in London be 9°C on December 21? | 8.08 | 59.35 | 67.43 |
-| Will Variational launch a token by December 31, 2026? | 6.91 | 61.69 | 68.60 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.96 | 68.16 | 70.13 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
+| Will Variational launch a token by December 31, 2026? | 6.99 | 76.43 | 83.42 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.44 | 107.39 | 111.83 |
