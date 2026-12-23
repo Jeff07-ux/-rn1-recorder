@@ -1,0 +1,68 @@
+name: spread-test
+
+# One-time replay of the "small and spread" reward maker on recorded hours (2026-12-23, approved by the user). See small_spread.py.
+# No real orders, no secrets. Result: spread_test/SUMMARY.md.
+
+on:
+  push:
+    paths:
+      - .github/workflows/spread-test.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install requests pyarrow pandas numpy
+      - name: Rank every market of each hour
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python small_spread.py rank ${{ matrix.part }} 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rank-${{ matrix.part }}
+          path: spread_test/rank
+          retention-days: 7
+
+  replay:
+    needs: rank
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install requests pyarrow pandas numpy
+      - uses: actions/download-artifact@v4
+        with:
+          path: spread_test/rank
+          merge-multiple: true
+      - name: Replay the five accounts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: |
+          python small_spread.py replay
+          python small_spread.py summary
+      - name: Commit the result
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          rm -rf spread_test/rank
+          git add spread_test
+          git commit -q -m "spread-test: replay result"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1
