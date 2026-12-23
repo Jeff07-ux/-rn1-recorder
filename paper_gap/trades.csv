@@ -12,3 +12,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-23T06:49:24.492,ms50,exclusive,undone,Highest temperature in Madrid on December 23?,8,11,0.0,-0.31203
 2026-12-23T06:49:24.992,ms300,exclusive,undone,Highest temperature in Madrid on December 23?,8,11,0.0,-0.0832
 2026-12-23T06:49:25.992,ms800,exclusive,undone,Highest temperature in Madrid on December 23?,8,11,0.0,-0.06098
+2026-12-23T07:07:21.586,ms50,exclusive,undone,Highest temperature in Qingdao on December 25?,11,5,0.0,-3.61318
+2026-12-23T07:07:22.086,ms300,exclusive,undone,Highest temperature in Qingdao on December 25?,11,5,0.0,-3.3346
+2026-12-23T07:07:23.086,ms800,exclusive,undone,Highest temperature in Qingdao on December 25?,11,5,0.0,-3.40653
