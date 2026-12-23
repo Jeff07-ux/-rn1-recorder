@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 113 (97.4 h of data).
-- **Reward:** $1,044.40 (pessimistic $465.23, optimistic $1,546.39).
-- **Fill PnL** (marked to mid): $-583.29 on 1,447 fills, $26,051 traded.
-- **Net:** $461.11, pessimistic $-118.07. That is about $114 per day (pessimistic $-29).
-- **Hours with a positive net:** 67 of 113.
+- **Hours replayed:** 114 (97.7 h of data).
+- **Reward:** $1,047.11 (pessimistic $466.41, optimistic $1,550.25).
+- **Fill PnL** (marked to mid): $-591.44 on 1,447 fills, $26,051 traded.
+- **Net:** $455.66, pessimistic $-125.03. That is about $112 per day (pessimistic $-31).
+- **Hours with a positive net:** 67 of 114.
 
-- **Open inventory now:** $4,034.66 across 110 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $262.69, pessimistic $-316.49. Inventory at liquidation $3,836.24 against $4,034.66 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +9.22% (pessimistic -2.36%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 40 markets with about $4,400 of bids.
+- **Open inventory now:** $4,026.51 across 110 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $254.09, pessimistic $-326.60. Inventory at liquidation $3,824.94 against $4,026.51 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +9.11% (pessimistic -2.50%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 33 markets with about $3,800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $146.88 (pessimistic $62.52, optimistic $229.70).
-- **Fill PnL** (marked to mid): $-60.10 on 291 fills, $6,133 traded.
-- **Net:** $86.78, pessimistic $2.42. That is about $101 per day (pessimistic $3).
-- **Hours with a positive net:** 15 of 24.
+- **Hours replayed:** 24 (20.0 h of data).
+- **Reward:** $145.53 (pessimistic $62.04, optimistic $226.60).
+- **Fill PnL** (marked to mid): $-93.76 on 275 fills, $5,840 traded.
+- **Net:** $51.76, pessimistic $-31.72. That is about $62 per day (pessimistic $-38).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/07 | 33 | 17 | 9.76 | -2.92 | 6.84 | 1.67 | -3.51 | 4,194 |
 | 20261221/08 | 35 | 16 | 9.03 | -36.41 | -27.38 | -32.26 | -3.44 | 4,357 |
 | 20261221/09 | 30 | 5 | 7.47 | -13.72 | -6.25 | -10.25 | -1.48 | 4,424 |
 | 20261221/10 | 26 | 0 | 0.52 | 0.37 | 0.90 | 0.59 | +nan | 4,424 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/00 | 42 | 11 | 5.06 | 4.87 | 9.94 | 7.10 | +0.16 | 4,024 |
 | 20261223/01 | 42 | 6 | 6.66 | -9.96 | -3.30 | -7.42 | -1.73 | 4,025 |
 | 20261223/02 | 40 | 3 | 4.03 | 10.40 | 14.43 | 12.02 | -2.43 | 4,035 |
+| 20261223/03 | 33 | 0 | 2.71 | -8.15 | -5.44 | -6.96 | +nan | 4,027 |
 
 ## Worst and best markets since start
 
@@ -88,9 +88,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will "Slay the Spire 2" win Best Handheld Game at the 2026 Steam Awards? | 8.04 | -24.06 | -16.02 |
 | Will "The Hunger Games: Sunrise on the Reaping" gross at least $5M on its 5th we | 17.23 | 2.64 | 19.87 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 11.49 | 11.08 | 22.57 |
-| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.7%? | 21.22 | 5.75 | 26.96 |
+| Will the U.K.’s September 2026–November 2026 unemployment rate be 4.7%? | 21.23 | 5.75 | 26.98 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 5.93 | 26.20 | 32.13 |
 | Will JD Vance say "Charlie" or "Kirk" 10+ times during his AmericaFest 2026 spee | 14.94 | 21.19 | 36.13 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 17.31 | 19.85 | 37.16 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 17.35 | 19.85 | 37.21 |
 | Will the US national average gas price be between $3.3300 and $3.3399 on Decembe | 1.07 | 49.36 | 50.44 |
-| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 19.08 | 47.50 | 66.58 |
+| Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 19.12 | 49.08 | 68.20 |

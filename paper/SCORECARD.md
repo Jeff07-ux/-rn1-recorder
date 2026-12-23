@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 144 (124.7 h of data).
-- **Reward:** $9,428.31 (pessimistic $4,355.85, optimistic $12,797.68).
-- **Fill PnL** (marked to mid): $-5,727.53 on 13,951 fills, $283,882 traded.
-- **Net:** $3,700.78, pessimistic $-1,371.68. That is about $712 per day (pessimistic $-264).
-- **Hours with a positive net:** 88 of 144.
+- **Hours replayed:** 145 (125.0 h of data).
+- **Reward:** $9,446.84 (pessimistic $4,364.41, optimistic $12,824.47).
+- **Fill PnL** (marked to mid): $-5,080.12 on 13,959 fills, $284,127 traded.
+- **Net:** $4,366.72, pessimistic $-715.71. That is about $839 per day (pessimistic $-137).
+- **Hours with a positive net:** 89 of 145.
 
-- **Open inventory now:** $66,151.23 across 1197 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $549.28, pessimistic $-4,523.18. Inventory at liquidation $62,999.73 against $66,151.23 at mid.
+- **Open inventory now:** $66,671.78 across 1198 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,464.22, pessimistic $-3,618.21. Inventory at liquidation $63,769.28 against $66,671.78 at mid.
 - **Resting bids:** about $43,200 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $1,500.01 (pessimistic $679.08, optimistic $2,090.14).
-- **Fill PnL** (marked to mid): $-1,275.62 on 2,444 fills, $49,752 traded.
-- **Net:** $224.39, pessimistic $-596.54. That is about $261 per day (pessimistic $-693).
+- **Hours replayed:** 24 (20.0 h of data).
+- **Reward:** $1,444.60 (pessimistic $657.51, optimistic $2,025.23).
+- **Fill PnL** (marked to mid): $-644.42 on 2,269 fills, $47,442 traded.
+- **Net:** $800.18, pessimistic $13.08. That is about $961 per day (pessimistic $16).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/07 | 352 | 182 | 55.66 | -93.81 | -38.16 | -69.22 | -1.69 | 49,767 |
 | 20261221/08 | 376 | 149 | 47.71 | -148.98 | -101.27 | -127.10 | -1.40 | 50,621 |
 | 20261221/09 | 358 | 55 | 44.61 | 19.43 | 64.04 | 39.13 | -1.15 | 50,831 |
 | 20261221/10 | 296 | 9 | 3.46 | 43.73 | 47.19 | 45.22 | +0.22 | 50,870 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/00 | 395 | 101 | 115.64 | 34.80 | 150.44 | 87.53 | -0.55 | 65,227 |
 | 20261223/01 | 351 | 78 | 66.64 | -306.73 | -240.09 | -277.44 | +0.18 | 66,019 |
 | 20261223/02 | 306 | 56 | 27.56 | -292.91 | -265.35 | -280.53 | -2.89 | 66,151 |
+| 20261223/03 | 315 | 8 | 18.53 | 647.41 | 665.94 | 655.97 | -4.07 | 66,672 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Browns vs. Giants | 6.32 | -398.39 | -392.06 |
 | Lions vs. Vikings: O/U 46.5 | 9.60 | -356.47 | -346.87 |
 | Will Chelsea FC win on 2026-12-21? | 2.86 | -325.00 | -322.14 |
-| Delaware vs. Miami (OH) | 8.43 | 340.07 | 348.49 |
 | Spread: Bills (-3.5) | 23.86 | 328.18 | 352.04 |
 | Spread: AFC Bournemouth (-1.5) | 7.86 | 356.25 | 364.11 |
 | 49ers vs. Chargers: O/U 50.5 | 4.11 | 449.50 | 453.61 |
@@ -94,3 +93,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Spread: Manchester City FC (-2.5) | 8.41 | 468.18 | 476.59 |
 | Cowboys vs. Rams: O/U 50.5 | 10.45 | 482.61 | 493.06 |
 | Will Liverpool FC win on 2026-12-19? | 8.11 | 536.72 | 544.83 |
+| Spread: Washington (-9.5) | 3.15 | 629.60 | 632.75 |
