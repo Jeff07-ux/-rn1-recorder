@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 93 (80.8 h of data).
-- **Reward:** $80.19 (pessimistic $36.38, optimistic $106.92).
+- **Hours replayed:** 95 (81.8 h of data).
+- **Reward:** $80.87 (pessimistic $36.64, optimistic $107.78).
 - **Fill PnL** (marked to mid): $-47.81 on 171 fills, $3,070 traded.
-- **Net:** $32.38, pessimistic $-11.43. That is about $10 per day (pessimistic $-3).
-- **Hours with a positive net:** 51 of 93.
+- **Net:** $33.06, pessimistic $-11.17. That is about $10 per day (pessimistic $-3).
+- **Hours with a positive net:** 53 of 95.
 
 - **Open inventory now:** $362.99 across 9 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $24.86, pessimistic $-18.95. Inventory at liquidation $355.47 against $362.99 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.48% (pessimistic -2.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $25.54, pessimistic $-18.69. Inventory at liquidation $355.47 against $362.99 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.61% (pessimistic -2.23%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.9 h of data).
-- **Reward:** $18.47 (pessimistic $7.40, optimistic $26.70).
-- **Fill PnL** (marked to mid): $-14.57 on 59 fills, $877 traded.
-- **Net:** $3.90, pessimistic $-7.17. That is about $4 per day (pessimistic $-8).
+- **Hours replayed:** 24 (20.0 h of data).
+- **Reward:** $18.87 (pessimistic $7.56, optimistic $27.04).
+- **Fill PnL** (marked to mid): $-14.51 on 59 fills, $877 traded.
+- **Net:** $4.36, pessimistic $-6.95. That is about $5 per day (pessimistic $-8).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/23 | 2 | 0 | 0.13 | -11.14 | -11.02 | -11.09 | +nan | 550 |
-| 20261222/00 | 2 | 0 | 0.16 | -1.92 | -1.76 | -1.84 | +nan | 548 |
 | 20261222/01 | 1 | 0 | 0.03 | -0.66 | -0.63 | -0.65 | +nan | 548 |
 | 20261222/02 | 3 | 1 | 0.23 | 7.08 | 7.31 | 7.17 | +0.30 | 529 |
 | 20261222/03 | 2 | 0 | 0.05 | -6.90 | -6.85 | -6.88 | +nan | 522 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/16 | 3 | 2 | 1.01 | 0.08 | 1.09 | 0.55 | +2.50 | 363 |
 | 20261223/17 | 3 | 0 | 1.77 | 0.00 | 1.77 | 0.58 | +nan | 363 |
 | 20261223/18 | 3 | 0 | 0.99 | 0.00 | 0.99 | 0.43 | +nan | 363 |
+| 20261223/19 | 3 | 0 | 0.67 | -0.00 | 0.67 | 0.26 | +nan | 363 |
+| 20261223/19 | 3 | 0 | 0.01 | 0.00 | 0.01 | 0.00 | +nan | 363 |
 
 ## Worst and best markets since start
 
@@ -85,7 +85,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 2.21 | -7.60 | -5.39 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.88 | -4.05 | -3.17 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
-| Will the Bank of Korea make no change to the base rate at the February meeting? | 0.38 | 0.00 | 0.38 |
+| Trump tries to fire Warsh by December 31, 2027? | 0.01 | 0.00 | 0.01 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 1.11 | 0.00 | 1.11 |
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
