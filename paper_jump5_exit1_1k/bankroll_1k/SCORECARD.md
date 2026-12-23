@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 101 (86.5 h of data).
-- **Reward:** $375.80 (pessimistic $172.56, optimistic $517.09).
-- **Fill PnL** (marked to mid): $-389.85 on 759 fills, $12,758 traded.
-- **Net:** $-14.05, pessimistic $-217.29. That is about $-4 per day (pessimistic $-60).
-- **Hours with a positive net:** 55 of 101.
+- **Hours replayed:** 102 (87.5 h of data).
+- **Reward:** $381.83 (pessimistic $175.41, optimistic $524.90).
+- **Fill PnL** (marked to mid): $-399.47 on 770 fills, $12,990 traded.
+- **Net:** $-17.64, pessimistic $-224.06. That is about $-5 per day (pessimistic $-61).
+- **Hours with a positive net:** 55 of 102.
 
-- **Open inventory now:** $634.19 across 36 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-44.10, pessimistic $-247.34. Inventory at liquidation $604.14 against $634.19 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.41% (pessimistic -21.73%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,100 of bids.
+- **Open inventory now:** $679.47 across 36 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-45.64, pessimistic $-252.06. Inventory at liquidation $651.47 against $679.47 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -1.76% (pessimistic -22.41%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,200 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.0 h of data).
-- **Reward:** $78.84 (pessimistic $37.03, optimistic $112.46).
-- **Fill PnL** (marked to mid): $-58.36 on 120 fills, $1,890 traded.
-- **Net:** $20.49, pessimistic $-21.33. That is about $25 per day (pessimistic $-26).
-- **Hours with a positive net:** 14 of 24.
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $83.93 (pessimistic $39.44, optimistic $118.61).
+- **Fill PnL** (marked to mid): $-73.00 on 131 fills, $2,123 traded.
+- **Net:** $10.93, pessimistic $-33.56. That is about $13 per day (pessimistic $-40).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/15 | 8 | 2 | 1.39 | 1.25 | 2.64 | 1.77 | -0.15 | 599 |
 | 20261221/16 | 10 | 15 | 4.01 | -0.93 | 3.09 | 0.71 | -2.47 | 599 |
 | 20261221/17 | 11 | 0 | 2.71 | 0.84 | 3.55 | 1.97 | +nan | 600 |
 | 20261221/18 | 10 | 2 | 2.15 | -34.95 | -32.80 | -34.12 | +0.44 | 660 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/09 | 12 | 7 | 3.43 | -0.06 | 3.38 | 1.38 | -0.31 | 608 |
 | 20261223/10 | 11 | 3 | 4.70 | -0.06 | 4.64 | 1.90 | -4.84 | 627 |
 | 20261223/11 | 10 | 9 | 4.32 | -1.53 | 2.79 | 0.44 | +1.09 | 634 |
+| 20261223/12 | 11 | 11 | 6.04 | -9.62 | -3.58 | -6.77 | -2.98 | 679 |
 
 ## Worst and best markets since start
 
@@ -87,10 +87,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Japan Q4 GDP growth (annualized) be between 0.0% and 0.8%? | 4.76 | -20.32 | -15.56 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 4.09 | -15.42 | -11.33 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 5.81 | 1.25 | 7.06 |
-| O/U 7.5 Rounds | 8.21 | -0.25 | 7.96 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 18.13 | -7.99 | 10.14 |
+| O/U 7.5 Rounds | 9.11 | -0.25 | 8.86 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 18.50 | -9.00 | 9.50 |
 | Democratic 2028 presidential odds up or down this week? | 10.19 | 0.00 | 10.19 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 3.13 | 9.14 | 12.27 |
-| Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 19.63 | -5.99 | 13.64 |
 | Will the median home value in the US be less than $403,000 on December 31? | 12.76 | 1.35 | 14.11 |
+| Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 20.46 | -5.99 | 14.47 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 11.16 | 8.49 | 19.65 |
