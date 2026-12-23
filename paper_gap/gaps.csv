@@ -838,3 +838,20 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-23T17:17:54.857,exclusive,Highest temperature in Houston on December 25?,11,0.005,0.05233,129.9932
 2026-12-23T17:17:55.335,exclusive,Highest temperature in Houston on December 25?,11,0.084,0.45675,49.98211
 2026-12-23T17:22:41.810,number,Abstract FDV above $800M one day after launch?,2,40.005,0.0522,115.93945
+2026-12-23T17:23:31.804,number,Abstract FDV above $800M one day after launch?,2,60.005,0.0522,115.93945
+2026-12-23T17:24:41.803,number,Abstract FDV above $800M one day after launch?,2,60.014,0.0522,115.93945
+2026-12-23T17:25:57.133,number,Abstract FDV above $800M one day after launch?,2,224.674,0.25031,21.16793
+2026-12-23T17:29:53.310,number,Abstract FDV above $800M one day after launch?,2,168.495,0.44842,19.63118
+2026-12-23T17:33:03.128,exclusive,Highest temperature in Austin on December 24?,8,0.014,2.63005,139.47399
+2026-12-23T15:58:02.771,number,Ink FDV above $250M one day after launch?,2,6252.94763,0.09501,32.0695
+2026-12-23T17:32:21.236,number,"Will S&P 500 (SPX) hit $6,200 (LOW) in December?",2,347.685,0.05521,5.17714
+2026-12-23T17:34:49.409,number,Will Natural Gas (NG) hit (HIGH) $4.20 in December?,2,0.069,2.77778,19.54167
+2026-12-23T17:34:49.409,number,Will Natural Gas (NG) hit (HIGH) $4.60 in December?,2,0.069,2.77778,19.54167
+2026-12-23T17:40:14.801,number,Abstract FDV above $800M one day after launch?,2,207.003,0.15125,18.59029
+2026-12-23T17:40:27.986,number,"Will S&P 500 (SPX) hit $6,200 (LOW) in December?",2,34.889,0.05521,5.17714
+2026-12-23T17:41:23.605,exclusive,Highest temperature in Milan on December 23?,2,1.94,0.29502,20.00082
+2026-12-23T17:41:39.671,number,"Will S&P 500 (SPX) hit $6,200 (LOW) in December?",2,37.444,0.05521,5.17714
+2026-12-23T17:43:53.066,exclusive,Highest temperature in NYC on December 23?,3,0.005,0.71094,9.96445
+2026-12-23T17:43:48.923,number,Abstract FDV above $800M one day after launch?,2,182.888,0.34936,19.35144
+2026-12-23T17:45:28.830,exclusive,What will the peak RONI be for the 2026–27 El Niño?,3,0.007,0.07462,17.61343
+2026-12-23T17:46:59.684,number,Abstract FDV above $800M one day after launch?,2,202.125,0.44842,17.13991
