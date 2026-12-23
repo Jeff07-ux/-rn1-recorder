@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 69 (59.2 h of data).
-- **Reward:** $308.31 (pessimistic $134.13, optimistic $448.14).
-- **Fill PnL** (marked to mid): $-243.77 on 621 fills, $12,510 traded.
-- **Net:** $64.54, pessimistic $-109.64. That is about $26 per day (pessimistic $-44).
-- **Hours with a positive net:** 35 of 69.
+- **Hours replayed:** 70 (60.2 h of data).
+- **Reward:** $313.31 (pessimistic $136.35, optimistic $454.91).
+- **Fill PnL** (marked to mid): $-247.25 on 632 fills, $12,551 traded.
+- **Net:** $66.06, pessimistic $-110.90. That is about $26 per day (pessimistic $-44).
+- **Hours with a positive net:** 36 of 70.
 
-- **Open inventory now:** $469.20 across 13 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $47.15, pessimistic $-127.03. Inventory at liquidation $451.81 against $469.20 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +6.45% (pessimistic -10.96%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 16 markets with about $1,800 of bids.
+- **Open inventory now:** $493.82 across 14 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $23.33, pessimistic $-153.63. Inventory at liquidation $451.09 against $493.82 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +6.61% (pessimistic -11.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.0 h of data).
-- **Reward:** $114.16 (pessimistic $49.36, optimistic $172.49).
-- **Fill PnL** (marked to mid): $-140.92 on 208 fills, $3,829 traded.
-- **Net:** $-26.76, pessimistic $-91.57. That is about $-32 per day (pessimistic $-110).
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $115.67 (pessimistic $50.14, optimistic $174.29).
+- **Fill PnL** (marked to mid): $-151.40 on 219 fills, $3,870 traded.
+- **Net:** $-35.73, pessimistic $-101.26. That is about $-42 per day (pessimistic $-119).
 - **Hours with a positive net:** 9 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261221/15 | 9 | 0 | 1.63 | -0.53 | 1.10 | 0.13 | +nan | 476 |
 | 20261221/16 | 11 | 10 | 4.60 | -21.84 | -17.24 | -19.89 | -2.71 | 399 |
 | 20261221/17 | 12 | 2 | 5.16 | -22.12 | -16.96 | -19.96 | -20.83 | 421 |
 | 20261221/18 | 11 | 4 | 4.02 | 14.25 | 18.27 | 15.92 | +2.25 | 280 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/09 | 13 | 4 | 1.33 | -1.37 | -0.04 | -0.81 | -1.05 | 379 |
 | 20261223/09 | 15 | 6 | 4.82 | 4.97 | 9.79 | 7.01 | -0.65 | 486 |
 | 20261223/10 | 16 | 3 | 5.00 | -14.85 | -9.84 | -12.72 | -3.44 | 469 |
+| 20261223/11 | 15 | 11 | 5.00 | -3.48 | 1.52 | -1.25 | +0.85 | 494 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 5.73 | -14.74 | -9.01 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 4.35 | -13.00 | -8.65 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between 0.1% and 0.3%? | 2.83 | -8.00 | -5.17 |
-| Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 11.39 | -6.11 | 5.28 |
+| Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 11.50 | -6.45 | 5.05 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 3.87 | 2.11 | 5.98 |
-| Will Trump veto the chip export bill? | 12.84 | -5.82 | 7.02 |
+| Will Trump veto the chip export bill? | 13.69 | -6.71 | 6.98 |
 | Liu Guoliang purged by March 31, 2027? | 2.86 | 5.20 | 8.06 |
-| O/U 7.5 Rounds | 12.63 | -0.25 | 12.38 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 10.32 | 5.99 | 16.31 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 20.78 | 16.92 | 37.70 |
+| O/U 7.5 Rounds | 14.39 | -0.25 | 14.15 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 10.45 | 7.85 | 18.30 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 21.15 | 17.91 | 39.06 |
 | Will Spider-Man die in Avengers: Doomsday? | 13.45 | 78.36 | 91.82 |
