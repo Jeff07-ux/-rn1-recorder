@@ -866,3 +866,18 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-23T18:07:49.081,number,Abstract FDV above $800M one day after launch?,2,472.723,0.34936,18.59029
 2026-12-23T18:15:43.642,number,Abstract FDV above $800M one day after launch?,2,178.162,0.44842,17.13991
 2026-12-23T18:22:41.810,number,Abstract FDV above $800M one day after launch?,2,39.997,0.0522,115.93945
+2026-12-23T18:23:31.802,number,Abstract FDV above $800M one day after launch?,2,60.005,0.0522,115.93945
+2026-12-23T18:24:41.805,number,Abstract FDV above $800M one day after launch?,2,49.999,0.0522,115.93945
+2026-12-23T18:25:38.513,number,Abstract FDV above $800M one day after launch?,2,193.294,0.25031,18.27232
+2026-12-23T18:28:57.899,exclusive,Highest temperature in London on December 25?,8,0.004,0.01137,22.60963
+2026-12-23T18:29:48.729,exclusive,Highest temperature in Dallas on December 25?,11,0.249,0.11783,0.0
+2026-12-23T18:32:02.315,exclusive,"Elon Musk # tweets December 18 - December 25, 2026?",13,0.004,0.17555,22.91545
+2026-12-23T18:33:05.481,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $95 Week of December 21 2026?",2,73.16197,5.685,0.19066
+2026-12-23T18:34:18.710,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $95 Week of December 21 2026?",2,236.567,3.653,0.0
+2026-12-23T18:39:15.858,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $95 Week of December 21 2026?",2,8.477,0.6125,0.0
+2026-12-23T18:40:31.791,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $95 Week of December 21 2026?",2,0.766,0.6125,0.0
+2026-12-23T18:41:05.975,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $95 Week of December 21 2026?",2,1.413,0.6125,0.0
+2026-12-23T18:41:40.609,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $95 Week of December 21 2026?",2,0.768,1.625,0.0
+2026-12-23T18:42:14.781,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $95 Week of December 21 2026?",2,0.455,1.625,0.0
+2026-12-23T18:53:34.955,exclusive,Highest temperature in NYC on December 24?,7,0.047,0.94775,47.92418
+2026-12-23T18:53:35.027,exclusive,Highest temperature in NYC on December 24?,7,3.356,1.35277,20.35735
