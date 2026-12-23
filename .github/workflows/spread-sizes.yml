@@ -1,0 +1,60 @@
+name: spread-sizes
+
+# The "small and spread" replay for larger accounts, $1,000 to $10,000 (2026-12-23, asked by the user). See small_spread.py.
+# Uses the market rankings of spread-test run 51376433276. No real orders, no secrets. Result: spread_test_sizes/SUMMARY.md.
+
+on:
+  push:
+    paths:
+      - .github/workflows/spread-sizes.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read    # rankings of the other run
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install requests pyarrow pandas numpy
+      - name: Wait for the four rankings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for i in $(seq 1 180); do
+            n=$(gh api "repos/$GH_REPO/actions/runs/51376433276/artifacts" --jq '[.artifacts[] | select(.name | startswith("rank-"))] | length' || echo 0)
+            echo "rankings ready: $n of 4"
+            [ "$n" -ge 4 ] && exit 0
+            sleep 60
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          path: spread_test/rank
+          pattern: rank-*
+          merge-multiple: true
+          run-id: 51376433276
+          github-token: ${{ github.token }}
+      - name: Replay the eight accounts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+          SPREAD_SET: sizes
+        run: |
+          python small_spread.py replay
+          python small_spread.py summary
+      - name: Commit the result
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add spread_test_sizes
+          git commit -q -m "spread-sizes: replay result"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1
