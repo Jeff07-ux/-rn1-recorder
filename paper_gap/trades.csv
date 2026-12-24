@@ -40,3 +40,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-24T18:35:34.388,ms50,exclusive,undone,"Elon Musk # tweets December 26 - December 28, 2026?",10,10,0.0,-0.92265
 2026-12-24T18:35:34.888,ms300,exclusive,undone,"Elon Musk # tweets December 26 - December 28, 2026?",10,10,0.0,-0.92265
 2026-12-24T18:35:35.888,ms800,exclusive,undone,"Elon Musk # tweets December 26 - December 28, 2026?",10,10,0.0,-0.92265
+2026-12-24T21:07:53.314,ms50,exclusive,undone,Highest temperature in Atlanta on December 25?,5,5,0.0,-0.06623
+2026-12-24T21:07:53.814,ms300,exclusive,undone,Highest temperature in Atlanta on December 25?,5,5,0.0,-0.07613
+2026-12-24T21:07:54.814,ms800,exclusive,undone,Highest temperature in Atlanta on December 25?,5,5,0.0,-0.07613
