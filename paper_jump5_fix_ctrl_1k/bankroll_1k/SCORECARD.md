@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 84 (72.3 h of data).
-- **Reward:** $385.75 (pessimistic $167.62, optimistic $554.86).
-- **Fill PnL** (marked to mid): $-307.82 on 719 fills, $14,000 traded.
-- **Net:** $77.93, pessimistic $-140.20. That is about $26 per day (pessimistic $-47).
-- **Hours with a positive net:** 44 of 84.
+- **Hours replayed:** 85 (73.3 h of data).
+- **Reward:** $391.32 (pessimistic $170.22, optimistic $563.22).
+- **Fill PnL** (marked to mid): $-302.74 on 725 fills, $14,044 traded.
+- **Net:** $88.58, pessimistic $-132.51. That is about $29 per day (pessimistic $-43).
+- **Hours with a positive net:** 45 of 85.
 
-- **Open inventory now:** $294.41 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $65.62, pessimistic $-152.51. Inventory at liquidation $282.10 against $294.41 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +7.79% (pessimistic -14.02%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,700 of bids.
+- **Open inventory now:** $290.37 across 12 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $75.12, pessimistic $-145.97. Inventory at liquidation $276.91 against $290.37 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +8.86% (pessimistic -13.25%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.5 h of data).
-- **Reward:** $122.19 (pessimistic $52.48, optimistic $174.55).
-- **Fill PnL** (marked to mid): $-128.37 on 163 fills, $2,375 traded.
-- **Net:** $-6.18, pessimistic $-75.90. That is about $-7 per day (pessimistic $-89).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $125.23 (pessimistic $53.97, optimistic $179.36).
+- **Fill PnL** (marked to mid): $-117.17 on 169 fills, $2,419 traded.
+- **Net:** $8.06, pessimistic $-63.20. That is about $9 per day (pessimistic $-72).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/07 | 10 | 3 | 4.88 | -19.47 | -14.59 | -17.58 | -1.50 | 381 |
 | 20261222/08 | 12 | 9 | 5.07 | -15.05 | -9.98 | -13.11 | -2.45 | 449 |
 | 20261222/09 | 9 | 5 | 3.59 | 26.15 | 29.74 | 27.41 | -1.45 | 308 |
 | 20261222/10 | 10 | 3 | 1.01 | -1.07 | -0.06 | -0.64 | -0.12 | 435 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/21 | 17 | 3 | 9.22 | -13.37 | -4.15 | -9.59 | -11.00 | 312 |
 | 20261223/22 | 15 | 8 | 6.07 | 10.56 | 16.64 | 13.17 | -0.12 | 293 |
 | 20261223/23 | 15 | 0 | 6.03 | 1.56 | 7.59 | 4.04 | +nan | 294 |
+| 20261224/00 | 15 | 6 | 5.57 | 5.08 | 10.65 | 7.69 | -1.58 | 290 |
 
 ## Worst and best markets since start
 
@@ -85,12 +85,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 22.23 | -38.24 | -16.01 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 12.62 | -26.89 | -14.27 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 4.35 | -13.00 | -8.65 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 6.23 | -14.74 | -8.51 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 6.75 | -14.74 | -7.99 |
 | Liu Guoliang purged by March 31, 2027? | 2.86 | 5.20 | 8.06 |
-| Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | 8.49 | 0.01 | 8.51 |
+| Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | 9.89 | 0.03 | 9.92 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 12.09 | -1.95 | 10.14 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 20.29 | -7.74 | 12.55 |
-| O/U 7.5 Rounds | 23.47 | -1.24 | 22.23 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 11.99 | 21.93 | 33.92 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 24.91 | 14.95 | 39.86 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 21.11 | -6.80 | 14.31 |
+| O/U 7.5 Rounds | 23.99 | 0.06 | 24.05 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 12.21 | 23.98 | 36.18 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 25.23 | 14.95 | 40.18 |
 | Will Spider-Man die in Avengers: Doomsday? | 13.45 | 78.36 | 91.82 |
