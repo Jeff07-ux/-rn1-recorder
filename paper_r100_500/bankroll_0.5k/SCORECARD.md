@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 110 (94.8 h of data).
-- **Reward:** $88.42 (pessimistic $39.62, optimistic $121.04).
-- **Fill PnL** (marked to mid): $-70.57 on 189 fills, $3,379 traded.
-- **Net:** $17.85, pessimistic $-30.95. That is about $5 per day (pessimistic $-8).
-- **Hours with a positive net:** 58 of 110.
+- **Hours replayed:** 111 (95.8 h of data).
+- **Reward:** $88.90 (pessimistic $39.81, optimistic $121.73).
+- **Fill PnL** (marked to mid): $-86.28 on 189 fills, $3,379 traded.
+- **Net:** $2.62, pessimistic $-46.47. That is about $1 per day (pessimistic $-12).
+- **Hours with a positive net:** 58 of 111.
 
-- **Open inventory now:** $449.18 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $9.25, pessimistic $-39.55. Inventory at liquidation $440.58 against $449.18 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +3.57% (pessimistic -6.19%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Open inventory now:** $433.47 across 11 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-11.23, pessimistic $-60.32. Inventory at liquidation $419.62 against $433.47 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.52% (pessimistic -9.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.1 h of data).
-- **Reward:** $14.49 (pessimistic $5.87, optimistic $22.54).
-- **Fill PnL** (marked to mid): $-51.96 on 35 fills, $507 traded.
-- **Net:** $-37.47, pessimistic $-46.08. That is about $-45 per day (pessimistic $-55).
+- **Reward:** $14.55 (pessimistic $5.91, optimistic $22.68).
+- **Fill PnL** (marked to mid): $-62.30 on 34 fills, $456 traded.
+- **Net:** $-47.75, pessimistic $-56.39. That is about $-57 per day (pessimistic $-67).
 - **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/15 | 3 | 1 | 0.39 | -1.99 | -1.60 | -1.81 | +1.45 | 432 |
 | 20261222/16 | 3 | 3 | 0.73 | 0.87 | 1.60 | 1.20 | -1.25 | 418 |
 | 20261222/17 | 3 | 6 | 1.17 | -5.12 | -3.94 | -4.67 | -2.00 | 429 |
 | 20261222/18 | 2 | 0 | 0.15 | -0.94 | -0.79 | -0.89 | +nan | 428 |
@@ -73,19 +72,20 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/10 | 3 | 0 | 0.03 | -9.28 | -9.25 | -9.26 | +nan | 398 |
 | 20261224/11 | 4 | 8 | 0.47 | 0.65 | 1.12 | 0.84 | -2.56 | 451 |
 | 20261224/12 | 3 | 1 | 0.17 | 0.41 | 0.58 | 0.46 | +0.50 | 449 |
+| 20261224/13 | 3 | 0 | 0.47 | -15.71 | -15.23 | -15.52 | +nan | 433 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 6.18 | -26.52 | -20.35 |
+| Will the Houthis successfully target shipping by December 31, 2026? | 1.05 | -17.32 | -16.27 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 8.36 | -22.84 | -14.48 |
 | Will Trump veto the chip export bill? | 9.00 | -21.07 | -12.06 |
 | Will Spider-Man die in Avengers: Doomsday? | 22.86 | -32.00 | -9.15 |
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.22 | -7.60 | -4.38 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.88 | -4.05 | -3.17 |
-| Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
 | O/U 5.5 Rounds | 1.01 | 0.00 | 1.01 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 1.11 | 0.00 | 1.11 |
