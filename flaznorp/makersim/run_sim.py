@@ -19,7 +19,8 @@ import pyarrow.parquet as pq
 
 from maker import simulate
 
-SIZE, LATENCY, LIVE_S = 50, 0.3, 115 * 60
+SIZE, LIVE_S = 50, 115 * 60
+CASES = (("back", 0.3), ("back", 0.1), ("back", 0.02), ("front", 0.02))        # place in the queue, seconds to send or cancel
 run, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 began = time.time()
@@ -68,10 +69,10 @@ for i in [r[0] for r in c.execute("select i from ev group by 1 having count(*) f
         continue
     end = ev[-1][0]
     exposure.append({"slug": m["slug"], "match": base(m), "type": m["sports_market_type"], "seconds": max(0, min(end, gs + LIVE_S) - max(ev[0][0], gs))})
-    for queue in ("back", "front"):
-        for f in simulate(ev, SIZE, LATENCY, gs, gs + LIVE_S, front=queue == "front"):
-            row = {"queue": queue, "match": base(m), "slug": m["slug"], "type": m["sports_market_type"], "game_start": gs, "volume24h": m["volume24h"], **f}
-            for h in (60, 300, 900, 1800):
+    for queue, latency in CASES:
+        for f in simulate(ev, SIZE, latency, gs, gs + LIVE_S, front=queue == "front"):
+            row = {"queue": queue, "latency": latency, "match": base(m), "slug": m["slug"], "type": m["sports_market_type"], "game_start": gs, "volume24h": m["volume24h"], **f}
+            for h in (1, 10, 60, 300, 900, 1800):
                 j = bisect.bisect_right(mt, f["ts"] + h)
                 row[f"m{h}"] = mm[j - 1] if j and f["ts"] + h <= end else None
             fills.append(row)

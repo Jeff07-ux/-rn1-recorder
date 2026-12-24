@@ -57,5 +57,5 @@ jobs:
           for f in tars/*.tar; do tar xf "$f" -C rec --strip-components=1; rm "$f"; done
           python flaznorp/makersim/run_sim.py rec "out/${{ matrix.run }}" | tee log.txt
           cp log.txt "out/${{ matrix.run }}/"
-          tar cf "makersim_${{ matrix.run }}.tar" -C out "${{ matrix.run }}"
-          gh release upload flaz-study "makersim_${{ matrix.run }}.tar" --clobber
+          tar cf "speed_${{ matrix.run }}.tar" -C out "${{ matrix.run }}"
+          gh release upload flaz-study "speed_${{ matrix.run }}.tar" --clobber
