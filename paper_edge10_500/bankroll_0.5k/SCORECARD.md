@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 58 (58.4 h of data).
-- **Reward:** $60.48 (pessimistic $19.60, optimistic $72.66).
-- **Fill PnL** (marked to mid): $-31.80 on 82 fills, $1,850 traded.
-- **Net:** $28.68, pessimistic $-12.21. That is about $12 per day (pessimistic $-5).
-- **Hours with a positive net:** 41 of 58.
+- **Hours replayed:** 59 (59.4 h of data).
+- **Reward:** $62.42 (pessimistic $19.91, optimistic $73.51).
+- **Fill PnL** (marked to mid): $-29.59 on 83 fills, $1,943 traded.
+- **Net:** $32.83, pessimistic $-9.68. That is about $13 per day (pessimistic $-4).
+- **Hours with a positive net:** 42 of 59.
 
-- **Open inventory now:** $215.46 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $28.39, pessimistic $-12.50. Inventory at liquidation $215.17 against $215.46 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.74% (pessimistic -2.44%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $310.68 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $32.45, pessimistic $-10.06. Inventory at liquidation $310.30 against $310.68 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.57% (pessimistic -1.94%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.2 h of data).
-- **Reward:** $21.16 (pessimistic $7.79, optimistic $24.96).
-- **Fill PnL** (marked to mid): $-7.60 on 1 fills, $0 traded.
-- **Net:** $13.57, pessimistic $0.19. That is about $13 per day (pessimistic $0).
-- **Hours with a positive net:** 19 of 24.
+- **Reward:** $22.78 (pessimistic $7.96, optimistic $25.17).
+- **Fill PnL** (marked to mid): $-0.74 on 1 fills, $93 traded.
+- **Net:** $22.04, pessimistic $7.22. That is about $22 per day (pessimistic $7).
+- **Hours with a positive net:** 20 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/13 | 6 | 0 | 0.55 | -2.53 | -1.97 | -2.35 | +nan | 184 |
 | 20261222/14 | 4 | 4 | 0.85 | 0.37 | 1.22 | 0.67 | +0.45 | 100 |
 | 20261222/15 | 5 | 0 | 0.57 | 0.95 | 1.52 | 1.17 | +nan | 101 |
 | 20261222/16 | 6 | 8 | 1.14 | -9.66 | -8.52 | -9.16 | -0.44 | 262 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/13 | 4 | 0 | 0.13 | 0.97 | 1.10 | 1.02 | +nan | 216 |
 | 20261224/14 | 5 | 0 | 0.53 | -0.01 | 0.51 | 0.08 | +nan | 216 |
 | 20261224/15 | 5 | 0 | 1.74 | -0.19 | 1.55 | 0.42 | +nan | 215 |
+| 20261224/16 | 5 | 1 | 1.93 | 2.21 | 4.15 | 2.53 | -0.25 | 311 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.02 | 0.00 | 0.02 |
-| Will the next governing coalition of New Zealand include National + ACT + NZF? | 1.50 | 0.00 | 1.50 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 1.50 | 0.00 | 1.50 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.57 | 0.00 | 1.57 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 6.33 | -3.40 | 2.93 |
+| Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.30 | 0.00 | 3.30 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 5.06 | 0.00 | 5.06 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 4.76 | 0.70 | 5.46 |
-| Will Paul vs. Doumbe end in a draw or No Contest? | 11.68 | -4.62 | 7.07 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
+| Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | -2.40 | 9.29 |
