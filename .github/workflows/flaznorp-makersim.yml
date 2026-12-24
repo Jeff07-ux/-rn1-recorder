@@ -1,0 +1,61 @@
+name: flaznorp-makersim
+
+# Replays the recordings of record-odds with simulated resting orders (2026-12-24, no real orders). Reads releases of
+# this repo, places no orders. Results: release flaz-study, one tar per recording run. At most 4 jobs at a time, so that
+# the recorders and paper tests keep their places.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - flaznorp/makersim/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      runs: ${{ steps.l.outputs.runs }}
+    steps:
+      - id: l
+        run: |
+          for t in $(gh release list --limit 200 --json tagName --jq '.[].tagName | select(startswith("odds-"))'); do
+            gh release view "$t" --json assets --jq '.assets[].name'; done | sed -E 's/.*_([0-9]+)\.tar$/\1/' | sort -u > runs.txt
+          cat runs.txt
+          echo "runs=$(jq -R . runs.txt | jq -sc .)" >> "$GITHUB_OUTPUT"
+          gh release view flaz-study > /dev/null 2>&1 || gh release create flaz-study --title "Flaznorp study tables" --notes "Small derived tables, one tar per recording run."
+  extract:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        run: ${{ fromJSON(needs.list.outputs.runs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: flaznorp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q duckdb==2.0.1 pyarrow==27.0.0
+      - name: Download, reduce, upload
+        run: |
+          mkdir -p rec tars
+          for t in $(gh release list --limit 200 --json tagName --jq '.[].tagName | select(startswith("odds-"))'); do
+            gh release download "$t" --pattern "*_${{ matrix.run }}.tar" --dir tars 2>/dev/null || true; done
+          for f in tars/*.tar; do tar xf "$f" -C rec --strip-components=1; rm "$f"; done
+          python flaznorp/makersim/run_sim.py rec "out/${{ matrix.run }}" | tee log.txt
+          cp log.txt "out/${{ matrix.run }}/"
+          tar cf "makersim_${{ matrix.run }}.tar" -C out "${{ matrix.run }}"
+          gh release upload flaz-study "makersim_${{ matrix.run }}.tar" --clobber
