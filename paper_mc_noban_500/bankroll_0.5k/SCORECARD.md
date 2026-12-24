@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 12 (10.1 h of data).
-- **Reward:** $55.52 (pessimistic $27.86, optimistic $66.22).
-- **Fill PnL** (marked to mid): $-8.32 on 26 fills, $599 traded.
-- **Net:** $47.20, pessimistic $19.54. That is about $112 per day (pessimistic $46).
-- **Hours with a positive net:** 8 of 12.
+- **Hours replayed:** 13 (11.1 h of data).
+- **Reward:** $61.60 (pessimistic $31.07, optimistic $75.25).
+- **Fill PnL** (marked to mid): $-14.40 on 31 fills, $627 traded.
+- **Net:** $47.20, pessimistic $16.67. That is about $102 per day (pessimistic $36).
+- **Hours with a positive net:** 9 of 13.
 
-- **Open inventory now:** $146.57 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $38.66, pessimistic $11.00. Inventory at liquidation $138.03 against $146.57 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +9.44% (pessimistic +3.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Open inventory now:** $168.08 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $39.37, pessimistic $8.84. Inventory at liquidation $160.25 against $168.08 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +9.44% (pessimistic +3.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 12 (10.1 h of data).
-- **Reward:** $55.52 (pessimistic $27.86, optimistic $66.22).
-- **Fill PnL** (marked to mid): $-8.32 on 26 fills, $599 traded.
-- **Net:** $47.20, pessimistic $19.54. That is about $112 per day (pessimistic $46).
-- **Hours with a positive net:** 8 of 12.
+- **Hours replayed:** 13 (11.1 h of data).
+- **Reward:** $61.60 (pessimistic $31.07, optimistic $75.25).
+- **Fill PnL** (marked to mid): $-14.40 on 31 fills, $627 traded.
+- **Net:** $47.20, pessimistic $16.67. That is about $102 per day (pessimistic $36).
+- **Hours with a positive net:** 9 of 13.
 
 ## By hour
 
@@ -37,6 +37,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/00 | 3 | 1 | 6.27 | -2.15 | 4.11 | 1.55 | -4.00 | 145 |
 | 20261224/01 | 4 | 0 | 3.45 | 3.32 | 6.77 | 4.96 | +nan | 148 |
 | 20261224/01 | 5 | 0 | 3.88 | -1.83 | 2.05 | -0.16 | +nan | 147 |
+| 20261224/02 | 5 | 5 | 6.08 | -6.08 | 0.00 | -2.87 | -2.86 | 168 |
 
 ## Worst and best markets since start
 
@@ -53,8 +54,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Doumbe win by KO/TKO/DQ? | 1.33 | 0.00 | 1.33 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 1.36 | 0.00 | 1.36 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 2.35 | 0.00 | 2.35 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 2.80 | 0.00 | 2.80 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 3.59 | -0.06 | 3.53 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 7.33 | -0.90 | 6.42 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 14.29 | -6.88 | 7.42 |
-| Will Trump veto the chip export bill? | 16.24 | 3.46 | 19.70 |
+| Will Trump veto the chip export bill? | 16.97 | -6.20 | 10.77 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 17.04 | -6.25 | 10.79 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 9.13 | 2.11 | 11.24 |
