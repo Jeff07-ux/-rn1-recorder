@@ -1611,3 +1611,12 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T17:03:59.370,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,452.63,0.1,189.81
 2026-12-24T17:11:34.709,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,398.48387,0.1,189.81
 2026-12-24T17:16:12.923,number,"Will the U.S. 30-year Fixed-Rate Mortgage hit 5.70% (LOW) by December 31, 2026?",2,120.26987,0.06513,28.66132
+2026-12-24T17:18:52.056,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,49.9433,0.1,189.81
+2026-12-24T17:18:52.056,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,251.4363,0.1,149.85
+2026-12-24T17:20:55.708,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,457.292,0.1,189.81
+2026-12-24T17:21:18.698,exclusive,What will be the top global Netflix movie this week? (December 29),9,8.981,0.28015,7.51923
+2026-12-24T17:21:59.476,number,"Will Bitcoin reach $54,000 on December 24?",2,13.193,0.07727,0.02403
+2026-12-24T17:22:37.501,number,"Will Bitcoin reach $54,000 on December 24?",2,214.418,0.27923,0.02403
+2026-12-24T17:22:41.579,exclusive,Highest temperature in Amsterdam on December 24?,2,0.004,0.07727,20.58408
+2026-12-24T17:23:49.756,exclusive,What will be the top global Netflix movie this week? (December 29),9,5.522,0.08211,7.51923
+2026-12-24T17:25:45.716,exclusive,Highest temperature in Los Angeles on December 26?,11,0.011,0.29864,178.14678
