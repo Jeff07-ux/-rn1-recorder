@@ -95,6 +95,7 @@ class Bot:
         self.meta = s.get("meta") or dict(began=now, good=0, bad=0, last=now, lines=0, bal=0)
         self.meta["bad"] += max(0, int(now - self.meta["last"]))        # time without a running bot counts as missing
         self.meta["last"] = now
+        self.fills = {}
         self.toks, self.stat = {}, dict(msgs=0, trades=0, reconnects=0, bytes=0, lag=0.)
         self._trim(self.d / "log.csv", self.meta["lines"])
         self._trim(self.d / "balance.csv", self.meta["bal"])
@@ -141,15 +142,25 @@ class Bot:
         elif ty == "last_trade_price" and x.get("asset_id") in self.toks:
             i, token = self.toks[x["asset_id"]]
             y, p = R.side(token, x["side"], float(x["price"]))
-            self.stat["trades"] += 1
+            n, key = float(x["size"]), (x["timestamp"], i, y)
+            f = self.fills.setdefault(key, [now, 0., 0.])    # pieces of one order carry the same time
+            f[1], f[2] = f[1] + n * p, f[2] + n
             self.stat["lag"] += now - int(x["timestamp"]) / 1000
-            self.e.trade(now, i, y, p)
+
+    def orders(self, now: float) -> None:
+        """Give finished orders to the engine at their average price, as Polymarket's trade list and the backtest show them."""
+        for key in [k for k, f in self.fills.items() if f[0] <= now - .2]:
+            t, cost, n = self.fills.pop(key)
+            if n > 0:
+                self.stat["trades"] += 1
+                self.e.trade(t, key[1], key[2], cost / n)
 
     def lost(self) -> None:
         for b in self.e.books.values():
             b.lost()
 
     def second(self, now: float) -> None:
+        self.orders(now)
         self.e.step(now)
         ends = [m["end"] for m in self.e.M.values() if m["end"] > now]
         good = bool(ends) and all(self.e.books[i].ok for i, m in self.e.M.items() if m["end"] > now) and all(self.e.price(c) for c in R.COINS)

@@ -53,7 +53,7 @@ def test_next_noon_in_new_york():
 
 def test_messages_become_books_trades_and_a_purchase(tmp_path):
     b = bot(tmp_path)
-    begin(b)
+    begin(b), b.second(T + .5)
     assert b.e.last == {("r", 0): (int(T), .30), ("a", 1): (int(T), pytest.approx(.28)), ("b", 0): (int(T), pytest.approx(.40))}
     b.message(dict(event_type="price_change", price_changes=[dict(asset_id="bY", side="SELL", price="0.45", size="0"), dict(asset_id="bN", side="BUY", price="0.55", size="0"), dict(asset_id="bY", side="SELL", price="0.40", size="7")]), T)
     assert b.e.books["b"].a == {.40: 7.}
@@ -61,6 +61,22 @@ def test_messages_become_books_trades_and_a_purchase(tmp_path):
         b.second(T + k)
     x = b.e.acc["A"]["sets"][0]
     assert x["sh"] == [20, 20, 7] and not b.e.acc["B"]["sets"][0]["size"]
+
+
+def test_one_order_filled_in_pieces_counts_once_at_its_average_price(tmp_path):
+    """Polymarket's own trade list, and so the backtest, shows one order with its average price; the stream shows every piece."""
+    b = bot(tmp_path)
+    for p, n in ((.13, 5.9), (.14, 300), (.15, 171.5)):
+        b.message(dict(last("aN", "BUY", p), size=str(n)), T)
+    b.message(last("aN", "BUY", .20, T + .4), T + .4), b.message(last("aY", "BUY", .80, T + .4), T + .4)
+    b.e.spots["bitcoin"] = (T, 41000.)
+    seen, old = [], b.e.trade
+    b.e.trade = lambda t, i, y, p: (seen.append((t, i, y, round(p, 6))), old(t, i, y, p))
+    b.second(T + 1)
+    assert seen == [(T, "a", 1, round((.13 * 5.9 + .14 * 300 + .15 * 171.5) / 477.4, 6)), (T + .4, "a", 1, .2), (T + .4, "a", 0, .8)]
+    assert b.e.last["a", 1] == (int(T), .2) and b.stat["trades"] == 3
+    b.second(T + 2)
+    assert len(seen) == 3
 
 
 def test_other_messages_are_ignored(tmp_path):
