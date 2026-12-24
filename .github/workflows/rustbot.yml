@@ -14,10 +14,10 @@ permissions:
   contents: write
   actions: write   # needed to start the next run in the chain
 
-# Never two copies at once: the next run waits until this one has ended.
+# Never two copies at once: the next run waits until this one has ended. Only a push of this file replaces a running copy at once (push right after a save).
 concurrency:
   group: rustbot
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   paper:
