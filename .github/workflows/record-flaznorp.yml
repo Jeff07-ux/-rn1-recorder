@@ -1,0 +1,63 @@
+name: record-flaznorp
+
+# Read-only recorder for the Flaznorp fair-value study (2026-12-24). Follows record-odds, whose chain ends on 25 Dec.
+# Records full order books of all soccer, basketball and tennis markets near or in play, scores (Polymarket, ESPN),
+# Kalshi prices and one wallet's public fills. Places no orders and uses no accounts or keys.
+# Hours go to releases flaz-YYYYMMDD. Each run starts the next one 5 minutes before it ends, until UNTIL.
+# A push of this file starts an 8-minute check, which then starts the long runs (330 minutes each).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/record-flaznorp.yml
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to record in this run (max 335)"
+        default: "330"
+
+permissions:
+  contents: write  # hourly uploads to GitHub Releases
+  actions: write   # needed to start the next run
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MINUTES: ${{ inputs.minutes || '8' }}
+      UNTIL: "2027-01-07T00:00:00Z"
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: "1"
+    defaults:
+      run:
+        working-directory: flaznorp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Record, and start the next run near the end
+        run: |
+          mkdir -p data/recorded
+          ( sleep $(( MINUTES * 60 - 300 ))
+            if [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+              for i in 1 2 3; do gh workflow run record-flaznorp.yml --ref "$GITHUB_REF_NAME" && break; sleep 20; done
+            fi ) &
+          ( while sleep 300; do python -m recorder.upload data/recorded || true; done ) &
+          uploader=$!
+          end=$(( $(date +%s) + MINUTES * 60 ))
+          while left=$(( (end - $(date +%s)) / 60 )); [ "$left" -gt 0 ]; do
+            python -m recorder.run --minutes "$left" | awk 'NR % 10 == 1; {l = $0} END {print l}' || true
+            sleep 2
+          done
+          kill $uploader || true
+          pkill -f recorder.upload || true
+          sleep 2
+      - name: Send the last hours
+        if: always()
+        run: python -m recorder.upload data/recorded --all

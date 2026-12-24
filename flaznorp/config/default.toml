@@ -1,0 +1,29 @@
+[target]
+wallet = "0x821dab0565ebf5b327f51db06223fdcfe01acf16"
+history_start = 1787702400   # 2026-08-26 00:00 UTC; first activity is the deposit of 26 Aug 09:18 UTC
+
+[storage]
+root = "data"
+min_free_gb = 3.0            # the book recorder pauses below this and logs an alert
+
+[recorder]
+tags = ["soccer", "basketball", "tennis"]
+lookback_h = 6.0             # keep events that started up to this long ago (while open)
+horizon_h = 24.0             # and events that start within this time
+refresh_s = 120
+shard_tokens = 400
+feeds_per_shard = 2          # redundant sockets; the sequencer keeps one copy
+part_s = 60                  # parquet part flush interval
+fills_poll_s = 1.5
+rest_check_s = 20
+kalshi_poll_s = 5
+espn_poll_s = 15
+
+[live]
+enabled = false              # only the owner switches this on
+
+[limits]                     # fractions of bankroll, phase 7 starting values
+per_market = 0.0025
+per_match = 0.01
+total = 0.10
+daily_stop = 0.02
