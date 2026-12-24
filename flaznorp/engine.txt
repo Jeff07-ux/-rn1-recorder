@@ -1,0 +1,3 @@
+# Line 1: what to replay (blind, panel, engine : fresh or old matches). Line 2: number of this run, used in the result names.
+panel:fresh blind:fresh
+1

@@ -1,0 +1,106 @@
+name: flaznorp-engine
+
+# Order-engine test of the Flaznorp study on recorded soccer books (2026-12-24, simulated orders only, no accounts or keys).
+# 1. events: recordings (odds-*, rec-*, flaz-2*) to one format, once per finished recording run.
+# 2. replay: every match with blind quotes, the pricing model and the order engine. Results: release flaz-study.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - flaznorp/engine.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  PYTHONPATH: src
+  PYTHONUNBUFFERED: "1"
+  OPENBLAS_NUM_THREADS: "1"
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      runs: ${{ steps.l.outputs.runs }}
+      todo: ${{ steps.l.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: flaznorp
+      - id: l
+        run: |
+          for t in $(gh release list --limit 200 --json tagName --jq '.[].tagName | select(test("^(odds|rec|flaz)-2"))'); do
+            gh release view "$t" --json assets --jq '.assets[].name'; done | sed -E 's/.*_([0-9]+)\.tar$/\1/' | sort -u > all.txt
+          gh release view flaz-study --json assets --jq '.assets[].name' | sed -nE 's/^ev_([0-9]+)\.tar$/\1/p' | sort -u > done.txt
+          for r in $(comm -23 all.txt done.txt); do
+            [ "$(gh run view "$r" --json status --jq .status 2>/dev/null || echo completed)" = completed ] && echo "$r"; done > runs.txt || true
+          cat runs.txt flaznorp/engine.txt
+          echo "runs=$(jq -R . runs.txt | jq -sc .)" >> "$GITHUB_OUTPUT"
+          echo "todo=$(grep -v '^#' flaznorp/engine.txt | head -1)" >> "$GITHUB_OUTPUT"
+  events:
+    needs: list
+    if: needs.list.outputs.runs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        run: ${{ fromJSON(needs.list.outputs.runs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: flaznorp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q duckdb==2.0.1 pyarrow==27.0.0
+      - run: |
+          set -eo pipefail
+          mkdir -p rec tars "out/${{ matrix.run }}"
+          for t in $(gh release list --limit 200 --json tagName --jq '.[].tagName | select(test("^(odds|rec|flaz)-2"))'); do
+            gh release download "$t" --pattern "*_${{ matrix.run }}.tar" --dir tars 2>/dev/null || true; done
+          for f in tars/*.tar; do tar xf "$f" -C rec --strip-components=1; rm "$f"; done
+          PYTHONPATH=flaznorp/src python -m ingest.events rec "out/${{ matrix.run }}" | tee log.txt
+          cp log.txt "out/${{ matrix.run }}/"
+          tar cf "ev_${{ matrix.run }}.tar" -C out "${{ matrix.run }}"
+          gh release upload flaz-study "ev_${{ matrix.run }}.tar" --clobber
+  replay:
+    needs: [list, events]
+    if: ${{ !cancelled() && needs.list.result == 'success' && (needs.events.result == 'success' || needs.events.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    defaults:
+      run:
+        working-directory: flaznorp
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: flaznorp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q duckdb==2.0.1 pyarrow==27.0.0 numpy
+      - run: |
+          set -eo pipefail
+          mkdir -p data/external/events data/clean tars
+          gh release download flaz-study --pattern "ev_*.tar" --dir tars
+          for f in tars/*.tar; do tar xf "$f" -C data/external/events; rm "$f"; done
+          cp settle.parquet data/clean/markets.parquet
+          for x in ${{ needs.list.outputs.todo }}; do
+            what=${x%%:*}; which=${x##*:}
+            python -W ignore -m sim.replay $what $which 4 ${{ matrix.shard }}/8 | tee -a "data/log_${{ matrix.shard }}.txt"
+          done
+          n=$(grep -v '^#' engine.txt | sed -n 2p)
+          tar cf "replay_${n}_${{ matrix.shard }}.tar" -C data $(cd data; ls -d replay model_live model_fresh log_* 2>/dev/null)
+          gh release upload flaz-study "replay_${n}_${{ matrix.shard }}.tar" --clobber
