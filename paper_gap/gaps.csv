@@ -1248,3 +1248,48 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T13:41:37.454,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,525.546,0.1,339.66
 2026-12-24T13:57:31.803,number,Abstract FDV above $800M one day after launch?,2,10.017,0.0522,115.93945
 2026-12-24T13:57:51.803,number,Abstract FDV above $800M one day after launch?,2,10.02,0.0522,115.93945
+2026-12-24T13:05:11.876,number,"Will the price of Ethereum be above $1,200 on December 26?",2,3600.093,0.07922,5.66551
+2026-12-24T13:47:52.368,number,Abstract FDV above $1.5B one day after launch?,2,801.598,0.24463,31.38658
+2026-12-24T13:50:23.053,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,491.947,0.1,339.66
+2026-12-24T13:58:11.802,number,Abstract FDV above $800M one day after launch?,2,10.016,0.0522,115.93945
+2026-12-24T13:58:31.803,number,Abstract FDV above $800M one day after launch?,2,10.017,0.0522,115.93945
+2026-12-24T13:58:51.804,number,Abstract FDV above $800M one day after launch?,2,10.025,0.0522,115.93945
+2026-12-24T13:59:02.008,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,522.992,0.1,339.66
+2026-12-24T13:59:11.804,number,Abstract FDV above $800M one day after launch?,2,10.015,0.0522,115.93945
+2026-12-24T13:59:31.804,number,Abstract FDV above $800M one day after launch?,2,10.015,0.0522,115.93945
+2026-12-24T13:59:51.804,number,Abstract FDV above $800M one day after launch?,2,10.124,0.0522,115.93945
+2026-12-24T14:00:11.804,number,Abstract FDV above $800M one day after launch?,2,10.028,0.0522,115.93945
+2026-12-24T14:00:31.807,number,Abstract FDV above $800M one day after launch?,2,10.023,0.0522,115.93945
+2026-12-24T14:00:38.697,exclusive,Highest temperature in Shanghai on December 26?,8,0.005,0.46647,5.31645
+2026-12-24T14:00:51.801,number,Abstract FDV above $800M one day after launch?,2,10.09,0.0522,115.93945
+2026-12-24T14:01:11.806,number,Abstract FDV above $800M one day after launch?,2,10.025,0.0522,115.93945
+2026-12-24T14:02:37.623,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,77.62,0.1,149.85
+2026-12-24T13:57:07.987,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,997.27,0.01572,30.43521
+2026-12-24T14:08:50.574,exclusive,Highest temperature in Austin on December 26?,11,0.005,0.43758,0.0
+2026-12-24T14:09:55.959,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,487.041,0.1,339.66
+2026-12-24T14:10:54.362,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,175.646,0.1,149.85
+2026-12-24T14:15:34.919,exclusive,Next Senator in Klobuchar's Minnesota seat?,6,0.005,0.01546,64.09802
+2026-12-24T14:15:34.931,exclusive,Next Senator in Klobuchar's Minnesota seat?,6,0.005,0.01546,185.89425
+2026-12-24T14:17:30.110,exclusive,Highest temperature in Beijing on December 25?,7,0.004,0.9282,29.95359
+2026-12-24T14:13:41.943,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,491.146,0.11082,20.07773
+2026-12-24T14:15:07.516,number,Abstract FDV above $800M one day after launch?,2,194.293,0.15125,20.98904
+2026-12-24T14:18:22.173,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,472.827,0.1,339.66
+2026-12-24T14:18:23.768,exclusive,Highest temperature in Tokyo on December 25?,7,0.256,1.20675,6.34721
+2026-12-24T14:18:27.335,exclusive,Highest temperature in Tokyo on December 25?,7,0.005,0.01465,60.59852
+2026-12-24T14:18:27.346,exclusive,Highest temperature in Tokyo on December 25?,7,0.198,0.01465,60.59852
+2026-12-24T14:18:27.552,exclusive,Highest temperature in Tokyo on December 25?,7,0.011,0.01465,60.59852
+2026-12-24T14:18:27.569,exclusive,Highest temperature in Tokyo on December 25?,7,0.005,0.01465,6.05985
+2026-12-24T14:18:27.580,exclusive,Highest temperature in Tokyo on December 25?,7,0.007,0.01465,6.05985
+2026-12-24T14:18:30.754,number,Abstract FDV above $800M one day after launch?,2,181.057,0.34936,19.35144
+2026-12-24T14:18:55.064,exclusive,How many Fed rate cuts in 2027?,13,0.005,0.0353,17.0395
+2026-12-24T14:19:30.796,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,482.689,0.1,149.85
+2026-12-24T14:20:25.484,exclusive,"""Dune: Part Three"" total domestic gross by January 31?",9,0.011,3.6171,79.63829
+2026-12-24T14:21:53.479,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,161.145,0.21575,30.37433
+2026-12-24T14:24:34.903,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,109.073,0.11082,19.98782
+2026-12-24T14:24:54.522,exclusive,Highest temperature in Shanghai on December 26?,8,0.004,0.76355,5.3142
+2026-12-24T14:25:41.803,number,Abstract FDV above $800M one day after launch?,2,50.005,0.0522,115.93945
+2026-12-24T14:26:24.223,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,3.404,0.0059,20.00882
+2026-12-24T14:26:27.860,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,3.105,0.11082,19.98782
+2026-12-24T14:26:31.198,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,31.261,0.0059,20.00882
+2026-12-24T14:26:41.803,number,Abstract FDV above $800M one day after launch?,2,60.004,0.0522,115.93945
+2026-12-24T14:27:06.453,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,3.322,0.0059,20.00882
