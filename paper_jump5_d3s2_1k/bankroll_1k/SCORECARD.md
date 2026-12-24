@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 112 (96.0 h of data).
-- **Reward:** $177.03 (pessimistic $67.28, optimistic $272.49).
-- **Fill PnL** (marked to mid): $-229.50 on 423 fills, $9,451 traded.
-- **Net:** $-52.47, pessimistic $-162.23. That is about $-13 per day (pessimistic $-41).
-- **Hours with a positive net:** 62 of 112.
+- **Hours replayed:** 113 (96.7 h of data).
+- **Reward:** $178.26 (pessimistic $67.76, optimistic $274.51).
+- **Fill PnL** (marked to mid): $-229.11 on 426 fills, $9,504 traded.
+- **Net:** $-50.85, pessimistic $-161.35. That is about $-13 per day (pessimistic $-40).
+- **Hours with a positive net:** 63 of 113.
 
-- **Open inventory now:** $549.69 across 23 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-73.74, pessimistic $-183.50. Inventory at liquidation $528.42 against $549.69 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -5.25% (pessimistic -16.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,400 of bids.
+- **Open inventory now:** $603.27 across 23 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-72.67, pessimistic $-183.17. Inventory at liquidation $581.45 against $603.27 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -5.08% (pessimistic -16.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $44.75 (pessimistic $16.86, optimistic $68.21).
-- **Fill PnL** (marked to mid): $-92.43 on 73 fills, $1,877 traded.
-- **Net:** $-47.68, pessimistic $-75.57. That is about $-55 per day (pessimistic $-88).
-- **Hours with a positive net:** 13 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $42.81 (pessimistic $16.18, optimistic $65.81).
+- **Fill PnL** (marked to mid): $-87.50 on 71 fills, $1,771 traded.
+- **Net:** $-44.69, pessimistic $-71.32. That is about $-53 per day (pessimistic $-84).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/08 | 11 | 9 | 3.11 | -8.55 | -5.43 | -7.41 | -1.99 | 544 |
 | 20261222/09 | 12 | 1 | 1.96 | -0.58 | 1.38 | 0.13 | +0.50 | 530 |
 | 20261222/10 | 12 | 3 | 0.56 | -2.02 | -1.46 | -1.79 | -0.12 | 656 |
 | 20261222/10 | 11 | 6 | 2.99 | -4.50 | -1.51 | -3.29 | -0.53 | 764 |
@@ -73,15 +72,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/23 | 14 | 0 | 2.43 | 1.35 | 3.77 | 2.37 | +nan | 524 |
 | 20261224/00 | 14 | 0 | 1.60 | -4.70 | -3.10 | -4.15 | +nan | 519 |
 | 20261224/01 | 12 | 1 | 0.83 | -2.04 | -1.22 | -1.73 | +0.50 | 550 |
+| 20261224/01 | 13 | 3 | 1.23 | 0.39 | 1.62 | 0.87 | +0.15 | 603 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 8.24 | -66.54 | -58.29 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 8.24 | -66.53 | -58.29 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 11.12 | -44.45 | -33.33 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 3.71 | -32.00 | -28.29 |
-| Anthropic announces its own chip before 2028? | 6.44 | -19.50 | -13.06 |
+| Anthropic announces its own chip before 2028? | 6.46 | -19.50 | -13.04 |
 | Democratic 2028 presidential odds 66-68% on December 25? | 2.05 | -14.60 | -12.55 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.50 | -13.74 | -11.24 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 3.72 | -13.02 | -9.30 |
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 20.97 | -12.50 | 8.47 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 6.04 | 5.72 | 11.76 |
 | Will Spider-Man die in Avengers: Doomsday? | 4.37 | 12.50 | 16.86 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 11.85 | 6.20 | 18.05 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 11.94 | 6.20 | 18.14 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 4.08 | 18.09 | 22.17 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 11.97 | 27.42 | 39.39 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 12.04 | 28.17 | 40.21 |

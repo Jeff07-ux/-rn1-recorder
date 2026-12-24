@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 82 (70.7 h of data).
-- **Reward:** $390.88 (pessimistic $168.43, optimistic $555.89).
-- **Fill PnL** (marked to mid): $-302.94 on 703 fills, $14,577 traded.
-- **Net:** $87.94, pessimistic $-134.51. That is about $30 per day (pessimistic $-46).
-- **Hours with a positive net:** 48 of 82.
+- **Hours replayed:** 83 (71.3 h of data).
+- **Reward:** $393.34 (pessimistic $169.40, optimistic $559.59).
+- **Fill PnL** (marked to mid): $-307.64 on 707 fills, $14,683 traded.
+- **Net:** $85.70, pessimistic $-138.24. That is about $29 per day (pessimistic $-47).
+- **Hours with a positive net:** 48 of 83.
 
-- **Open inventory now:** $359.36 across 13 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $66.10, pessimistic $-156.35. Inventory at liquidation $337.52 against $359.36 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +8.79% (pessimistic -13.45%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,700 of bids.
+- **Open inventory now:** $422.87 across 14 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $67.77, pessimistic $-156.17. Inventory at liquidation $404.94 against $422.87 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +8.57% (pessimistic -13.82%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 16 markets with about $1,800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $129.38 (pessimistic $56.16, optimistic $178.83).
-- **Fill PnL** (marked to mid): $-92.78 on 156 fills, $2,571 traded.
-- **Net:** $36.59, pessimistic $-36.62. That is about $43 per day (pessimistic $-43).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $124.02 (pessimistic $53.98, optimistic $171.51).
+- **Fill PnL** (marked to mid): $-78.24 on 155 fills, $2,517 traded.
+- **Net:** $45.78, pessimistic $-24.26. That is about $54 per day (pessimistic $-29).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/08 | 13 | 12 | 5.32 | -19.22 | -13.90 | -17.18 | -1.87 | 492 |
 | 20261222/09 | 10 | 1 | 3.34 | -2.65 | 0.69 | -1.47 | +0.50 | 475 |
 | 20261222/10 | 10 | 3 | 0.95 | -1.48 | -0.53 | -1.05 | -0.12 | 550 |
 | 20261222/10 | 10 | 5 | 3.29 | -10.96 | -7.67 | -9.65 | -1.50 | 494 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/23 | 15 | 1 | 6.20 | 3.03 | 9.23 | 5.65 | -9.00 | 284 |
 | 20261224/00 | 16 | 8 | 5.46 | 1.61 | 7.07 | 4.16 | -0.38 | 328 |
 | 20261224/01 | 15 | 1 | 1.95 | -0.89 | 1.06 | 0.10 | +0.50 | 359 |
+| 20261224/01 | 16 | 4 | 2.46 | -4.70 | -2.25 | -3.73 | -1.93 | 423 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 3.68 | -13.00 | -9.32 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.61 | -11.24 | -8.63 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 16.37 | -23.91 | -7.55 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 27.25 | -20.24 | 7.01 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 14.89 | -7.13 | 7.76 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 12.60 | -4.14 | 8.45 |
-| Will Paul vs. Doumbe go the distance? | 8.32 | 1.25 | 9.57 |
-| Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | 13.15 | -0.63 | 12.52 |
+| Will Paul vs. Doumbe go the distance? | 8.35 | 0.99 | 9.35 |
+| Will Mexico’s November unemployment rate be between 2.9% and 3.0%? | 13.55 | -0.97 | 12.57 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 4.02 | 14.26 | 18.28 |
 | O/U 7.5 Rounds | 21.96 | 0.06 | 22.02 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 12.70 | 19.06 | 31.76 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 23.73 | 11.30 | 35.03 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 12.83 | 19.93 | 32.75 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 23.81 | 11.30 | 35.11 |
