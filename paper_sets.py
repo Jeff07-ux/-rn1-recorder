@@ -1,4 +1,4 @@
-"""Live paper test of range sets on Polymarket's daily Bitcoin and Ethereum markets: three $500 accounts, no real orders, no wallet.
+"""Live paper test of range sets on Polymarket's daily Bitcoin and Ethereum markets: four $500 accounts, no real orders, no wallet.
 
 python paper_sets.py run --hours 5.4 --out DIR [--max-mb 50]
 Reads the public Polymarket stream (books and trades), public market lists and Binance prices. Rules: sets_account.py. Files: state.json, log.csv, balance.csv.

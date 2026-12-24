@@ -17,10 +17,10 @@ import numpy as np
 
 import sets_rule as R
 from paper_sets import GAMMA, NY, Web, utc
-from sets_account import AGE, BANK, CHEAP, COOL, DAY, FINISH, LAST_WAIT, LEAST, MOST, RULES, START_GAP, WAIT
+from sets_account import AGE, BANK, CHEAP, COOL, DAY, FINISH, LAST_WAIT, LEAST, MERGE_WAIT, MOST, RULES, START_GAP, WAIT
 
 LAG = 2
-BACKTEST = {"A": 6.53, "B": 11.80, "C": 9.73}
+BACKTEST = {"A": 6.53, "B": 11.80, "C": 9.73, "D": 9.85}
 
 
 def leg(tr: np.ndarray, y: int, pay: float) -> dict:
@@ -69,7 +69,7 @@ def replay(markets: list, trades: dict, spot: list, res: dict, name: str, seed: 
                 continue
             nxt, cut = t[n] + COOL, max(0, cost[n] - (pay - START_GAP)) / len(L)
             go.append((t[n], k, [p[n] - cut for p in PP], max(LEAST, min(z[n] for z in ZZ))))
-    used, cash, lock, total = defaultdict(float), bank, [], 0.
+    used, cash, lock, total, pool, ready = defaultdict(float), bank, [], 0., defaultdict(float), []
     for t, k, lim, size in sorted(go, key=lambda z: z[:2]):
         s, L, pay = S[k], S[k]["L"], S[k]["pay"]
         if min(lim) <= .002:
@@ -77,6 +77,12 @@ def replay(markets: list, trades: dict, spot: list, res: dict, name: str, seed: 
         for z in [z for z in lock if z[0] <= t]:
             cash += z[1]
             lock.remove(z)
+        for z in sorted((z for z in ready if z[0] + MERGE_WAIT <= t), key=lambda z: z[0]):       # Yes + No of the same market become $1
+            ready.remove(z)
+            for i, y in z[1]:
+                pool[i, y] += z[2]
+                m = min(pool[i, 0], pool[i, 1])
+                pool[i, 0], pool[i, 1], cash = pool[i, 0] - m, pool[i, 1] - m, cash + m
 
         def fill(q, t0, top, first=False):
             b = L[q]["b"]
@@ -112,6 +118,8 @@ def replay(markets: list, trades: dict, spot: list, res: dict, name: str, seed: 
                 i = np.searchsorted(b[:, 0], stop)
                 got += z * (L[q]["pay"] if all(f) or i >= len(b) else 1 - b[i, 1] - R.fee(b[i, 1]))
         cash -= z * one
+        if rule.get("merge") and all(f):
+            ready.append((max(L[q]["b"][v[0], 0] for q, v in enumerate(f)), s["legs"], z))
         lock.append((end if all(f) else stop, z * one))
         total += got
     return float(total)
@@ -177,26 +185,30 @@ def scorecard(s: dict, log: list, rep: dict, now: float) -> str:
     D = days_of(log, meta["began"], now)
     full = [n for n in noons_between(meta["began"] + DAY - 600, now - 3600) if n not in open_ends]
     live = {n: D.get(n, dict.fromkeys(RULES, 0.)) for n in full}
-    L = ["# Range sets, three paper accounts of $500", "", f"No real orders. Last update {utc(now)[:16]} UTC. Running since {utc(meta['began'])[:16]}, {len(full)} full days finished. "
+    own = {n: [d for d in full if n in acc and acc[n].get("began", 0) <= d - DAY + 600] for n in RULES}      # an account added later has fewer full days
+    L = ["# Range sets, four paper accounts of $500", "", f"No real orders. Last update {utc(now)[:16]} UTC. Running since {utc(meta['began'])[:16]}, {len(full)} full days finished. "
          f"Hours with all prices: {meta['good'] / 3600:.1f}, without: {meta['bad'] / 3600:.1f}.", "",
-         "A: set looks cheap. B: the same + first side 1c under the Binance fair price. C: random start + Binance rule. Rules: sets_account.py, fixed on 2026-12-24.", "",
+         "A: set looks cheap. B: the same + first side 1c under the Binance fair price. C: random start + Binance rule. D: A + merging (Yes + No of the same market held in complete sets become $1 at once), added on 2026-12-24. Rules: sets_account.py, fixed on 2026-12-24.", "",
          "| Account | Finished profit $ | Average full day $ (95% range) | Same days in the backtest $ | Sets started | Bought something | Full sets | Single sides (cost $) | Offer gone | Cash $ | Open sets |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for n, a in acc.items():
-        c, v = a["n"], [live[d][n] for d in full]
+        c, v = a["n"], [live[d][n] for d in own[n]]
         avg = "{:+.2f} ({:+.2f} to {:+.2f})".format(*spread(v)) if len(v) > 4 else f"{np.mean(v):+.2f}" if v else "-"
-        r = [rep[str(d)][n] for d in full if str(d) in rep]
+        r = [rep[str(d)][n] for d in own[n] if n in rep.get(str(d), {})]
         begun = c.get("full", 0) + c.get("single", 0) + sum(x["size"] > 0 and x["state"] != "hold" for x in a["sets"])
         L.append(f"| {n} | **{a['done']:+.2f}** | {avg} | {f'{np.mean(r):+.2f}' if r else '-'} (19 test days: {BACKTEST[n]:+.2f}) | {c.get('starts', 0)} | {begun} | {c.get('full', 0)} | {c.get('single', 0)} ({c.get('single_cost', 0):+.2f}) | {c.get('missed', 0)} | {a['cash']:.2f} | {sum(x['size'] > 0 for x in a['sets'])} |")
-    if len(full) > 4:
-        L.append("")
-        for q, x, y in (("Does the Binance filter help? B minus A", "B", "A"), ("Does the gap matter? B minus C", "B", "C")):
-            L.append("- {}: {:+.2f} a day ({:+.2f} to {:+.2f})".format(q, *spread([live[d][x] - live[d][y] for d in full])))
+    m = acc.get("D", {}).get("n", {})
+    L += ["", f"D merged ${m.get('merged', 0):.0f} in {m.get('merges', 0)} merges. The test counts a merge as free; each cent of real cost would take ${.01 * m.get('merges', 0):.2f} from D."]
+    L += [""] if len(full) > 4 else []
+    for q, x, y in (("Does the Binance filter help? B minus A", "B", "A"), ("Does the gap matter? B minus C", "B", "C"), ("Does merging help? D minus A", "D", "A")):
+        both = [d for d in own[x] if d in own[y]]
+        if len(both) > 4:
+            L.append("- {}: {:+.2f} a day ({:+.2f} to {:+.2f}), {} days".format(q, *spread([live[d][x] - live[d][y] for d in both]), len(both)))
     L += ["", f"Decisions, fixed in advance: after 14 full days stop an account with zero or negative profit; after 45 full days an account passes when its whole 95% range is above zero. Now: {len(full)} full days."]
     if full:
-        L += ["", "| Noon | A live | A backtest | B live | B backtest | C live | C backtest |", "|---|---|---|---|---|---|---|"]
+        L += ["", "| Noon | " + " | ".join(f"{n} live | {n} backtest" for n in RULES) + " |", "|---" * (1 + 2 * len(RULES)) + "|"]
         for d in full[::-1][:21]:
-            r = rep.get(str(d))
-            L.append(f"| {utc(d)[:10]} | " + " | ".join(f"{live[d][n]:+.2f} | {r[n]:+.2f}" if r else f"{live[d][n]:+.2f} | -" for n in RULES) + " |")
+            r = rep.get(str(d), {})
+            L.append(f"| {utc(d)[:10]} | " + " | ".join((f"{live[d][n]:+.2f} | " + (f"{r[n]:+.2f}" if n in r else "-")) if d in own[n] else "- | -" for n in RULES) + " |")
     return "\n".join(L) + "\n"
 
 

@@ -98,7 +98,7 @@ def test_restart_between_first_and_second_side_keeps_the_deadline(tmp_path):
     assert b.e.acc["A"]["sets"][0]["state"] == "hold"
     b.save()
     L = list(csv.DictReader((tmp_path / "log.csv").open(encoding="utf-8")))
-    assert [x["bet"][:3] for x in L if x["account"] == "A"] == ["Yes", "No ", "Yes"] and len(list(csv.DictReader((tmp_path / "balance.csv").open()))) == 3
+    assert [x["bet"][:3] for x in L if x["account"] == "A"] == ["Yes", "No ", "Yes"] and len(list(csv.DictReader((tmp_path / "balance.csv").open()))) == 4
 
 
 def test_payout_uses_final_results_and_survives_a_new_day(tmp_path):

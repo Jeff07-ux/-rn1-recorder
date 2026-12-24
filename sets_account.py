@@ -1,7 +1,8 @@
-"""Three $500 paper accounts that buy range sets at real offers and wait for the missing sides. No internet access, no real orders.
+"""Four $500 paper accounts that buy range sets at real offers and wait for the missing sides. No internet access, no real orders.
 
 A: starts when the last real prices of a set are at least 1c too cheap. B: the same, but the first side must also be 1c under the Binance fair price.
-C: starts at random moments with B's rule for the first side. The engine moves in whole seconds: signal, then a purchase one second later.
+C: starts at random moments with B's rule for the first side. D (added later on 2026-12-24): A, and Yes + No of the same market held in complete sets
+are swapped for $1, so the cash is free before noon. The engine moves in whole seconds: signal, then a purchase one second later.
 """
 from __future__ import annotations
 
@@ -17,7 +18,8 @@ AGE, COOL, WAIT = 60, 600, 4 * 3600
 DAY, LAST_START, LAST_WAIT = 86400, 1800, 300
 MOST, LEAST = 20, 5
 DELAY, SPOT_AGE = 1, 15
-RULES = {"A": dict(random=False, cheap=False), "B": dict(random=False, cheap=True), "C": dict(random=True, cheap=True)}
+MERGE_WAIT = 60                                             # seconds between a complete set and its merge
+RULES = {"A": dict(random=False, cheap=False), "B": dict(random=False, cheap=True), "C": dict(random=True, cheap=True), "D": dict(random=False, cheap=False, merge=True)}
 E = 1e-9
 
 
@@ -75,7 +77,9 @@ class Engine:
     def __init__(self, state: dict | None = None, seed: int | None = None):
         s = state or {}
         self.now, self.sec = s.get("now", 0.), s.get("sec", 0)
-        self.acc = s.get("acc") or {n: dict(cash=BANK, sets=[], starts={}, n={}, done=0., next=1) for n in RULES}
+        self.acc = s.get("acc") or {}
+        for n in RULES:                                     # an account added later starts now
+            self.acc.setdefault(n, dict(cash=BANK, sets=[], starts={}, n={}, done=0., next=1, began=self.now))
         self.last = {tuple(k): tuple(v) for k, v in s.get("last", [])}
         self.vol = {tuple(k): Vol(v) for k, v in s.get("vol", [])}
         self.books = {k: Book(u) for k, u in s.get("used", {}).items()}
@@ -137,6 +141,8 @@ class Engine:
             for n, a in self.acc.items():
                 for x in list(a["sets"]):
                     self.move(s, n, a, x)
+                if RULES[n].get("merge"):
+                    self.merge(s, n, a)
 
     def rates(self, s: dict) -> list:
         return s["rates"]
@@ -231,7 +237,7 @@ class Engine:
                 if not bought:
                     self.count(a, "missed")
                 elif all(v == x["size"] for v in x["sh"]):
-                    x["state"] = "hold"
+                    x["state"], x["held"] = "hold", t
                     self.count(a, "full")
         elif x["state"] == "sell" and t >= x["sig"] + DELAY:
             keep, left = min(x["sh"]), 0
@@ -240,7 +246,7 @@ class Engine:
                     self.sell(t, n, a, x, s, q, x["sh"][q] - keep)
                 left += x["sh"][q] - keep >= LEAST
             if not left or t >= s["end"]:
-                x["state"] = "hold"
+                x["state"], x["held"] = "hold", t
                 self.count(a, "single")
                 self.finish(t, n, a, x)
 
@@ -283,6 +289,36 @@ class Engine:
         a["cash"] += got
         self.count(a, "single_cost", got - c)
         self.note(t, n, x, "sell", s, q, k, got / k, None, got - c)
+
+    def merge(self, t, n, a) -> None:
+        """Swap Yes + No of the same market for $1. Only shares that would be kept until the payout anyway, so the final result stays the same."""
+        P = defaultdict(list)
+        for x in a["sets"]:
+            s = self.S[x["key"]]
+            if x["state"] == "hold" and t >= x["held"] + MERGE_WAIT and t < s["end"]:
+                for q, (i, y) in enumerate(s["legs"]):
+                    if x["sh"][q] and x["paid"][q] is None:
+                        P[i, y].append((x, q))
+        for i in [i for i, y in P if y == 0 and (i, 1) in P]:
+            two, total = (P[i, 0], P[i, 1]), 0
+            while two[0] and two[1]:
+                pair = [z[0] for z in two]
+                k = min(x["sh"][q] for x, q in pair)
+                c = [x["cost"][q] / x["sh"][q] * k for x, q in pair]
+                for (x, q), own, z in zip(pair, c, two):     # both sides share the gain of the pair equally
+                    x["sh"][q] -= k
+                    x["cost"][q] = x["cost"][q] - own if x["sh"][q] else 0.
+                    x["back"] += (k - sum(c)) / 2
+                    if not x["sh"][q]:
+                        z.pop(0)
+                total += k
+            a["cash"] += total
+            self.count(a, "merges")
+            self.count(a, "merged", total)
+            self.log.append(dict(t=int(t), account=n, set="", what="merge", bet="Yes + No " + self.M[i]["question"], shares=total, price=1., fair=None, profit=None, waited=None, end=int(self.M[i]["end"])))
+        if P:
+            for x in list(a["sets"]):
+                self.finish(t, n, a, x)
 
     # ---------------------------------------------------------------- payout
     def settle(self, t: float, i: str, yes: float) -> None:

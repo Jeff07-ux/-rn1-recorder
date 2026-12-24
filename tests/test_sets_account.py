@@ -275,6 +275,97 @@ def test_starts_equal_the_replay_on_a_real_day():
     assert all(g[4] == pytest.approx(w[4], abs=1e-5) for g, w in zip(got, DAY["starts"]))
 
 
+def both(only="AD", sizes=(50, 50)):
+    """A set and its opposite are bought in full: together they hold Yes and No of all three markets."""
+    e = engine(rate=0, only=only)
+    e.watch(markets(0), R.build(markets(0)))
+    offer(e, "r", 0, .30, sizes[0]), offer(e, "a", 1, .28, 50), offer(e, "b", 0, .40, 50)
+    cheap_trades(e, T), run(e, T + 2, T + 3)
+    offer(e, "r", 1, .68, sizes[1]), offer(e, "a", 0, .70, 50), offer(e, "b", 1, .59, 50)       # 1.97 for a payout of 2
+    for i, y, p in (("r", 1, .68), ("a", 0, .70), ("b", 1, .59)):
+        e.trade(T + 10, i, y, p)
+    run(e, T + 11, T + 13)
+    return e
+
+
+def test_opposite_bets_are_merged_after_a_minute_and_only_in_d():
+    e = both()
+    a, d = e.acc["A"], e.acc["D"]
+    assert [x["state"] for x in d["sets"]] == ["hold", "hold"] and a["cash"] == d["cash"] == pytest.approx(500 - 20 * 2.95)
+    run(e, T + 14, T + 71)
+    assert len(d["sets"]) == 2                               # the second set was complete at T + 12
+    run(e, T + 72, T + 73)
+    assert not d["sets"] and d["cash"] == pytest.approx(501) and d["done"] == pytest.approx(1) and (d["n"]["merges"], d["n"]["merged"]) == (3, 60)
+    assert len(a["sets"]) == 2 and a["cash"] == pytest.approx(441)
+    for i, v in (("r", 0.), ("a", 1.), ("b", 1.)):
+        e.settle(END + 60, i, v)
+    assert a["done"] == pytest.approx(1) and a["cash"] == pytest.approx(501) and d["cash"] == pytest.approx(501)
+
+
+@pytest.mark.parametrize("result", [(1., 1., 0.), (0., 1., 1.), (0., 0., 0.), (.5, .5, .5)])
+def test_a_merge_of_a_part_never_changes_the_final_result(result):
+    e = both(sizes=(12, 50))
+    run(e, T + 14, T + 200)
+    a, d = e.acc["A"], e.acc["D"]
+    assert sorted(x["sh"] for x in d["sets"]) == [[8, 8, 8]] and d["n"]["merged"] == 36 and d["cash"] == pytest.approx(a["cash"] + 36)
+    for i, v in zip("rab", result):
+        e.settle(END + 60, i, v)
+    assert not a["sets"] and not d["sets"] and d["done"] == pytest.approx(a["done"]) and d["cash"] == pytest.approx(a["cash"])
+
+
+def test_waiting_sets_and_ended_markets_are_not_merged():
+    e = both()
+    e.acc["D"]["sets"][1]["state"], e.acc["D"]["sets"][1]["until"] = "wait", END - 300
+    e.acc["D"]["sets"][1]["sh"][2] = 0
+    offer(e, "b", 1, .90, 50)                                # the missing side stays too dear
+    run(e, T + 14, T + 200)
+    assert len(e.acc["D"]["sets"]) == 2 and "merged" not in e.acc["D"]["n"]
+    e = both()
+    run(e, END, END + 100)
+    assert len(e.acc["D"]["sets"]) == 2 and "merged" not in e.acc["D"]["n"]
+
+
+def test_an_account_added_later_starts_fresh_and_leaves_the_others_alone():
+    e = both(only="ABC")
+    old = json.loads(json.dumps(e.dump()))
+    assert "D" not in old["acc"]
+    n = A.Engine(json.loads(json.dumps(old)), seed=1)
+    assert {k: n.acc[k] for k in "ABC"} == old["acc"] and n.acc["D"]["cash"] == 500 and n.acc["D"]["began"] == old["now"] and not n.acc["D"]["sets"]
+    assert A.Engine(json.loads(json.dumps(n.dump())), seed=1).acc == n.acc
+
+
+def wild(only, monkeypatch, check=lambda e: None):
+    import random
+    monkeypatch.setattr(A, "WAIT", 900)
+    r, e = random.Random(4), engine(only=only)
+    e.watch(markets(), R.build(markets()))
+    e.vol[("bitcoin", END)] = R.Vol([(T - 60, .004)] * 12)
+    for k in range(12000):
+        t = T + k
+        i, y = r.choice([(i, y) for i in "rab" for y in (0, 1)])
+        p = round(abs(y - {"r": .30, "a": .71, "b": .40}[i]) + r.uniform(-.05, .05), 3)
+        if k % 7 == 0:
+            offer(e, i, y, p, r.randint(1, 60), bid=round(p - .01, 3))
+        if k % 5 == 0:
+            e.trade(t, i, y, p)
+        e.spots["bitcoin"] = (t, 41000 + r.uniform(-300, 300))
+        e.step(t)
+        check(e)
+    return e
+
+
+def test_money_adds_up_with_merges_and_other_accounts_do_not_change(monkeypatch):
+    def check(e):
+        assert balance(e, "D") == pytest.approx(500, abs=1e-6) and e.acc["D"]["cash"] >= -1e-6 and e.free(e.acc["D"], e.S) >= -1e-6
+    e, old = wild("ABCD", monkeypatch, check), wild("ABC", monkeypatch)
+    assert {n: e.acc[n] for n in "ABC"} == old.acc and e.acc["D"]["n"]["merged"] > 500 and e.acc["D"]["n"]["full"] >= e.acc["A"]["n"]["full"]
+    run(e, T + 12000, END)
+    for i, v in (("r", 1.), ("a", 1.), ("b", 0.)):
+        e.settle(END + 60, i, v)
+    d = e.acc["D"]
+    assert not d["sets"] and d["cash"] == pytest.approx(500 + d["done"]) and d["done"] == pytest.approx(sum(x["profit"] for x in e.log if x["what"] == "done" and x["account"] == "D"))
+
+
 def test_restart_in_the_middle_changes_nothing():
     def play(cut):
         e = engine(rate=0)
@@ -286,7 +377,7 @@ def test_restart_in_the_middle_changes_nothing():
         run(e, T + 51, T + 700), cheap_trades(e, T + 701), offer(e, "b", 0, .40, 60), run(e, T + 703, T + 720)
         return e
     a, b = play(False), play(True)
-    assert a.acc == b.acc and len(a.acc["A"]["sets"]) == 2
+    assert a.acc["A"] == b.acc["A"] and len(a.acc["A"]["sets"]) == 2
 
 
 def test_money_adds_up_on_a_wild_book(monkeypatch):

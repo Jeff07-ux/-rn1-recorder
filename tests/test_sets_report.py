@@ -19,6 +19,11 @@ def test_replay_equals_the_backtest_of_a_real_day(name):
     assert Q.replay(day_markets(), TR, {"ethereum": DAY["spot"]}, RES, name) == pytest.approx(DAY["profit"][name], abs=2e-3)
 
 
+def test_replay_with_merging_frees_cash_for_more_sets():
+    a, d, rich = (Q.replay(day_markets(), TR, {"ethereum": DAY["spot"]}, RES, n, bank=b) for n, b in (("A", 60), ("D", 60), ("A", 1e6)))
+    assert a != d and Q.replay(day_markets(), TR, {"ethereum": DAY["spot"]}, RES, "D", bank=1e6) == pytest.approx(rich)      # with enough cash merging changes nothing
+
+
 def test_replay_skips_a_set_without_result():
     r = dict(RES)
     gone = [m["id"] for m in day_markets() if m["kind"] == "range"]
@@ -47,7 +52,7 @@ def test_only_full_days_count_and_empty_days_are_zero():
     log = [row(END, "A", 2.), row(END, "A", 1.5), row(END - 86400, "A", 50)]
     text = Q.scorecard(s, log, {str(int(END)): dict(A=5., B=6., C=7.)}, END + 2 * 86400 + 7200)
     assert "3 full days finished" in text and "Hours with all prices: 10.0, without: 0.5" in text
-    assert "| 2026-12-24 | +3.50 | +5.00 | +0.00 | +6.00 | +0.00 | +7.00 |" in text and "| 2026-12-26 | +0.00 | - |" in text
+    assert "| 2026-12-24 | +3.50 | +5.00 | +0.00 | +6.00 | +0.00 | +7.00 | +0.00 | - |" in text and "| 2026-12-26 | +0.00 | - |" in text
     line = next(x for x in text.splitlines() if x.startswith("| A |"))
     assert "**+3.50**" in line and "+1.17" in line and "| 9 | 6 | 4 | 2 (-1.25) |" in line and "+50" not in text
 
@@ -62,6 +67,22 @@ def test_a_day_with_unpaid_sets_waits(tmp_path):
     s, log = json.loads((tmp_path / "state.json").read_text()), list(csv.DictReader((tmp_path / "log.csv").open(encoding="utf-8")))
     text = Q.scorecard(s, log, {}, END + 7200)
     assert "1 full days finished" in text and "| 2026-12-24 | +0.40 | - |" in text
+
+
+def test_an_account_added_later_counts_only_its_own_full_days():
+    ends = [END + 86400 * k for k in range(8)]
+    s = state(END - 86400, D=dict(began=END + 3600, n=dict(merges=4, merged=80)))      # one hour into the second day: its first full day is the third
+    log = [row(e, "A", 1) for e in ends] + [row(e, "D", 3) for e in ends[1:]]
+    text = Q.scorecard(s, log, {}, ends[-1] + 7200)
+    assert "D minus A: +2.00 a day (+2.00 to +2.00), 6 days" in text and "four paper accounts" in text and "$80 in 4 merges" in text
+    assert "| 2026-12-25 | +1.00 | - | +0.00 | - | +0.00 | - | - | - |" in text and "| 2026-12-26 | +1.00 | - | +0.00 | - | +0.00 | - | +3.00 | - |" in text
+
+
+def test_a_state_from_before_account_d_still_gives_a_scorecard():
+    s = state(END - 86400)
+    del s["engine"]["acc"]["D"]                              # a run with the old code saves its state, the report is already the new one
+    text = Q.scorecard(s, [row(END, "A", 2.)], {}, END + 7200)
+    assert "| 2026-12-24 | +2.00 | - | +0.00 | - | +0.00 | - | - | - |" in text and "| D |" not in text
 
 
 def test_ranges_after_five_days():
