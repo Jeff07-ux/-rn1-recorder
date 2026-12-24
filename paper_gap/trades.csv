@@ -46,3 +46,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-24T22:27:09.255,ms50,exclusive,undone,Core PCE MoM - December 2026,7,20,0.0,-6.35492
 2026-12-24T22:27:09.755,ms300,exclusive,undone,Core PCE MoM - December 2026,7,20,0.0,-5.18981
 2026-12-24T22:27:10.755,ms800,exclusive,undone,Core PCE MoM - December 2026,7,20,0.0,-5.18981
+2026-12-24T22:44:09.562,ms50,number,bought,Will Palantir Technologies Inc. (PLTR) hit (LOW) $180 in December?,2,20,0.9484,0.0
+2026-12-24T22:44:09.812,ms300,number,missed,Will Palantir Technologies Inc. (PLTR) hit (LOW) $180 in December?,2,20,0.0,0.0
+2026-12-24T22:44:10.312,ms800,number,missed,Will Palantir Technologies Inc. (PLTR) hit (LOW) $180 in December?,2,20,0.0,0.0

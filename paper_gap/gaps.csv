@@ -1865,3 +1865,75 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T22:22:17.812,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,2.656,0.1,53.946
 2026-12-24T22:24:50.672,number,"Will Tesla, Inc. (TSLA) hit (LOW) $330 in December?",2,0.239,0.86221,9.19999
 2026-12-24T22:27:09.155,exclusive,Core PCE MoM - December 2026,7,0.007,4.2381,119.15238
+2026-12-24T22:12:29.052,number,Abstract FDV above $800M one day after launch?,2,1112.751,0.44842,19.63118
+2026-12-24T22:29:07.266,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,517.734,0.1,189.81
+2026-12-24T22:29:57.034,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,8.217,0.1,149.85
+2026-12-24T22:32:15.482,number,"Will Tesla, Inc. (TSLA) hit (LOW) $330 in December?",2,0.401,0.08145,39.96742
+2026-12-24T22:35:35.444,date,"Will Pete Hegseth visit Cuba by December 31, 2027?",2,0.91,0.7245,4.96378
+2026-12-24T22:35:46.399,date,"Will Pete Hegseth visit Cuba by December 31, 2027?",2,0.961,0.7245,4.96378
+2026-12-24T22:36:00.468,date,"Will Pete Hegseth visit Cuba by December 31, 2027?",2,0.89,0.7245,4.96378
+2026-12-24T22:36:12.396,date,"Will Pete Hegseth visit Cuba by December 31, 2027?",2,0.973,0.7245,4.96378
+2026-12-24T22:36:21.701,number,Variational FDV above $100M one day after launch?,2,4.669,0.1032,189.99221
+2026-12-24T22:36:34.391,date,"Will Pete Hegseth visit Cuba by December 31, 2027?",2,0.962,0.7245,4.96378
+2026-12-24T22:36:59.823,number,"Will Tesla, Inc. (TSLA) hit (LOW) $330 in December?",2,30.051,0.19613,9.27153
+2026-12-24T22:38:32.382,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $75 in December?",2,0.182,0.11845,19.9863
+2026-12-24T17:18:51.764,number,Base FDV above $8B one day after launch?,2,19797.93638,0.7665,127.54482
+2026-12-24T17:18:51.764,number,Will over 50 Senators vote for the Clarity Act?,2,19797.93638,0.58612,21.5927
+2026-12-24T17:18:51.770,number,Will the average Ornn H100 rental price in January 2027 be above $3.90?,2,19797.93025,0.1,12.26772
+2026-12-24T17:18:51.782,exclusive,#2 Spotify song this week? (December 25),6,19797.91851,0.19002,0.08998
+2026-12-24T17:18:51.968,number,Hotstuff FDV above $150M one day after launch?,2,19797.73191,0.7965,3.32467
+2026-12-24T17:18:51.968,number,Will over 50 Senators vote for the Clarity Act?,2,19797.73191,0.68514,59.91675
+2026-12-24T17:18:52.015,number,Reya FDV above $150M one day after launch?,2,19797.68521,0.19601,99.52454
+2026-12-24T17:18:52.030,number,Will the average Ornn H200 rental price in January 2027 be above $9.50?,2,19797.67065,0.3,18.00582
+2026-12-24T17:18:52.056,number,Probable FDV above $100M one day after launch?,2,19797.64397,0.16723,24.91826
+2026-12-24T17:18:52.056,number,Probable FDV above $100M one day after launch?,2,19797.64397,1.15879,16.04193
+2026-12-24T17:18:52.056,number,Probable FDV above $100M one day after launch?,2,19797.64397,1.15879,21.79449
+2026-12-24T17:18:52.056,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,19797.64397,0.2,194.19084
+2026-12-24T17:18:52.071,number,Ink FDV above $250M one day after launch?,2,19797.62893,0.19402,104.56673
+2026-12-24T17:18:52.071,number,Reya FDV above $150M one day after launch?,2,19797.62893,0.097,9.9903
+2026-12-24T17:18:52.071,number,Will the average Ornn H200 rental price in June 2027 be above $14.00?,2,19797.62893,0.1,1.55844
+2026-12-24T17:18:52.084,number,Unit FDV above $1B one day after launch?,2,19797.61666,0.7965,368.99734
+2026-12-24T17:18:52.088,number,Reya FDV above $150M one day after launch?,2,19797.61183,0.19601,99.52454
+2026-12-24T17:18:52.088,number,Will inflation reach more than 5% in 2026?,2,19797.61183,0.19402,149.70897
+2026-12-24T17:18:52.088,number,Will inflation reach more than 6% in 2026?,2,19797.61183,0.09303,99.90698
+2026-12-24T18:00:27.434,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,17302.26651,0.1,160.52931
+2026-12-24T19:55:34.511,number,"Will Chainlink reach $18 by December 31, 2026?",2,10395.18909,0.09104,4.99545
+2026-12-24T19:55:34.511,number,"Will Chainlink reach $22 by December 31, 2026?",2,10395.18909,0.09104,4.99545
+2026-12-24T19:55:34.511,number,"Will Chainlink reach $24 by December 31, 2026?",2,10395.18909,0.09104,4.99545
+2026-12-24T20:22:17.183,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,8792.51767,0.06513,4.99674
+2026-12-24T21:34:13.335,date,"Will Abstract launch a token by September 30, 2027?",2,4476.36567,0.41134,56.89149
+2026-12-24T21:47:16.234,date,"Will Abstract launch a token by December 31, 2027?",2,3693.46667,0.00771,52.79593
+2026-12-24T22:37:59.562,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,59.886,1.58705,19.95893
+2026-12-24T22:38:29.105,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,116.75,0.1,149.85
+2026-12-24T22:39:04.538,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,54.012,0.44537,19.93991
+2026-12-24T22:39:06.062,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,445.938,0.1,189.81
+2026-12-24T22:39:16.448,number,Variational FDV above $100M one day after launch?,2,68.996,12.42726,4.97576
+2026-12-24T22:39:16.548,number,Variational FDV above $100M one day after launch?,2,0.064,9.20858,4.53957
+2026-12-24T22:39:58.991,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,60.862,0.54045,19.92088
+2026-12-24T22:40:40.952,number,Variational FDV above $100M one day after launch?,2,0.039,2.96471,189.27909
+2026-12-24T22:40:45.961,number,Variational FDV above $100M one day after launch?,2,0.005,0.27882,189.47024
+2026-12-24T22:41:02.928,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,55.919,0.63555,19.90186
+2026-12-24T22:41:07.996,exclusive,Highest temperature in Milan on December 24?,9,0.055,0.17812,69.5845
+2026-12-24T22:41:08.061,exclusive,Highest temperature in Milan on December 24?,9,0.375,0.07912,0.07999
+2026-12-24T22:41:12.190,number,Variational FDV above $100M one day after launch?,2,9.309,0.77946,9.99164
+2026-12-24T22:41:58.965,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,59.627,0.73065,19.88283
+2026-12-24T22:43:21.324,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.059,0.3,104.685
+2026-12-24T22:43:21.324,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.059,0.2,104.79
+2026-12-24T22:43:21.324,number,Will the average Ornn H100 rental price in December 2026 be above $3.30?,2,1.059,0.1,104.895
+2026-12-24T22:43:21.562,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.826,0.1,99.9
+2026-12-24T22:44:09.512,number,Will Palantir Technologies Inc. (PLTR) hit (LOW) $180 in December?,2,0.08,5.16013,18.96797
+2026-12-24T22:44:15.680,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.249,0.3,104.685
+2026-12-24T22:44:15.680,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.249,0.2,104.79
+2026-12-24T22:44:15.680,number,Will the average Ornn H100 rental price in December 2026 be above $3.30?,2,1.249,0.1,104.895
+2026-12-24T22:45:13.257,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,2.595,0.3,52.841
+2026-12-24T22:45:13.257,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,2.595,0.2,52.894
+2026-12-24T22:45:13.257,number,Will the average Ornn H100 rental price in December 2026 be above $3.30?,2,2.595,0.1,52.947
+2026-12-24T22:45:21.831,number,Abstract FDV above $800M one day after launch?,2,29.979,0.0522,79.76834
+2026-12-24T22:46:01.801,number,Abstract FDV above $800M one day after launch?,2,60.01,0.0522,79.76834
+2026-12-24T22:46:32.515,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,137.18567,0.1,189.81
+2026-12-24T22:47:00.050,number,"Will Tesla, Inc. (TSLA) hit (LOW) $330 in December?",2,39.801,0.37662,20.68516
+2026-12-24T22:47:02.781,exclusive,Highest temperature in Milan on December 24?,7,0.005,0.17815,93.2723
+2026-12-24T22:47:11.809,number,Abstract FDV above $800M one day after launch?,2,60.002,0.0522,79.76834
+2026-12-24T22:47:24.219,exclusive,"Donald Trump # Truth Social posts December 18 - December 25, 2026?",7,0.005,0.02867,0.0
+2026-12-24T22:48:14.786,number,"Will Tesla, Inc. (TSLA) hit (LOW) $330 in December?",2,24.042,0.34747,10.3356
+2026-12-24T22:48:21.812,number,Abstract FDV above $800M one day after launch?,2,27.88867,0.0522,79.76834
