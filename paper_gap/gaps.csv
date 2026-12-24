@@ -1015,3 +1015,8 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T03:09:40.369,date,"Will Felix Protocol launch a token by December 31, 2027?",2,118.89,0.6741,0.0
 2026-12-24T03:11:55.934,date,"Will Felix Protocol launch a token by December 31, 2027?",2,14.181,0.6741,0.0
 2026-12-24T03:19:15.667,number,Hotstuff FDV above $20M one day after launch?,2,0.199,0.7113,4.96443
+2026-12-24T03:28:51.530,exclusive,What will be the #2 global Netflix show this week? (December 29),12,10.438,0.16915,1.75203
+2026-12-24T03:34:28.985,exclusive,Highest temperature in Hong Kong on December 25?,8,0.001,1.52314,42.11815
+2026-12-24T03:39:38.857,exclusive,What will be the #2 global Netflix show this week? (December 29),12,0.053,0.10113,1.75214
+2026-12-24T03:41:38.218,exclusive,Bitcoin price on December 24?,7,0.004,0.02285,10.51107
+2026-12-24T03:51:24.872,number,Will Revolut's valuation hit (LOW) $80B by December 31?,2,107.146,0.15026,5.17765
