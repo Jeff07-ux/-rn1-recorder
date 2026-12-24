@@ -3,6 +3,7 @@
 set -uo pipefail
 data="$RUNNER_TEMP/paper_cheap"
 git config user.name "paper-bot"; git config user.email "paper-bot@users.noreply.github.com"
+git pull -q --rebase || exit 1   # the run before this one may have saved after our checkout; without this every save ends in a conflict
 python cheap_state.py restore "$data" || exit 1
 
 save() {

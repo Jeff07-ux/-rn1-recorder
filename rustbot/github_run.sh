@@ -3,6 +3,7 @@
 set -uo pipefail
 root=$PWD; export RUSTBOT_EXE="$root/rustbot/target/release/rustbot" RUSTBOT_DATA="$RUNNER_TEMP/rustbot"
 git config user.name "paper-bot"; git config user.email "paper-bot@users.noreply.github.com"
+git pull -q --rebase || exit 1   # the run before this one may have saved after our checkout; without this every save ends in a conflict
 python rustbot/state.py restore "$RUSTBOT_DATA" || exit 1
 
 bot() { # a crashed bot is started again; the saved files tell it where it was
