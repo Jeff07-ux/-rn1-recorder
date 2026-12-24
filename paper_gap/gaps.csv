@@ -1156,3 +1156,8 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T06:10:32.915,exclusive,Highest temperature in Munich on December 26?,11,0.005,0.37458,49.98127
 2026-12-24T06:10:46.733,number,Abstract FDV above $800M one day after launch?,2,195.077,0.34936,20.54844
 2026-12-24T06:14:09.688,number,Abstract FDV above $800M one day after launch?,2,136.06386,0.44842,17.13991
+2026-12-24T11:48:25.804,exclusive,Argentina Official USD Exchange Rate end of 2026?,9,0.004,0.16638,485.9624
+2026-12-24T11:48:30.556,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,540.444,0.1,339.66
+2026-12-24T11:49:15.291,number,"Will Tesla, Inc. (TSLA) hit (LOW) $285 in December?",2,42.817,0.4913,17.91157
+2026-12-24T11:49:15.291,number,"Will Tesla, Inc. (TSLA) hit (LOW) $300 in December?",2,42.817,0.70116,19.95907
+2026-12-24T11:57:43.112,exclusive,Highest temperature in Shanghai on December 26?,8,0.004,0.1576,5.3188
