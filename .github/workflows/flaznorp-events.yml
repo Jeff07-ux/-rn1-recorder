@@ -1,0 +1,65 @@
+name: flaznorp-events
+
+# Soccer order-book events of the recordings in one common format, for the order-engine test (2026-12-24, no orders).
+# Reads releases odds-*, rec-* and flaz-2*, writes one tar per recording run to release flaz-study. At most 6 jobs at a time.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - flaznorp/src/ingest/events.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      runs: ${{ steps.l.outputs.runs }}
+    steps:
+      - id: l
+        run: |
+          gh release list --limit 200 --json tagName --jq '.[].tagName | select(test("^(odds|rec|flaz)-2"))' > tags.txt
+          for t in $(cat tags.txt); do gh release view "$t" --json assets --jq '.assets[].name'; done | sed -E 's/.*_([0-9]+)\.tar$/\1/' | sort -u > all.txt
+          # runs still recording are left for a later start of this job; finished ones are done once
+          gh release view flaz-study --json assets --jq '.assets[].name' | sed -nE 's/^events_([0-9]+)\.tar$/\1/p' | sort -u > done.txt
+          for r in $(comm -23 all.txt done.txt); do
+            [ "$(gh run view "$r" --json status --jq .status 2>/dev/null || echo completed)" = completed ] && echo "$r"; done > runs.txt
+          cat runs.txt
+          echo "runs=$(jq -R . runs.txt | jq -sc .)" >> "$GITHUB_OUTPUT"
+  extract:
+    needs: list
+    if: needs.list.outputs.runs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        run: ${{ fromJSON(needs.list.outputs.runs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: flaznorp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q duckdb==2.0.1 pyarrow==27.0.0
+      - name: Download, reduce, upload
+        run: |
+          mkdir -p rec tars
+          for t in $(gh release list --limit 200 --json tagName --jq '.[].tagName | select(test("^(odds|rec|flaz)-2"))'); do
+            gh release download "$t" --pattern "*_${{ matrix.run }}.tar" --dir tars 2>/dev/null || true; done
+          for f in tars/*.tar; do tar xf "$f" -C rec --strip-components=1; rm "$f"; done
+          PYTHONPATH=flaznorp/src python -m ingest.events rec "out/${{ matrix.run }}" | tee log.txt
+          mkdir -p "out/${{ matrix.run }}"
+          cp log.txt "out/${{ matrix.run }}/"
+          tar cf "events_${{ matrix.run }}.tar" -C out "${{ matrix.run }}"
+          gh release upload flaz-study "events_${{ matrix.run }}.tar" --clobber
