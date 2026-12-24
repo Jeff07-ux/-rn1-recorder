@@ -1576,3 +1576,38 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T16:47:42.547,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,11.7,0.1,149.85
 2026-12-24T16:47:42.007,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,441.993,0.1,189.81
 2026-12-24T16:56:07.676,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,9.526,0.1,149.85
+2026-12-24T12:13:32.402,number,Abstract FDV above $800M one day after launch?,2,17327.00297,0.54748,47.37918
+2026-12-24T16:55:09.082,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,526.918,0.1,189.81
+2026-12-24T16:58:15.536,number,Abstract FDV above $800M one day after launch?,2,170.312,0.15125,18.59029
+2026-12-24T17:00:43.911,number,Will the 5-year Treasury yield dip below 4.45% before 2027?,2,0.899,0.09303,39.05364
+2026-12-24T17:01:17.375,number,Abstract FDV above $800M one day after launch?,2,62.03013,0.34936,20.14944
+2026-12-24T11:48:16.213,number,Will over 50 Senators vote for the Clarity Act?,2,19796.97914,0.58612,21.5927
+2026-12-24T11:48:16.229,number,Probable FDV above $100M one day after launch?,2,19796.96338,1.15879,16.04193
+2026-12-24T11:48:16.245,number,Base FDV above $8B one day after launch?,2,19796.94775,0.7665,354.78953
+2026-12-24T11:48:16.265,number,Theo FDV above $100M one day after launch?,2,19796.92706,0.08511,176.14995
+2026-12-24T11:48:16.286,number,Will inflation reach more than 5% in 2026?,2,19796.90658,0.19402,149.70897
+2026-12-24T11:48:16.286,number,Will inflation reach more than 6% in 2026?,2,19796.90658,0.09303,99.90698
+2026-12-24T11:48:16.296,number,Will Alphabet Inc. (GOOGL) hit (LOW) $220 in December?,2,19796.89686,0.18005,184.98633
+2026-12-24T11:48:16.305,number,Reya FDV above $150M one day after launch?,2,19796.88742,0.097,9.9903
+2026-12-24T11:48:16.305,number,Reya FDV above $150M one day after launch?,2,19796.88742,0.19601,127.68922
+2026-12-24T11:48:16.305,number,Reya FDV above $150M one day after launch?,2,19796.88742,0.19601,151.87173
+2026-12-24T11:48:16.313,number,Probable FDV above $100M one day after launch?,2,19796.87973,1.15879,21.79449
+2026-12-24T11:48:16.322,number,Hotstuff FDV above $150M one day after launch?,2,19796.87075,0.7965,481.82148
+2026-12-24T11:48:16.322,number,Will over 50 Senators vote for the Clarity Act?,2,19796.87075,0.68514,59.91675
+2026-12-24T12:14:53.650,date,"Will Abstract launch a token by September 30, 2027?",2,18199.54287,0.41134,56.99147
+2026-12-24T12:28:35.957,date,"Will Abstract launch a token by December 31, 2027?",2,17377.23587,0.00771,52.89592
+2026-12-24T12:44:17.213,number,"Will the U.S. 30-year Fixed-Rate Mortgage hit 5.70% (LOW) by December 31, 2026?",2,16315.552,0.1701,51.64121
+2026-12-24T13:35:25.749,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,13367.44344,0.2,343.89084
+2026-12-24T13:35:25.749,number,Will the average Ornn H200 rental price in June 2027 be above $14.00?,2,13367.44344,0.1,1.55844
+2026-12-24T14:00:27.280,number,Ink FDV above $250M one day after launch?,2,11865.91253,0.19402,104.56673
+2026-12-24T14:00:27.280,number,Probable FDV above $100M one day after launch?,2,11865.91253,0.16723,24.91826
+2026-12-24T14:00:27.280,number,Will the average Ornn H100 rental price in January 2027 be above $3.90?,2,11865.91253,0.1,7.27272
+2026-12-24T14:00:27.280,number,Will the average Ornn H200 rental price in January 2027 be above $9.50?,2,11865.91253,0.3,18.00582
+2026-12-24T14:09:59.491,number,Unit FDV above $1B one day after launch?,2,11293.70133,0.7965,12.40044
+2026-12-24T14:38:05.235,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,9607.95787,0.1,149.85
+2026-12-24T16:18:14.458,exclusive,#2 Spotify song this week? (December 25),6,3598.73487,0.19002,0.08998
+2026-12-24T16:55:56.742,number,"Will BNB reach $1000 by December 31, 2026?",2,1336.45087,0.09501,98.71612
+2026-12-24T16:56:42.764,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,1290.42887,0.1,149.85
+2026-12-24T17:03:59.370,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,452.63,0.1,189.81
+2026-12-24T17:11:34.709,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,398.48387,0.1,189.81
+2026-12-24T17:16:12.923,number,"Will the U.S. 30-year Fixed-Rate Mortgage hit 5.70% (LOW) by December 31, 2026?",2,120.26987,0.06513,28.66132
