@@ -77,7 +77,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 4
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     defaults:
@@ -91,18 +91,29 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q duckdb==2.0.1 pyarrow==27.0.0 numpy
-      - run: |
+      - timeout-minutes: 52
+        run: |
           set -eo pipefail
           mkdir -p data/external/events data/clean tars
           gh release download flaz-study --pattern "ev_*.tar" --dir tars
           for f in tars/*.tar; do tar xf "$f" -C data/external/events; rm "$f"; done
           cp settle.parquet data/clean/markets.parquet
+          # live model prices of an earlier run (line 3 of engine.txt) do not depend on the quoting rule
+          old=$(grep -v '^#' engine.txt | sed -n 3p)
+          [ -n "$old" ] && gh release download flaz-study --pattern "replay_${old}_${{ matrix.shard }}.tar" --dir tars && tar xf tars/replay_*.tar -C data model_live || true
+          rm -rf tars
           for x in ${{ needs.list.outputs.todo }}; do
             what=${x%%:*}; which=${x##*:}
             if [ $what = panel ]; then
               python -W ignore -m sim.replay quotes $which 4 ${{ matrix.shard }}/8 && python -W ignore -m model.panel 4 $which
             else python -W ignore -m sim.replay $what $which 4 ${{ matrix.shard }}/8; fi | tee -a "data/log_${{ matrix.shard }}.txt"
+            echo "$(date -u +%H:%M:%S) $x done" >> "data/log_${{ matrix.shard }}.txt"
+            cp "data/log_${{ matrix.shard }}.txt" "log_$(grep -v '^#' engine.txt | sed -n 2p)_${{ matrix.shard }}.txt"
+            gh release upload flaz-study log_*_${{ matrix.shard }}.txt --clobber
           done
+      - name: Upload what is done
+        if: always()
+        run: |
           n=$(grep -v '^#' engine.txt | sed -n 2p)
           tar cf "replay_${n}_${{ matrix.shard }}.tar" -C data $(cd data; ls -d replay model_live model_fresh log_* 2>/dev/null)
           gh release upload flaz-study "replay_${n}_${{ matrix.shard }}.tar" --clobber

@@ -4,6 +4,7 @@
 
   python -m sim.replay quotes            best prices per match for model.panel, fresh matches only (data/external/quotes_fresh)
   python -m sim.replay blind fresh       always quote both sides (step 1 of the confirmation plan)
+  python -m sim.replay flow old|fresh    blind fills with order-flow features, training data for the bad-fill detector
   python -m sim.replay engine old|fresh  model engine, all VARIANTS (step 2)
 """
 from __future__ import annotations
@@ -11,7 +12,7 @@ from __future__ import annotations
 import bisect
 import sys
 import time
-from multiprocessing import Pool
+from multiprocessing import get_context
 
 import duckdb
 import numpy as np
@@ -23,6 +24,7 @@ from model.live import live_fair
 from model.shape import Shape
 from model.soccer import parse_slug
 
+from .flow import FEATURES, busy, flow_at
 from .maker import simulate
 
 duckdb.execute("set enable_progress_bar=false")
@@ -144,6 +146,41 @@ def engine(job: tuple[str, str]) -> str:
     return f"{g}: {len(slugs)} markets, usable {ok[t >= gs].mean():.2f}, goals {[tuple(x) for x in score[np.flatnonzero(np.any(np.diff(score, axis=0) != 0, 1)) + 1].tolist()]}, {len(rows)} fills, model {t1 - t0:.0f} s, total {time.time() - t0:.0f} s"
 
 
+def flow(job: tuple[str, str]) -> str:
+    """Blind fills with everything known when a cancel could last have been sent: order flow, model edge, match-wide activity."""
+    g, which = job
+    t0, (gs, ev) = time.time(), load_match(*job)
+    slugs, t, fair, ok, score = fair_paths(g, which, gs, ev)
+    lat, moves, hits = .1, {}, {}
+    for s, e in ev.items():
+        mt, mm = mids(e)
+        moves[s] = [x for x, a, b in zip(mt[1:], mm, mm[1:]) if abs(b - a) >= .0049]
+        hits[s] = [x[0] for x in e if x[1] == 2]
+    all_moves, all_hits = sorted(sum(moves.values(), [])), sorted(sum(hits.values(), []))
+    changed = np.flatnonzero(np.any(np.diff(score, axis=0) != 0, 1)) + 1
+    rows = []
+    for j, s in enumerate(slugs):
+        mt, mm = mids(ev[s])
+        if not mt:
+            continue
+        kind = parse_slug(s, g).kind
+        for queue in ("back", "front"):
+            fs = marked(simulate(ev[s], SIZE, lat, gs, gs + LIVE_S, front=queue == "front"), mt, mm, ev[s][-1][0], queue=queue, match=g, slug=s, kind=kind)
+            ask = [(f["ts"] - lat - 1e-3, f["side"]) for f in fs]
+            for f, (q, side), x in zip(fs, ask, flow_at(ev[s], ask)):
+                k = int((q - .05 - t[0]) // STEP)
+                sign = 1 if side == 0 else -1
+                live = 0 <= k < len(t) and bool(ok[k]) and fair[k, j] == fair[k, j]
+                f.update(zip(FEATURES, x))
+                f.update(edge=sign * (fair[k, j] - f["price"]) if live else None, minute=(q - gs) / 60, own_age=q - (f["ts"] - f["age"]),
+                         since_goal=float(q - t[changed[changed <= k][-1]]) if 0 <= k and (changed <= k).any() else 9999.0,
+                         **{f"fair_move_{w}": sign * float(fair[k, j] - fair[k - w // 2, j]) if live and k >= w // 2 else None for w in (10, 60)},
+                         **{f"others_move_{w}": busy(all_moves, moves[s], q, w) for w in (1, 5, 30)}, **{f"others_hit_{w}": busy(all_hits, hits[s], q, w) for w in (1, 5, 30)})
+            rows += fs
+    save(rows, f"flow_{which}", g)
+    return f"{g}: {len(rows)} fills with order flow, {time.time() - t0:.0f} s"
+
+
 def save(rows: list[dict], name: str, g: str) -> None:
     d = load().data / "replay" / name
     d.mkdir(parents=True, exist_ok=True)
@@ -164,8 +201,9 @@ def main() -> None:
         return
     done = load().data / "replay" / f"{what}_{which}"
     jobs = [(g, which) for g in games(which, part) if not (done / f"{g}.parquet").exists() and not (done / f"{g}.empty").exists()]
-    with Pool(int(workers), background) as p:
-        for line in p.imap_unordered({"blind": blind, "engine": engine}[what], jobs):
+    # clean processes: a forked copy of a DuckDB connection hangs (Linux default)
+    with get_context("spawn").Pool(int(workers), background) as p:
+        for line in p.imap_unordered({"blind": blind, "engine": engine, "flow": flow}[what], jobs):
             print(line, flush=True)
 
 

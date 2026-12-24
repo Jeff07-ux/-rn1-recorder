@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import sys
 import time
-from multiprocessing import Pool
+from multiprocessing import get_context
 
 import duckdb
 import numpy as np
@@ -111,7 +111,8 @@ def main() -> None:
     games = [r[0] for r in duckdb.sql(f"select g from '{(cfg.data / QUOTES).as_posix()}/*/quotes.parquet' group by 1 having count(*) > 5000 order by count(*) desc").fetchall()]
     plain = "poisson" in sys.argv
     games = [(g, plain) for g in games if not (cfg.data / ("model" if plain else SHAPED) / f"{g}.npz").exists()]
-    with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 3, background) as p:
+    # clean processes: a forked copy of a DuckDB connection hangs (Linux default)
+    with get_context("spawn").Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 3, background) as p:
         for line in p.imap_unordered(build, games):
             print(line, flush=True)
 
