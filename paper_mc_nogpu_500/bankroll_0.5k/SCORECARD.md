@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 10 (9.1 h of data).
-- **Reward:** $51.21 (pessimistic $26.42, optimistic $60.91).
-- **Fill PnL** (marked to mid): $-14.53 on 35 fills, $455 traded.
-- **Net:** $36.69, pessimistic $11.90. That is about $97 per day (pessimistic $32).
-- **Hours with a positive net:** 6 of 10.
+- **Hours replayed:** 11 (9.5 h of data).
+- **Reward:** $53.54 (pessimistic $27.55, optimistic $63.31).
+- **Fill PnL** (marked to mid): $-8.20 on 35 fills, $455 traded.
+- **Net:** $45.33, pessimistic $19.35. That is about $115 per day (pessimistic $49).
+- **Hours with a positive net:** 7 of 11.
 
-- **Open inventory now:** $100.62 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $27.35, pessimistic $2.56. Inventory at liquidation $91.28 against $100.62 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.34% (pessimistic +2.38%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $106.94 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $10.15, pessimistic $-15.83. Inventory at liquidation $71.76 against $106.94 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +9.07% (pessimistic +3.87%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 10 (9.1 h of data).
-- **Reward:** $51.21 (pessimistic $26.42, optimistic $60.91).
-- **Fill PnL** (marked to mid): $-14.53 on 35 fills, $455 traded.
-- **Net:** $36.69, pessimistic $11.90. That is about $97 per day (pessimistic $32).
-- **Hours with a positive net:** 6 of 10.
+- **Hours replayed:** 11 (9.5 h of data).
+- **Reward:** $53.54 (pessimistic $27.55, optimistic $63.31).
+- **Fill PnL** (marked to mid): $-8.20 on 35 fills, $455 traded.
+- **Net:** $45.33, pessimistic $19.35. That is about $115 per day (pessimistic $49).
+- **Hours with a positive net:** 7 of 11.
 
 ## By hour
 
@@ -35,6 +35,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/22 | 5 | 7 | 7.15 | -3.45 | 3.70 | -0.45 | -1.04 | 86 |
 | 20261223/23 | 5 | 1 | 4.86 | 24.45 | 29.31 | 27.07 | -5.00 | 79 |
 | 20261224/00 | 5 | 5 | 8.60 | -15.08 | -6.48 | -10.28 | -3.65 | 101 |
+| 20261224/01 | 4 | 0 | 2.32 | 6.32 | 8.65 | 7.45 | +nan | 107 |
 
 ## Worst and best markets since start
 
@@ -53,6 +54,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Doumbe win by KO/TKO/DQ? | 1.71 | 0.00 | 1.71 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 7.01 | -1.31 | 5.70 |
-| Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 6.63 | 0.00 | 6.63 |
-| Will Trump veto the chip export bill? | 14.66 | -0.47 | 14.19 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 7.65 | -0.90 | 6.74 |
+| Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 7.51 | 0.00 | 7.51 |
+| Will Trump veto the chip export bill? | 15.47 | 5.45 | 20.92 |
