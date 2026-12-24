@@ -43,3 +43,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-24T21:07:53.314,ms50,exclusive,undone,Highest temperature in Atlanta on December 25?,5,5,0.0,-0.06623
 2026-12-24T21:07:53.814,ms300,exclusive,undone,Highest temperature in Atlanta on December 25?,5,5,0.0,-0.07613
 2026-12-24T21:07:54.814,ms800,exclusive,undone,Highest temperature in Atlanta on December 25?,5,5,0.0,-0.07613
+2026-12-24T22:27:09.255,ms50,exclusive,undone,Core PCE MoM - December 2026,7,20,0.0,-6.35492
+2026-12-24T22:27:09.755,ms300,exclusive,undone,Core PCE MoM - December 2026,7,20,0.0,-5.18981
+2026-12-24T22:27:10.755,ms800,exclusive,undone,Core PCE MoM - December 2026,7,20,0.0,-5.18981
