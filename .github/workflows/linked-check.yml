@@ -1,0 +1,32 @@
+name: linked-check
+
+# One short end-to-end check of the linked-market recorder (record, upload, measure). Temporary: removed after it has passed.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/linked-check.yml
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: linked
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+      - run: python -u -m gaps.record_pairs --days 0.0028 --out out
+      - run: python -m gaps.upload_cycles out --all
+      - run: python -m gaps.b2_report out
+      - run: python -m gaps.upload_cycles out --all
