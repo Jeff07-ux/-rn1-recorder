@@ -1,40 +1,41 @@
 # Near-certain strategy, live paper test
 
-Paper buys 5586, finished 3832, waiting 1754. Updated 2026-12-23T21:10:24Z.
+Paper buys 10240, finished 6085, waiting 4155. Updated 2026-12-24T02:43:26Z.
 
 | Group | Buys | Separate events | Losses | Avg cost | Won | Return per buy | 95% range |
 |---|---|---|---|---|---|---|---|
-| everything 90-99.5c | 3832 | 239 | 164 | 95.81c | 95.72% | -0.08% | -1.47% to +1.15% |
-| simple rule: 95-98.5c, last 24 h | 874 | 131 | 23 | 96.79c | 97.37% | +0.60% | -0.84% to +1.80% |
+| everything 90-99.5c | 6085 | 387 | 257 | 95.86c | 95.78% | -0.07% | -1.17% to +0.89% |
+| simple rule: 95-98.5c, last 24 h | 1326 | 214 | 37 | 96.80c | 97.21% | +0.42% | -0.83% to +1.48% |
 | 7d-24h before | 0 | 0 | 0 | 0.00c | 0.00% | +0.00% | +0.00% to +0.00% |
-| 24h-6h before | 202 | 56 | 10 | 95.66c | 95.05% | -0.63% | -4.82% to +2.40% |
-| 6h-1h before | 314 | 45 | 6 | 95.63c | 98.09% | +2.65% | +0.29% to +4.27% |
-| last hour | 1379 | 137 | 46 | 95.90c | 96.66% | +0.82% | -0.50% to +2.00% |
-| after start/end | 1937 | 120 | 102 | 95.78c | 94.73% | -1.10% | -3.15% to +0.76% |
-| price 90.0-95.0c | 1207 | 200 | 90 | 92.28c | 92.54% | +0.29% | -2.02% to +2.26% |
-| price 95.0-97.0c | 895 | 166 | 38 | 95.79c | 95.75% | -0.04% | -1.88% to +1.49% |
-| price 97.0-98.5c | 907 | 177 | 19 | 97.63c | 97.91% | +0.29% | -1.01% to +1.40% |
-| price 98.5-99.5c | 823 | 168 | 17 | 98.98c | 97.93% | -1.05% | -2.51% to +0.07% |
-| crypto | 199 | 10 | 4 | 96.56c | 97.99% | +1.55% | -5.41% to +4.47% |
-| crypto-updown | 1019 | 93 | 29 | 95.98c | 97.15% | +1.25% | -0.09% to +2.50% |
+| 24h-6h before | 287 | 90 | 18 | 95.83c | 93.73% | -2.20% | -6.52% to +1.39% |
+| 6h-1h before | 430 | 89 | 13 | 95.51c | 96.98% | +1.59% | -1.71% to +3.68% |
+| last hour | 2214 | 231 | 67 | 95.98c | 96.97% | +1.06% | +0.21% to +1.90% |
+| after start/end | 3154 | 182 | 159 | 95.83c | 94.96% | -0.90% | -2.57% to +0.65% |
+| price 90.0-95.0c | 1864 | 314 | 135 | 92.25c | 92.76% | +0.55% | -1.24% to +1.96% |
+| price 95.0-97.0c | 1407 | 264 | 61 | 95.78c | 95.66% | -0.12% | -1.45% to +1.15% |
+| price 97.0-98.5c | 1448 | 281 | 34 | 97.63c | 97.65% | +0.03% | -0.95% to +0.92% |
+| price 98.5-99.5c | 1366 | 287 | 27 | 98.99c | 98.02% | -0.98% | -2.14% to -0.04% |
+| crypto | 268 | 17 | 4 | 96.53c | 98.51% | +2.11% | -2.56% to +4.18% |
+| crypto-updown | 1689 | 146 | 50 | 96.02c | 97.04% | +1.09% | +0.09% to +1.93% |
 | culture | 9 | 1 | 0 | 97.56c | 100.00% | +2.53% | +2.53% to +2.53% |
 | economics | 3 | 1 | 0 | 98.61c | 100.00% | +1.41% | +1.41% to +1.41% |
-| sports | 2541 | 123 | 129 | 95.66c | 94.92% | -0.77% | -2.79% to +0.93% |
-| weather | 61 | 21 | 2 | 96.09c | 96.72% | +0.69% | -7.22% to +4.65% |
+| finance_prices | 118 | 30 | 13 | 96.47c | 88.98% | -7.92% | -22.10% to +1.84% |
+| sports | 3781 | 170 | 186 | 95.67c | 95.08% | -0.60% | -2.25% to +0.83% |
+| weather | 217 | 38 | 4 | 96.64c | 98.16% | +1.61% | -1.11% to +3.56% |
 
 ### Real-world check (needs our own chance to beat the cost by 1c)
 
 | Group | Buys | Separate events | Losses | Avg cost | Won | Return per buy | 95% range |
 |---|---|---|---|---|---|---|---|
-| EXAM crypto up/down: all checkable | 857 | 85 | 21 | 96.03c | 97.55% | +1.60% | +0.26% to +2.81% |
-| EXAM crypto up/down: check says YES | 122 | 44 | 4 | 93.28c | 96.72% | +3.71% | +0.42% to +6.38% |
-| EXAM crypto up/down: check says NO | 735 | 82 | 17 | 96.49c | 97.69% | +1.25% | -0.14% to +2.35% |
-| EXAM crypto price levels: all checkable | 147 | 7 | 4 | 96.05c | 97.28% | +1.36% | -7.56% to +4.67% |
-| EXAM crypto price levels: check says YES | 13 | 1 | 0 | 94.38c | 100.00% | +6.03% | +6.03% to +6.03% |
-| EXAM crypto price levels: check says NO | 134 | 7 | 4 | 96.21c | 97.01% | +0.91% | -7.56% to +4.67% |
-| EXAM weather: all checkable | 0 | 0 | 0 | 0.00c | 0.00% | +0.00% | +0.00% to +0.00% |
-| EXAM weather: check says YES | 0 | 0 | 0 | 0.00c | 0.00% | +0.00% | +0.00% to +0.00% |
-| EXAM weather: check says NO | 0 | 0 | 0 | 0.00c | 0.00% | +0.00% | +0.00% to +0.00% |
-| **EXAM, all three, check says YES** | 135 | 44 | 4 | 93.39c | 97.04% | +3.93% | +1.04% to +6.38% |
+| EXAM crypto up/down: all checkable | 1447 | 138 | 41 | 96.07c | 97.17% | +1.16% | +0.26% to +2.04% |
+| EXAM crypto up/down: check says YES | 191 | 68 | 7 | 93.22c | 96.34% | +3.36% | +0.22% to +5.91% |
+| EXAM crypto up/down: check says NO | 1256 | 133 | 34 | 96.50c | 97.29% | +0.83% | -0.17% to +1.68% |
+| EXAM crypto price levels: all checkable | 216 | 14 | 4 | 96.18c | 98.15% | +2.12% | -2.56% to +4.31% |
+| EXAM crypto price levels: check says YES | 15 | 3 | 0 | 93.95c | 100.00% | +6.53% | +6.03% to +10.63% |
+| EXAM crypto price levels: check says NO | 201 | 14 | 4 | 96.35c | 98.01% | +1.79% | -3.04% to +4.23% |
+| EXAM weather: all checkable | 86 | 14 | 0 | 96.91c | 100.00% | +3.25% | +2.66% to +3.71% |
+| EXAM weather: check says YES | 6 | 3 | 0 | 94.77c | 100.00% | +5.57% | +4.13% to +6.29% |
+| EXAM weather: check says NO | 80 | 14 | 0 | 97.06c | 100.00% | +3.07% | +2.49% to +3.60% |
+| **EXAM, all three, check says YES** | 212 | 71 | 7 | 93.32c | 96.70% | +3.65% | +1.11% to +6.05% |
 
-$500 account on the exam part, $25 a buy: end $526.84, 44 buys, 2 losses, 0 skipped for lack of cash, worst drop $36.85, 0.4 days.
+$500 account on the exam part, $25 a buy: end $550.14, 71 buys, 3 losses, 0 skipped for lack of cash, worst drop $36.85, 0.6 days.
