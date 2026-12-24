@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 132 (112.7 h of data).
-- **Reward:** $942.58 (pessimistic $383.74, optimistic $1,423.96).
-- **Fill PnL** (marked to mid): $-700.12 on 1,846 fills, $42,896 traded.
-- **Net:** $242.47, pessimistic $-316.38. That is about $52 per day (pessimistic $-67).
-- **Hours with a positive net:** 74 of 132.
+- **Hours replayed:** 133 (113.7 h of data).
+- **Reward:** $946.35 (pessimistic $385.17, optimistic $1,429.81).
+- **Fill PnL** (marked to mid): $-681.70 on 1,863 fills, $43,070 traded.
+- **Net:** $264.66, pessimistic $-296.53. That is about $56 per day (pessimistic $-63).
+- **Hours with a positive net:** 75 of 133.
 
-- **Open inventory now:** $3,394.41 across 100 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $103.65, pessimistic $-455.20. Inventory at liquidation $3,255.59 against $3,394.41 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.85% (pessimistic -6.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 56 markets with about $6,500 of bids.
+- **Open inventory now:** $3,403.93 across 100 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $114.14, pessimistic $-447.05. Inventory at liquidation $3,253.41 against $3,403.93 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +5.29% (pessimistic -5.93%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 56 markets with about $6,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.1 h of data).
-- **Reward:** $147.38 (pessimistic $57.12, optimistic $207.24).
-- **Fill PnL** (marked to mid): $-190.43 on 354 fills, $7,755 traded.
-- **Net:** $-43.06, pessimistic $-133.31. That is about $-51 per day (pessimistic $-159).
-- **Hours with a positive net:** 11 of 24.
+- **Reward:** $143.02 (pessimistic $55.35, optimistic $201.14).
+- **Fill PnL** (marked to mid): $-153.43 on 356 fills, $7,461 traded.
+- **Net:** $-10.41, pessimistic $-98.07. That is about $-12 per day (pessimistic $-117).
+- **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/20 | 43 | 4 | 0.25 | -11.62 | -11.37 | -11.53 | -3.34 | 3,243 |
 | 20261222/21 | 44 | 19 | 9.52 | -16.50 | -6.97 | -13.18 | -0.81 | 3,190 |
 | 20261222/22 | 44 | 33 | 10.82 | 4.05 | 14.86 | 8.62 | -1.31 | 3,163 |
 | 20261222/23 | 49 | 33 | 12.19 | -1.04 | 11.15 | 4.63 | -1.62 | 3,189 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/16 | 53 | 56 | 3.68 | -18.45 | -14.77 | -17.14 | +0.41 | 3,213 |
 | 20261224/16 | 55 | 13 | 5.03 | -5.17 | -0.13 | -3.70 | +0.15 | 3,369 |
 | 20261224/17 | 56 | 18 | 5.35 | -17.44 | -12.10 | -15.11 | -0.69 | 3,394 |
+| 20261224/18 | 56 | 17 | 3.77 | 18.42 | 22.19 | 19.85 | +0.66 | 3,404 |
 
 ## Worst and best markets since start
 
@@ -81,16 +81,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Houthis successfully target shipping by December 31, 2026? | 10.88 | -62.44 | -51.55 |
 | Will Spider-Man die in Avengers: Doomsday? | 19.76 | -58.83 | -39.07 |
 | Will Trump veto the chip export bill? | 17.06 | -56.13 | -39.07 |
-| Will Anthropic's valuation hit (HIGH) $2.25T by December 31? | 3.45 | -41.54 | -38.09 |
-| Will the median home value in the US be less than $403,000 on December 31? | 9.07 | -46.13 | -37.06 |
+| Will Anthropic's valuation hit (HIGH) $2.25T by December 31? | 3.45 | -41.57 | -38.11 |
+| Will the median home value in the US be less than $403,000 on December 31? | 9.17 | -46.23 | -37.05 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 10.79 | -42.70 | -31.91 |
 | Will the average Ornn H200 rental price in January 2027 be above $5.50? | 7.29 | -38.49 | -31.20 |
 | Will the average Ornn H100 rental price in January 2027 be above $2.90? | 6.02 | -36.46 | -30.44 |
-| Will Variational launch a token by December 31, 2026? | 15.20 | 4.39 | 19.59 |
 | Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 18.15 | 8.66 | 26.81 |
-| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 10.37 | 16.87 | 27.23 |
-| O/U 7.5 Rounds | 25.87 | 6.56 | 32.42 |
+| Will the median home value in the US be between $403,000 and $407,000 on Decembe | 10.37 | 16.79 | 27.15 |
+| O/U 7.5 Rounds | 25.87 | 5.90 | 31.76 |
+| Will Variational launch a token by December 31, 2026? | 15.66 | 17.06 | 32.72 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 12.57 | 34.12 | 46.70 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 20.37 | 49.06 | 69.43 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 20.72 | 49.87 | 70.59 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 18.90 | 63.29 | 82.19 |

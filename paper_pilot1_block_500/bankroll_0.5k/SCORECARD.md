@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 101 (86.4 h of data).
-- **Reward:** $214.59 (pessimistic $93.06, optimistic $304.34).
-- **Fill PnL** (marked to mid): $-153.48 on 475 fills, $10,453 traded.
-- **Net:** $61.12, pessimistic $-60.41. That is about $17 per day (pessimistic $-17).
-- **Hours with a positive net:** 58 of 101.
+- **Hours replayed:** 102 (87.4 h of data).
+- **Reward:** $217.70 (pessimistic $94.42, optimistic $308.09).
+- **Fill PnL** (marked to mid): $-155.98 on 484 fills, $10,547 traded.
+- **Net:** $61.72, pessimistic $-61.56. That is about $17 per day (pessimistic $-17).
+- **Hours with a positive net:** 59 of 102.
 
-- **Open inventory now:** $155.65 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $58.80, pessimistic $-62.73. Inventory at liquidation $153.33 against $155.65 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +12.22% (pessimistic -12.08%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,000 of bids.
+- **Open inventory now:** $149.37 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $55.94, pessimistic $-67.34. Inventory at liquidation $143.59 against $149.37 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +12.34% (pessimistic -12.31%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.1 h of data).
-- **Reward:** $57.82 (pessimistic $24.71, optimistic $74.32).
-- **Fill PnL** (marked to mid): $-89.68 on 87 fills, $1,677 traded.
-- **Net:** $-31.87, pessimistic $-64.97. That is about $-38 per day (pessimistic $-78).
+- **Reward:** $57.38 (pessimistic $24.53, optimistic $73.14).
+- **Fill PnL** (marked to mid): $-90.65 on 95 fills, $1,770 traded.
+- **Net:** $-33.27, pessimistic $-66.12. That is about $-40 per day (pessimistic $-79).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/20 | 9 | 0 | 0.04 | -0.28 | -0.24 | -0.26 | +nan | 209 |
 | 20261222/21 | 8 | 13 | 2.34 | -5.68 | -3.34 | -4.70 | -0.82 | 349 |
 | 20261222/22 | 8 | 8 | 3.88 | -2.62 | 1.25 | -0.93 | -1.06 | 275 |
 | 20261222/23 | 7 | 11 | 4.72 | -1.96 | 2.76 | 0.22 | -2.36 | 225 |
@@ -73,14 +72,15 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/16 | 9 | 0 | 0.75 | 4.77 | 5.53 | 5.07 | +nan | 174 |
 | 20261224/16 | 10 | 0 | 0.64 | 0.34 | 0.98 | 0.59 | +nan | 174 |
 | 20261224/17 | 9 | 10 | 1.72 | -61.49 | -59.77 | -60.82 | -8.46 | 156 |
+| 20261224/18 | 9 | 9 | 3.11 | -2.51 | 0.60 | -1.15 | +0.78 | 149 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Trump veto the chip export bill? | 26.32 | -45.87 | -19.55 |
+| Will Trump veto the chip export bill? | 26.32 | -47.29 | -20.97 |
+| Will the Houthis successfully target shipping by December 31, 2026? | 3.88 | -18.00 | -14.12 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 13.73 | -27.38 | -13.65 |
-| Will the Houthis successfully target shipping by December 31, 2026? | 2.55 | -14.50 | -11.95 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 1.86 | -13.00 | -11.14 |
 | Will PPI YoY be 5.2% or less in December? | 0.76 | -9.50 | -8.74 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 6.42 | -13.49 | -7.08 |
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.04 | 0.00 | 5.04 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 2.39 | 3.34 | 5.73 |
-| Will Paul win by KO/TKO/DQ? | 6.34 | 2.20 | 8.54 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 12.55 | 0.30 | 12.86 |
-| O/U 7.5 Rounds | 18.65 | -2.67 | 15.97 |
+| Will Paul win by KO/TKO/DQ? | 6.37 | 4.12 | 10.49 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 12.90 | 1.23 | 14.13 |
+| O/U 7.5 Rounds | 19.75 | -3.10 | 16.64 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.80 | 45.94 | 58.74 |
