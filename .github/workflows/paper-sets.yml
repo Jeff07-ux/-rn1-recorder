@@ -1,6 +1,6 @@
 name: paper-sets
 
-# Three $500 paper accounts that buy complete range sets on the daily Bitcoin and Ethereum markets (2026-12-24, approved by the user).
+# Four $500 paper accounts that buy complete range sets on the daily Bitcoin and Ethereum markets (2026-12-24, approved by the user).
 # See paper_sets.py. Reads public prices, places no orders, uses no secrets. Results: paper_sets/SCORECARD.md.
 # Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
 
@@ -14,10 +14,10 @@ permissions:
   contents: write
   actions: write   # needed to start the next run in the chain
 
-# Never two copies at once: the next run waits until this one has ended.
+# Never two copies at once: the next run waits until this one has ended. Only a push of this file replaces a running copy at once (push right after a save).
 concurrency:
   group: paper-sets
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   paper:
