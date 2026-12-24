@@ -1,0 +1,60 @@
+name: record-crypto
+
+# Read-only recorder of free Bitcoin data for the fair price and the bad-fill model (2026-12-24, approved by the user):
+# Deribit option volatility, Binance spot and futures trades, liquidations (Binance, Bybit, OKX), funding, the Chainlink
+# settlement prices Polymarket publishes, and the economic calendar. See crypto_feeds/feeds.py. No orders, no accounts, no keys.
+# Polymarket order books come from record-btc. Hours go to releases crypto-YYYYMMDD.
+# A push of this file or of feeds.py starts a 10-minute check, which then starts the long runs (330 minutes each) until UNTIL.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/record-crypto.yml
+      - crypto_feeds/feeds.py
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to record in this run (max 335)"
+        default: "330"
+
+permissions:
+  contents: write  # hourly uploads to GitHub Releases
+  actions: write   # needed to start the next run
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MINUTES: ${{ inputs.minutes || '10' }}
+      UNTIL: "2027-01-07T00:00:00Z"   # keep the same value in watchdog.yml
+      REC_TAG_PREFIX: crypto
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q aiohttp pytest
+      - run: python -m pytest -q crypto_feeds
+      - name: Record, and start the next run near the end
+        run: |
+          # the next run starts 3 minutes early, so the recordings overlap and no trade is missed
+          ( sleep $(( MINUTES * 60 - 180 ))
+            if [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+              for i in 1 2 3; do gh workflow run record-crypto.yml --ref "$GITHUB_REF_NAME" && break; sleep 20; done
+            fi ) &
+          ( while sleep 600; do python upload_hours.py || true; done ) &
+          uploader=$!
+          end=$(( $(date +%s) + MINUTES * 60 ))
+          while left=$(( (end - $(date +%s)) / 60 )); [ "$left" -gt 0 ]; do
+            python crypto_feeds/feeds.py --minutes "$left" | awk '/^[0-9][0-9]:[0-9][0-9] / && ++n % 10 != 1 {next} {print; fflush()}' || true
+            sleep 2
+          done
+          kill $uploader || true
+      - name: Upload the last hours
+        if: always()
+        run: python upload_hours.py --all
