@@ -1,6 +1,6 @@
 # Range sets, four paper accounts of $500
 
-No real orders. Last update 2026-12-24T17:59 UTC. Running since 2026-12-24T02:56, 0 full days finished. Hours with all prices: 14.0, without: 1.1.
+No real orders. Last update 2026-12-24T18:29 UTC. Running since 2026-12-24T02:56, 0 full days finished. Hours with all prices: 14.5, without: 1.1.
 
 A: set looks cheap. B: the same + first side 1c under the Binance fair price. C: random start + Binance rule. D: A + merging (Yes + No of the same market held in complete sets become $1 at once), added on 2026-12-24. Rules: sets_account.py, fixed on 2026-12-24.
 
@@ -8,7 +8,7 @@ A: set looks cheap. B: the same + first side 1c under the Binance fair price. C:
 |---|---|---|---|---|---|---|---|---|---|---|
 | A | **+2.57** | - | - (19 test days: +6.53) | 36 | 17 | 17 | 0 (+0.00) | 12 | 462.81 | 1 |
 | B | **+2.45** | - | - (19 test days: +11.80) | 36 | 16 | 16 | 0 (+0.00) | 16 | 502.45 | 0 |
-| C | **-0.36** | - | - (19 test days: +9.73) | 54 | 27 | 21 | 4 (-2.60) | 29 | 365.03 | 6 |
+| C | **-0.36** | - | - (19 test days: +9.73) | 61 | 32 | 23 | 4 (-2.60) | 33 | 222.33 | 11 |
 | D | **-16.93** | - | - (19 test days: +9.85) | 21 | 21 | 16 | 5 (-7.42) | 5 | 443.29 | 1 |
 
 D merged $240 in 12 merges. The test counts a merge as free; each cent of real cost would take $0.12 from D.

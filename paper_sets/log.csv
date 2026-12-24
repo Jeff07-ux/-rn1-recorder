@@ -347,3 +347,16 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-24T17:52:49Z,C,49,buy,"Yes Will the price of Ethereum be between $1,600 and $1,700 on December 25?",7,0.28503,0.29302,,3098,1798218000
 2026-12-24T17:52:49Z,C,49,buy,"Yes Will the price of Ethereum be above $1,700 on December 25?",7,0.0313,0.00268,,3098,1798218000
 2026-12-24T17:54:35Z,C,47,buy,"Yes Will the price of Ethereum be above $1,500 on December 25?",7,0.94255,0.95558,,3244,1798218000
+2026-12-24T18:08:47Z,C,56,buy,"No Will the price of Bitcoin be above $52,000 on December 25?",20,0.948,0.96563,,8,1798218000
+2026-12-24T18:08:49Z,C,56,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 25?",20,0.74988,0.71356,,10,1798218000
+2026-12-24T18:10:34Z,C,56,buy,"Yes Will the price of Bitcoin be above $50,000 on December 25?",20,0.29507,0.30533,,115,1798218000
+2026-12-24T18:17:23Z,C,55,buy,"Yes Will the price of Ethereum be above $1,500 on December 25?",20,0.9133,0.92492,,526,1798218000
+2026-12-24T18:17:25Z,C,55,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 25?",20,0.28704,0.22759,,528,1798218000
+2026-12-24T18:17:29Z,C,58,buy,"Yes Will the price of Bitcoin be above $46,000 on December 25?",20,0.95939,0.98393,,2,1798218000
+2026-12-24T18:17:31Z,C,58,buy,"Yes Will the price of Bitcoin be between $44,000 and $46,000 on December 25?",20,0.02928,0.01566,,4,1798218000
+2026-12-24T18:20:59Z,C,57,buy,"Yes Will the price of Bitcoin be between $46,000 and $48,000 on December 25?",20,0.2016,0.21578,,212,1798218000
+2026-12-24T18:20:59Z,C,57,buy,"No Will the price of Bitcoin be above $46,000 on December 25?",20,0.04245,0.01319,,212,1798218000
+2026-12-24T18:22:19Z,C,57,buy,"Yes Will the price of Bitcoin be above $48,000 on December 25?",10,0.75187,0.74613,,292,1798218000
+2026-12-24T18:22:25Z,C,57,buy,"Yes Will the price of Bitcoin be above $48,000 on December 25?",10,0.75187,0.74004,,298,1798218000
+2026-12-24T18:24:58Z,C,59,buy,"No Will the price of Bitcoin be between $44,000 and $46,000 on December 25?",20,0.96831,0.98163,,333,1798218000
+2026-12-24T18:24:58Z,C,59,buy,"Yes Will the price of Bitcoin be above $44,000 on December 25?",20,0.98911,0.99986,,333,1798218000
