@@ -1807,3 +1807,34 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T21:24:21.067,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.884,0.2,264.47
 2026-12-24T21:24:21.067,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,0.884,0.1,264.735
 2026-12-24T21:25:00.079,number,"Will Rocket Lab USA, Inc. (RKLB) hit (HIGH) $76 in December?",2,58.702,0.0453,20.00093
+2026-12-24T18:00:27.434,number,"Will BNB reach $1000 by December 31, 2026?",2,12771.15084,0.09501,98.71612
+2026-12-24T21:26:21.023,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,453.977,0.1,189.81
+2026-12-24T21:30:01.805,number,Abstract FDV above $800M one day after launch?,2,40.009,0.0522,79.76834
+2026-12-24T21:30:49.884,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.4,0.1,149.85
+2026-12-24T21:30:51.834,number,Abstract FDV above $800M one day after launch?,2,59.976,0.0522,79.76834
+2026-12-24T21:32:01.806,number,Abstract FDV above $800M one day after launch?,2,60.003,0.0522,79.76834
+2026-12-24T21:33:11.801,number,Abstract FDV above $800M one day after launch?,2,10.012,0.0522,79.76834
+2026-12-24T21:35:25.261,exclusive,Highest temperature in Los Angeles on December 26?,11,0.004,0.50181,44.54285
+2026-12-24T21:35:50.678,exclusive,Highest temperature in Los Angeles on December 26?,11,0.007,0.50186,44.54284
+2026-12-24T21:35:54.016,exclusive,Highest temperature in Los Angeles on December 26?,11,0.005,0.60086,44.53843
+2026-12-24T21:35:54.491,exclusive,Highest temperature in Los Angeles on December 26?,11,0.005,0.69989,44.53402
+2026-12-24T21:35:55.025,exclusive,Highest temperature in Los Angeles on December 26?,11,0.005,0.69989,44.53402
+2026-12-24T21:35:55.658,exclusive,Highest temperature in Los Angeles on December 26?,11,0.005,0.69989,44.53402
+2026-12-24T21:34:05.321,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,465.679,0.1,189.81
+2026-12-24T21:36:55.090,number,Abstract FDV above $800M one day after launch?,2,436.719,0.34936,22.28836
+2026-12-24T21:42:47.189,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.043,0.2,104.79
+2026-12-24T21:42:47.189,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.043,0.1,104.895
+2026-12-24T21:43:40.100,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.522,0.2,104.79
+2026-12-24T21:43:40.100,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.522,0.1,104.895
+2026-12-24T21:43:49.653,exclusive,Highest temperature in Jeddah on December 26?,9,0.004,0.4005,37.3413
+2026-12-24T21:44:29.281,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.738,0.2,54.89
+2026-12-24T21:44:29.281,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.738,0.1,54.945
+2026-12-24T21:45:09.744,exclusive,"""Werwulf"" Opening Weekend Box Office?",7,0.005,0.12436,17.24642
+2026-12-24T21:47:56.835,exclusive,Highest temperature in Milan on December 24?,10,0.015,1.68924,88.12429
+2026-12-24T21:47:56.891,exclusive,Highest temperature in Milan on December 24?,9,0.789,0.9262,319.74829
+2026-12-24T21:47:58.010,exclusive,Highest temperature in Jeddah on December 26?,9,0.005,0.39284,57.8116
+2026-12-24T21:39:19.915,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,1038.164,0.1,149.85
+2026-12-24T21:42:47.083,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,536.917,0.1,189.81
+2026-12-24T21:48:00.077,number,Will Microsoft Corporation (MSFT) hit (LOW) $420 in December?,2,585.35,0.0059,19.99882
+2026-12-24T21:54:49.065,number,Abstract FDV above $800M one day after launch?,2,182.746,0.15125,18.59029
+2026-12-24T21:58:01.252,number,Will Microsoft Corporation (MSFT) hit (LOW) $420 in December?,2,22.11,0.0059,19.99882

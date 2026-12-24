@@ -1,6 +1,6 @@
 # Gap bot, three paper accounts of $500
 
-No real orders. Last update 2026-12-24T21:28 UTC, 31.7 hours watched, 6000 markets in 4753 sets now. Rules fixed on 2026-12-22 (gap_bot.py). The accounts differ only in reaction time.
+No real orders. Last update 2026-12-24T21:58 UTC, 32.2 hours watched, 6000 markets in 4753 sets now. Rules fixed on 2026-12-22 (gap_bot.py). The accounts differ only in reaction time.
 
 | Reaction time | Sets bought | Completed late | Undone | Missed | Closed profit $ | Held at cost $ | Worth when held sets pay $ |
 |---|---|---|---|---|---|---|---|
@@ -10,6 +10,6 @@ No real orders. Last update 2026-12-24T21:28 UTC, 31.7 hours watched, 6000 marke
 
 | Kind of gap | Seen | Longer than 50 ms | 300 ms | 800 ms | Profit shown at the start $ |
 |---|---|---|---|---|---|
-| exclusive | 598 | 226 | 162 | 145 | 194.60 |
+| exclusive | 609 | 227 | 163 | 145 | 201.10 |
 | date | 27 | 22 | 21 | 20 | 6.83 |
-| number | 1188 | 1167 | 1074 | 1012 | 164.72 |
+| number | 1208 | 1187 | 1094 | 1031 | 166.76 |
