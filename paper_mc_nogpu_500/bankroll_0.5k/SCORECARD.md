@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 14 (12.1 h of data).
-- **Reward:** $64.56 (pessimistic $33.17, optimistic $77.89).
-- **Fill PnL** (marked to mid): $-34.83 on 42 fills, $578 traded.
-- **Net:** $29.72, pessimistic $-1.66. That is about $59 per day (pessimistic $-3).
-- **Hours with a positive net:** 8 of 14.
+- **Hours replayed:** 15 (13.1 h of data).
+- **Reward:** $68.75 (pessimistic $35.46, optimistic $82.37).
+- **Fill PnL** (marked to mid): $-43.38 on 44 fills, $588 traded.
+- **Net:** $25.37, pessimistic $-7.91. That is about $46 per day (pessimistic $-14).
+- **Hours with a positive net:** 8 of 15.
 
-- **Open inventory now:** $203.74 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-9.79, pessimistic $-41.17. Inventory at liquidation $164.23 against $203.74 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.94% (pessimistic -0.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $204.61 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-3.33, pessimistic $-36.61. Inventory at liquidation $175.91 against $204.61 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.07% (pessimistic -1.58%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 14 (12.1 h of data).
-- **Reward:** $64.56 (pessimistic $33.17, optimistic $77.89).
-- **Fill PnL** (marked to mid): $-34.83 on 42 fills, $578 traded.
-- **Net:** $29.72, pessimistic $-1.66. That is about $59 per day (pessimistic $-3).
-- **Hours with a positive net:** 8 of 14.
+- **Hours replayed:** 15 (13.1 h of data).
+- **Reward:** $68.75 (pessimistic $35.46, optimistic $82.37).
+- **Fill PnL** (marked to mid): $-43.38 on 44 fills, $588 traded.
+- **Net:** $25.37, pessimistic $-7.91. That is about $46 per day (pessimistic $-14).
+- **Hours with a positive net:** 8 of 15.
 
 ## By hour
 
@@ -39,15 +39,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/01 | 5 | 2 | 2.77 | -6.68 | -3.92 | -5.51 | -4.00 | 152 |
 | 20261224/02 | 5 | 5 | 4.74 | -23.11 | -18.37 | -20.56 | -4.21 | 201 |
 | 20261224/03 | 4 | 0 | 3.51 | 3.17 | 6.68 | 5.06 | +nan | 204 |
+| 20261224/04 | 4 | 2 | 4.19 | -8.54 | -4.35 | -6.25 | -0.77 | 205 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
+| O/U 7.5 Rounds | 2.76 | -15.66 | -12.90 |
 | Will PPI YoY be 5.2% or less in December? | 2.06 | -12.00 | -9.94 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
-| O/U 7.5 Rounds | 2.76 | -4.09 | -1.33 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.06 | 0.00 | 0.06 |
 | Will Eurozone annual GDP growth in 2026 be between 1.0% and 2.0%? | 0.06 | 0.00 | 0.06 |
 | Trump tries to fire Warsh by June 30, 2027? | 0.51 | 0.00 | 0.51 |
@@ -57,6 +58,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Doumbe win by KO/TKO/DQ? | 1.71 | 0.00 | 1.71 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
-| Will Trump veto the chip export bill? | 17.29 | -8.12 | 9.17 |
-| Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 11.03 | 0.00 | 11.03 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 12.04 | 0.20 | 12.24 |
+| Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 12.80 | 0.04 | 12.83 |
+| Will Trump veto the chip export bill? | 17.58 | -4.73 | 12.85 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 14.17 | -0.20 | 13.97 |

@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 14 (12.1 h of data).
-- **Reward:** $66.47 (pessimistic $33.29, optimistic $81.52).
-- **Fill PnL** (marked to mid): $-13.61 on 31 fills, $627 traded.
-- **Net:** $52.86, pessimistic $19.67. That is about $105 per day (pessimistic $39).
-- **Hours with a positive net:** 10 of 14.
+- **Hours replayed:** 15 (13.1 h of data).
+- **Reward:** $71.71 (pessimistic $35.96, optimistic $88.50).
+- **Fill PnL** (marked to mid): $-10.54 on 31 fills, $627 traded.
+- **Net:** $61.17, pessimistic $25.43. That is about $112 per day (pessimistic $47).
+- **Hours with a positive net:** 11 of 15.
 
-- **Open inventory now:** $168.86 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $44.93, pessimistic $11.74. Inventory at liquidation $160.93 against $168.86 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.57% (pessimistic +3.93%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Open inventory now:** $171.94 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $53.31, pessimistic $17.57. Inventory at liquidation $164.08 against $171.94 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +12.23% (pessimistic +5.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 14 (12.1 h of data).
-- **Reward:** $66.47 (pessimistic $33.29, optimistic $81.52).
-- **Fill PnL** (marked to mid): $-13.61 on 31 fills, $627 traded.
-- **Net:** $52.86, pessimistic $19.67. That is about $105 per day (pessimistic $39).
-- **Hours with a positive net:** 10 of 14.
+- **Hours replayed:** 15 (13.1 h of data).
+- **Reward:** $71.71 (pessimistic $35.96, optimistic $88.50).
+- **Fill PnL** (marked to mid): $-10.54 on 31 fills, $627 traded.
+- **Net:** $61.17, pessimistic $25.43. That is about $112 per day (pessimistic $47).
+- **Hours with a positive net:** 11 of 15.
 
 ## By hour
 
@@ -39,6 +39,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/01 | 5 | 0 | 3.88 | -1.83 | 2.05 | -0.16 | +nan | 147 |
 | 20261224/02 | 5 | 5 | 6.08 | -6.08 | 0.00 | -2.87 | -2.86 | 168 |
 | 20261224/03 | 5 | 0 | 4.87 | 0.79 | 5.66 | 3.00 | +nan | 169 |
+| 20261224/04 | 5 | 0 | 5.24 | 3.08 | 8.31 | 5.75 | +nan | 172 |
 
 ## Worst and best markets since start
 
@@ -55,8 +56,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Doumbe win by KO/TKO/DQ? | 1.33 | 0.00 | 1.33 |
 | Will Brazil's Q4 2026 GDP growth rate (QoQ) be between -0.2% and 0.0%? | 1.36 | 0.00 | 1.36 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 2.35 | 0.00 | 2.35 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 4.45 | -0.02 | 4.43 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 10.89 | 0.20 | 11.09 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 18.84 | -6.88 | 11.97 |
-| Will Trump veto the chip export bill? | 17.43 | -2.92 | 14.51 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 5.25 | 0.03 | 5.28 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 12.85 | -0.20 | 12.65 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 20.08 | -5.62 | 14.45 |
+| Will Trump veto the chip export bill? | 18.67 | -0.74 | 17.93 |
