@@ -85,6 +85,21 @@ c.execute(f"""copy (select x.*, a.ts move_ts, a.d move, (x.k = 0) up, z.ts other
     where abs(f.size / 5 - round(f.size / 5)) > .002 and f.size > 5 group by all) x
     asof left join (select * from q1) a on a.i = x.i and a.ts < x.placed
     asof left join (select mk.g, q1.ts, any_value(q1.i) i from q1 join (select distinct i, g from mk) mk using (i) group by 1, 2) z on z.g = x.g and z.ts < x.placed) to '{out}/quotes.parquet' (compression zstd)""")
+# Fine timing: 10 ms bins after the same moves. Resting orders have no matching delay, so they show the reaction itself.
+c.execute(f"create table hq as select *, hit - placed age from read_parquet('{out}/quotes.parquet') where candidates = 1")
+c.execute("create table own as select distinct i, ts from t2 where his_taker")
+c.execute("create table mv2 as select mv.*, exists (select 1 from own where own.i = mv.i and own.ts between mv.ts - 5 and mv.ts + 5) mine from mv")
+c.execute(f"""copy (select mv.soccer, mv.mine, t2.i = mv.i same_market, (t2.taker = 0) = (mv.d > 0) along, his_taker his, 'taker' what, (floor((t2.ts - mv.ts) / 10) * 10)::int ms, count(*) n
+    from mv2 mv join t2 on t2.g = mv.g and t2.ts between mv.ts - 500 and mv.ts + 2499 group by all
+    union all select mv.soccer, mv.mine, h.i = mv.i, (h.k = 0) = (mv.d > 0), true, 'placed', (floor((h.placed - mv.ts) / 10) * 10)::int, count(*)
+    from mv2 mv join hq h on h.g = mv.g and h.placed between mv.ts - 500 and mv.ts + 2499 group by all
+    union all select mv.soccer, mv.mine, x.i = mv.i, (x.side = 0) = (mv.d > 0), false, 'placed', (floor((x.ts - mv.ts) / 10) * 10)::int, count(*)
+    from mv2 mv join (select mk.i, mk.g, inc.side, inc.ts from inc join mk using (tok) where mk.k = 0) x on x.g = mv.g and x.ts between mv.ts - 500 and mv.ts + 2499 group by all) to '{out}/fine.parquet' (compression zstd)""")
+c.execute(f"copy (select soccer, mine, count(*) moves from mv2 group by all) to '{out}/moves2.parquet'")
+# Ordinary placements in the same markets, as the yardstick for "placed so soon after the last quote change".
+c.execute(f"""copy (select x.*, a.ts move_ts, z.ts other_ts from (select mk.i, mk.g, inc.ts placed from inc join mk using (tok) semi join hq on hq.i = mk.i where mk.k = 0 using sample 20000 rows) x
+    asof left join q1 a on a.i = x.i and a.ts < x.placed
+    asof left join (select mk.g, q1.ts, any_value(q1.i) i from q1 join (select distinct i, g from mk) mk using (i) group by 1, 2) z on z.g = x.g and z.ts < x.placed) to '{out}/placements_all.parquet' (compression zstd)""")
 for n in ("fl0", "f", "match", "t2", "q1", "mv"):
     print(n, c.execute(f"select count(*) from {n}").fetchall())
 print("matched by role", c.execute("select f.role, count(*), count(m.fid) from f left join match m using (fid) where f.ts between (select min(ts) / 1000 from q1) and (select max(ts) / 1000 from q1) group by 1").fetchall())

@@ -57,5 +57,5 @@ jobs:
           for f in tars/*.tar; do tar xf "$f" -C rec --strip-components=1; rm "$f"; done
           python flaznorp/lag/lag.py rec "out/${{ matrix.run }}" flaznorp/study/fills.parquet | tee log.txt
           cp log.txt "out/${{ matrix.run }}/"
-          tar cf "lag_${{ matrix.run }}.tar" -C out "${{ matrix.run }}"
-          gh release upload flaz-study "lag_${{ matrix.run }}.tar" --clobber
+          tar cf "fine_${{ matrix.run }}.tar" -C out "${{ matrix.run }}"
+          gh release upload flaz-study "fine_${{ matrix.run }}.tar" --clobber
