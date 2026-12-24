@@ -59,7 +59,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q duckdb==2.0.1 pyarrow==27.0.0
+      - run: pip install -q duckdb==2.0.1 pyarrow==27.0.0 numpy
       - run: |
           set -eo pipefail
           mkdir -p rec tars "out/${{ matrix.run }}"
@@ -99,7 +99,9 @@ jobs:
           cp settle.parquet data/clean/markets.parquet
           for x in ${{ needs.list.outputs.todo }}; do
             what=${x%%:*}; which=${x##*:}
-            python -W ignore -m sim.replay $what $which 4 ${{ matrix.shard }}/8 | tee -a "data/log_${{ matrix.shard }}.txt"
+            if [ $what = panel ]; then
+              python -W ignore -m sim.replay quotes $which 4 ${{ matrix.shard }}/8 && python -W ignore -m model.panel 4 $which
+            else python -W ignore -m sim.replay $what $which 4 ${{ matrix.shard }}/8; fi | tee -a "data/log_${{ matrix.shard }}.txt"
           done
           n=$(grep -v '^#' engine.txt | sed -n 2p)
           tar cf "replay_${n}_${{ matrix.shard }}.tar" -C data $(cd data; ls -d replay model_live model_fresh log_* 2>/dev/null)

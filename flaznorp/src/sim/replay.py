@@ -1,5 +1,7 @@
 """Replay all recorded markets of soccer matches with simulated resting orders.   Results: data/replay/<name>/<match>.parquet
 
+  python -m sim.replay WHAT [fresh|old] [workers] [part/parts]
+
   python -m sim.replay quotes            best prices per match for model.panel, fresh matches only (data/external/quotes_fresh)
   python -m sim.replay blind fresh       always quote both sides (step 1 of the confirmation plan)
   python -m sim.replay engine old|fresh  model engine, all VARIANTS (step 2)
@@ -23,6 +25,7 @@ from model.soccer import parse_slug
 
 from .maker import simulate
 
+duckdb.execute("set enable_progress_bar=false")
 LIVE_S, SIZE, STEP = 115 * 60, 50, 2.0
 H = (1, 10, 60, 300, 900, 1800)
 FRESH = "(ts < 1797638400000 or (ts > 1798139100000 and g like '%2026-12-24'))"       # up to 18 Dec, and after 19:05 UTC on 24 Dec
@@ -39,18 +42,19 @@ def files() -> str:
     return f"'{(load().data / 'external/events').as_posix()}/*/events.parquet'"
 
 
-def games(which: str) -> list[str]:
-    q = f"select g from {files()} where {FRESH if which == 'fresh' else OLD} group by g having count(*) > 5000 and count(distinct slug) >= 5 order by count(*) desc"
-    return [r[0] for r in duckdb.sql(q).fetchall()]
+def games(which: str, part: str = "0/1") -> list[str]:
+    i, n = map(int, part.split("/"))
+    q = f"select g from {files()} where {FRESH if which == 'fresh' else OLD} group by g having count(*) > 5000 and count(distinct slug) >= 5 order by count(*) desc, g"
+    return [r[0] for r in duckdb.sql(q).fetchall()][i::n]
 
 
 def load_match(g: str, which: str) -> tuple[float, dict[str, list[tuple]]]:
-    """Kick-off and, per market, the events in seconds; runs that overlap are merged without doubles."""
+    """Kick-off and, per market, the events in seconds. Recording runs overlap by minutes: the same event counts once."""
     c = duckdb.connect()
     c.execute("set threads=1; set memory_limit='1500MB'")
     gs = c.execute(f"select any_value(gs) from '{(load().data / 'external/events').as_posix()}/*/markets.parquet' where g = ?", [g]).fetchone()[0]
-    r = c.execute(f"""select slug, ts, kind, side, price::double p, size::double z, bb::double bb, ba::double ba from (select distinct slug, ts, seq, kind, side, price, size, bb, ba from {files()}
-        where g = ? and {FRESH if which == 'fresh' else OLD} and ts / 1000.0 between {gs} - 900 and {gs} + {LIVE_S} + 2000) order by slug, ts, seq""", [g]).fetchnumpy()
+    r = c.execute(f"""select slug, ts, kind, side, price::double p, size::double z, bb::double bb, ba::double ba from (select slug, ts, min(seq) seq, kind, side, price, size, bb, ba from {files()}
+        where g = '{g}' and {FRESH if which == 'fresh' else OLD} and ts / 1000.0 between {gs} - 900 and {gs} + {LIVE_S} + 2000 group by all) order by slug, ts, seq""").fetchnumpy()
     s = np.asarray(r["slug"]).astype(str)
     cut = [0, *(np.flatnonzero(s[1:] != s[:-1]) + 1).tolist(), len(s)]
     cols = [(r["ts"] / 1000).tolist()] + [r[k].tolist() for k in ("kind", "side")] + [np.ma.filled(r[k].astype(float), np.nan) for k in ("p", "z", "bb", "ba")]
@@ -151,16 +155,16 @@ def save(rows: list[dict], name: str, g: str) -> None:
 
 def main() -> None:
     background()
-    what, which = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "fresh"
+    what, which, workers, part = (sys.argv[1:] + ["fresh", "3", "0/1"][len(sys.argv) - 2:])[:4]
     if what == "quotes":
         out = load().data / "external/quotes_fresh/all"
         out.mkdir(parents=True, exist_ok=True)
         duckdb.execute(f"""copy (select distinct e.slug, e.g, m.gs, ts, bb::double bid, ba::double ask, seq from {files()} e join (select distinct slug, gs from '{(load().data / 'external/events').as_posix()}/*/markets.parquet') m using (slug)
-            where kind = 0 and {FRESH.replace('g like', 'e.g like')} order by e.g, e.slug, ts, seq) to '{(out / 'quotes.parquet').as_posix()}' (compression zstd)""")
+            where kind = 0 and {FRESH.replace('g like', 'e.g like')} and e.g in ({', '.join(repr(g) for g in games('fresh', part))}) order by e.g, e.slug, ts, seq) to '{(out / 'quotes.parquet').as_posix()}' (compression zstd)""")
         return
     done = load().data / "replay" / f"{what}_{which}"
-    jobs = [(g, which) for g in games(which) if not (done / f"{g}.parquet").exists() and not (done / f"{g}.empty").exists()]
-    with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 3, background) as p:
+    jobs = [(g, which) for g in games(which, part) if not (done / f"{g}.parquet").exists() and not (done / f"{g}.empty").exists()]
+    with Pool(int(workers), background) as p:
         for line in p.imap_unordered({"blind": blind, "engine": engine}[what], jobs):
             print(line, flush=True)
 
