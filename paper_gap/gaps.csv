@@ -1120,3 +1120,39 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T05:52:11.901,exclusive,Lowest temperature in Seoul (Incheon) on December 25?,11,0.064,0.04005,99.996
 2026-12-24T05:52:11.994,exclusive,Lowest temperature in Seoul (Incheon) on December 25?,11,1.066,1.03935,44.8982
 2026-12-24T05:52:13.390,exclusive,Lowest temperature in Seoul (Incheon) on December 25?,11,5.596,0.94949,41.66041
+2026-12-24T05:52:21.803,number,Abstract FDV above $800M one day after launch?,2,249.997,0.44842,115.93945
+2026-12-24T05:58:38.898,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $95 Week of December 21 2026?",2,0.31,18.9905,0.16202
+2026-12-24T06:03:11.800,number,Abstract FDV above $800M one day after launch?,2,20.012,0.0522,115.93945
+2026-12-24T06:03:41.805,number,Abstract FDV above $800M one day after launch?,2,60.002,0.0522,115.93945
+2026-12-24T06:04:51.805,number,Abstract FDV above $800M one day after launch?,2,60.006,0.0522,115.93945
+2026-12-24T00:46:29.484,number,Will inflation reach more than 5% in 2026?,2,19796.26769,0.19402,149.70897
+2026-12-24T00:46:29.690,number,Reya FDV above $150M one day after launch?,2,19796.06159,0.19601,151.87173
+2026-12-24T00:46:29.715,number,"Will Chainlink reach $24 by December 31, 2026?",2,19796.03638,0.09104,4.99545
+2026-12-24T00:46:29.775,number,Abstract FDV above $800M one day after launch?,2,19795.97632,0.54748,8.95073
+2026-12-24T00:46:29.775,number,Theo FDV above $100M one day after launch?,2,19795.97632,0.08511,176.14995
+2026-12-24T00:46:29.788,number,Printr FDV above $100M one day after launch?,2,19795.96289,0.18809,19.96238
+2026-12-24T00:46:29.788,number,Printr FDV above $100M one day after launch?,2,19795.96289,1.08026,23.93858
+2026-12-24T00:46:29.788,number,Will the average Ornn H200 rental price in January 2027 be above $9.50?,2,19795.96289,0.3,16.80942
+2026-12-24T00:46:29.794,number,Reya FDV above $150M one day after launch?,2,19795.95698,0.097,9.9903
+2026-12-24T00:46:29.794,number,"Will Chainlink reach $22 by December 31, 2026?",2,19795.95698,0.09104,4.99545
+2026-12-24T00:46:29.813,number,Will Alphabet Inc. (GOOGL) hit (LOW) $220 in December?,2,19795.9388,0.18005,178.18859
+2026-12-24T00:46:29.822,number,Will USD/JPY hit 150 (Low) in 2026?,2,19795.92944,0.0059,4.9997
+2026-12-24T00:51:22.482,number,Ink FDV above $250M one day after launch?,2,19503.26986,0.39204,91.91259
+2026-12-24T01:43:19.669,number,Base FDV above $8B one day after launch?,2,16386.08212,0.7665,19.30092
+2026-12-24T01:43:19.669,number,Printr FDV above $500M one day after launch?,2,16386.08212,1.09612,1.59235
+2026-12-24T01:43:19.669,number,Printr FDV above $500M one day after launch?,2,16386.08212,1.9883,1.57799
+2026-12-24T01:47:22.172,number,Will the average Ornn H200 rental price in June 2027 be above $14.00?,2,16143.57912,0.1,1.55844
+2026-12-24T02:58:27.353,number,Hotstuff FDV above $150M one day after launch?,2,11878.39816,0.7965,618.38637
+2026-12-24T04:13:20.738,number,Reya FDV above $150M one day after launch?,2,7385.01341,0.19601,127.6493
+2026-12-24T04:13:20.738,number,"Will Chainlink reach $18 by December 31, 2026?",2,7385.01341,0.09104,4.99545
+2026-12-24T04:26:09.989,date,"Will Abstract launch a token by September 30, 2027?",2,6109.315,0.41134,9.51858
+2026-12-24T04:35:49.458,date,"Will Abstract launch a token by December 31, 2027?",2,5523.602,0.10861,10.69898
+2026-12-24T05:00:53.824,number,Will NVIDIA (NVDA) hit (LOW) $96 in December?,2,4531.92786,0.08503,19.38351
+2026-12-24T05:36:53.600,number,Will the 5-year Treasury yield dip below 4.45% before 2027?,2,2372.15186,0.19203,199.61593
+2026-12-24T06:06:01.803,number,Abstract FDV above $800M one day after launch?,2,39.998,0.0522,115.93945
+2026-12-24T06:06:46.452,number,Abstract FDV above $800M one day after launch?,2,228.644,0.25031,18.27232
+2026-12-24T06:07:02.658,exclusive,Highest temperature in Munich on December 26?,11,0.784,2.44554,49.87772
+2026-12-24T06:07:53.098,date,"Will Abstract launch a token by December 31, 2027?",2,0.014,0.00771,29.99769
+2026-12-24T06:10:32.915,exclusive,Highest temperature in Munich on December 26?,11,0.005,0.37458,49.98127
+2026-12-24T06:10:46.733,number,Abstract FDV above $800M one day after launch?,2,195.077,0.34936,20.54844
+2026-12-24T06:14:09.688,number,Abstract FDV above $800M one day after launch?,2,136.06386,0.44842,17.13991
