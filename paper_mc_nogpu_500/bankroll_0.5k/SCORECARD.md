@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 27 (23.1 h of data).
-- **Reward:** $103.48 (pessimistic $51.08, optimistic $123.52).
-- **Fill PnL** (marked to mid): $-77.60 on 93 fills, $1,802 traded.
-- **Net:** $25.88, pessimistic $-26.51. That is about $27 per day (pessimistic $-28).
-- **Hours with a positive net:** 14 of 27.
+- **Hours replayed:** 28 (24.1 h of data).
+- **Reward:** $105.44 (pessimistic $51.91, optimistic $126.27).
+- **Fill PnL** (marked to mid): $-87.36 on 94 fills, $1,816 traded.
+- **Net:** $18.08, pessimistic $-35.45. That is about $18 per day (pessimistic $-35).
+- **Hours with a positive net:** 14 of 28.
 
-- **Open inventory now:** $196.30 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $2.46, pessimistic $-49.93. Inventory at liquidation $172.88 against $196.30 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.18% (pessimistic -5.30%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
+- **Open inventory now:** $200.02 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-29.50, pessimistic $-83.03. Inventory at liquidation $152.44 against $200.02 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +3.62% (pessimistic -7.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.1 h of data).
-- **Reward:** $87.45 (pessimistic $41.19, optimistic $103.72).
-- **Fill PnL** (marked to mid): $-74.10 on 81 fills, $1,711 traded.
-- **Net:** $13.35, pessimistic $-32.91. That is about $16 per day (pessimistic $-39).
+- **Reward:** $85.13 (pessimistic $40.09, optimistic $101.06).
+- **Fill PnL** (marked to mid): $-78.03 on 76 fills, $1,647 traded.
+- **Net:** $7.10, pessimistic $-37.94. That is about $8 per day (pessimistic $-45).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
@@ -52,14 +52,15 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/16 | 6 | 5 | 1.46 | -1.40 | 0.06 | -0.85 | -2.26 | 364 |
 | 20261224/17 | 5 | 14 | 2.10 | 10.56 | 12.66 | 11.38 | -6.61 | 207 |
 | 20261224/18 | 6 | 6 | 2.87 | -14.22 | -11.35 | -13.09 | -0.15 | 196 |
+| 20261224/19 | 5 | 1 | 1.96 | -9.77 | -7.80 | -8.94 | -2.00 | 200 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the Houthis successfully target shipping by December 31, 2026? | 4.51 | -37.18 | -32.66 |
+| Will the Houthis successfully target shipping by December 31, 2026? | 4.95 | -46.35 | -41.41 |
 | Will PPI YoY be 5.2% or less in December? | 2.06 | -12.00 | -9.94 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 1.09 | -5.45 | -4.36 |
+| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 1.28 | -4.96 | -3.68 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
@@ -67,8 +68,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.06 | 0.00 | 0.06 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.36 | 0.00 | 3.36 |
-| Will Japan’s November 2026 unemployment rate be 2.4%? | 4.44 | 0.00 | 4.44 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
+| Will Japan’s November 2026 unemployment rate be 2.4%? | 5.43 | 0.00 | 5.43 |
 | O/U 7.5 Rounds | 7.75 | -0.24 | 7.51 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 16.23 | 0.09 | 16.32 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 20.72 | -3.12 | 17.61 |
