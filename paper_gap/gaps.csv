@@ -1946,3 +1946,52 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T22:53:06.765,number,Huddle FDV above $10M one day after launch?,2,35.478,0.65986,29.90138
 2026-12-24T22:55:09.462,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,3.328,0.1,149.85
 2026-12-24T22:58:53.407,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.488,0.1,134.10576
+2026-12-24T22:54:05.012,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,476.988,0.1,189.81
+2026-12-24T22:59:26.090,number,"Will Tesla, Inc. (TSLA) hit (LOW) $285 in December?",2,0.198,0.89146,17.83954
+2026-12-24T22:59:26.090,number,"Will Tesla, Inc. (TSLA) hit (LOW) $300 in December?",2,0.198,0.78653,19.94191
+2026-12-24T22:59:26.090,number,"Will Tesla, Inc. (TSLA) hit (LOW) $330 in December?",2,0.198,0.47178,9.23622
+2026-12-24T23:01:26.116,exclusive,"Elon Musk # tweets December 26 - December 28, 2026?",10,0.008,0.22616,44.98869
+2026-12-24T23:01:49.274,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.119,0.2,52.894
+2026-12-24T23:01:49.274,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.119,0.1,52.947
+2026-12-24T23:02:47.010,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.884,0.1,149.85
+2026-12-24T23:02:50.499,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.37,0.2,104.79
+2026-12-24T23:02:50.499,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.37,0.1,104.895
+2026-12-24T23:02:50.515,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.359,0.1,99.9
+2026-12-24T23:02:57.786,number,"Will Tesla, Inc. (TSLA) hit (LOW) $300 in December?",2,87.899,0.02557,30.08231
+2026-12-24T23:03:47.862,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.483,0.2,103.792
+2026-12-24T23:03:47.862,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.483,0.1,103.896
+2026-12-24T23:03:27.015,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,455.985,0.1,189.81
+2026-12-24T23:09:30.942,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,64.954,0.35029,20.02959
+2026-12-24T23:10:36.193,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $75 in December?",2,0.226,0.72827,19.86427
+2026-12-24T23:10:36.193,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,0.226,1.77747,19.74273
+2026-12-24T23:10:56.611,exclusive,Highest temperature in NYC on December 26?,5,0.004,0.08323,20.91432
+2026-12-24T23:11:20.013,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,474.987,0.1,189.81
+2026-12-24T23:11:59.352,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,60.095,0.06513,249.83719
+2026-12-24T23:14:16.591,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $75 in December?",2,0.255,0.73793,19.82264
+2026-12-24T23:14:16.591,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,0.255,1.68225,19.76187
+2026-12-24T23:16:51.860,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.077,0.2,105.788
+2026-12-24T23:16:51.860,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.077,0.1,105.894
+2026-12-24T23:17:18.443,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,10.773,0.2,94.81
+2026-12-24T23:17:18.443,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,10.773,0.1,94.905
+2026-12-24T23:18:47.173,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.986,0.2,104.79
+2026-12-24T23:18:47.173,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,0.986,0.1,104.895
+2026-12-24T23:06:26.737,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,788.474,0.1,149.85
+2026-12-24T23:19:27.804,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,522.196,0.1,189.81
+2026-12-24T23:19:52.085,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.913,0.2,42.914
+2026-12-24T23:19:52.085,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,0.913,0.1,42.957
+2026-12-24T23:21:26.372,number,Abstract FDV above $1.5B one day after launch?,2,170.643,0.04274,5.23776
+2026-12-24T23:24:31.138,number,Abstract FDV above $1.5B one day after launch?,2,0.676,0.04462,26.888
+2026-12-24T23:24:41.814,number,Abstract FDV above $1.5B one day after launch?,2,9.996,0.04462,74.96653
+2026-12-24T23:25:01.811,number,Abstract FDV above $1.5B one day after launch?,2,10.001,0.04462,0.0
+2026-12-24T23:25:21.814,number,Abstract FDV above $1.5B one day after launch?,2,9.992,0.04462,74.96653
+2026-12-24T23:25:41.808,number,Abstract FDV above $1.5B one day after launch?,2,9.998,0.04462,0.0
+2026-12-24T23:26:01.814,number,Abstract FDV above $1.5B one day after launch?,2,10.001,0.04462,74.96653
+2026-12-24T23:26:21.810,number,Abstract FDV above $1.5B one day after launch?,2,10.0,0.04462,74.96653
+2026-12-24T23:26:41.809,number,Abstract FDV above $1.5B one day after launch?,2,9.998,0.04462,74.96653
+2026-12-24T23:26:59.547,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.901,0.1,249.75
+2026-12-24T23:27:01.808,number,Abstract FDV above $1.5B one day after launch?,2,10.001,0.04462,74.96653
+2026-12-24T23:27:19.195,number,Abstract FDV above $1.5B one day after launch?,2,32.608,0.14368,0.0
+2026-12-24T23:28:04.847,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.144,0.3,100.697
+2026-12-24T23:28:04.847,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.144,0.1,100.899
+2026-12-24T23:28:57.913,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.035,0.3,100.697
+2026-12-24T23:28:57.913,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.035,0.1,100.899
