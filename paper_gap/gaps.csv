@@ -1668,3 +1668,36 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T17:58:16.699,number,Will NVIDIA (NVDA) hit (HIGH) $144 Week of December 21 2026?,2,6.062,0.1701,4.99625
 2026-12-24T17:58:24.286,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.953,0.1,0.0
 2026-12-24T17:58:42.640,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.996,0.1,0.0
+2026-12-24T17:39:58.714,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,1554.852,0.1,149.85
+2026-12-24T17:57:43.107,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,489.893,0.1,189.81
+2026-12-24T17:58:47.898,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.911,0.1,0.0
+2026-12-24T17:58:54.226,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.846,0.1,0.0
+2026-12-24T17:59:06.153,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.935,0.1,0.0
+2026-12-24T17:59:23.412,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.782,0.1,0.0
+2026-12-24T17:59:55.797,exclusive,Netflix (NFLX) closes week of Dec 21 at ___?,11,1.442,0.00545,49.69973
+2026-12-24T18:00:04.576,exclusive,Netflix (NFLX) closes week of Dec 21 at ___?,10,0.305,0.75005,45.23227
+2026-12-24T18:00:04.659,number,"Will Coinbase Global, Inc. (COIN) hit (HIGH) $112.50 Week of December 21 2026?",2,0.13,0.08503,0.0
+2026-12-24T18:00:04.659,number,"Will Coinbase Global, Inc. (COIN) hit (LOW) $92.50 Week of December 21 2026?",2,0.136,0.08503,0.0
+2026-12-24T18:00:04.952,number,"Will Netflix, Inc. (NFLX) hit (LOW) $50 Week of December 21 2026?",2,0.004,0.08503,0.0
+2026-12-24T18:00:04.952,number,"Will Netflix, Inc. (NFLX) hit (LOW) $52.50 Week of December 21 2026?",2,0.0,0.08503,0.0
+2026-12-24T18:00:04.952,number,"Will Netflix, Inc. (NFLX) hit (LOW) $52.50 Week of December 21 2026?",2,0.004,0.08503,0.0
+2026-12-24T18:00:04.952,number,"Will Netflix, Inc. (NFLX) hit (LOW) $55 Week of December 21 2026?",2,0.0,0.08503,0.0
+2026-12-24T18:00:04.952,number,"Will Netflix, Inc. (NFLX) hit (LOW) $55 Week of December 21 2026?",2,0.004,0.08503,0.0
+2026-12-24T18:00:09.002,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.774,0.1,0.0
+2026-12-24T17:18:52.088,number,"Will the U.S. 30-year Fixed-Rate Mortgage hit 5.70% (LOW) by December 31, 2026?",2,3009.09016,0.06513,28.66132
+2026-12-24T18:06:27.977,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,490.023,0.1,189.81
+2026-12-24T18:09:28.942,exclusive,Highest temperature in Helsinki on December 26?,9,0.005,0.11036,71.0302
+2026-12-24T18:15:17.106,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,469.894,0.1,189.81
+2026-12-24T18:26:00.476,number,Will US gas hit $3.20 (Low) in December?,2,5.976,0.43298,4.97835
+2026-12-24T18:26:07.475,number,Will US gas hit $3.20 (Low) in December?,2,0.98,0.43298,4.97835
+2026-12-24T18:26:09.473,number,Will US gas hit $3.20 (Low) in December?,2,18.339,0.43298,4.97835
+2026-12-24T18:27:39.528,number,Will US gas hit $3.20 (Low) in December?,2,0.079,0.52819,4.97835
+2026-12-24T18:28:07.850,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.396,0.1,249.75
+2026-12-24T18:28:08.053,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.296,0.1,249.75
+2026-12-24T18:28:08.578,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,5.355,0.2,145.54832
+2026-12-24T18:28:08.578,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,5.355,0.1,145.69416
+2026-12-24T18:28:17.952,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,2.097,0.1,249.75
+2026-12-24T18:28:20.261,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,2.021,0.2,145.54832
+2026-12-24T18:28:20.261,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,2.021,0.1,145.69416
+2026-12-24T18:28:20.358,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.39,0.1,139.86
+2026-12-24T18:28:46.350,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.397,0.1,249.75
