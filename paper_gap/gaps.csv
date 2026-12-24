@@ -1701,3 +1701,18 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T18:28:20.261,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,2.021,0.1,145.69416
 2026-12-24T18:28:20.358,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.39,0.1,139.86
 2026-12-24T18:28:46.350,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.397,0.1,249.75
+2026-12-24T18:08:34.144,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,1645.275,0.1,149.85
+2026-12-24T18:24:16.007,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,502.993,0.1,189.81
+2026-12-24T18:28:47.028,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,5.389,0.2,133.97152
+2026-12-24T18:29:30.748,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.402,0.1,249.75
+2026-12-24T18:29:31.436,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,44.413,0.2,133.97152
+2026-12-24T18:30:16.250,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.201,0.1,249.75
+2026-12-24T18:35:34.288,exclusive,"Elon Musk # tweets December 26 - December 28, 2026?",10,0.007,18.21186,88.17881
+2026-12-24T18:33:18.007,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,470.993,0.1,189.81
+2026-12-24T18:43:32.760,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,11.737,0.1,149.85
+2026-12-24T18:45:02.593,number,"Will Gold (XAUUSD) hit (HIGH) $3,750 Week of December 21 2026?",2,0.001,0.08503,0.0
+2026-12-24T18:45:02.593,number,"Will Gold (XAUUSD) hit (HIGH) $3,750 Week of December 21 2026?",2,0.001,0.08503,0.0
+2026-12-24T18:41:09.060,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,540.94,0.1,189.81
+2026-12-24T18:44:57.561,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,443.943,0.1,149.85
+2026-12-24T18:51:23.354,number,"Will Bitcoin dip to $38,000 December 21-27?",2,0.002,0.07727,9.99227
+2026-12-24T18:51:39.355,exclusive,"Elon Musk # tweets December 26 - December 28, 2026?",10,0.035,0.14125,0.0
