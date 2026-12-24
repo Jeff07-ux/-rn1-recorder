@@ -69,6 +69,14 @@ def touch_events(rows: list[tuple]) -> list[tuple]:
     return out
 
 
+def export(c, out: str) -> None:
+    """Table ev and out/markets.parquet (row number = i) to events.parquet. A side without orders has no best price."""
+    num = lambda x: f"(case when isnan({x}) then null else {x} end)::decimal(6, 4)"
+    c.execute(f"""copy (select slug, g, ts, kind::tinyint kind, side::tinyint side, {num('price')} price, size::float size, {num('bb')} bb, {num('ba')} ba, seq
+        from ev join (select *, file_row_number i from read_parquet('{out}/markets.parquet', file_row_number = true)) using (i) order by g, slug, ts, seq)
+        to '{out}/events.parquet' (compression zstd, compression_level 9)""")
+
+
 def main() -> None:
     run, out = sys.argv[1:3]
     os.makedirs(out, exist_ok=True)
@@ -96,7 +104,6 @@ def main() -> None:
     t, i, k, gs = zip(*rows)
     c.register("w0", pa.table({"tok": pa.array(t, pa.int32()), "i": pa.array(i, pa.int32()), "k": pa.array(k, pa.int32()), "gs": gs}))
     c.execute("create table want as select * from w0")
-    c.register("n0", pa.table({"i": pa.array(range(len(ms)), pa.int32()), "slug": [m["slug"] for m in ms], "g": [base(m["slug"]) for m in ms]}))
     files = f"read_parquet('{run}/**/*_book*.parquet', union_by_name = true, filename = true)"
     when = "coalesce(nullif(ts_ms, 0) / 1000.0, rt) between gs - 1800 and gs + 9000"
     if not ours:
@@ -117,8 +124,7 @@ def main() -> None:
                 c.register("part", pa.table({"ts": pa.array(x[0], pa.int64()), "kind": x[1], "side": x[2], "price": pa.array(x[3], pa.float64()), "size": pa.array(x[4], pa.float64()),
                                              "bb": pa.array(x[5], pa.float64()), "ba": pa.array(x[6], pa.float64()), "seq": range(len(e))}))
                 c.execute(f"insert into ev select {q[0][a]}, ts, kind, side, price, size, bb, ba, seq from part")
-    c.execute(f"""copy (select slug, g, ts, kind::tinyint kind, side::tinyint side, price::decimal(6, 4) price, size::float size, bb::decimal(6, 4) bb, ba::decimal(6, 4) ba, seq from ev join n0 using (i) order by g, slug, ts, seq)
-        to '{out}/events.parquet' (compression zstd, compression_level 9)""")
+    export(c, out)
     print(c.execute(f"select g, count(distinct slug), count(*), count(*) filter (kind = 2), to_timestamp(min(ts) / 1000)::varchar from '{out}/events.parquet' group by 1 order by 1").fetchall())
     c.close()
     os.remove(os.path.join(out, "work.db"))

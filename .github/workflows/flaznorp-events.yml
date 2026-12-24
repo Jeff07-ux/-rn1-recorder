@@ -54,6 +54,7 @@ jobs:
       - run: pip install -q duckdb==2.0.1 pyarrow==27.0.0
       - name: Download, reduce, upload
         run: |
+          set -o pipefail
           mkdir -p rec tars
           for t in $(gh release list --limit 200 --json tagName --jq '.[].tagName | select(test("^(odds|rec|flaz)-2"))'); do
             gh release download "$t" --pattern "*_${{ matrix.run }}.tar" --dir tars 2>/dev/null || true; done
@@ -61,5 +62,6 @@ jobs:
           PYTHONPATH=flaznorp/src python -m ingest.events rec "out/${{ matrix.run }}" | tee log.txt
           mkdir -p "out/${{ matrix.run }}"
           cp log.txt "out/${{ matrix.run }}/"
+          rm -f "out/${{ matrix.run }}"/work.db*
           tar cf "events_${{ matrix.run }}.tar" -C out "${{ matrix.run }}"
           gh release upload flaz-study "events_${{ matrix.run }}.tar" --clobber
