@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 44 (44.3 h of data).
-- **Reward:** $49.12 (pessimistic $15.46, optimistic $57.79).
-- **Fill PnL** (marked to mid): $-25.22 on 82 fills, $1,850 traded.
-- **Net:** $23.90, pessimistic $-9.76. That is about $13 per day (pessimistic $-5).
-- **Hours with a positive net:** 29 of 44.
+- **Hours replayed:** 45 (45.3 h of data).
+- **Reward:** $49.57 (pessimistic $15.55, optimistic $58.08).
+- **Fill PnL** (marked to mid): $-25.36 on 82 fills, $1,850 traded.
+- **Net:** $24.21, pessimistic $-9.81. That is about $13 per day (pessimistic $-5).
+- **Hours with a positive net:** 30 of 45.
 
-- **Open inventory now:** $228.05 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $22.62, pessimistic $-11.04. Inventory at liquidation $226.77 against $228.05 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +4.78% (pessimistic -1.95%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
+- **Open inventory now:** $227.90 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $22.73, pessimistic $-11.29. Inventory at liquidation $226.42 against $227.90 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +4.84% (pessimistic -1.96%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.1 h of data).
-- **Reward:** $21.81 (pessimistic $7.32, optimistic $25.54).
-- **Fill PnL** (marked to mid): $-7.33 on 24 fills, $461 traded.
-- **Net:** $14.48, pessimistic $-0.00. That is about $14 per day (pessimistic $-0).
-- **Hours with a positive net:** 16 of 24.
+- **Reward:** $20.90 (pessimistic $6.99, optimistic $24.30).
+- **Fill PnL** (marked to mid): $-4.53 on 24 fills, $461 traded.
+- **Net:** $16.36, pessimistic $2.46. That is about $16 per day (pessimistic $2).
+- **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
@@ -69,6 +69,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261223/20 | 6 | 0 | 0.06 | -0.39 | -0.33 | -0.37 | +nan | 228 |
 | 20261223/21 | 6 | 0 | 4.74 | -0.43 | 4.31 | 1.27 | +nan | 228 |
 | 20261223/22 | 6 | 0 | 3.12 | 0.35 | 3.47 | 1.58 | +nan | 228 |
+| 20261223/23 | 5 | 0 | 0.46 | -0.14 | 0.32 | -0.05 | +nan | 228 |
 
 ## Worst and best markets since start
 
@@ -86,7 +87,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.57 | 0.00 | 1.57 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 6.33 | -3.40 | 2.93 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 2.95 | 0.00 | 2.95 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.75? | 3.84 | -0.19 | 3.66 |
-| Will Paul vs. Doumbe end in a draw or No Contest? | 9.65 | -4.65 | 5.00 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.75? | 3.84 | -0.40 | 3.44 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 5.06 | 0.00 | 5.06 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 4.76 | 0.70 | 5.46 |
+| Will Paul vs. Doumbe end in a draw or No Contest? | 10.07 | -4.57 | 5.50 |
