@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 98 (84.3 h of data).
-- **Reward:** $137.98 (pessimistic $57.52, optimistic $192.02).
-- **Fill PnL** (marked to mid): $-193.54 on 172 fills, $4,718 traded.
-- **Net:** $-55.56, pessimistic $-136.02. That is about $-16 per day (pessimistic $-39).
-- **Hours with a positive net:** 66 of 98.
+- **Hours replayed:** 99 (84.7 h of data).
+- **Reward:** $138.26 (pessimistic $57.65, optimistic $192.60).
+- **Fill PnL** (marked to mid): $-202.67 on 179 fills, $4,835 traded.
+- **Net:** $-64.41, pessimistic $-145.02. That is about $-18 per day (pessimistic $-41).
+- **Hours with a positive net:** 66 of 99.
 
-- **Open inventory now:** $119.34 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-62.61, pessimistic $-143.07. Inventory at liquidation $112.29 against $119.34 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -11.11% (pessimistic -27.20%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $900 of bids.
+- **Open inventory now:** $127.21 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-71.96, pessimistic $-152.57. Inventory at liquidation $119.66 against $127.21 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -12.88% (pessimistic -29.00%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.1 h of data).
-- **Reward:** $28.55 (pessimistic $11.58, optimistic $39.19).
-- **Fill PnL** (marked to mid): $-61.47 on 34 fills, $775 traded.
-- **Net:** $-32.92, pessimistic $-49.89. That is about $-38 per day (pessimistic $-57).
+- **Hours replayed:** 24 (20.5 h of data).
+- **Reward:** $27.41 (pessimistic $11.16, optimistic $37.84).
+- **Fill PnL** (marked to mid): $-66.87 on 33 fills, $623 traded.
+- **Net:** $-39.46, pessimistic $-55.72. That is about $-46 per day (pessimistic $-65).
 - **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/18 | 5 | 12 | 1.16 | -2.81 | -1.65 | -2.34 | +0.07 | 139 |
 | 20261222/19 | 5 | 7 | 1.50 | 0.46 | 1.96 | 1.04 | -1.01 | 203 |
 | 20261222/20 | 6 | 9 | 2.10 | -1.60 | 0.50 | -0.57 | -0.19 | 227 |
 | 20261222/20 | 5 | 0 | 0.02 | 0.37 | 0.39 | 0.38 | +nan | 228 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/13 | 8 | 0 | 1.60 | -0.80 | 0.80 | -0.37 | +nan | 164 |
 | 20261224/14 | 8 | 3 | 1.00 | 2.00 | 3.00 | 2.38 | -5.50 | 103 |
 | 20261224/15 | 7 | 3 | 1.28 | -8.00 | -6.72 | -7.45 | -3.67 | 119 |
+| 20261224/16 | 6 | 7 | 0.28 | -9.13 | -8.85 | -9.01 | -3.17 | 127 |
 
 ## Worst and best markets since start
 
@@ -81,16 +81,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 30.51 | -103.71 | -73.20 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.16 | -8.00 | -6.84 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.82 | -8.00 | -6.18 |
+| US x Iran effective ceasefire continues through December 31, 2026? | 5.63 | -10.83 | -5.19 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 6.56 | -11.00 | -4.44 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 5.21 | -9.59 | -4.38 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 3.12 | -6.91 | -3.79 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 6.45 | -7.88 | -1.43 |
-| US x Iran effective ceasefire continues through January 8, 2027? | 1.42 | -1.45 | -0.03 |
+| Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 2.66 | 0.00 | 2.66 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.98 | -0.07 | 2.91 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.18 | 0.00 | 3.18 |
-| US x Iran effective ceasefire continues through December 31, 2026? | 5.55 | -1.70 | 3.86 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 4.07 | 0.00 | 4.07 |
-| Cuban regime falls by December 31, 2027? | 6.60 | -2.40 | 4.20 |
+| Cuban regime falls by December 31, 2027? | 6.63 | -2.40 | 4.24 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 4.29 | 0.00 | 4.29 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 5.28 | 0.00 | 5.28 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 5.18 | 2.50 | 7.68 |
