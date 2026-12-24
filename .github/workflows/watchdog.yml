@@ -208,3 +208,17 @@ jobs:
             gh workflow run rustbot.yml --ref "$GITHUB_REF_NAME"
             echo "rustbot restarted"
           fi
+      - name: Restart the range-set paper test if it has stopped (until 2027-02-10)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UNTIL: "2027-02-10T17:00:00Z"   # keep the same value in paper-sets.yml
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          active=$(gh run list --workflow paper-sets.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting" or .status == "pending")] | length')
+          echo "active paper-sets runs: $active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run paper-sets.yml --ref "$GITHUB_REF_NAME"
+            echo "paper-sets restarted"
+          fi
