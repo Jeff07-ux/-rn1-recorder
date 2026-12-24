@@ -1620,3 +1620,51 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T17:22:41.579,exclusive,Highest temperature in Amsterdam on December 24?,2,0.004,0.07727,20.58408
 2026-12-24T17:23:49.756,exclusive,What will be the top global Netflix movie this week? (December 29),9,5.522,0.08211,7.51923
 2026-12-24T17:25:45.716,exclusive,Highest temperature in Los Angeles on December 26?,11,0.011,0.29864,178.14678
+2026-12-24T17:28:51.034,number,Will Palantir Technologies Inc. (PLTR) hit (HIGH) $216 Week of December 21 2026?,2,5.591,0.06513,19.98697
+2026-12-24T17:28:51.034,number,Will Palantir Technologies Inc. (PLTR) hit (HIGH) $219 Week of December 21 2026?,2,5.591,0.06513,19.98697
+2026-12-24T17:28:56.781,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,449.219,0.1,189.81
+2026-12-24T17:29:52.368,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,99.686,0.1,149.85
+2026-12-24T17:30:29.972,exclusive,Highest temperature in Karachi on December 26?,9,0.004,0.61123,56.03715
+2026-12-24T17:32:14.800,number,"Will Meta Platforms, Inc. (META) hit (HIGH) $760 Week of December 21 2026?",2,19.764,0.07506,4.99625
+2026-12-24T17:32:14.800,number,"Will Meta Platforms, Inc. (META) hit (HIGH) $770 Week of December 21 2026?",2,19.764,0.07506,4.99625
+2026-12-24T17:32:40.857,number,"Will Meta Platforms, Inc. (META) hit (HIGH) $760 Week of December 21 2026?",2,24.324,0.07506,4.99625
+2026-12-24T17:32:40.857,number,"Will Meta Platforms, Inc. (META) hit (HIGH) $770 Week of December 21 2026?",2,24.324,0.07506,4.99625
+2026-12-24T17:35:57.316,number,"Will Meta Platforms, Inc. (META) hit (HIGH) $760 Week of December 21 2026?",2,6.138,0.1701,4.99625
+2026-12-24T17:35:57.316,number,"Will Meta Platforms, Inc. (META) hit (HIGH) $770 Week of December 21 2026?",2,6.138,0.1701,4.99625
+2026-12-24T17:35:58.096,number,"Will Meta Platforms, Inc. (META) hit (HIGH) $750 Week of December 21 2026?",2,5.358,0.06513,18.52793
+2026-12-24T17:38:22.178,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,471.822,0.1,189.81
+2026-12-24T17:39:31.832,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.507,0.1,149.85
+2026-12-24T17:42:11.210,exclusive,Opendoor (OPEN) closes week of Dec 21 at ___?,10,0.794,0.43513,242.88252
+2026-12-24T17:42:14.668,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.993,0.1,0.0
+2026-12-24T17:42:25.479,number,Will US gas hit $3.20 (Low) in December?,2,10.117,1.38548,4.97835
+2026-12-24T17:42:46.940,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.066,0.1,0.0
+2026-12-24T17:42:58.764,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.997,0.1,0.0
+2026-12-24T17:44:40.195,exclusive,Opendoor (OPEN) closes week of Dec 21 at ___?,10,12.81,0.43513,62.96954
+2026-12-24T17:44:45.243,number,Will US gas hit $3.20 (Low) in December?,2,0.899,0.43298,4.97835
+2026-12-24T17:44:55.255,number,Will US gas hit $3.20 (Low) in December?,2,0.941,0.43298,4.97835
+2026-12-24T17:45:24.931,number,Will US gas hit $3.20 (Low) in December?,2,0.928,0.43298,4.97835
+2026-12-24T17:45:35.506,number,Will US gas hit $3.20 (Low) in December?,2,2.939,0.43298,4.97835
+2026-12-24T17:46:05.943,number,Will US gas hit $3.20 (Low) in December?,2,0.941,0.43298,4.97835
+2026-12-24T17:47:14.112,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,505.888,0.1,189.81
+2026-12-24T17:49:23.329,exclusive,Highest temperature in Milan on December 24?,10,0.005,0.37132,125.40824
+2026-12-24T17:51:08.781,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.167,0.1,0.0
+2026-12-24T17:51:15.938,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.952,0.1,0.0
+2026-12-24T17:51:27.775,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.99,0.1,0.0
+2026-12-24T17:51:33.237,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.991,0.1,0.0
+2026-12-24T17:51:45.119,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.89,0.1,0.0
+2026-12-24T17:52:09.523,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.998,0.1,0.0
+2026-12-24T17:52:52.322,number,"Will Coinbase Global, Inc. (COIN) hit (HIGH) $112.50 Week of December 21 2026?",2,4.64,0.74052,4.96297
+2026-12-24T17:52:55.667,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.03,0.1,0.0
+2026-12-24T17:53:04.356,number,"Will Coinbase Global, Inc. (COIN) hit (HIGH) $112.50 Week of December 21 2026?",2,28.313,0.74052,4.96297
+2026-12-24T17:53:48.434,number,"Will Coinbase Global, Inc. (COIN) hit (HIGH) $112.50 Week of December 21 2026?",2,19.067,0.74052,4.96297
+2026-12-24T17:54:10.170,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.013,0.1,0.0
+2026-12-24T17:54:42.242,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.918,0.1,0.0
+2026-12-24T17:54:47.708,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.998,0.1,0.0
+2026-12-24T17:55:46.044,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.982,0.1,0.0
+2026-12-24T17:55:51.714,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.997,0.1,0.0
+2026-12-24T17:56:08.392,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.995,0.1,0.0
+2026-12-24T17:57:07.659,exclusive,Highest temperature in Atlanta on December 26?,11,0.004,0.04358,49.99782
+2026-12-24T17:57:24.341,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.998,0.1,0.0
+2026-12-24T17:58:16.699,number,Will NVIDIA (NVDA) hit (HIGH) $144 Week of December 21 2026?,2,6.062,0.1701,4.99625
+2026-12-24T17:58:24.286,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.953,0.1,0.0
+2026-12-24T17:58:42.640,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.996,0.1,0.0
