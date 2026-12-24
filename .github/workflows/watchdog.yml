@@ -222,3 +222,17 @@ jobs:
             gh workflow run paper-sets.yml --ref "$GITHUB_REF_NAME"
             echo "paper-sets restarted"
           fi
+      - name: Restart paper-cheap if it has stopped (until 2027-04-05)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UNTIL: "2027-04-05T00:00:00Z"   # keep the same value in paper-cheap.yml
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          active=$(gh run list --workflow paper-cheap.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting" or .status == "pending")] | length')
+          echo "active paper-cheap runs: $active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run paper-cheap.yml --ref "$GITHUB_REF_NAME"
+            echo "paper-cheap restarted"
+          fi

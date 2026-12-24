@@ -1,0 +1,45 @@
+name: paper-cheap
+
+# Four $1,000 paper accounts that buy cheap "dip to / reach" price levels of Bitcoin, Ethereum, Solana and XRP (2026-12-24, approved by the user).
+# See paper_cheap.py. Reads public prices, places no orders, uses no secrets. Results: paper_cheap/SCORECARD.md.
+# Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
+
+on:
+  push:                      # a push of this file starts the first run
+    paths:
+      - .github/workflows/paper-cheap.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # needed to start the next run in the chain
+
+# Never two copies at once: the next run waits until this one has ended.
+concurrency:
+  group: paper-cheap
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install requests numpy
+      - name: Run the bot, save every 30 minutes, start the next run near the end
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNTIL: "2027-04-05T00:00:00Z"   # keep the same value in watchdog.yml and paper_cheap.py
+        run: |
+          until=$(date -u -d "$UNTIL" +%s)
+          export STOP=$(( $(date -u +%s) + 19500 ))
+          if [ "$STOP" -lt "$until" ]; then
+            ( sleep 19200 && gh workflow run paper-cheap.yml --ref "$GITHUB_REF_NAME" && echo "next run started" ) &
+          else
+            STOP=$until
+          fi
+          bash cheap_run.sh
