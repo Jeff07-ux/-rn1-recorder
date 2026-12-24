@@ -100,6 +100,19 @@ c.execute(f"copy (select soccer, mine, count(*) moves from mv2 group by all) to 
 c.execute(f"""copy (select x.*, a.ts move_ts, z.ts other_ts from (select mk.i, mk.g, inc.ts placed from inc join mk using (tok) semi join hq on hq.i = mk.i where mk.k = 0 using sample 20000 rows) x
     asof left join q1 a on a.i = x.i and a.ts < x.placed
     asof left join (select mk.g, q1.ts, any_value(q1.i) i from q1 join (select distinct i, g from mk) mk using (i) group by 1, 2) z on z.g = x.g and z.ts < x.placed) to '{out}/placements_all.parquet' (compression zstd)""")
+# Share of trades that are fast reactions: is there an event in the match 1,000-1,040 ms earlier, against windows beside it?
+c.execute("""create table tt as select t2.id, t2.i, t2.g, t2.ts, t2.taker, t2.price, t2.size, t2.his_taker his, mk.soccer, mk.type from t2 join (select distinct i, gs, soccer, type from mk where k = 0) mk using (i)
+    where t2.ts / 1000.0 >= mk.gs and (t2.his_taker or hash(t2.id) % 5 = 0)""")
+c.execute("""create table evs as select i, g, ts, 'quote' what from (select q1.i, mk.g, q1.ts from q1 join (select distinct i, g from mk) mk using (i))
+    union all select q1.i, mk.g, q1.ts, 'move1c' from q1 join (select distinct i, g from mk) mk using (i) where abs(d) >= .0099 union all select i, g, ts, 'trade' from t group by all""")
+c.execute("""create table hit as select distinct tt.id, e.what, e.i = tt.i same, ((tt.ts - e.ts) // 20 * 20)::int lag from tt join evs e on e.g = tt.g and e.ts between tt.ts - 1399 and tt.ts - 700""")
+c.execute(f"copy (select his, soccer, what, same, lag, count(*) n from hit join tt using (id) group by all) to '{out}/hist.parquet'")
+c.execute(f"copy (select his, soccer, count(*) n from tt group by all) to '{out}/hist_n.parquet'")
+c.execute("create table o2 as select id, k, w.mid from (select id, i, x.k, ts + x.k a from tt, (select unnest([-1000, -1, 1000, 10000, 60000]) k) x) z asof join q1 w on w.i = z.i and w.ts <= z.a")
+c.execute(f"""copy (select tt.*, r.* exclude (id), o.* exclude (id) from tt left join (select id, bool_or(what = 'move1c' and lag between 1000 and 1020) fast1c, bool_or(what = 'trade' and lag between 1000 and 1020) fast_trade,
+    bool_or(what = 'quote' and lag between 1000 and 1020) fast_quote, bool_or(what = 'move1c' and lag in (1200, 1220)) side1c from hit group by 1) r using (id)
+    left join (select id, max(mid) filter (k = -1000) b1000, max(mid) filter (k = -1) b0, max(mid) filter (k = 1000) a1, max(mid) filter (k = 10000) a10, max(mid) filter (k = 60000) a60 from o2 group by 1) o using (id))
+    to '{out}/react.parquet' (compression zstd)""")
 for n in ("fl0", "f", "match", "t2", "q1", "mv"):
     print(n, c.execute(f"select count(*) from {n}").fetchall())
 print("matched by role", c.execute("select f.role, count(*), count(m.fid) from f left join match m using (fid) where f.ts between (select min(ts) / 1000 from q1) and (select max(ts) / 1000 from q1) group by 1").fetchall())
