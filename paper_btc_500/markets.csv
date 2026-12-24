@@ -4058,3 +4058,4 @@ q7_all,2026-12-24T06:45,15m,btc-updown-15m-1798093800,10.0,0.0,-0.5
 q8_all_fast,2026-12-24T06:00,5m,btc-updown-5m-1798091700,1.66,0.0,-0.083
 only_1h_to_day,2026-12-24T07:00,above_1h,bitcoin-above-47800-on-december-24-2026-2am-et,5.0,0.0,-2.2
 only_1h_to_day,2026-12-24T07:00,1h,btc-updown-1h-1798092000,59.38,0.0,9.4743
+only_1h_to_day,2026-12-24T08:00,1h,btc-updown-1h-1798095600,55.0,0.0,18.73
