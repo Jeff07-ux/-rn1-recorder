@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 17 (15.0 h of data).
-- **Reward:** $84.38 (pessimistic $41.97, optimistic $104.69).
-- **Fill PnL** (marked to mid): $-3.73 on 46 fills, $948 traded.
-- **Net:** $80.64, pessimistic $38.23. That is about $129 per day (pessimistic $61).
-- **Hours with a positive net:** 12 of 17.
+- **Hours replayed:** 18 (15.1 h of data).
+- **Reward:** $84.57 (pessimistic $42.09, optimistic $104.99).
+- **Fill PnL** (marked to mid): $-17.80 on 46 fills, $948 traded.
+- **Net:** $66.77, pessimistic $24.29. That is about $106 per day (pessimistic $39).
+- **Hours with a positive net:** 12 of 18.
 
-- **Open inventory now:** $197.14 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $76.21, pessimistic $33.80. Inventory at liquidation $192.71 against $197.14 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +16.13% (pessimistic +7.65%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
+- **Open inventory now:** $183.08 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $62.06, pessimistic $19.58. Inventory at liquidation $178.37 against $183.08 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.35% (pessimistic +4.86%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 17 (15.0 h of data).
-- **Reward:** $84.38 (pessimistic $41.97, optimistic $104.69).
-- **Fill PnL** (marked to mid): $-3.73 on 46 fills, $948 traded.
-- **Net:** $80.64, pessimistic $38.23. That is about $129 per day (pessimistic $61).
-- **Hours with a positive net:** 12 of 17.
+- **Hours replayed:** 18 (15.1 h of data).
+- **Reward:** $84.57 (pessimistic $42.09, optimistic $104.99).
+- **Fill PnL** (marked to mid): $-17.80 on 46 fills, $948 traded.
+- **Net:** $66.77, pessimistic $24.29. That is about $106 per day (pessimistic $39).
+- **Hours with a positive net:** 12 of 18.
 
 ## By hour
 
@@ -42,13 +42,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/04 | 5 | 0 | 5.24 | 3.08 | 8.31 | 5.75 | +nan | 172 |
 | 20261224/05 | 6 | 9 | 6.49 | 13.60 | 20.10 | 16.79 | -2.41 | 163 |
 | 20261224/06 | 6 | 6 | 6.17 | -6.80 | -0.63 | -3.98 | -0.87 | 197 |
+| 20261224/10 | 4 | 0 | 0.20 | -14.06 | -13.87 | -13.95 | +nan | 183 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 6.91 | -20.38 | -13.47 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.71 | -4.00 | -2.29 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 6.90 | -7.85 | -0.95 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.04 | 0.00 | 0.04 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.06 | 0.00 | 0.06 |
 | Will Eurozone annual GDP growth in 2026 be between 1.0% and 2.0%? | 0.06 | 0.00 | 0.06 |
@@ -60,6 +61,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 1.43 | 0.00 | 1.43 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.01 | 0.00 | 5.01 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 16.98 | -0.40 | 16.58 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 21.14 | -3.12 | 18.02 |
-| Will Trump veto the chip export bill? | 20.36 | 11.64 | 32.00 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 17.10 | -0.10 | 17.00 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 21.17 | -3.12 | 18.05 |
+| Will Trump veto the chip export bill? | 20.38 | 9.81 | 30.19 |

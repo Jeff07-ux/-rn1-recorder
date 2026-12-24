@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 107 (92.8 h of data).
-- **Reward:** $87.75 (pessimistic $39.36, optimistic $119.99).
-- **Fill PnL** (marked to mid): $-62.36 on 180 fills, $3,223 traded.
-- **Net:** $25.40, pessimistic $-22.99. That is about $7 per day (pessimistic $-6).
-- **Hours with a positive net:** 56 of 107.
+- **Hours replayed:** 108 (92.8 h of data).
+- **Reward:** $87.78 (pessimistic $39.38, optimistic $120.06).
+- **Fill PnL** (marked to mid): $-71.63 on 180 fills, $3,223 traded.
+- **Net:** $16.15, pessimistic $-32.26. That is about $4 per day (pessimistic $-8).
+- **Hours with a positive net:** 56 of 108.
 
-- **Open inventory now:** $406.90 across 10 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $16.78, pessimistic $-31.61. Inventory at liquidation $398.28 against $406.90 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.08% (pessimistic -4.60%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $397.62 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $7.01, pessimistic $-41.40. Inventory at liquidation $388.48 against $397.62 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +3.23% (pessimistic -6.45%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.1 h of data).
-- **Reward:** $16.99 (pessimistic $6.92, optimistic $26.64).
-- **Fill PnL** (marked to mid): $-38.32 on 32 fills, $381 traded.
-- **Net:** $-21.33, pessimistic $-31.40. That is about $-24 per day (pessimistic $-36).
+- **Hours replayed:** 24 (20.1 h of data).
+- **Reward:** $15.95 (pessimistic $6.51, optimistic $24.89).
+- **Fill PnL** (marked to mid): $-44.92 on 29 fills, $377 traded.
+- **Net:** $-28.97, pessimistic $-38.41. That is about $-35 per day (pessimistic $-46).
 - **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/13 | 1 | 0 | 0.02 | -0.12 | -0.10 | -0.11 | +nan | 484 |
 | 20261222/14 | 2 | 5 | 0.66 | -4.51 | -3.85 | -4.22 | -3.50 | 436 |
 | 20261222/15 | 3 | 0 | 0.56 | 2.05 | 2.62 | 2.29 | +nan | 438 |
 | 20261222/15 | 3 | 1 | 0.39 | -1.99 | -1.60 | -1.81 | +1.45 | 432 |
@@ -73,15 +72,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/04 | 5 | 0 | 0.53 | -2.13 | -1.60 | -1.95 | +nan | 450 |
 | 20261224/05 | 5 | 2 | 0.76 | -5.42 | -4.66 | -5.09 | +1.35 | 416 |
 | 20261224/06 | 4 | 0 | 0.73 | -9.07 | -8.33 | -8.81 | +nan | 407 |
+| 20261224/10 | 3 | 0 | 0.03 | -9.28 | -9.25 | -9.26 | +nan | 398 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 6.18 | -26.52 | -20.35 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 8.30 | -25.52 | -17.21 |
 | Will Trump veto the chip export bill? | 9.00 | -21.07 | -12.06 |
 | Will Spider-Man die in Avengers: Doomsday? | 22.86 | -32.00 | -9.15 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 8.27 | -16.24 | -7.97 |
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.22 | -7.60 | -4.38 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.88 | -4.05 | -3.17 |
