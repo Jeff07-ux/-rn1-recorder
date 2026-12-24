@@ -81,3 +81,11 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-24T08:22:48Z,C,8,buy,"No Will the price of Bitcoin be above $50,000 on December 24?",20,0.94651,0.9405,,7250,1798131600
 2026-12-24T08:25:52Z,B,7,buy,"Yes Will the price of Ethereum be above $1,500 on December 24?",20,0.9584,0.97283,,1183,1798131600
 2026-12-24T08:25:52Z,B,7,buy,"No Will the price of Ethereum be above $1,600 on December 24?",20,0.84552,0.84816,,1183,1798131600
+2026-12-24T08:26:36Z,B,7,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 24?",5,0.19154,0.17283,,1227,1798131600
+2026-12-24T08:26:48Z,B,7,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 24?",5,0.19154,0.17606,,1239,1798131600
+2026-12-24T08:27:11Z,B,7,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 24?",5,0.19154,0.17337,,1262,1798131600
+2026-12-24T08:27:37Z,B,7,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 24?",5,0.19154,0.16923,,1288,1798131600
+2026-12-24T08:28:44Z,A,7,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 24?",6,0.18148,0.16777,,1355,1798131600
+2026-12-24T08:35:25Z,C,14,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 24?",20,0.45948,0.49513,,164,1798131600
+2026-12-24T08:35:25Z,C,14,buy,"No Will the price of Bitcoin be above $50,000 on December 24?",20,0.93858,0.9332,,164,1798131600
+2026-12-24T08:36:31Z,C,14,buy,"Yes Will the price of Bitcoin be above $48,000 on December 24?",20,0.59242,0.56598,,230,1798131600
