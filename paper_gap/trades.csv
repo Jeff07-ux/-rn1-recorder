@@ -28,3 +28,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-23T17:34:49.459,ms50,number,bought,Will Natural Gas (NG) hit (HIGH) $4.60 in December?,2,20,0.97222,0.0
 2026-12-23T17:34:50.009,ms300,number,undone,Will Natural Gas (NG) hit (HIGH) $4.60 in December?,2,20,0.0,-0.8194
 2026-12-23T17:34:51.009,ms800,number,undone,Will Natural Gas (NG) hit (HIGH) $4.60 in December?,2,20,0.0,-0.8194
+2026-12-24T14:31:37.409,ms50,exclusive,undone,French Presidential Election First Round: 1st Place in Aude,5,15,0.0,-1.00175
+2026-12-24T14:31:37.909,ms300,exclusive,undone,French Presidential Election First Round: 1st Place in Aude,5,15,0.0,-1.00175
+2026-12-24T14:31:38.909,ms800,exclusive,undone,French Presidential Election First Round: 1st Place in Aude,5,15,0.0,-1.00175

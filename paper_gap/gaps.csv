@@ -1293,3 +1293,53 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T14:26:31.198,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,31.261,0.0059,20.00882
 2026-12-24T14:26:41.803,number,Abstract FDV above $800M one day after launch?,2,60.004,0.0522,115.93945
 2026-12-24T14:27:06.453,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,3.322,0.0059,20.00882
+2026-12-24T14:26:28.706,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,527.294,0.1,339.66
+2026-12-24T14:27:30.821,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,57.925,0.0059,20.00882
+2026-12-24T14:27:51.803,number,Abstract FDV above $800M one day after launch?,2,60.006,0.0522,115.93945
+2026-12-24T14:28:28.992,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,3.948,0.11082,19.98782
+2026-12-24T14:28:33.162,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,4.181,0.0059,20.00882
+2026-12-24T14:28:37.863,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,89.218,0.11082,19.98782
+2026-12-24T14:29:01.802,number,Abstract FDV above $800M one day after launch?,2,30.001,0.0522,115.93945
+2026-12-24T14:29:41.675,number,Abstract FDV above $800M one day after launch?,2,210.126,0.25031,18.27232
+2026-12-24T14:30:07.354,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,3.495,0.0059,20.00882
+2026-12-24T14:30:14.712,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,4.01,0.0059,20.00882
+2026-12-24T14:30:43.000,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,60.448,0.0059,20.00882
+2026-12-24T14:31:37.305,exclusive,French Presidential Election First Round: 1st Place in Aude,5,0.005,2.19625,27.09044
+2026-12-24T14:31:47.190,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,3.93,0.0059,20.00882
+2026-12-24T14:31:55.551,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,3.78,0.0059,20.00882
+2026-12-24T14:32:10.755,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,40.651,0.0059,20.00882
+2026-12-24T14:32:54.818,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,4.451,0.0059,20.00882
+2026-12-24T14:33:20.604,number,Abstract FDV above $800M one day after launch?,2,221.212,0.44842,19.63118
+2026-12-24T14:35:02.362,number,"Will Tesla, Inc. (TSLA) hit (LOW) $360 Week of December 21 2026?",2,7.601,0.59457,4.97027
+2026-12-24T14:35:23.132,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,11.617,1.85325,19.62935
+2026-12-24T14:35:24.843,number,Will Palantir Technologies Inc. (PLTR) hit (LOW) $201 Week of December 21 2026?,2,5.282,0.45389,11.95064
+2026-12-24T14:35:34.778,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,35.16,1.32862,19.73428
+2026-12-24T14:36:05.086,number,"Will Meta Platforms, Inc. (META) hit (LOW) $720 Week of December 21 2026?",2,29.67,0.73013,19.85397
+2026-12-24T14:36:09.971,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,54.91,1.22373,19.75525
+2026-12-24T14:36:34.783,number,"Will Meta Platforms, Inc. (META) hit (LOW) $720 Week of December 21 2026?",2,26.365,1.68189,8.84863
+2026-12-24T14:37:04.911,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,3.775,1.32862,19.73428
+2026-12-24T14:35:22.600,exclusive,Highest temperature in Paris on December 24?,2,425.092,0.17629,0.00999
+2026-12-24T14:35:53.268,number,Will Microsoft Corporation (MSFT) hit (HIGH) $480 Week of December 21 2026?,2,336.494,0.08503,19.98299
+2026-12-24T14:36:58.806,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,461.194,0.1,339.66
+2026-12-24T14:39:42.646,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,12.111,0.53785,19.89243
+2026-12-24T14:39:54.784,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,290.078,0.74761,19.85048
+2026-12-24T14:40:51.802,number,Abstract FDV above $800M one day after launch?,2,372.242,0.34936,115.93945
+2026-12-24T14:41:05.812,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,189.392,0.08145,19.98371
+2026-12-24T14:41:21.356,number,"Will Meta Platforms, Inc. (META) hit (LOW) $720 Week of December 21 2026?",2,8.502,1.29976,19.74005
+2026-12-24T14:41:29.888,number,"Will Meta Platforms, Inc. (META) hit (LOW) $720 Week of December 21 2026?",2,35.494,1.60481,19.69809
+2026-12-24T14:42:05.422,number,"Will Meta Platforms, Inc. (META) hit (LOW) $720 Week of December 21 2026?",2,34.42,1.49993,19.70002
+2026-12-24T14:42:39.876,number,"Will Meta Platforms, Inc. (META) hit (LOW) $720 Week of December 21 2026?",2,111.775,1.60481,19.67904
+2026-12-24T14:44:16.819,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,4.759,0.08145,19.98371
+2026-12-24T14:44:23.172,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,21.69,0.08145,19.98371
+2026-12-24T14:44:44.891,number,"Will Tesla, Inc. (TSLA) hit (LOW) $375 Week of December 21 2026?",2,1.241,0.64272,19.87146
+2026-12-24T14:45:56.938,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,6.055,0.16017,4.99674
+2026-12-24T14:40:35.103,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,852.038,0.0059,20.00882
+2026-12-24T14:45:37.757,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,512.243,0.1,339.66
+2026-12-24T14:49:27.515,exclusive,Highest temperature in Austin on December 26?,11,0.005,0.73318,45.40157
+2026-12-24T14:50:31.805,number,Abstract FDV above $800M one day after launch?,2,70.068,0.0522,115.93945
+2026-12-24T14:51:51.804,number,Abstract FDV above $800M one day after launch?,2,60.006,0.0522,115.93945
+2026-12-24T14:53:05.427,number,Abstract FDV above $800M one day after launch?,2,181.308,0.25031,18.27232
+2026-12-24T14:54:03.853,exclusive,Highest temperature in Shanghai on December 26?,8,0.004,0.25664,5.31805
+2026-12-24T14:54:14.215,number,"Will Meta Platforms, Inc. (META) hit (HIGH) $770 Week of December 21 2026?",2,6.068,0.1701,4.99625
+2026-12-24T14:54:47.362,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,34.301,0.11082,19.98782
+2026-12-24T14:55:21.889,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,81.372,0.0059,20.00882
