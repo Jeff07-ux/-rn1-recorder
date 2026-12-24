@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 111 (95.8 h of data).
-- **Reward:** $88.90 (pessimistic $39.81, optimistic $121.73).
-- **Fill PnL** (marked to mid): $-86.28 on 189 fills, $3,379 traded.
-- **Net:** $2.62, pessimistic $-46.47. That is about $1 per day (pessimistic $-12).
-- **Hours with a positive net:** 58 of 111.
+- **Hours replayed:** 112 (96.8 h of data).
+- **Reward:** $89.86 (pessimistic $40.28, optimistic $122.90).
+- **Fill PnL** (marked to mid): $-71.76 on 190 fills, $3,399 traded.
+- **Net:** $18.10, pessimistic $-31.48. That is about $4 per day (pessimistic $-8).
+- **Hours with a positive net:** 59 of 112.
 
-- **Open inventory now:** $433.47 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-11.23, pessimistic $-60.32. Inventory at liquidation $419.62 against $433.47 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +0.52% (pessimistic -9.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Open inventory now:** $468.18 across 11 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $8.50, pessimistic $-41.08. Inventory at liquidation $458.58 against $468.18 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +3.62% (pessimistic -6.30%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.1 h of data).
-- **Reward:** $14.55 (pessimistic $5.91, optimistic $22.68).
-- **Fill PnL** (marked to mid): $-62.30 on 34 fills, $456 traded.
-- **Net:** $-47.75, pessimistic $-56.39. That is about $-57 per day (pessimistic $-67).
-- **Hours with a positive net:** 11 of 24.
+- **Hours replayed:** 24 (20.5 h of data).
+- **Reward:** $15.21 (pessimistic $6.28, optimistic $23.45).
+- **Fill PnL** (marked to mid): $-43.48 on 34 fills, $472 traded.
+- **Net:** $-28.27, pessimistic $-37.20. That is about $-33 per day (pessimistic $-44).
+- **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/16 | 3 | 3 | 0.73 | 0.87 | 1.60 | 1.20 | -1.25 | 418 |
 | 20261222/17 | 3 | 6 | 1.17 | -5.12 | -3.94 | -4.67 | -2.00 | 429 |
 | 20261222/18 | 2 | 0 | 0.15 | -0.94 | -0.79 | -0.89 | +nan | 428 |
 | 20261222/19 | 2 | 0 | 0.20 | -2.77 | -2.57 | -2.68 | +nan | 425 |
@@ -73,19 +72,20 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/11 | 4 | 8 | 0.47 | 0.65 | 1.12 | 0.84 | -2.56 | 451 |
 | 20261224/12 | 3 | 1 | 0.17 | 0.41 | 0.58 | 0.46 | +0.50 | 449 |
 | 20261224/13 | 3 | 0 | 0.47 | -15.71 | -15.23 | -15.52 | +nan | 433 |
+| 20261224/14 | 3 | 1 | 0.97 | 14.52 | 15.48 | 14.99 | -4.00 | 468 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 6.18 | -26.52 | -20.35 |
-| Will the Houthis successfully target shipping by December 31, 2026? | 1.05 | -17.32 | -16.27 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 8.36 | -22.84 | -14.48 |
 | Will Trump veto the chip export bill? | 9.00 | -21.07 | -12.06 |
 | Will Spider-Man die in Avengers: Doomsday? | 22.86 | -32.00 | -9.15 |
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.22 | -7.60 | -4.38 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.88 | -4.05 | -3.17 |
+| Will Canada's annual inflation increase by ≤2.2% in December? | 1.07 | -2.74 | -1.67 |
 | O/U 5.5 Rounds | 1.01 | 0.00 | 1.01 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 1.11 | 0.00 | 1.11 |
