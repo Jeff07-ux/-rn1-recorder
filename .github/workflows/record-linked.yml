@@ -1,0 +1,68 @@
+name: record-linked
+
+# Read-only order-book recorder for linked markets (2026-12-24, approved by the user). See linked/README.md. Places no orders and uses no secrets.
+# Books go to releases rwl-YYYYMMDD. Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
+
+on:
+  push:                      # a push of this file starts the first run
+    branches: [main]
+    paths:
+      - .github/workflows/record-linked.yml
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hours in this run (max about 5.3)"
+        default: "5.3"
+
+permissions:
+  contents: write  # uploads to GitHub Releases
+  actions: write   # needed to start the next run in the chain
+
+concurrency:
+  group: record-linked
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        working-directory: linked
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest
+      - name: Record (and start the next run near the end)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours || '5.3' }}
+          UNTIL: "2026-12-31T14:08:00Z"   # keep the same value in watchdog.yml
+        run: |
+          left=$(( $(date -u -d "$UNTIL" +%s) - $(date -u +%s) ))
+          [ "$left" -gt 300 ] || { echo "the 7 days are over"; exit 0; }
+          secs=$(python -c "print(min(int(float('$HOURS') * 3600), $left))")
+          if [ "$left" -gt $(( secs + 300 )) ]; then
+            ( sleep $(( secs > 420 ? secs - 300 : 60 )) && gh workflow run record-linked.yml --ref "$GITHUB_REF_NAME" -f hours="$HOURS" && echo "next run started" ) &
+          fi
+          ( while sleep 300; do python -m gaps.upload_cycles out || true; done ) &
+          loop=$!
+          code=0; python -u -m gaps.record_pairs --days "$(python -c "print($secs / 86400)")" --cycle 1.8 --out out || code=$?
+          kill "$loop" 2>/dev/null || true
+          exit "$code"
+      - name: Upload the last books
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "[ ! -d out ] || python -m gaps.upload_cycles out --all"
+      - name: Measure the gaps of this run
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "[ ! -d out ] || { python -m gaps.b2_report out && python -m gaps.upload_cycles out --all; }"

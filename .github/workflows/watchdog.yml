@@ -236,3 +236,17 @@ jobs:
             gh workflow run paper-cheap.yml --ref "$GITHUB_REF_NAME"
             echo "paper-cheap restarted"
           fi
+      - name: Restart the linked-market recorder if it has stopped (until 2026-12-31)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UNTIL: "2026-12-31T14:08:00Z"   # keep the same value in record-linked.yml
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          active=$(gh run list --workflow record-linked.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting" or .status == "pending")] | length')
+          echo "active record-linked runs: $active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run record-linked.yml --ref "$GITHUB_REF_NAME"
+            echo "record-linked restarted"
+          fi
