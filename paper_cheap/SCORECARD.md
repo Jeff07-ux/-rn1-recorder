@@ -2,14 +2,14 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-24T14:30Z. Minutes without a good read: 3 of 708. Signals: 5.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-24T15:00Z. Minutes without a good read: 3 of 738. Signals: 17.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
-| Control | $1000.1 | $999.41 | -0% | 4 | 0 | none yet | too few days | none yet | too few days |
-| Main | $1000.1 | $999.41 | -0% | 4 | 0 | none yet | too few days | none yet | too few days |
-| Strong | $999.67 | $998.49 | -0% | 4 | 0 | none yet | too few days | none yet | too few days |
-| Experiment | $1000.1 | $999.41 | -0% | 4 | 0 | none yet | too few days | none yet | too few days |
+| Control | $998.83 | $998.14 | -0% | 9 | 0 | none yet | too few days | none yet | too few days |
+| Main | $998.83 | $998.14 | -0% | 9 | 0 | none yet | too few days | none yet | too few days |
+| Strong | $997.53 | $996.35 | -0% | 9 | 0 | none yet | too few days | none yet | too few days |
+| Experiment | $998.83 | $998.14 | -0% | 12 | 0 | none yet | too few days | none yet | too few days |
 
 ## Questions
 
@@ -23,7 +23,7 @@ Cents a share, plus means worse for us. A real trade counts when it is on the sa
 
 | | Trades | Worse than middle price | With a real trade | Worse than that trade | Middle price one minute later, minus before |
 |---|---|---|---|---|---|
-| buy | 4 | +0.6 | 0 | none yet | +0.0 |
+| buy | 12 | +0.5 | 7 | +0.8 | -0.3 |
 | sell | 0 | none yet | 0 | none yet | none yet |
 
 Seconds from reading the books to the paper buy: 0.1 (middle value).
