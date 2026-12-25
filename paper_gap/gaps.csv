@@ -2815,3 +2815,32 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T11:27:38.686,number,"Will Tesla, Inc. (TSLA) hit (LOW) $285 in December?",2,42.657,0.11082,17.98005
 2026-12-25T11:27:38.686,number,"Will Tesla, Inc. (TSLA) hit (LOW) $300 in December?",2,43.05,0.21575,20.05664
 2026-12-25T11:28:21.757,number,"Will Tesla, Inc. (TSLA) hit (LOW) $300 in December?",2,2.439,0.02557,19.99489
+2026-12-25T09:50:51.237,number,Probable FDV above $100M one day after launch?,2,6082.39666,1.15879,16.04193
+2026-12-25T09:50:51.243,number,Probable FDV above $100M one day after launch?,2,6082.39077,1.15879,21.79449
+2026-12-25T09:50:51.340,number,Probable FDV above $100M one day after launch?,2,6082.29387,0.16723,24.91826
+2026-12-25T11:16:43.006,number,Will US unemployment reach at least 6.0% in 2026?,2,923.092,0.48907,19.98139
+2026-12-25T11:33:46.206,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.418,0.06513,24.99371
+2026-12-25T11:33:53.581,number,Abstract FDV above $800M one day after launch?,2,228.221,0.14935,18.29079
+2026-12-25T11:34:03.489,exclusive,University of Michigan Consumer Sentiment - January 2027,7,0.005,4.40114,29.77994
+2026-12-25T11:34:08.515,number,Will US unemployment reach at least 6.0% in 2026?,2,0.649,0.09303,0.0
+2026-12-25T11:34:09.422,number,Will US unemployment reach at least 6.0% in 2026?,2,5.551,0.29105,19.96159
+2026-12-25T11:34:15.358,number,Will US unemployment reach at least 6.0% in 2026?,2,5.377,0.09303,19.98139
+2026-12-25T11:37:35.351,exclusive,December Unemployment Rate - Mexico,4,0.005,0.3395,0.0
+2026-12-25T11:42:51.621,number,Will US unemployment reach at least 6.0% in 2026?,2,0.544,0.09303,0.0
+2026-12-25T11:42:52.404,number,Will US unemployment reach at least 6.0% in 2026?,2,5.397,0.29105,19.96159
+2026-12-25T11:42:58.151,number,Will US unemployment reach at least 6.0% in 2026?,2,5.416,0.09303,19.98139
+2026-12-25T11:43:47.210,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.709,0.06513,24.99371
+2026-12-25T11:44:54.800,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.482,0.1,149.85
+2026-12-25T11:45:05.216,number,Will Microsoft Corporation (MSFT) hit (LOW) $420 in December?,2,174.251,0.03543,19.99291
+2026-12-25T09:50:51.243,exclusive,#2 Spotify song this week? (December 25),6,7692.55436,0.09102,0.08998
+2026-12-25T11:48:58.334,number,Abstract FDV above $800M one day after launch?,2,253.473,0.14935,18.29079
+2026-12-25T11:51:16.340,number,Will US unemployment reach at least 6.0% in 2026?,2,0.652,0.09303,0.0
+2026-12-25T11:51:17.237,number,Will US unemployment reach at least 6.0% in 2026?,2,5.487,0.19203,19.96159
+2026-12-25T11:51:23.075,number,Will US unemployment reach at least 6.0% in 2026?,2,352.455,0.09303,19.98139
+2026-12-25T11:53:02.144,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,62.326,0.1,149.85
+2026-12-25T11:53:15.269,number,Abstract FDV above $800M one day after launch?,2,156.545,0.34747,19.65106
+2026-12-25T11:53:49.791,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.353,0.06513,24.99371
+2026-12-25T11:56:49.185,exclusive,Highest temperature in Helsinki on December 27?,11,0.016,3.16175,61.16535
+2026-12-25T11:58:09.799,exclusive,Highest temperature in Miami on December 26?,6,0.004,0.19883,64.27443
+2026-12-25T11:59:36.727,number,Will US unemployment reach at least 6.0% in 2026?,2,0.599,0.09303,0.0
+2026-12-25T11:59:37.560,number,Will US unemployment reach at least 6.0% in 2026?,2,50.434,0.48907,19.96159
