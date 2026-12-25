@@ -1,6 +1,6 @@
 # Low bids on both sides, Bitcoin 5-minute windows: paper test
 
-Updated 25 Dec 2026 22:30 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
+Updated 25 Dec 2026 22:36 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
 Both bids are kept only if at most 100 shares wait ahead on each side when our order arrives.
 
 **Queue rule holds so far (94% of windows). Money: wait for 14 settled days, now 0.**
@@ -9,19 +9,19 @@ Both bids are kept only if at most 100 shares wait ahead on each side when our o
 
 | Our order arrives | Windows | Worse side, middle value | Both sides at most 100 | Both sides at most 1,000 |
 |---|---|---|---|---|
-| **as measured (round trip + 0.05 s)** | 260 | 0 | 94% | 97% |
-| 0.0 s after sending | 260 | 0 | 97% | 98% |
-| 0.1 s after sending | 260 | 0 | 94% | 97% |
-| 0.25 s after sending | 260 | 0 | 94% | 97% |
-| 0.5 s after sending | 260 | 0 | 92% | 97% |
-| 1.0 s after sending | 260 | 0 | 87% | 95% |
-| 2.0 s after sending | 260 | 868 | 46% | 52% |
-| 4.0 s after sending | 260 | 102,141 | 2% | 2% |
+| **as measured (round trip + 0.05 s)** | 261 | 0 | 94% | 97% |
+| 0.0 s after sending | 261 | 0 | 97% | 98% |
+| 0.1 s after sending | 261 | 0 | 94% | 97% |
+| 0.25 s after sending | 261 | 0 | 94% | 97% |
+| 0.5 s after sending | 261 | 0 | 92% | 97% |
+| 1.0 s after sending | 261 | 0 | 87% | 95% |
+| 2.0 s after sending | 261 | 864 | 46% | 52% |
+| 4.0 s after sending | 261 | 102,149 | 2% | 2% |
 
-Middle values: round trip 107 ms, order sent 18.9 s after the 5-minute mark, our clock is 5 ms behind the exchange (corrected).
-Queue read from the live book in 231 windows, from a later HTTP look in 29.
+Middle values: round trip 107 ms, order sent 19.0 s after the 5-minute mark, our clock is 5 ms behind the exchange (corrected).
+Queue read from the live book in 232 windows, from a later HTTP look in 29.
 
-Windows: cancelled 16, kept 244.
+Windows: cancelled 16, kept 245.
 
 ## Money (settled windows)
 
