@@ -277,3 +277,17 @@ jobs:
             gh workflow run paper-sports.yml --ref "$GITHUB_REF_NAME"
             echo "paper-sports restarted"
           fi
+      - name: Restart the reward competition recorder if it has stopped (until 2026-12-29)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UNTIL: "2026-12-29T02:00:00Z"   # keep the same value in record-reward-comp.yml
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          active=$(gh run list --workflow record-reward-comp.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting" or .status == "pending")] | length')
+          echo "active record-reward-comp runs: $active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run record-reward-comp.yml --ref "$GITHUB_REF_NAME"
+            echo "record-reward-comp restarted"
+          fi

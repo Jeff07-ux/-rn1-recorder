@@ -1,0 +1,56 @@
+name: record-reward-comp
+
+# Read-only recorder of Polymarket's published competition number for every reward market, every 15 minutes
+# (2026-12-25, approved by the user). It serves to recompute the $5,000 rewards paper accounts. See reward_comp/comp.py.
+# No orders, no accounts, no keys. Hours go to releases comp-YYYYMMDD. It ends with the order books of the rewards recorders.
+# A push of this file or of comp.py starts a 10-minute check, which then starts the long runs (330 minutes each) until UNTIL.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/record-reward-comp.yml
+      - reward_comp/comp.py
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to record in this run (max 335)"
+        default: "330"
+
+permissions:
+  contents: write  # hourly uploads to GitHub Releases
+  actions: write   # needed to start the next run
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MINUTES: ${{ inputs.minutes || '10' }}
+      UNTIL: "2026-12-29T02:00:00Z"   # keep the same value in watchdog.yml
+      REC_TAG_PREFIX: comp
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pytest
+      - run: python -m pytest -q reward_comp
+      - name: Record, and start the next run near the end
+        run: |
+          ( sleep $(( MINUTES * 60 - 180 ))
+            if [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+              for i in 1 2 3; do gh workflow run record-reward-comp.yml --ref "$GITHUB_REF_NAME" && break; sleep 20; done
+            fi ) &
+          chain=$!
+          ( while sleep 600; do python upload_hours.py || true; done ) &
+          uploader=$!
+          python reward_comp/comp.py --minutes "$MINUTES"
+          wait $chain
+          kill $uploader || true
+      - name: Upload the last hours
+        if: always()
+        run: python upload_hours.py --all
