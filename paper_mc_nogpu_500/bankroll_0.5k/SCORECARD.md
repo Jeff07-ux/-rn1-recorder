@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 48 (41.4 h of data).
-- **Reward:** $141.47 (pessimistic $66.92, optimistic $180.36).
-- **Fill PnL** (marked to mid): $-21.19 on 157 fills, $2,815 traded.
-- **Net:** $120.28, pessimistic $45.73. That is about $70 per day (pessimistic $27).
-- **Hours with a positive net:** 30 of 48.
+- **Hours replayed:** 49 (42.4 h of data).
+- **Reward:** $143.52 (pessimistic $67.70, optimistic $183.60).
+- **Fill PnL** (marked to mid): $-20.34 on 157 fills, $2,815 traded.
+- **Net:** $123.18, pessimistic $47.36. That is about $70 per day (pessimistic $27).
+- **Hours with a positive net:** 31 of 49.
 
-- **Open inventory now:** $128.05 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $95.89, pessimistic $21.34. Inventory at liquidation $103.66 against $128.05 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +24.06% (pessimistic +9.15%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
+- **Open inventory now:** $128.90 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $98.83, pessimistic $23.01. Inventory at liquidation $104.55 against $128.90 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +24.64% (pessimistic +9.47%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.9 h of data).
-- **Reward:** $44.42 (pessimistic $18.34, optimistic $64.74).
-- **Fill PnL** (marked to mid): $51.35 on 89 fills, $1,617 traded.
-- **Net:** $95.77, pessimistic $69.69. That is about $110 per day (pessimistic $80).
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $45.02 (pessimistic $18.57, optimistic $66.18).
+- **Fill PnL** (marked to mid): $53.59 on 84 fills, $1,421 traded.
+- **Net:** $98.61, pessimistic $72.17. That is about $111 per day (pessimistic $82).
 - **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/16 | 5 | 7 | 4.97 | -7.03 | -2.05 | -3.57 | -5.90 | 69 |
 | 20261223/17 | 5 | 4 | 5.62 | 2.68 | 8.30 | 6.39 | +2.17 | 66 |
 | 20261223/18 | 5 | 1 | 5.43 | 0.85 | 6.28 | 3.58 | +5.50 | 63 |
 | 20261223/19 | 5 | 6 | 4.28 | -5.83 | -1.55 | -3.90 | -2.81 | 102 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/10 | 7 | 2 | 3.05 | -1.80 | 1.25 | -0.47 | -2.75 | 70 |
 | 20261225/11 | 7 | 4 | 4.10 | 1.10 | 5.20 | 2.72 | +0.47 | 98 |
 | 20261225/12 | 8 | 9 | 4.16 | 0.01 | 4.18 | 1.74 | -4.58 | 128 |
+| 20261225/13 | 7 | 0 | 2.05 | 0.85 | 2.90 | 1.63 | +nan | 129 |
 
 ## Worst and best markets since start
 
@@ -84,10 +84,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
 | Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 3.24 | -5.08 | -1.84 |
-| Will no Fed rate cuts happen in 2027? | 1.71 | -2.25 | -0.53 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
-| Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.36 | 0.00 | 3.36 |
-| McEntee's Republican nomination odds hit 12% by March 31? | 3.18 | 1.10 | 4.28 |
+| Ex-Cuba leader Raul Castro in US custody by March 31, 2027? | 0.03 | 0.00 | 0.03 |
+| McEntee's Republican nomination odds dip to 5% by March 31? | 3.97 | -0.42 | 3.54 |
+| McEntee's Republican nomination odds hit 12% by March 31? | 3.39 | 1.10 | 4.49 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 6.22 | 0.00 | 6.22 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 16.23 | 0.09 | 16.32 |

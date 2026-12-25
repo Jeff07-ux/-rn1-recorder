@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 119 (102.5 h of data).
-- **Reward:** $258.25 (pessimistic $107.13, optimistic $363.56).
-- **Fill PnL** (marked to mid): $-356.92 on 483 fills, $9,123 traded.
-- **Net:** $-98.66, pessimistic $-249.78. That is about $-23 per day (pessimistic $-58).
-- **Hours with a positive net:** 59 of 119.
+- **Hours replayed:** 120 (103.5 h of data).
+- **Reward:** $259.26 (pessimistic $107.52, optimistic $365.14).
+- **Fill PnL** (marked to mid): $-356.82 on 483 fills, $9,123 traded.
+- **Net:** $-97.56, pessimistic $-249.30. That is about $-23 per day (pessimistic $-58).
+- **Hours with a positive net:** 60 of 120.
 
-- **Open inventory now:** $235.86 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-104.06, pessimistic $-255.18. Inventory at liquidation $230.46 against $235.86 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -19.73% (pessimistic -49.96%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $900 of bids.
+- **Open inventory now:** $235.95 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-102.77, pessimistic $-254.51. Inventory at liquidation $230.74 against $235.95 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -19.51% (pessimistic -49.86%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.9 h of data).
-- **Reward:** $47.97 (pessimistic $19.07, optimistic $63.98).
-- **Fill PnL** (marked to mid): $-19.52 on 54 fills, $1,159 traded.
-- **Net:** $28.45, pessimistic $-0.45. That is about $33 per day (pessimistic $-1).
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $48.62 (pessimistic $19.33, optimistic $65.05).
+- **Fill PnL** (marked to mid): $-19.33 on 54 fills, $1,159 traded.
+- **Net:** $29.28, pessimistic $-0.00. That is about $33 per day (pessimistic $-0).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/16 | 8 | 0 | 1.25 | -4.89 | -3.64 | -4.46 | +nan | 166 |
 | 20261223/17 | 10 | 0 | 3.80 | 1.43 | 5.24 | 2.98 | +nan | 168 |
 | 20261223/18 | 9 | 0 | 3.81 | -4.47 | -0.65 | -2.89 | +nan | 163 |
 | 20261223/19 | 10 | 1 | 6.73 | -4.76 | 1.97 | -1.11 | -7.50 | 172 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/10 | 9 | 4 | 1.93 | 13.35 | 15.28 | 14.11 | -3.15 | 168 |
 | 20261225/11 | 9 | 1 | 5.33 | 1.39 | 6.72 | 3.40 | -2.00 | 161 |
 | 20261225/12 | 7 | 6 | 2.82 | -0.53 | 2.29 | 0.56 | -2.78 | 236 |
+| 20261225/13 | 7 | 0 | 1.01 | 0.10 | 1.10 | 0.48 | +nan | 236 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 4.07 | 4.86 | 8.93 |
 | Liu Guoliang purged by March 31, 2027? | 3.95 | 6.54 | 10.49 |
 | O/U 7.5 Rounds | 18.30 | 3.38 | 21.68 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 14.56 | 12.45 | 27.01 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 46.03 | 13.73 | 59.75 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 14.63 | 12.93 | 27.56 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 46.22 | 13.73 | 59.95 |
