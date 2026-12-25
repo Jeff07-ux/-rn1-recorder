@@ -3826,3 +3826,50 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T21:59:22.265,exclusive,Highest temperature in NYC on December 26?,4,0.017,0.91286,308.05975
 2026-12-25T21:59:57.331,exclusive,Trump approval rating on December 25?,4,0.059,0.29501,232.07956
 2026-12-25T22:00:25.741,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,11.966,0.1,149.85
+2026-12-25T21:56:25.425,number,MagicBlock FDV above $20M one day after launch?,2,365.364,0.28906,25.07715
+2026-12-25T21:59:24.747,number,MagicBlock FDV above $20M one day after launch?,2,221.492,0.09104,26.27606
+2026-12-25T22:02:24.693,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,29.965,0.06513,19.98697
+2026-12-25T22:05:05.413,number,Abstract FDV above $800M one day after launch?,2,190.523,0.14935,18.29079
+2026-12-25T22:05:39.960,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,34.782,0.06513,19.98697
+2026-12-25T22:05:45.480,number,MagicBlock FDV above $20M one day after launch?,2,202.371,0.19005,25.07715
+2026-12-25T22:06:01.410,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,66.246,0.1,149.85
+2026-12-25T22:07:02.741,number,Will US unemployment reach at least 6.0% in 2026?,2,1.21,0.09303,0.0
+2026-12-25T22:07:05.295,number,Will US unemployment reach at least 6.0% in 2026?,2,10.358,0.09303,0.0
+2026-12-25T22:08:27.096,number,Abstract FDV above $800M one day after launch?,2,204.708,0.34747,20.05007
+2026-12-25T22:08:54.782,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,29.984,0.06513,19.98697
+2026-12-25T22:11:53.690,exclusive,Highest temperature in Shenzhen on December 26?,7,0.023,1.48649,2.99257
+2026-12-25T22:09:41.700,number,MagicBlock FDV above $20M one day after launch?,2,161.096,0.28906,22.45724
+2026-12-25T22:12:01.802,number,Abstract FDV above $800M one day after launch?,2,50.008,0.0503,114.94215
+2026-12-25T22:12:04.782,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,35.108,0.06513,19.98697
+2026-12-25T22:12:25.861,exclusive,Serbia Presidential Election First Round: 2nd Place,2,0.004,0.95212,29.71436
+2026-12-25T22:13:01.806,number,Abstract FDV above $800M one day after launch?,2,60.007,0.0503,114.94215
+2026-12-25T22:14:11.806,number,Abstract FDV above $800M one day after launch?,2,60.008,0.0503,114.94215
+2026-12-25T22:14:37.122,exclusive,"Who will get the second mandate to form a government in Israel by December 31, 2027?",5,5.139,0.08308,34.43285
+2026-12-25T22:14:52.948,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.98,0.1,149.85
+2026-12-25T22:14:57.544,exclusive,"Who will get the second mandate to form a government in Israel by December 31, 2027?",5,0.008,0.08507,21.99532
+2026-12-25T22:15:00.100,exclusive,"Who will get the second mandate to form a government in Israel by December 31, 2027?",5,0.005,0.08507,49.22953
+2026-12-25T22:15:04.412,exclusive,"Who will get the second mandate to form a government in Israel by December 31, 2027?",5,0.005,0.08507,19.99575
+2026-12-25T22:15:14.755,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,29.995,0.06513,19.98697
+2026-12-25T22:15:21.802,number,Abstract FDV above $800M one day after launch?,2,40.001,0.0503,114.94215
+2026-12-25T22:15:32.444,number,MagicBlock FDV above $20M one day after launch?,2,150.643,0.09104,25.07715
+2026-12-25T22:15:50.026,number,Will US unemployment reach at least 6.0% in 2026?,2,0.294,0.09303,0.0
+2026-12-25T22:15:55.583,number,Will US unemployment reach at least 6.0% in 2026?,2,0.986,0.09303,0.0
+2026-12-25T22:16:11.040,number,Abstract FDV above $800M one day after launch?,2,240.767,0.24841,19.37103
+2026-12-25T22:18:24.789,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,34.95,0.06513,19.98697
+2026-12-25T22:18:47.149,number,MagicBlock FDV above $20M one day after launch?,2,4.575,0.09104,0.0
+2026-12-25T22:17:26.520,number,Will US unemployment reach at least 6.0% in 2026?,2,449.901,0.09303,19.98139
+2026-12-25T22:20:20.424,number,Abstract FDV above $800M one day after launch?,2,191.384,0.34747,17.15727
+2026-12-25T22:21:23.957,number,MagicBlock FDV above $20M one day after launch?,2,204.756,0.09104,25.07715
+2026-12-25T22:21:39.881,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,34.799,0.06513,19.98697
+2026-12-25T22:23:59.045,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.43,0.1,149.85
+2026-12-25T22:24:49.768,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,29.958,0.06513,19.98697
+2026-12-25T22:25:17.398,number,Will US unemployment reach at least 6.0% in 2026?,2,6.413,0.29105,0.0
+2026-12-25T22:28:01.803,number,Abstract FDV above $800M one day after launch?,2,70.049,0.0503,114.94215
+2026-12-25T22:28:04.761,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,29.969,0.06513,19.98697
+2026-12-25T22:28:17.378,number,MagicBlock FDV above $20M one day after launch?,2,219.545,0.09104,25.07715
+2026-12-25T22:29:19.162,exclusive,Highest temperature in Paris on December 26?,8,0.004,0.51845,55.81863
+2026-12-25T22:29:19.174,exclusive,Highest temperature in Paris on December 26?,8,0.015,0.02338,86.09712
+2026-12-25T22:29:19.199,exclusive,Highest temperature in Paris on December 26?,8,0.016,0.11059,0.0
+2026-12-25T22:29:21.805,number,Abstract FDV above $800M one day after launch?,2,70.112,0.0503,114.94215
+2026-12-25T22:30:41.806,number,Abstract FDV above $800M one day after launch?,2,60.003,0.0503,114.94215
+2026-12-25T22:31:09.800,number,Will South Korea ETF (EWY) hit (HIGH) $150 in December?,2,34.94,0.06513,19.98697

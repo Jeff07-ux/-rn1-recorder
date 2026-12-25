@@ -82,3 +82,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-25T17:53:22.542,ms50,exclusive,missed,How many different countries will the US conduct military action against in 2026?,3,19,0.0,0.0
 2026-12-25T17:53:22.792,ms300,exclusive,missed,How many different countries will the US conduct military action against in 2026?,3,19,0.0,0.0
 2026-12-25T17:53:23.292,ms800,exclusive,missed,How many different countries will the US conduct military action against in 2026?,3,19,0.0,0.0
+2026-12-25T22:12:25.961,ms50,exclusive,undone,Serbia Presidential Election First Round: 2nd Place,2,20,0.0,-0.45399
+2026-12-25T22:12:26.461,ms300,exclusive,undone,Serbia Presidential Election First Round: 2nd Place,2,10,0.0,-0.227
+2026-12-25T22:12:26.661,ms800,exclusive,missed,Serbia Presidential Election First Round: 2nd Place,2,30,0.0,0.0
