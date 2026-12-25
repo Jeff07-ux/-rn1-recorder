@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 34 (29.2 h of data).
-- **Reward:** $112.83 (pessimistic $55.07, optimistic $137.51).
-- **Fill PnL** (marked to mid): $-12.93 on 123 fills, $2,207 traded.
-- **Net:** $99.90, pessimistic $42.14. That is about $82 per day (pessimistic $35).
-- **Hours with a positive net:** 18 of 34.
+- **Hours replayed:** 35 (30.2 h of data).
+- **Reward:** $113.82 (pessimistic $55.46, optimistic $139.34).
+- **Fill PnL** (marked to mid): $-9.35 on 126 fills, $2,228 traded.
+- **Net:** $104.46, pessimistic $46.11. That is about $83 per day (pessimistic $37).
+- **Hours with a positive net:** 19 of 35.
 
-- **Open inventory now:** $236.46 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $96.47, pessimistic $38.71. Inventory at liquidation $233.03 against $236.46 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +19.98% (pessimistic +8.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $161.04 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $102.50, pessimistic $44.15. Inventory at liquidation $159.08 against $161.04 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +20.89% (pessimistic +9.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.2 h of data).
-- **Reward:** $61.62 (pessimistic $28.65, optimistic $76.60).
-- **Fill PnL** (marked to mid): $1.60 on 88 fills, $1,752 traded.
-- **Net:** $63.22, pessimistic $30.24. That is about $75 per day (pessimistic $36).
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $60.28 (pessimistic $27.91, optimistic $76.03).
+- **Fill PnL** (marked to mid): $-1.15 on 91 fills, $1,773 traded.
+- **Net:** $59.13, pessimistic $26.76. That is about $69 per day (pessimistic $31).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
@@ -59,6 +59,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/22 | 7 | 10 | 0.44 | 6.58 | 7.02 | 6.75 | -1.37 | 318 |
 | 20261224/23 | 6 | 3 | 1.12 | 3.80 | 4.92 | 4.17 | -0.96 | 246 |
 | 20261225/00 | 7 | 5 | 0.70 | 76.95 | 77.66 | 77.23 | +6.02 | 236 |
+| 20261225/01 | 5 | 3 | 0.98 | 3.58 | 4.56 | 3.97 | +0.50 | 161 |
 
 ## Worst and best markets since start
 
@@ -67,9 +68,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Houthis successfully target shipping by December 31, 2026? | 5.19 | -45.11 | -39.92 |
 | Will PPI YoY be 5.2% or less in December? | 2.06 | -12.00 | -9.94 |
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 2.31 | -6.73 | -4.42 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
+| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 2.54 | -3.15 | -0.61 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.04 | 0.00 | 0.04 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
