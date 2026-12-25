@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 111 (95.4 h of data).
-- **Reward:** $227.02 (pessimistic $96.38, optimistic $322.59).
-- **Fill PnL** (marked to mid): $-249.24 on 491 fills, $10,224 traded.
-- **Net:** $-22.21, pessimistic $-152.86. That is about $-6 per day (pessimistic $-38).
-- **Hours with a positive net:** 62 of 111.
+- **Hours replayed:** 112 (96.4 h of data).
+- **Reward:** $229.10 (pessimistic $97.26, optimistic $325.86).
+- **Fill PnL** (marked to mid): $-243.89 on 495 fills, $10,361 traded.
+- **Net:** $-14.79, pessimistic $-146.64. That is about $-4 per day (pessimistic $-36).
+- **Hours with a positive net:** 63 of 112.
 
-- **Open inventory now:** $261.96 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-30.47, pessimistic $-161.12. Inventory at liquidation $253.70 against $261.96 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -4.44% (pessimistic -30.57%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $900 of bids.
+- **Open inventory now:** $193.80 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-22.34, pessimistic $-154.19. Inventory at liquidation $186.25 against $193.80 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -2.96% (pessimistic -29.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.2 h of data).
-- **Reward:** $40.88 (pessimistic $15.78, optimistic $57.13).
-- **Fill PnL** (marked to mid): $-85.52 on 102 fills, $1,808 traded.
-- **Net:** $-44.65, pessimistic $-69.74. That is about $-53 per day (pessimistic $-83).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $41.29 (pessimistic $16.00, optimistic $58.23).
+- **Fill PnL** (marked to mid): $-81.97 on 104 fills, $1,901 traded.
+- **Net:** $-40.68, pessimistic $-65.98. That is about $-48 per day (pessimistic $-78).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/09 | 8 | 2 | 1.52 | -0.01 | 1.51 | 0.58 | -0.44 | 232 |
 | 20261223/10 | 8 | 5 | 1.79 | -2.95 | -1.15 | -2.16 | -2.91 | 232 |
 | 20261223/11 | 7 | 0 | 2.15 | 1.18 | 3.34 | 2.15 | +nan | 233 |
 | 20261223/12 | 8 | 0 | 2.32 | 1.25 | 3.57 | 2.12 | +nan | 234 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/03 | 9 | 0 | 2.24 | 9.53 | 11.77 | 10.16 | +nan | 193 |
 | 20261225/04 | 8 | 0 | 1.10 | -0.87 | 0.23 | -0.46 | +nan | 193 |
 | 20261225/05 | 8 | 11 | 2.13 | -10.35 | -8.22 | -9.55 | -1.39 | 262 |
+| 20261225/06 | 8 | 4 | 2.08 | 5.34 | 7.42 | 6.22 | -1.26 | 194 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's annual inflation increase by ≤2.2% in December? | 2.54 | -11.24 | -8.69 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 9.27 | -16.92 | -7.65 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 0.37 | -6.00 | -5.63 |
-| Liu Guoliang purged by March 31, 2027? | 3.05 | 0.80 | 3.84 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 4.85 | -0.60 | 4.25 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
+| Will the US national average gas price be between $3.3400 and $3.3499 on Decembe | 4.39 | 4.87 | 9.25 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 12.92 | -1.83 | 11.09 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.04 | 7.81 | 12.85 |
 | O/U 7.5 Rounds | 19.22 | -3.00 | 16.22 |
 | Will Jake Paul win by decision? | 6.05 | 18.37 | 24.42 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 15.59 | 27.17 | 42.76 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 15.75 | 27.67 | 43.42 |
