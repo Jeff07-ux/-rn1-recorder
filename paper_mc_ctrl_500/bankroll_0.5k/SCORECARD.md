@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 42 (36.3 h of data).
-- **Reward:** $138.74 (pessimistic $63.95, optimistic $179.24).
-- **Fill PnL** (marked to mid): $-67.34 on 133 fills, $2,697 traded.
-- **Net:** $71.40, pessimistic $-3.38. That is about $47 per day (pessimistic $-2).
-- **Hours with a positive net:** 25 of 42.
+- **Hours replayed:** 44 (37.4 h of data).
+- **Reward:** $141.14 (pessimistic $64.78, optimistic $181.98).
+- **Fill PnL** (marked to mid): $-67.80 on 135 fills, $2,713 traded.
+- **Net:** $73.33, pessimistic $-3.02. That is about $47 per day (pessimistic $-2).
+- **Hours with a positive net:** 26 of 44.
 
-- **Open inventory now:** $162.99 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $66.83, pessimistic $-7.95. Inventory at liquidation $158.42 against $162.99 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +14.28% (pessimistic -0.68%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $900 of bids.
+- **Open inventory now:** $178.90 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $64.02, pessimistic $-12.33. Inventory at liquidation $169.59 against $178.90 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +14.67% (pessimistic -0.60%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $54.17 (pessimistic $21.87, optimistic $74.25).
-- **Fill PnL** (marked to mid): $-49.54 on 87 fills, $1,749 traded.
-- **Net:** $4.63, pessimistic $-27.67. That is about $5 per day (pessimistic $-31).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $47.93 (pessimistic $19.17, optimistic $65.61).
+- **Fill PnL** (marked to mid): $-50.41 on 82 fills, $1,569 traded.
+- **Net:** $-2.48, pessimistic $-31.24. That is about $-3 per day (pessimistic $-37).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
@@ -67,6 +67,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/05 | 8 | 5 | 2.97 | 3.34 | 6.31 | 4.63 | -1.50 | 101 |
 | 20261225/06 | 8 | 5 | 3.47 | -8.29 | -4.82 | -6.93 | -3.65 | 115 |
 | 20261225/07 | 7 | 3 | 4.17 | -5.59 | -1.42 | -3.74 | -2.24 | 163 |
+| 20261225/08 | 6 | 2 | 1.52 | -1.98 | -0.46 | -1.44 | +1.50 | 177 |
+| 20261225/08 | 6 | 0 | 0.88 | 1.51 | 2.39 | 1.81 | +nan | 179 |
 
 ## Worst and best markets since start
 
@@ -75,7 +77,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Houthis successfully target shipping by December 31, 2026? | 4.20 | -20.34 | -16.14 |
 | Will Trump veto the chip export bill? | 22.29 | -35.68 | -13.39 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 14.05 | -22.18 | -8.13 |
-| Will no Fed rate cuts happen in 2027? | 1.71 | -4.75 | -3.04 |
+| Will no Fed rate cuts happen in 2027? | 1.78 | -4.75 | -2.97 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.71 | -4.00 | -2.29 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 25.47 | -25.86 | -0.39 |
 | Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 5.24 | -5.23 | 0.01 |
