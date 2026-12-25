@@ -1,0 +1,1 @@
+Unmodified copies from github.com/YichengYang-Ethan/oracle3-prediction-market-agent, commit 0f207b3 (v1.5.0). Only market data, fees, constraint checks and the paper ledger; no trader or live code.

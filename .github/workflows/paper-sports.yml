@@ -1,0 +1,46 @@
+name: paper-sports
+
+# Oracle3 constraint scan of Polymarket sports markets (moneyline, spread, total), paper only (2026-12-25, asked for by the user).
+# See oracle3_sports/scan.py. Reads public data, places no orders, uses no secrets. Results: paper_sports/SCORECARD.md.
+# Oracle3 files in oracle3_sports/vendor are unmodified copies (Apache licence and notice included).
+# Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
+
+on:
+  push:                      # a push of this file starts the first run
+    paths:
+      - .github/workflows/paper-sports.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # needed to start the next run in the chain
+
+# Never two copies at once: the next run waits until this one has ended. Only a push of this file replaces a running copy at once (push right after a save).
+concurrency:
+  group: paper-sports
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install "httpx==0.29.0" "pydantic==2.14.4"
+      - name: Run the bot, save every 30 minutes, start the next run near the end
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNTIL: "2027-01-08T03:00:00Z"   # 14 days; keep the same value in watchdog.yml
+        run: |
+          until=$(date -u -d "$UNTIL" +%s)
+          export STOP=$(( $(date -u +%s) + 19500 ))
+          if [ "$STOP" -lt "$until" ]; then
+            ( sleep 19200 && gh workflow run paper-sports.yml --ref "$GITHUB_REF_NAME" && echo "next run started" ) &
+          else
+            STOP=$until
+          fi
+          bash sports_run.sh
