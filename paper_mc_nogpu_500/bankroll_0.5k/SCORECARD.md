@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 41 (35.3 h of data).
-- **Reward:** $123.07 (pessimistic $59.23, optimistic $153.82).
-- **Fill PnL** (marked to mid): $-19.61 on 141 fills, $2,387 traded.
-- **Net:** $103.46, pessimistic $39.62. That is about $70 per day (pessimistic $27).
-- **Hours with a positive net:** 23 of 41.
+- **Hours replayed:** 42 (36.3 h of data).
+- **Reward:** $126.52 (pessimistic $60.75, optimistic $158.55).
+- **Fill PnL** (marked to mid): $-19.66 on 142 fills, $2,475 traded.
+- **Net:** $106.85, pessimistic $41.09. That is about $71 per day (pessimistic $27).
+- **Hours with a positive net:** 24 of 42.
 
-- **Open inventory now:** $79.17 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $101.09, pessimistic $37.25. Inventory at liquidation $76.80 against $79.17 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +20.69% (pessimistic +7.92%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
+- **Open inventory now:** $67.12 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $105.50, pessimistic $39.74. Inventory at liquidation $65.77 against $67.12 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +21.37% (pessimistic +8.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $42.84 (pessimistic $17.70, optimistic $58.05).
-- **Fill PnL** (marked to mid): $-10.47 on 89 fills, $1,599 traded.
-- **Net:** $32.37, pessimistic $7.23. That is about $38 per day (pessimistic $9).
-- **Hours with a positive net:** 13 of 24.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $46.13 (pessimistic $19.11, optimistic $62.55).
+- **Fill PnL** (marked to mid): $-6.95 on 90 fills, $1,687 traded.
+- **Net:** $39.17, pessimistic $12.16. That is about $44 per day (pessimistic $14).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
@@ -66,6 +66,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/04 | 7 | 1 | 1.88 | -7.54 | -5.66 | -6.78 | -12.00 | 165 |
 | 20261225/05 | 6 | 5 | 1.97 | 2.34 | 4.31 | 3.20 | -1.50 | 121 |
 | 20261225/06 | 6 | 7 | 1.93 | -5.68 | -3.76 | -4.87 | -1.85 | 79 |
+| 20261225/07 | 8 | 1 | 3.45 | -0.05 | 3.40 | 1.47 | -3.00 | 67 |
 
 ## Worst and best markets since start
 
@@ -74,10 +75,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Houthis successfully target shipping by December 31, 2026? | 5.19 | -45.11 | -39.92 |
 | Will PPI YoY be 5.2% or less in December? | 2.06 | -12.00 | -9.94 |
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
-| Will South Korea's SA Unemployment Rate increase between November and December 2 | 2.79 | -6.41 | -3.62 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
-| Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 2.95 | -4.36 | -1.41 |
+| Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 3.24 | -5.08 | -1.84 |
+| Will no Fed rate cuts happen in 2027? | 1.38 | -2.25 | -0.87 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.36 | 0.00 | 3.36 |

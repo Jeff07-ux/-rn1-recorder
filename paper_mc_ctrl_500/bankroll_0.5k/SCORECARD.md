@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 41 (35.3 h of data).
-- **Reward:** $134.57 (pessimistic $62.10, optimistic $173.80).
-- **Fill PnL** (marked to mid): $-61.75 on 130 fills, $2,543 traded.
-- **Net:** $72.82, pessimistic $0.36. That is about $50 per day (pessimistic $0).
-- **Hours with a positive net:** 25 of 41.
+- **Hours replayed:** 42 (36.3 h of data).
+- **Reward:** $138.74 (pessimistic $63.95, optimistic $179.24).
+- **Fill PnL** (marked to mid): $-67.34 on 133 fills, $2,697 traded.
+- **Net:** $71.40, pessimistic $-3.38. That is about $47 per day (pessimistic $-2).
+- **Hours with a positive net:** 25 of 42.
 
-- **Open inventory now:** $114.75 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $67.47, pessimistic $-4.99. Inventory at liquidation $109.40 against $114.75 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +14.56% (pessimistic +0.07%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $1,000 of bids.
+- **Open inventory now:** $162.99 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $66.83, pessimistic $-7.95. Inventory at liquidation $158.42 against $162.99 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +14.28% (pessimistic -0.68%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $50.19 (pessimistic $20.13, optimistic $69.11).
-- **Fill PnL** (marked to mid): $-58.01 on 84 fills, $1,595 traded.
-- **Net:** $-7.82, pessimistic $-37.88. That is about $-9 per day (pessimistic $-45).
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $54.17 (pessimistic $21.87, optimistic $74.25).
+- **Fill PnL** (marked to mid): $-49.54 on 87 fills, $1,749 traded.
+- **Net:** $4.63, pessimistic $-27.67. That is about $5 per day (pessimistic $-31).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
@@ -66,6 +66,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/04 | 8 | 9 | 3.27 | -7.62 | -4.35 | -6.43 | -2.62 | 143 |
 | 20261225/05 | 8 | 5 | 2.97 | 3.34 | 6.31 | 4.63 | -1.50 | 101 |
 | 20261225/06 | 8 | 5 | 3.47 | -8.29 | -4.82 | -6.93 | -3.65 | 115 |
+| 20261225/07 | 7 | 3 | 4.17 | -5.59 | -1.42 | -3.74 | -2.24 | 163 |
 
 ## Worst and best markets since start
 
@@ -74,13 +75,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Houthis successfully target shipping by December 31, 2026? | 4.20 | -20.34 | -16.14 |
 | Will Trump veto the chip export bill? | 22.29 | -35.68 | -13.39 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 14.05 | -22.18 | -8.13 |
-| Will South Korea's SA Unemployment Rate increase between November and December 2 | 2.13 | -6.41 | -4.28 |
+| Will no Fed rate cuts happen in 2027? | 1.71 | -4.75 | -3.04 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.71 | -4.00 | -2.29 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 25.47 | -25.86 | -0.39 |
+| Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 5.24 | -5.23 | 0.01 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.02 | 0.00 | 0.02 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.04 | 0.00 | 0.04 |
-| Will no Fed rate cuts happen in 2027? | 1.62 | 0.45 | 2.07 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 10.29 | -8.07 | 2.22 |
+| O/U 5.5 Rounds | 1.57 | 0.00 | 1.57 |
+| Will the next governing coalition of New Zealand include National + ACT + NZF? | 1.86 | 0.00 | 1.86 |
 | Will the US national average gas price be between $3.3400 and $3.3499 on Decembe | 2.48 | 0.00 | 2.48 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 4.17 | 0.00 | 4.17 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |

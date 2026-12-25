@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 131 (113.0 h of data).
-- **Reward:** $94.51 (pessimistic $42.04, optimistic $129.50).
-- **Fill PnL** (marked to mid): $-100.15 on 200 fills, $3,519 traded.
-- **Net:** $-5.64, pessimistic $-58.11. That is about $-1 per day (pessimistic $-12).
-- **Hours with a positive net:** 72 of 131.
+- **Hours replayed:** 132 (114.0 h of data).
+- **Reward:** $94.57 (pessimistic $42.06, optimistic $129.58).
+- **Fill PnL** (marked to mid): $-105.65 on 201 fills, $3,571 traded.
+- **Net:** $-11.08, pessimistic $-63.59. That is about $-2 per day (pessimistic $-13).
+- **Hours with a positive net:** 72 of 132.
 
-- **Open inventory now:** $420.92 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-14.67, pessimistic $-67.14. Inventory at liquidation $411.89 against $420.92 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.13% (pessimistic -11.62%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $467.42 across 12 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-20.61, pessimistic $-73.12. Inventory at liquidation $457.89 against $467.42 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -2.22% (pessimistic -12.72%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $6.76 (pessimistic $2.68, optimistic $9.51).
-- **Fill PnL** (marked to mid): $-37.80 on 20 fills, $296 traded.
-- **Net:** $-31.04, pessimistic $-35.12. That is about $-37 per day (pessimistic $-42).
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $6.79 (pessimistic $2.68, optimistic $9.52).
+- **Fill PnL** (marked to mid): $-34.02 on 21 fills, $348 traded.
+- **Net:** $-27.23, pessimistic $-31.34. That is about $-31 per day (pessimistic $-35).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/10 | 3 | 3 | 1.07 | -2.68 | -1.61 | -2.25 | -0.55 | 398 |
 | 20261223/11 | 3 | 3 | 1.30 | -0.57 | 0.73 | 0.02 | +0.50 | 424 |
 | 20261223/12 | 2 | 0 | 0.80 | 8.67 | 9.47 | 8.96 | +nan | 432 |
 | 20261223/13 | 3 | 1 | 0.41 | -5.36 | -4.95 | -5.21 | +0.50 | 478 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/04 | 3 | 0 | 0.16 | -0.00 | 0.16 | 0.05 | +nan | 421 |
 | 20261225/05 | 3 | 0 | 0.14 | 0.00 | 0.14 | 0.04 | +nan | 421 |
 | 20261225/06 | 4 | 0 | 0.14 | -0.00 | 0.14 | 0.04 | +nan | 421 |
+| 20261225/07 | 4 | 1 | 0.06 | -5.50 | -5.44 | -5.48 | -2.00 | 467 |
 
 ## Worst and best markets since start
 
@@ -86,10 +86,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.22 | -7.60 | -4.38 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 0.88 | -4.05 | -3.17 |
+| O/U 5.5 Rounds | 1.01 | 0.00 | 1.01 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 1.11 | 0.00 | 1.11 |
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
-| Will no Fed rate cuts happen in 2027? | 1.82 | 0.50 | 2.32 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.68 | 24.20 | 33.88 |

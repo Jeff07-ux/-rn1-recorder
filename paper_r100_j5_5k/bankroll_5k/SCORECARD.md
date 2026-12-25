@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 147 (125.9 h of data).
-- **Reward:** $1,012.79 (pessimistic $412.00, optimistic $1,527.91).
-- **Fill PnL** (marked to mid): $-809.59 on 2,029 fills, $46,472 traded.
-- **Net:** $203.20, pessimistic $-397.59. That is about $39 per day (pessimistic $-76).
-- **Hours with a positive net:** 84 of 147.
+- **Hours replayed:** 148 (126.9 h of data).
+- **Reward:** $1,018.12 (pessimistic $414.37, optimistic $1,535.34).
+- **Fill PnL** (marked to mid): $-809.96 on 2,033 fills, $46,623 traded.
+- **Net:** $208.16, pessimistic $-395.58. That is about $39 per day (pessimistic $-75).
+- **Hours with a positive net:** 85 of 148.
 
-- **Open inventory now:** $3,388.13 across 107 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $73.30, pessimistic $-527.49. Inventory at liquidation $3,258.23 against $3,388.13 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.06% (pessimistic -7.95%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 47 markets with about $5,500 of bids.
+- **Open inventory now:** $3,438.46 across 108 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $61.54, pessimistic $-542.20. Inventory at liquidation $3,291.84 against $3,438.46 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.16% (pessimistic -7.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 48 markets with about $5,700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $114.57 (pessimistic $44.99, optimistic $163.30).
-- **Fill PnL** (marked to mid): $-168.51 on 363 fills, $6,906 traded.
-- **Net:** $-53.94, pessimistic $-123.52. That is about $-64 per day (pessimistic $-146).
-- **Hours with a positive net:** 14 of 24.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $119.74 (pessimistic $47.31, optimistic $170.48).
+- **Fill PnL** (marked to mid): $-141.13 on 367 fills, $7,057 traded.
+- **Net:** $-21.38, pessimistic $-93.82. That is about $-24 per day (pessimistic $-106).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/10 | 50 | 11 | 10.30 | -6.27 | 4.03 | -1.74 | -1.94 | 3,320 |
 | 20261223/11 | 49 | 6 | 9.14 | -4.02 | 5.12 | 0.03 | +0.85 | 3,327 |
 | 20261223/12 | 49 | 8 | 9.24 | 11.87 | 21.11 | 15.73 | -0.48 | 3,431 |
 | 20261223/13 | 55 | 8 | 7.64 | -15.26 | -7.62 | -12.23 | -11.24 | 3,356 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/04 | 46 | 13 | 6.34 | -12.37 | -6.02 | -9.73 | -5.39 | 3,434 |
 | 20261225/05 | 46 | 7 | 3.66 | 2.04 | 5.70 | 3.50 | +0.25 | 3,472 |
 | 20261225/06 | 47 | 8 | 5.89 | -7.56 | -1.67 | -5.18 | -1.77 | 3,388 |
+| 20261225/07 | 48 | 4 | 5.33 | -0.37 | 4.96 | 2.01 | -1.87 | 3,438 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Paul vs. Doumbe go the distance? | 4.13 | 41.45 | 45.59 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 12.57 | 34.12 | 46.70 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 23.00 | 49.29 | 72.29 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 23.15 | 51.70 | 74.85 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 18.90 | 63.29 | 82.19 |
