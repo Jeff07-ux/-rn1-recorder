@@ -2779,3 +2779,39 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T10:53:07.464,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.738,0.06513,24.99371
 2026-12-25T10:53:13.601,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,163.352,0.1,149.85
 2026-12-25T10:57:57.591,exclusive,Highest temperature in Wellington on December 26?,8,0.006,2.73023,139.45395
+2026-12-25T10:58:00.880,number,Will US unemployment reach at least 6.0% in 2026?,2,280.48,0.09303,19.98139
+2026-12-25T11:00:50.720,exclusive,Highest temperature in Lucknow on December 25?,3,81.329,0.09501,0.0
+2026-12-25T11:03:39.585,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.74,0.06513,24.99371
+2026-12-25T11:03:50.141,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.434,0.1,149.85
+2026-12-25T11:05:44.745,number,Will US unemployment reach at least 6.0% in 2026?,2,5.822,0.09303,0.0
+2026-12-25T11:06:03.007,number,Will US unemployment reach at least 6.0% in 2026?,2,0.921,0.09303,0.0
+2026-12-25T11:06:14.408,number,Will US unemployment reach at least 6.0% in 2026?,2,0.296,0.09303,0.0
+2026-12-25T11:06:19.918,number,Will US unemployment reach at least 6.0% in 2026?,2,7.014,0.29105,0.0
+2026-12-25T11:06:27.261,number,Will US unemployment reach at least 6.0% in 2026?,2,5.745,0.09303,19.98139
+2026-12-25T11:06:37.295,number,Will US unemployment reach at least 6.0% in 2026?,2,1.862,0.09303,0.0
+2026-12-25T11:06:39.316,number,Will US unemployment reach at least 6.0% in 2026?,2,5.611,0.29105,19.96159
+2026-12-25T11:10:44.431,exclusive,Highest temperature in Helsinki on December 27?,11,0.005,0.13538,59.99188
+2026-12-25T11:10:45.038,exclusive,Highest temperature in Helsinki on December 27?,11,0.19,0.03642,59.99781
+2026-12-25T11:05:03.718,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,656.548,0.53058,19.90383
+2026-12-25T11:09:09.410,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,130.493,0.1,149.85
+2026-12-25T11:11:08.402,exclusive,Highest temperature in Helsinki on December 27?,11,0.005,0.3334,0.0
+2026-12-25T11:11:08.692,exclusive,Highest temperature in Helsinki on December 27?,11,0.006,0.22459,26.39407
+2026-12-25T11:11:31.804,number,Abstract FDV above $800M one day after launch?,2,10.044,0.0503,114.94215
+2026-12-25T11:11:51.801,number,Abstract FDV above $800M one day after launch?,2,30.009,0.0503,114.94215
+2026-12-25T11:12:26.190,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.414,0.1,149.85
+2026-12-25T11:12:31.805,number,Abstract FDV above $800M one day after launch?,2,60.001,0.0503,114.94215
+2026-12-25T11:13:41.648,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.433,0.06513,24.99371
+2026-12-25T11:13:41.803,number,Abstract FDV above $800M one day after launch?,2,60.006,0.0503,114.94215
+2026-12-25T11:15:01.766,number,Abstract FDV above $800M one day after launch?,2,230.036,0.24841,20.56923
+2026-12-25T11:15:38.845,number,Will US unemployment reach at least 6.0% in 2026?,2,6.271,0.29105,0.0
+2026-12-25T11:15:45.445,number,Will US unemployment reach at least 6.0% in 2026?,2,5.495,0.39006,19.92199
+2026-12-25T11:15:51.273,number,Will US unemployment reach at least 6.0% in 2026?,2,28.96,0.39006,19.98139
+2026-12-25T11:16:02.674,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,58.593,0.24533,19.96091
+2026-12-25T11:16:20.579,number,Will US unemployment reach at least 6.0% in 2026?,2,10.666,0.19203,19.98139
+2026-12-25T11:16:31.506,number,Will US unemployment reach at least 6.0% in 2026?,2,11.164,0.39006,19.94179
+2026-12-25T10:51:41.767,number,Will Neuralink's valuation hit (LOW) $32.5B by December 31?,2,1822.82761,0.06513,19.95699
+2026-12-25T11:18:57.456,number,Abstract FDV above $800M one day after launch?,2,243.428,0.34747,17.15727
+2026-12-25T11:23:44.337,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.354,0.06513,24.99371
+2026-12-25T11:27:38.686,number,"Will Tesla, Inc. (TSLA) hit (LOW) $285 in December?",2,42.657,0.11082,17.98005
+2026-12-25T11:27:38.686,number,"Will Tesla, Inc. (TSLA) hit (LOW) $300 in December?",2,43.05,0.21575,20.05664
+2026-12-25T11:28:21.757,number,"Will Tesla, Inc. (TSLA) hit (LOW) $300 in December?",2,2.439,0.02557,19.99489
