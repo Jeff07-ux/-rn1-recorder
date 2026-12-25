@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 47 (40.4 h of data).
-- **Reward:** $137.30 (pessimistic $65.20, optimistic $174.55).
-- **Fill PnL** (marked to mid): $-21.20 on 148 fills, $2,544 traded.
-- **Net:** $116.10, pessimistic $43.99. That is about $69 per day (pessimistic $26).
-- **Hours with a positive net:** 29 of 47.
+- **Hours replayed:** 48 (41.4 h of data).
+- **Reward:** $141.47 (pessimistic $66.92, optimistic $180.36).
+- **Fill PnL** (marked to mid): $-21.19 on 157 fills, $2,815 traded.
+- **Net:** $120.28, pessimistic $45.73. That is about $70 per day (pessimistic $27).
+- **Hours with a positive net:** 30 of 48.
 
-- **Open inventory now:** $97.86 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $114.27, pessimistic $42.16. Inventory at liquidation $96.03 against $97.86 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +23.22% (pessimistic +8.80%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $128.05 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $95.89, pessimistic $21.34. Inventory at liquidation $103.66 against $128.05 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +24.06% (pessimistic +9.15%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $41.87 (pessimistic $17.17, optimistic $60.76).
-- **Fill PnL** (marked to mid): $59.63 on 83 fills, $1,382 traded.
-- **Net:** $101.50, pessimistic $76.80. That is about $120 per day (pessimistic $91).
+- **Hours replayed:** 24 (20.9 h of data).
+- **Reward:** $44.42 (pessimistic $18.34, optimistic $64.74).
+- **Fill PnL** (marked to mid): $51.35 on 89 fills, $1,617 traded.
+- **Net:** $95.77, pessimistic $69.69. That is about $110 per day (pessimistic $80).
 - **Hours with a positive net:** 18 of 24.
 
 ## By hour
@@ -72,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/09 | 7 | 0 | 2.58 | -0.64 | 1.94 | 0.48 | +nan | 49 |
 | 20261225/10 | 7 | 2 | 3.05 | -1.80 | 1.25 | -0.47 | -2.75 | 70 |
 | 20261225/11 | 7 | 4 | 4.10 | 1.10 | 5.20 | 2.72 | +0.47 | 98 |
+| 20261225/12 | 8 | 9 | 4.16 | 0.01 | 4.18 | 1.74 | -4.58 | 128 |
 
 ## Worst and best markets since start
 
@@ -83,10 +84,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
 | Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 3.24 | -5.08 | -1.84 |
-| Will no Fed rate cuts happen in 2027? | 1.65 | -2.25 | -0.59 |
+| Will no Fed rate cuts happen in 2027? | 1.71 | -2.25 | -0.53 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
-| Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.36 | 0.00 | 3.36 |
+| McEntee's Republican nomination odds hit 12% by March 31? | 3.18 | 1.10 | 4.28 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 6.22 | 0.00 | 6.22 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 16.23 | 0.09 | 16.32 |
