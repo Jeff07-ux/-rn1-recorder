@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 75 (75.4 h of data).
-- **Reward:** $73.63 (pessimistic $21.90, optimistic $81.31).
-- **Fill PnL** (marked to mid): $-28.34 on 95 fills, $2,099 traded.
-- **Net:** $45.29, pessimistic $-6.45. That is about $14 per day (pessimistic $-2).
-- **Hours with a positive net:** 54 of 75.
+- **Hours replayed:** 76 (76.4 h of data).
+- **Reward:** $73.91 (pessimistic $21.97, optimistic $81.60).
+- **Fill PnL** (marked to mid): $-25.81 on 103 fills, $2,197 traded.
+- **Net:** $48.10, pessimistic $-3.84. That is about $15 per day (pessimistic $-1).
+- **Hours with a positive net:** 55 of 76.
 
-- **Open inventory now:** $255.40 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $44.57, pessimistic $-7.17. Inventory at liquidation $254.68 against $255.40 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +9.06% (pessimistic -1.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Open inventory now:** $254.50 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $47.04, pessimistic $-4.90. Inventory at liquidation $253.44 against $254.50 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +9.62% (pessimistic -0.77%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.1 h of data).
-- **Reward:** $17.76 (pessimistic $3.78, optimistic $13.46).
-- **Fill PnL** (marked to mid): $1.50 on 13 fills, $250 traded.
-- **Net:** $19.26, pessimistic $5.28. That is about $19 per day (pessimistic $5).
+- **Reward:** $16.38 (pessimistic $3.27, optimistic $11.68).
+- **Fill PnL** (marked to mid): $4.46 on 21 fills, $347 traded.
+- **Net:** $20.84, pessimistic $7.73. That is about $21 per day (pessimistic $8).
 - **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/06 | 6 | 4 | 0.87 | 1.36 | 2.23 | 1.59 | -2.02 | 39 |
 | 20261223/07 | 5 | 3 | 1.22 | 2.61 | 3.83 | 2.98 | -0.40 | 39 |
 | 20261223/08 | 5 | 3 | 1.09 | -2.24 | -1.15 | -1.96 | -0.65 | 136 |
 | 20261223/09 | 6 | 0 | 1.20 | -1.58 | -0.37 | -1.09 | +nan | 134 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/06 | 3 | 1 | 0.19 | -0.00 | 0.19 | 0.07 | +0.20 | 208 |
 | 20261225/07 | 4 | 0 | 0.28 | -0.17 | 0.11 | -0.05 | +nan | 208 |
 | 20261225/08 | 3 | 3 | 0.11 | 0.88 | 0.99 | 0.93 | -1.18 | 255 |
+| 20261225/09 | 5 | 8 | 0.28 | 2.53 | 2.81 | 2.61 | +0.88 | 254 |
 
 ## Worst and best markets since start
 
@@ -86,9 +86,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.02 | 0.00 | 0.02 |
 | Will Édouard Philippe win the most votes in the first round of the 2027 French p | 0.03 | 0.00 | 0.03 |
-| Will Édouard Philippe win the most votes in the first round of the 2027 French p | 2.46 | 0.00 | 2.46 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 6.33 | -3.40 | 2.93 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.30 | 0.00 | 3.30 |
+| Will Trump veto the chip export bill? | 0.20 | 3.27 | 3.47 |
 | Will Take-Two report between 30 million and 33 million GTA VI units sold before  | 4.48 | 0.00 | 4.48 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 5.06 | 0.00 | 5.06 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 4.76 | 0.70 | 5.46 |
