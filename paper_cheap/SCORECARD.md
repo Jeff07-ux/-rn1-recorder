@@ -2,14 +2,14 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-25T00:00Z. Minutes without a good read: 5 of 1270. Signals: 43.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-25T00:30Z. Minutes without a good read: 5 of 1300. Signals: 43.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
-| Control | $986.43 | $983.02 | -2% | 23 | 0 | none yet | too few days | none yet | too few days |
-| Main | $986.43 | $983.02 | -2% | 23 | 0 | none yet | too few days | none yet | too few days |
-| Strong | $974.29 | $967.92 | -3% | 23 | 0 | none yet | too few days | none yet | too few days |
-| Experiment | $998.75 | $993.49 | -1% | 31 | 0 | none yet | too few days | none yet | too few days |
+| Control | $986.28 | $983.81 | -2% | 23 | 0 | none yet | too few days | none yet | too few days |
+| Main | $986.28 | $983.81 | -2% | 23 | 0 | none yet | too few days | none yet | too few days |
+| Strong | $973.8 | $968.73 | -3% | 23 | 0 | none yet | too few days | none yet | too few days |
+| Experiment | $1000.36 | $996.2 | -1% | 31 | 0 | none yet | too few days | none yet | too few days |
 
 ## Questions
 
