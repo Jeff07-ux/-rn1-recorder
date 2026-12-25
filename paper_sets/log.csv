@@ -579,3 +579,31 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-25T09:50:08Z,B,49,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 25?",9,0.56346,0.52625,,519,1798218000
 2026-12-25T09:50:10Z,B,49,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 25?",11,0.56446,0.5277,,521,1798218000
 2026-12-25T09:51:02Z,B,48,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 25?",20,0.67221,0.64007,,573,1798218000
+2026-12-25T09:53:58Z,B,49,buy,"Yes Will the price of Bitcoin be above $52,000 on December 25?",14,0.0888,0.08072,,749,1798218000
+2026-12-25T09:54:00Z,B,49,buy,"Yes Will the price of Bitcoin be above $52,000 on December 25?",6,0.08779,0.07939,,751,1798218000
+2026-12-25T09:58:07Z,A,52,buy,"No Will the price of Bitcoin be above $52,000 on December 25?",14,0.88928,0.89272,,2,1798218000
+2026-12-25T09:58:07Z,A,52,buy,"Yes Will the price of Bitcoin be above $54,000 on December 25?",14,0.01518,0.00237,,2,1798218000
+2026-12-25T09:58:07Z,D,37,buy,"No Will the price of Bitcoin be above $52,000 on December 25?",20,0.88949,0.89272,,2,1798218000
+2026-12-25T09:58:07Z,D,37,buy,"Yes Will the price of Bitcoin be above $54,000 on December 25?",20,0.01578,0.00237,,2,1798218000
+2026-12-25T09:58:08Z,B,50,buy,"No Will the price of Bitcoin be above $54,000 on December 25?",20,0.98713,0.99763,,999,1798218000
+2026-12-25T09:58:10Z,B,50,buy,"No Will the price of Bitcoin be between $52,000 and $54,000 on December 25?",20,0.91131,0.90465,,1001,1798218000
+2026-12-25T09:58:23Z,D,38,buy,"Yes Will the price of Bitcoin be above $50,000 on December 25?",20,0.66723,0.63185,,2,1798218000
+2026-12-25T09:58:23Z,D,38,buy,"No Will the price of Bitcoin be above $52,000 on December 25?",20,0.90288,0.90511,,2,1798218000
+2026-12-25T09:58:51Z,D,39,buy,"No Will the price of Bitcoin be above $48,000 on December 25?",20,0.03231,0.02114,,2,1798218000
+2026-12-25T09:58:51Z,D,39,buy,"Yes Will the price of Bitcoin be above $50,000 on December 25?",20,0.65578,0.62328,,2,1798218000
+2026-12-25T09:59:00Z,A,52,buy,"Yes Will the price of Bitcoin be between $52,000 and $54,000 on December 25?",14,0.09212,0.08324,,55,1798218000
+2026-12-25T09:59:01Z,D,37,buy,"Yes Will the price of Bitcoin be between $52,000 and $54,000 on December 25?",20,0.09082,0.08323,,56,1798218000
+2026-12-25T09:59:09Z,B,50,buy,"Yes Will the price of Bitcoin be above $52,000 on December 25?",20,0.09888,0.08707,,1060,1798218000
+2026-12-25T10:00:01Z,D,,merge,"Yes + No Will the price of Bitcoin be above $52,000 on December 25?",20,1.0,,,,1798218000
+2026-12-25T10:00:01Z,D,,merge,"Yes + No Will the price of Bitcoin be between $52,000 and $54,000 on December 25?",20,1.0,,,,1798218000
+2026-12-25T10:00:01Z,D,,merge,"Yes + No Will the price of Bitcoin be above $54,000 on December 25?",20,1.0,,,,1798218000
+2026-12-25T10:00:01Z,D,35,done,,20,,,0.06312,1112,1798218000
+2026-12-25T10:00:01Z,D,37,done,,20,,,0.06312,116,1798218000
+2026-12-25T10:01:01Z,D,38,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 25?",20,0.42694,0.45522,,160,1798218000
+2026-12-25T10:01:10Z,B,53,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 25?",20,0.42444,0.45451,,169,1798218000
+2026-12-25T10:01:10Z,B,53,buy,"Yes Will the price of Bitcoin be above $50,000 on December 25?",20,0.68218,0.64288,,169,1798218000
+2026-12-25T10:11:50Z,B,52,buy,"Yes Will the price of Bitcoin be between $52,000 and $54,000 on December 25?",20,0.07872,0.08895,,825,1798218000
+2026-12-25T10:11:50Z,B,52,buy,"Yes Will the price of Bitcoin be above $54,000 on December 25?",20,0.01313,0.00148,,825,1798218000
+2026-12-25T10:13:30Z,B,54,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 25?",14,0.3021,0.3353,,881,1798218000
+2026-12-25T10:13:30Z,B,54,buy,"No Will the price of Bitcoin be above $48,000 on December 25?",14,0.02654,0.01205,,881,1798218000
+2026-12-25T10:13:30Z,D,39,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 25?",20,0.3021,0.3353,,881,1798218000
