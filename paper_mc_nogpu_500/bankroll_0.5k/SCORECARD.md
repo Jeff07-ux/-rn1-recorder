@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 51 (43.9 h of data).
-- **Reward:** $146.87 (pessimistic $68.99, optimistic $187.97).
-- **Fill PnL** (marked to mid): $-43.47 on 157 fills, $2,815 traded.
-- **Net:** $103.40, pessimistic $25.52. That is about $56 per day (pessimistic $14).
-- **Hours with a positive net:** 32 of 51.
+- **Hours replayed:** 52 (44.9 h of data).
+- **Reward:** $148.93 (pessimistic $69.81, optimistic $191.09).
+- **Fill PnL** (marked to mid): $-42.82 on 158 fills, $2,857 traded.
+- **Net:** $106.12, pessimistic $26.99. That is about $57 per day (pessimistic $14).
+- **Hours with a positive net:** 33 of 52.
 
-- **Open inventory now:** $92.94 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $101.73, pessimistic $23.85. Inventory at liquidation $91.27 against $92.94 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +20.68% (pessimistic +5.10%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
+- **Open inventory now:** $114.68 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $104.49, pessimistic $25.36. Inventory at liquidation $113.05 against $114.68 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +21.22% (pessimistic +5.40%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $900 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $43.39 (pessimistic $17.91, optimistic $64.45).
-- **Fill PnL** (marked to mid): $34.13 on 64 fills, $1,013 traded.
-- **Net:** $77.52, pessimistic $52.03. That is about $89 per day (pessimistic $60).
-- **Hours with a positive net:** 18 of 24.
+- **Reward:** $43.49 (pessimistic $17.89, optimistic $64.83).
+- **Fill PnL** (marked to mid): $44.55 on 64 fills, $1,041 traded.
+- **Net:** $88.04, pessimistic $62.44. That is about $101 per day (pessimistic $72).
+- **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/19 | 5 | 6 | 4.28 | -5.83 | -1.55 | -3.90 | -2.81 | 102 |
 | 20261223/19 | 3 | 0 | 0.06 | 0.00 | 0.06 | 0.02 | +nan | 102 |
 | 20261223/20 | 5 | 2 | 3.45 | 2.09 | 5.54 | 3.43 | +3.44 | 133 |
 | 20261223/21 | 5 | 2 | 6.78 | -13.20 | -6.43 | -10.38 | +1.89 | 73 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/13 | 7 | 0 | 2.05 | 0.85 | 2.90 | 1.63 | +nan | 129 |
 | 20261225/17 | 8 | 0 | 1.10 | 0.67 | 1.77 | 1.09 | +nan | 130 |
 | 20261225/18 | 8 | 0 | 2.25 | -23.79 | -21.55 | -22.93 | +nan | 93 |
+| 20261225/19 | 9 | 1 | 2.06 | 0.65 | 2.72 | 1.47 | -1.50 | 115 |
 
 ## Worst and best markets since start
 
@@ -86,9 +86,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 3.24 | -5.08 | -1.84 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
-| McEntee's Republican nomination odds dip to 5% by March 31? | 4.28 | -0.44 | 3.84 |
+| McEntee's Republican nomination odds dip to 5% by March 31? | 4.40 | -0.63 | 3.76 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
-| McEntee's Republican nomination odds hit 12% by March 31? | 3.95 | 1.60 | 5.55 |
+| McEntee's Republican nomination odds hit 12% by March 31? | 4.23 | 1.60 | 5.83 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 6.22 | 0.00 | 6.22 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 16.23 | 0.09 | 16.32 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 20.72 | -3.12 | 17.61 |
