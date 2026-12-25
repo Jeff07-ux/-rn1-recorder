@@ -4,29 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 195 (168.3 h of data).
-- **Reward:** $12,087.06 (pessimistic $5,527.41, optimistic $16,416.21).
-- **Fill PnL** (marked to mid): $-6,780.47 on 18,242 fills, $360,218 traded.
-- **Net:** $5,306.59, pessimistic $-1,253.06. That is about $757 per day (pessimistic $-179).
-- **Hours with a positive net:** 113 of 195.
+- **Hours replayed:** 197 (169.4 h of data).
+- **Reward:** $12,148.06 (pessimistic $5,553.67, optimistic $16,498.72).
+- **Fill PnL** (marked to mid): $-7,280.93 on 18,315 fills, $361,287 traded.
+- **Net:** $4,867.14, pessimistic $-1,727.26. That is about $690 per day (pessimistic $-245).
+- **Hours with a positive net:** 113 of 197.
 
-- **Open inventory now:** $80,669.43 across 1435 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,751.23, pessimistic $-4,808.42. Inventory at liquidation $77,114.07 against $80,669.43 at mid.
+- **Open inventory now:** $80,320.28 across 1439 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,344.59, pessimistic $-5,249.81. Inventory at liquidation $76,797.73 against $80,320.28 at mid.
 - **Resting bids:** about $48,800 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.1 h of data).
-- **Reward:** $1,202.26 (pessimistic $527.59, optimistic $1,635.88).
-- **Fill PnL** (marked to mid): $52.41 on 1,824 fills, $35,061 traded.
-- **Net:** $1,254.66, pessimistic $580.00. That is about $1,428 per day (pessimistic $660).
-- **Hours with a positive net:** 11 of 24.
+- **Hours replayed:** 24 (20.2 h of data).
+- **Reward:** $1,145.59 (pessimistic $499.94, optimistic $1,554.73).
+- **Fill PnL** (marked to mid): $-688.75 on 1,789 fills, $33,124 traded.
+- **Net:** $456.84, pessimistic $-188.81. That is about $544 per day (pessimistic $-225).
+- **Hours with a positive net:** 9 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/06 | 365 | 183 | 85.31 | 22.87 | 108.19 | 61.47 | -1.21 | 67,335 |
-| 20261223/07 | 379 | 165 | 78.80 | -37.54 | 41.27 | -2.06 | -0.99 | 67,277 |
 | 20261223/08 | 381 | 107 | 60.81 | -40.47 | 20.34 | -14.44 | -0.97 | 67,588 |
 | 20261223/09 | 299 | 13 | 7.21 | -55.06 | -47.86 | -52.12 | -1.86 | 67,540 |
 | 20261223/09 | 374 | 62 | 48.79 | -11.92 | 36.87 | 8.05 | -1.28 | 67,939 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/00 | 346 | 46 | 47.23 | -95.22 | -47.99 | -74.96 | -1.99 | 79,326 |
 | 20261225/01 | 347 | 65 | 56.68 | 167.96 | 224.63 | 191.83 | -1.89 | 80,145 |
 | 20261225/02 | 358 | 86 | 65.93 | -265.02 | -199.09 | -235.83 | -1.89 | 80,669 |
+| 20261225/03 | 298 | 21 | 12.09 | -232.52 | -220.44 | -227.44 | +0.73 | 80,535 |
+| 20261225/03 | 358 | 52 | 48.91 | -267.93 | -219.02 | -246.75 | -0.84 | 80,320 |
 
 ## Worst and best markets since start
 
@@ -82,10 +82,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Stanford vs. Oregon State: O/U 65.5 | 4.30 | -480.04 | -475.74 |
 | Spread: Vikings (-4.5) | 6.37 | -455.47 | -449.10 |
 | Arizona State vs. Washington: O/U 47.5 | 0.28 | -445.50 | -445.22 |
+| Spread: Texans (-6.5) | 7.62 | -447.42 | -439.80 |
 | Appalachian State vs. Middle Tennessee: O/U 50.5 | 6.59 | -437.36 | -430.77 |
 | Liverpool FC vs. Tottenham Hotspur FC: Both Teams to Score | 2.16 | -416.00 | -413.84 |
 | Browns vs. Giants | 6.32 | -398.39 | -392.06 |
-| Lions vs. Vikings: O/U 46.5 | 9.60 | -356.47 | -346.87 |
 | Indiana vs. BYU | 1.87 | 461.65 | 463.52 |
 | Spread: Manchester City FC (-2.5) | 8.41 | 468.18 | 476.59 |
 | Spread: Wyoming (-1.5) | 3.05 | 476.47 | 479.52 |

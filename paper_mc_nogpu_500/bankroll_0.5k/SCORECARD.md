@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 36 (31.2 h of data).
-- **Reward:** $115.36 (pessimistic $56.04, optimistic $141.65).
-- **Fill PnL** (marked to mid): $-7.55 on 128 fills, $2,240 traded.
-- **Net:** $107.81, pessimistic $48.49. That is about $83 per day (pessimistic $37).
-- **Hours with a positive net:** 20 of 36.
+- **Hours replayed:** 38 (32.3 h of data).
+- **Reward:** $117.29 (pessimistic $56.80, optimistic $144.63).
+- **Fill PnL** (marked to mid): $-8.73 on 128 fills, $2,240 traded.
+- **Net:** $108.56, pessimistic $48.07. That is about $81 per day (pessimistic $36).
+- **Hours with a positive net:** 22 of 38.
 
-- **Open inventory now:** $174.84 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $105.23, pessimistic $45.91. Inventory at liquidation $172.26 against $174.84 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +21.56% (pessimistic +9.70%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $122.66 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $105.77, pessimistic $45.28. Inventory at liquidation $119.87 against $122.66 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +21.71% (pessimistic +9.61%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.1 h of data).
-- **Reward:** $59.06 (pessimistic $27.31, optimistic $74.67).
-- **Fill PnL** (marked to mid): $7.33 on 91 fills, $1,733 traded.
-- **Net:** $66.40, pessimistic $34.65. That is about $76 per day (pessimistic $39).
-- **Hours with a positive net:** 13 of 24.
+- **Hours replayed:** 24 (20.2 h of data).
+- **Reward:** $52.73 (pessimistic $23.62, optimistic $66.74).
+- **Fill PnL** (marked to mid): $26.11 on 86 fills, $1,662 traded.
+- **Net:** $78.84, pessimistic $49.73. That is about $94 per day (pessimistic $59).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
@@ -61,6 +61,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/00 | 7 | 5 | 0.70 | 76.95 | 77.66 | 77.23 | +6.02 | 236 |
 | 20261225/01 | 5 | 3 | 0.98 | 3.58 | 4.56 | 3.97 | +0.50 | 161 |
 | 20261225/02 | 7 | 2 | 1.55 | 1.80 | 3.35 | 2.38 | +1.33 | 175 |
+| 20261225/03 | 6 | 0 | 0.62 | -0.19 | 0.43 | 0.06 | +nan | 174 |
+| 20261225/03 | 6 | 0 | 1.30 | -0.99 | 0.32 | -0.48 | +nan | 123 |
 
 ## Worst and best markets since start
 
@@ -71,9 +73,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 2.95 | -3.15 | -0.20 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.04 | 0.00 | 0.04 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.05 | 0.00 | 0.05 |
+| Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.06 | 0.00 | 0.06 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.36 | 0.00 | 3.36 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |

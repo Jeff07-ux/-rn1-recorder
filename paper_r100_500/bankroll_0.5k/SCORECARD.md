@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 126 (109.0 h of data).
-- **Reward:** $93.94 (pessimistic $41.88, optimistic $128.89).
+- **Hours replayed:** 128 (110.0 h of data).
+- **Reward:** $94.07 (pessimistic $41.91, optimistic $129.03).
 - **Fill PnL** (marked to mid): $-100.15 on 200 fills, $3,519 traded.
-- **Net:** $-6.22, pessimistic $-58.28. That is about $-1 per day (pessimistic $-13).
-- **Hours with a positive net:** 68 of 126.
+- **Net:** $-6.08, pessimistic $-58.24. That is about $-1 per day (pessimistic $-13).
+- **Hours with a positive net:** 69 of 128.
 
 - **Open inventory now:** $420.92 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-16.08, pessimistic $-68.14. Inventory at liquidation $411.06 against $420.92 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.24% (pessimistic -11.66%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-16.77, pessimistic $-68.93. Inventory at liquidation $410.23 against $420.92 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.22% (pessimistic -11.65%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.1 h of data).
-- **Reward:** $8.84 (pessimistic $3.52, optimistic $13.39).
-- **Fill PnL** (marked to mid): $-50.52 on 23 fills, $323 traded.
-- **Net:** $-41.68, pessimistic $-46.99. That is about $-47 per day (pessimistic $-53).
+- **Hours replayed:** 24 (20.2 h of data).
+- **Reward:** $8.34 (pessimistic $3.31, optimistic $12.32).
+- **Fill PnL** (marked to mid): $-54.41 on 22 fills, $322 traded.
+- **Net:** $-46.07, pessimistic $-51.10. That is about $-55 per day (pessimistic $-61).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/06 | 4 | 8 | 2.28 | -4.10 | -1.82 | -3.41 | -0.99 | 413 |
-| 20261223/07 | 3 | 10 | 1.93 | -0.47 | 1.46 | 0.24 | +1.25 | 394 |
 | 20261223/08 | 2 | 5 | 1.63 | 1.44 | 3.08 | 2.20 | +0.65 | 378 |
 | 20261223/09 | 2 | 0 | 0.29 | 0.43 | 0.72 | 0.57 | +nan | 378 |
 | 20261223/09 | 3 | 5 | 1.49 | 2.17 | 3.66 | 2.82 | -0.00 | 397 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/00 | 3 | 0 | 0.16 | -0.00 | 0.16 | 0.05 | +nan | 421 |
 | 20261225/01 | 3 | 0 | 0.18 | -0.00 | 0.18 | 0.05 | +nan | 421 |
 | 20261225/02 | 4 | 0 | 0.18 | -0.00 | 0.18 | 0.05 | +nan | 421 |
+| 20261225/03 | 3 | 0 | 0.04 | -0.50 | -0.46 | -0.49 | +nan | 420 |
+| 20261225/03 | 3 | 0 | 0.10 | 0.50 | 0.60 | 0.53 | +nan | 421 |
 
 ## Worst and best markets since start
 
@@ -89,7 +89,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 1.11 | 0.00 | 1.11 |
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
-| Will no Fed rate cuts happen in 2027? | 1.24 | 0.50 | 1.74 |
+| Will no Fed rate cuts happen in 2027? | 1.38 | 0.50 | 1.88 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.68 | 24.20 | 33.88 |
