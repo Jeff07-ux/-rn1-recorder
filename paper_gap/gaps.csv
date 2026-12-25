@@ -2250,3 +2250,56 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T03:58:34.833,number,Abstract FDV above $1B one day after launch?,2,0.268,0.03711,59.97773
 2026-12-25T03:58:35.197,number,Abstract FDV above $1B one day after launch?,2,26.608,0.13805,59.97773
 2026-12-25T03:58:41.808,number,Abstract FDV above $400M one day after launch?,2,9.999,0.03711,59.97773
+2026-12-25T00:09:43.513,date,"Will Abstract launch a token by December 31, 2027?",2,14151.443,0.10861,8.99931
+2026-12-25T00:09:43.513,date,"Will Abstract launch a token by September 30, 2027?",2,14155.365,0.41134,8.96298
+2026-12-25T03:51:56.884,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,478.116,0.1,189.81
+2026-12-25T04:00:10.007,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,526.993,0.1,189.81
+2026-12-25T04:00:26.310,exclusive,Lowest temperature in Hong Kong on December 26?,11,0.028,1.3289,49.93355
+2026-12-25T04:02:11.802,number,Abstract FDV above $400M one day after launch?,2,70.266,0.03711,59.97773
+2026-12-25T04:03:18.842,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,44.388,0.1,149.85
+2026-12-25T04:03:31.801,number,Abstract FDV above $400M one day after launch?,2,70.043,0.03711,59.97773
+2026-12-25T04:04:51.803,number,Abstract FDV above $400M one day after launch?,2,70.847,0.03711,59.97773
+2026-12-25T04:05:11.994,exclusive,Highest temperature in Shanghai on December 26?,5,0.004,0.04242,39.99576
+2026-12-25T04:05:24.416,exclusive,Highest temperature in Shanghai on December 26?,5,0.004,0.04242,44.39529
+2026-12-25T04:06:11.802,number,Abstract FDV above $400M one day after launch?,2,70.215,0.03711,59.97773
+2026-12-25T04:07:31.802,number,Abstract FDV above $400M one day after launch?,2,10.005,0.03711,59.97773
+2026-12-25T04:07:51.802,number,Abstract FDV above $400M one day after launch?,2,60.005,0.03711,59.97773
+2026-12-24T22:49:23.621,exclusive,#2 Spotify song this week? (December 25),6,19798.07084,0.19002,0.08998
+2026-12-24T22:49:23.621,number,Probable FDV above $100M one day after launch?,2,19798.07084,1.15879,21.79449
+2026-12-24T22:49:23.856,number,Will inflation reach more than 6% in 2026?,2,19797.83575,0.09303,99.90698
+2026-12-24T22:49:23.868,number,Will the average Ornn H200 rental price in June 2027 be above $14.00?,2,19797.82375,0.1,1.55844
+2026-12-24T22:49:23.874,number,Abstract FDV above $800M one day after launch?,2,19797.81717,0.84467,47.37918
+2026-12-24T22:49:23.874,number,Unit FDV above $1B one day after launch?,2,19797.81717,0.7965,436.4954
+2026-12-24T22:49:23.874,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,19797.81717,0.1,160.52931
+2026-12-24T22:49:23.881,number,Reya FDV above $150M one day after launch?,2,19797.8103,0.097,9.9903
+2026-12-24T22:49:23.881,number,Reya FDV above $150M one day after launch?,2,19797.8103,0.19601,99.52454
+2026-12-24T22:49:23.890,number,Probable FDV above $100M one day after launch?,2,19797.80126,1.15879,16.04193
+2026-12-24T22:49:23.898,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,19797.79367,0.06513,4.99674
+2026-12-24T22:49:23.905,number,Hotstuff FDV above $150M one day after launch?,2,19797.78681,0.7965,3.32467
+2026-12-24T22:49:23.905,number,Will over 50 Senators vote for the Clarity Act?,2,19797.78681,0.68711,59.91675
+2026-12-24T22:49:23.933,number,Will over 50 Senators vote for the Clarity Act?,2,19797.75879,0.68711,21.5927
+2026-12-24T22:49:23.938,number,Probable FDV above $100M one day after launch?,2,19797.75338,0.16723,24.91826
+2026-12-24T22:49:23.938,number,"Will Chainlink reach $18 by December 31, 2026?",2,19797.75338,0.09104,4.99545
+2026-12-24T22:49:23.938,number,"Will Chainlink reach $22 by December 31, 2026?",2,19797.75338,0.09104,4.99545
+2026-12-24T22:49:23.938,number,"Will Chainlink reach $24 by December 31, 2026?",2,19797.75338,0.09104,4.99545
+2026-12-24T22:49:23.938,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,19797.75338,0.2,194.19084
+2026-12-24T22:49:23.938,number,Will the average Ornn H100 rental price in January 2027 be above $3.90?,2,19797.75338,0.1,12.26772
+2026-12-24T22:49:23.938,number,Will the average Ornn H200 rental price in January 2027 be above $9.50?,2,19797.75338,0.3,18.00582
+2026-12-24T22:49:23.958,number,Reya FDV above $150M one day after launch?,2,19797.73323,0.19601,99.52454
+2026-12-24T22:49:23.958,number,Will inflation reach more than 5% in 2026?,2,19797.73323,0.19402,149.70897
+2026-12-25T02:54:11.501,number,Will Palantir Technologies Inc. (PLTR) hit (LOW) $174 in December?,2,5110.19106,0.0059,19.99882
+2026-12-25T03:07:00.767,number,Will Alphabet Inc. (GOOGL) hit (LOW) $220 in December?,2,4340.9245,0.18005,184.98633
+2026-12-25T03:17:48.234,number,Abstract FDV above $1.5B one day after launch?,2,3203.07,0.13805,19.59236
+2026-12-25T03:17:48.234,number,Abstract FDV above $2B one day after launch?,2,3203.07,0.13805,19.59236
+2026-12-25T03:17:48.234,number,Abstract FDV above $600M one day after launch?,2,3203.07,0.13805,19.59236
+2026-12-25T03:24:10.447,number,MagicBlock FDV above $60M one day after launch?,2,3311.24506,0.07922,0.0
+2026-12-25T03:59:01.811,number,Abstract FDV above $1B one day after launch?,2,729.493,0.13805,59.97773
+2026-12-25T04:09:01.804,number,Abstract FDV above $400M one day after launch?,2,60.003,0.03711,89.9666
+2026-12-25T04:10:11.806,number,Abstract FDV above $400M one day after launch?,2,59.498,0.03711,89.9666
+2026-12-25T04:10:45.415,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,494.585,0.1,189.81
+2026-12-25T04:12:35.910,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,2.594,0.1,149.85
+2026-12-25T04:13:30.335,date,"Will Abstract launch a token by September 30, 2027?",2,351.35706,0.11405,57.89134
+2026-12-25T04:17:14.914,number,MagicBlock FDV above $100M one day after launch?,2,126.77806,0.07922,6.4349
+2026-12-25T04:17:21.805,number,Abstract FDV above $800M one day after launch?,2,10.303,0.0522,79.76834
+2026-12-25T04:17:41.805,number,Abstract FDV above $800M one day after launch?,2,70.046,0.0522,79.76834
+2026-12-25T04:19:01.803,number,Abstract FDV above $800M one day after launch?,2,19.88906,0.0522,79.76834
