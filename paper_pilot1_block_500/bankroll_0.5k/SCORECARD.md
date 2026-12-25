@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 114 (97.5 h of data).
-- **Reward:** $235.69 (pessimistic $101.82, optimistic $336.96).
-- **Fill PnL** (marked to mid): $-176.70 on 509 fills, $11,030 traded.
-- **Net:** $58.99, pessimistic $-74.88. That is about $15 per day (pessimistic $-18).
-- **Hours with a positive net:** 65 of 114.
+- **Hours replayed:** 115 (98.5 h of data).
+- **Reward:** $238.41 (pessimistic $102.92, optimistic $341.16).
+- **Fill PnL** (marked to mid): $-176.77 on 518 fills, $11,158 traded.
+- **Net:** $61.65, pessimistic $-73.85. That is about $15 per day (pessimistic $-18).
+- **Hours with a positive net:** 66 of 115.
 
-- **Open inventory now:** $150.25 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $56.69, pessimistic $-77.18. Inventory at liquidation $147.95 against $150.25 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +11.80% (pessimistic -14.98%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $900 of bids.
+- **Open inventory now:** $251.19 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $56.32, pessimistic $-79.18. Inventory at liquidation $245.86 against $251.19 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +12.33% (pessimistic -14.77%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.2 h of data).
-- **Reward:** $43.04 (pessimistic $18.22, optimistic $61.49).
-- **Fill PnL** (marked to mid): $-104.65 on 80 fills, $1,661 traded.
-- **Net:** $-61.61, pessimistic $-86.43. That is about $-73 per day (pessimistic $-103).
+- **Reward:** $40.54 (pessimistic $16.46, optimistic $60.20).
+- **Fill PnL** (marked to mid): $-112.71 on 81 fills, $1,671 traded.
+- **Net:** $-72.17, pessimistic $-96.26. That is about $-86 per day (pessimistic $-115).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/09 | 8 | 0 | 0.67 | 0.18 | 0.85 | 0.47 | +nan | 196 |
 | 20261223/09 | 9 | 6 | 2.05 | -0.47 | 1.58 | 0.33 | -0.04 | 217 |
 | 20261223/10 | 8 | 5 | 2.67 | -0.14 | 2.53 | 1.02 | -2.03 | 240 |
 | 20261223/11 | 7 | 4 | 2.28 | -0.27 | 2.00 | 0.68 | +0.23 | 253 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/03 | 6 | 0 | 0.71 | -1.39 | -0.68 | -1.09 | +nan | 221 |
 | 20261225/03 | 7 | 1 | 1.33 | -5.48 | -4.15 | -4.97 | -4.50 | 254 |
 | 20261225/04 | 8 | 5 | 1.63 | 4.67 | 6.30 | 5.28 | -2.54 | 150 |
+| 20261225/05 | 7 | 9 | 2.73 | -0.07 | 2.66 | 1.03 | +0.05 | 251 |
 
 ## Worst and best markets since start
 
@@ -87,10 +87,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Paul win by KO/TKO/DQ? | 6.45 | -13.51 | -7.06 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.30 | -4.00 | -2.70 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 10.78 | -6.31 | 4.47 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 18.23 | -13.57 | 4.67 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 4.67 | 0.00 | 4.67 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.04 | 0.00 | 5.04 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 2.39 | 3.34 | 5.73 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 14.36 | -0.32 | 14.05 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 19.25 | -13.47 | 5.78 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 14.47 | 0.67 | 15.14 |
 | O/U 7.5 Rounds | 19.92 | 3.38 | 23.29 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.80 | 45.94 | 58.74 |
