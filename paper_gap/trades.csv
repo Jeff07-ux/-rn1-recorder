@@ -70,3 +70,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-25T14:22:17.887,ms50,exclusive,undone,Highest temperature in Toronto on December 25?,5,5,0.0,-0.0102
 2026-12-25T14:22:18.387,ms300,exclusive,undone,Highest temperature in Toronto on December 25?,5,5,0.0,-0.0102
 2026-12-25T14:22:19.387,ms800,exclusive,undone,Highest temperature in Toronto on December 25?,5,5,0.0,-0.0102
+2026-12-25T15:26:08.073,ms50,exclusive,undone,"Donald Trump # Truth Social posts December 18 - December 25, 2026?",3,20,0.0,-0.22297
+2026-12-25T15:26:08.573,ms300,exclusive,undone,"Donald Trump # Truth Social posts December 18 - December 25, 2026?",3,20,0.0,-0.22297
+2026-12-25T15:26:09.573,ms800,exclusive,undone,"Donald Trump # Truth Social posts December 18 - December 25, 2026?",3,20,0.0,-0.22297
