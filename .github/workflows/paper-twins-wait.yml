@@ -1,0 +1,49 @@
+name: paper-twins-wait
+
+# Three $500 paper accounts that test two changes to the twin-market account (2026-12-25, approved by the user): wait until a gap is 1 second old, and one side first.
+# See paper_twins_wait.py. No real orders, no secrets. New hours from 2026122512, on the recordings of record-levels. The account paper_twins is not touched.
+
+on:
+  push:                      # a push of this file proves that it runs
+    paths:
+      - .github/workflows/paper-twins-wait.yml
+  workflow_dispatch:
+  workflow_run:              # after each run of paper-twins, which starts after each new hour
+    workflows: [paper-twins]
+    types: [completed]
+  schedule:
+    - cron: "23 */2 * * *"   # backup; a late run catches up, up to 8 hours at a time
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-twins-wait
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install requests pyarrow pandas numpy
+      - name: Replay new hours
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RN1_ROOT: ${{ github.workspace }}
+        run: python paper_twins_wait.py hourly
+      - name: Commit ledgers and scorecard
+        if: always()
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          [ -d paper_twins_wait ] && git add paper_twins_wait
+          git diff --cached --quiet && exit 0
+          git commit -q -m "paper-twins-wait: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done
+          exit 1
