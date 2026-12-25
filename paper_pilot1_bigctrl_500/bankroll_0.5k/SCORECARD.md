@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/13.
 
 ## Since start
-- **Hours replayed:** 88 (75.2 h of data).
-- **Reward:** $199.98 (pessimistic $83.04, optimistic $283.38).
-- **Fill PnL** (marked to mid): $-305.19 on 341 fills, $6,016 traded.
-- **Net:** $-105.21, pessimistic $-222.15. That is about $-34 per day (pessimistic $-71).
-- **Hours with a positive net:** 44 of 88.
+- **Hours replayed:** 89 (76.2 h of data).
+- **Reward:** $202.34 (pessimistic $83.97, optimistic $285.95).
+- **Fill PnL** (marked to mid): $-314.79 on 342 fills, $6,050 traded.
+- **Net:** $-112.45, pessimistic $-230.82. That is about $-35 per day (pessimistic $-73).
+- **Hours with a positive net:** 44 of 89.
 
-- **Open inventory now:** $213.40 across 9 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-111.24, pessimistic $-228.18. Inventory at liquidation $207.37 against $213.40 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -21.04% (pessimistic -44.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,300 of bids.
+- **Open inventory now:** $237.45 across 9 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-114.81, pessimistic $-233.18. Inventory at liquidation $235.09 against $237.45 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -22.49% (pessimistic -46.16%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.2 h of data).
-- **Reward:** $38.71 (pessimistic $16.28, optimistic $55.30).
-- **Fill PnL** (marked to mid): $-53.38 on 59 fills, $943 traded.
-- **Net:** $-14.68, pessimistic $-37.11. That is about $-17 per day (pessimistic $-44).
-- **Hours with a positive net:** 15 of 24.
+- **Reward:** $36.75 (pessimistic $15.61, optimistic $52.65).
+- **Fill PnL** (marked to mid): $-63.84 on 60 fills, $976 traded.
+- **Net:** $-27.10, pessimistic $-48.23. That is about $-32 per day (pessimistic $-57).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/02 | 10 | 3 | 2.03 | -3.13 | -1.10 | -2.36 | -2.43 | 189 |
 | 20261223/03 | 10 | 0 | 1.10 | 0.81 | 1.91 | 1.24 | +nan | 190 |
 | 20261223/04 | 10 | 7 | 2.34 | -5.26 | -2.91 | -4.37 | -2.01 | 229 |
 | 20261223/05 | 9 | 1 | 3.66 | -28.31 | -24.65 | -26.80 | -2.10 | 213 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/21 | 10 | 1 | 0.53 | -2.03 | -1.50 | -1.83 | -0.00 | 244 |
 | 20261224/21 | 10 | 0 | 0.21 | -0.94 | -0.74 | -0.85 | +nan | 243 |
 | 20261224/22 | 11 | 1 | 0.97 | -31.11 | -30.14 | -30.75 | +0.00 | 213 |
+| 20261224/23 | 9 | 1 | 2.36 | -9.60 | -7.24 | -8.67 | +0.50 | 237 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 4.07 | 4.86 | 8.93 |
 | Liu Guoliang purged by March 31, 2027? | 3.95 | 6.54 | 10.49 |
 | O/U 7.5 Rounds | 18.30 | -3.44 | 14.86 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 24.99 | -3.17 | 21.82 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 13.37 | 13.97 | 27.34 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 26.63 | -9.79 | 16.84 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 13.42 | 10.49 | 23.91 |
