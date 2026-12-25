@@ -60,12 +60,8 @@ jobs:
                 -f hours="$HOURS" -f chain=$((CHAIN > 0 ? CHAIN - 1 : 0)) -f max_markets="$MAXM" \
               && echo "next run started" ) &
           fi
-          # 11 minutes after each uploaded hour (its markets have settled by then), start the paper account
-          ( while sleep 600; do
-              if python upload_hours.py | tee /dev/stderr | grep -q " upload "; then
-                ( sleep 660; gh workflow run paper-btc.yml --ref "$GITHUB_REF_NAME" || true ) &
-              fi
-            done ) &
+          # upload each finished hour (the paper account that used them was stopped on 2026-12-25)
+          ( while sleep 600; do python upload_hours.py || true; done ) &
           python record.py --mode btc --window 1.0 --max-markets "$MAXM" --hours "$HOURS"
 
       - name: Upload last hours to the release
