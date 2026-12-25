@@ -79,3 +79,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-25T16:45:27.287,ms50,exclusive,undone,"""Werwulf"" Opening Weekend Box Office?",7,8,0.0,-0.47195
 2026-12-25T16:45:27.787,ms300,exclusive,undone,"""Werwulf"" Opening Weekend Box Office?",7,8,0.0,-0.47195
 2026-12-25T16:45:28.787,ms800,exclusive,undone,"""Werwulf"" Opening Weekend Box Office?",7,8,0.0,-0.46388
+2026-12-25T17:53:22.542,ms50,exclusive,missed,How many different countries will the US conduct military action against in 2026?,3,19,0.0,0.0
+2026-12-25T17:53:22.792,ms300,exclusive,missed,How many different countries will the US conduct military action against in 2026?,3,19,0.0,0.0
+2026-12-25T17:53:23.292,ms800,exclusive,missed,How many different countries will the US conduct military action against in 2026?,3,19,0.0,0.0
