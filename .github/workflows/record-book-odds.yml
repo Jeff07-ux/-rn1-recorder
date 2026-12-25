@@ -1,0 +1,62 @@
+name: record-book-odds
+
+# Read-only recorder of DraftKings odds and scores from ESPN's public scoreboard (2026-12-25), to test whether bookmaker odds lead Polymarket.
+# No accounts, no keys, no orders. One file per run goes to releases book-YYYYMMDD, saved every 30 minutes.
+# Each run starts the next one 5 minutes before it ends, until UNTIL. A push of this file starts a 4-minute check, which then starts the long runs.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/record-book-odds.yml
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to record in this run (max 335)"
+        default: "330"
+
+permissions:
+  contents: write  # uploads to GitHub Releases
+  actions: write   # needed to start the next run
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MINUTES: ${{ inputs.minutes || '4' }}
+      UNTIL: "2027-01-07T00:00:00Z"
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: "1"
+    defaults:
+      run:
+        working-directory: flaznorp
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: flaznorp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q aiohttp
+      - name: Record, and start the next run near the end
+        run: |
+          tag=book-$(date -u +%Y%m%d); file=book_$(date -u +%H%M)_$GITHUB_RUN_ID.jsonl.gz
+          echo "tag=$tag" >> "$GITHUB_ENV"; echo "file=$file" >> "$GITHUB_ENV"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$tag" --notes "DraftKings odds and scores from ESPN's public scoreboard, one line per change." --latest=false || true
+          before=$(( MINUTES > 10 ? MINUTES * 60 - 300 : MINUTES * 60 - 30 ))
+          ( sleep $before
+            if [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+              for i in 1 2 3; do gh workflow run record-book-odds.yml --ref "$GITHUB_REF_NAME" && break; sleep 20; done
+            fi ) &
+          next=$!
+          ( while sleep 1800; do mkdir -p up && cp "$file" "up/$file" && gh release upload "$tag" "up/$file" --clobber || true; done ) &
+          saver=$!
+          python -m ingest.book_odds "$file" $(( MINUTES * 60 )) || true
+          kill $saver || true
+          wait $next || true
+      - name: Send the file
+        if: always()
+        run: gh release upload "$tag" "$file" --clobber
