@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 44 (37.4 h of data).
-- **Reward:** $141.14 (pessimistic $64.78, optimistic $181.98).
-- **Fill PnL** (marked to mid): $-67.80 on 135 fills, $2,713 traded.
-- **Net:** $73.33, pessimistic $-3.02. That is about $47 per day (pessimistic $-2).
-- **Hours with a positive net:** 26 of 44.
+- **Hours replayed:** 45 (38.4 h of data).
+- **Reward:** $143.45 (pessimistic $65.74, optimistic $185.75).
+- **Fill PnL** (marked to mid): $-89.39 on 142 fills, $2,776 traded.
+- **Net:** $54.06, pessimistic $-23.66. That is about $34 per day (pessimistic $-15).
+- **Hours with a positive net:** 26 of 45.
 
-- **Open inventory now:** $178.90 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $64.02, pessimistic $-12.33. Inventory at liquidation $169.59 against $178.90 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +14.67% (pessimistic -0.60%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $800 of bids.
+- **Open inventory now:** $189.54 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $45.84, pessimistic $-31.88. Inventory at liquidation $181.32 against $189.54 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.81% (pessimistic -4.73%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $47.93 (pessimistic $19.17, optimistic $65.61).
-- **Fill PnL** (marked to mid): $-50.41 on 82 fills, $1,569 traded.
-- **Net:** $-2.48, pessimistic $-31.24. That is about $-3 per day (pessimistic $-37).
-- **Hours with a positive net:** 13 of 24.
+- **Reward:** $47.60 (pessimistic $19.17, optimistic $65.62).
+- **Fill PnL** (marked to mid): $-75.17 on 88 fills, $1,563 traded.
+- **Net:** $-27.57, pessimistic $-56.00. That is about $-33 per day (pessimistic $-66).
+- **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
@@ -69,6 +69,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/07 | 7 | 3 | 4.17 | -5.59 | -1.42 | -3.74 | -2.24 | 163 |
 | 20261225/08 | 6 | 2 | 1.52 | -1.98 | -0.46 | -1.44 | +1.50 | 177 |
 | 20261225/08 | 6 | 0 | 0.88 | 1.51 | 2.39 | 1.81 | +nan | 179 |
+| 20261225/09 | 8 | 7 | 2.32 | -21.59 | -19.27 | -20.64 | -2.64 | 190 |
 
 ## Worst and best markets since start
 
@@ -76,12 +77,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Will the Houthis successfully target shipping by December 31, 2026? | 4.20 | -20.34 | -16.14 |
 | Will Trump veto the chip export bill? | 22.29 | -35.68 | -13.39 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 13.88 | -25.14 | -11.26 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 14.05 | -22.18 | -8.13 |
-| Will no Fed rate cuts happen in 2027? | 1.78 | -4.75 | -2.97 |
+| Will the Ornn B200 Index be at least $7.00 on December 31, 2026? | 0.94 | -4.00 | -3.06 |
+| Will no Fed rate cuts happen in 2027? | 1.83 | -4.75 | -2.91 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.71 | -4.00 | -2.29 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 25.47 | -25.86 | -0.39 |
-| Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 5.24 | -5.23 | 0.01 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.02 | 0.00 | 0.02 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 0.71 | -2.87 | -2.16 |
 | O/U 5.5 Rounds | 1.57 | 0.00 | 1.57 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 1.86 | 0.00 | 1.86 |
 | Will the US national average gas price be between $3.3400 and $3.3499 on Decembe | 2.48 | 0.00 | 2.48 |
