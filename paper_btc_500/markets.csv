@@ -4201,3 +4201,11 @@ q7_all,2026-12-24T21:00,4h,btc-updown-4h-1798131600,12.56,0.0,-6.2544
 only_1h_to_day,2026-12-24T22:00,1h,btc-updown-1h-1798146000,0.0,47.41,-13.9739
 only_1h_to_day,2026-12-24T22:00,above_1h,bitcoin-above-48800-on-december-24-2026-5pm-et,5.0,0.0,-1.0
 only_1h_to_day,2026-12-24T22:00,above_1h,bitcoin-above-48600-on-december-24-2026-5pm-et,18.22,0.0,-6.3854
+only_1h_to_day,2026-12-24T23:00,1h,btc-updown-1h-1798149600,0.0,42.1,-12.4612
+only_1h_to_day,2026-12-24T23:00,above_1h,bitcoin-above-48600-on-december-24-2026-6pm-et,0.0,4.0,-0.035
+only_1h_to_day,2026-12-24T23:00,above_1h,bitcoin-above-48800-on-december-24-2026-6pm-et,0.0,41.66,-23.3142
+only_1h_to_day,2026-12-24T23:00,above_1h,bitcoin-above-49000-on-december-24-2026-6pm-et,0.0,12.56,8.1441
+only_1h_to_day,2026-12-24T23:00,above_1h,bitcoin-above-49400-on-december-24-2026-6pm-et,50.05,0.0,-6.3065
+only_1h_to_day,2026-12-24T23:00,above_1h,bitcoin-above-49200-on-december-24-2026-6pm-et,58.56,0.0,-23.4568
+only_1h_to_day,2026-12-24T23:00,above_1h,bitcoin-above-49600-on-december-24-2026-6pm-et,40.25,0.0,-5.9028
+only_1h_to_day,2026-12-24T23:00,above_1h,bitcoin-above-49800-on-december-24-2026-6pm-et,11.05,0.0,-1.0724
