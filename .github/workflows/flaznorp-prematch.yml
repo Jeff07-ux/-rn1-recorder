@@ -1,0 +1,74 @@
+name: flaznorp-prematch
+
+# Forward test of resting orders before kick-off (2026-12-25), simulated on our own recordings. See flaznorp/src/sim/prematch.py.
+# For every finished record-flaznorp run without a result: replay it, store the result as pm_<run>.tar in release flaz-study.
+# No orders, no accounts, no keys. Ends with the recordings on 7 Jan 2027.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/flaznorp-prematch.yml
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flaznorp-prematch
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  FIRST: "51669829899"   # first run of the forward test
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - name: Find finished runs without a result
+        id: l
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d 2027-01-09 +%s)" ] || { echo "todo=" >> "$GITHUB_OUTPUT"; exit 0; }
+          for t in $(gh release list --limit 200 --json tagName --jq '.[].tagName | select(startswith("flaz-2"))'); do
+            gh release view "$t" --json assets --jq '.assets[].name'; done | sed -nE 's/.*_([0-9]+)\.tar$/\1/p' | sort -un > all.txt
+          gh release view flaz-study --json assets --jq '.assets[].name' | sed -nE 's/^pm_([0-9]+)\.tar$/\1/p' > done.txt
+          todo=""
+          for r in $(cat all.txt); do
+            [ "$r" -ge "$FIRST" ] || continue
+            grep -qx "$r" done.txt && continue
+            [ "$(gh run view "$r" --json status --jq .status)" = completed ] && todo="$todo $r"
+          done
+          echo "todo:$todo"; echo "todo=$todo" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.l.outputs.todo != ''
+        with:
+          sparse-checkout: flaznorp
+      - uses: actions/setup-python@v5
+        if: steps.l.outputs.todo != ''
+        with:
+          python-version: "3.12"
+      - name: Replay
+        if: steps.l.outputs.todo != ''
+        env:
+          PYTHONPATH: src
+          OPENBLAS_NUM_THREADS: "1"
+        working-directory: flaznorp
+        run: |
+          pip install -q duckdb==2.0.1 pyarrow==27.0.0 numpy
+          for r in ${{ steps.l.outputs.todo }}; do
+            rm -rf tars rec out; mkdir -p tars rec "out/$r"
+            for t in $(gh release list --limit 200 --json tagName --jq '.[].tagName | select(startswith("flaz-2"))'); do
+              gh release download "$t" --pattern "*_$r.tar" --dir tars 2>/dev/null || true; done
+            for f in tars/*.tar; do tar xf "$f" -C rec; rm "$f"; done
+            pids=""
+            for i in 0 1 2 3; do python -W ignore -m sim.prematch "rec/$r" "out/$r" $i/4 & pids="$pids $!"; done
+            ok=1; for p in $pids; do wait $p || ok=0; done
+            [ $ok = 1 ] || { echo "run $r failed"; failed=1; continue; }
+            tar cf "pm_$r.tar" -C out "$r"; gh release upload flaz-study "pm_$r.tar" --clobber
+          done
+          [ -z "$failed" ]

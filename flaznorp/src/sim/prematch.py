@@ -24,8 +24,8 @@ from ingest.events import touch_events
 from .maker import simulate
 from .replay import marked, mids
 
-# name: order size, latency, front of queue, position limit
-VARIANTS = {"50": (50, .1, False, 250), "200": (200, .1, False, 1000), "1000": (1000, .1, False, 5000), "50 1s": (50, 1.0, False, 250), "50 front": (50, .1, True, 250)}
+# name: order size, latency, position limit, least spread. Fixed on 25 Dec 2026 for the forward test (reports/confirmation_plan.md, step 5)
+VARIANTS = {"wide": (200, .1, 1000, .011), "all": (200, .1, 1000, 0.0), "wide 1s": (200, 1.0, 1000, .011), "wide 1000": (1000, .1, 5000, .011)}
 STOP, BATCH = 60, 250
 
 
@@ -88,14 +88,14 @@ def main() -> None:
             start, end = mt[0] + 1, min(m["game_start"] - STOP, t1 - 30)
             if end - start < 600:
                 continue
-            last = next(e for e in reversed(ev) if e[1] == 0 and e[0] <= end + 30)
+            last = next((e for e in reversed(ev) if e[1] == 0 and e[0] <= end + 30 and e[5] and e[6]), (None,) * 7)       # last complete quote; the feeds end with a break
             info = {"slug": m["slug"], "match": str(m.get("game_id") or m["event_slug"]), "sport": sport_of(m), "type": m.get("type")}
-            for name, (size, lat, front, limit) in VARIANTS.items():
-                fs = marked(simulate(ev, size, lat, start, end, front=front, limit=limit), mt, mm, end + 30, variant=name, game_start=m["game_start"], **info)
+            for name, (size, lat, limit, wide) in VARIANTS.items():
+                fs = marked(simulate(ev, size, lat, start, end, limit=limit, wide=wide), mt, mm, end + 30, variant=name, game_start=m["game_start"], **info)
                 for f in fs:
                     f["mend"] = mm[-1]
                 fills += fs
-                rows.append({**info, "variant": name, "game_start": m["game_start"], "hours": (end - start) / 3600, "hours_before": (m["game_start"] - start) / 3600, "fills": len(fs), "shares": sum(f["size"] for f in fs),
+                rows.append({**info, "variant": name, "game_start": m["game_start"], "start": start, "end": end, "hours": (end - start) / 3600, "hours_before": (m["game_start"] - start) / 3600, "fills": len(fs), "shares": sum(f["size"] for f in fs),
                              "pos": sum(f["size"] * (1 if f["side"] == 0 else -1) for f in fs), "bid": last[5], "ask": last[6], "closed": closed_out(fs, last[5], last[6], float(m.get("fee_rate") or 0)),
                              "volume": sum(e[4] for e in ev if e[1] == 2)})
         print(f"{part}: {a + len(batch)}/{len(ms)} markets, {len(fills)} fills, {time.time() - clock:.0f} s", flush=True)

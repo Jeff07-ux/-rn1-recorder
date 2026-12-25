@@ -20,11 +20,13 @@ class Order:
 
 
 def simulate(events, size: float, latency: float, start: float, end: float, front: bool = False, limit: float = 1e18,
-             need: float | None = None, keep: float = 0.0) -> list[dict]:
+             need: float | None = None, keep: float = 0.0, improve: int = 0, tick: float = .01, wide: float = 0.0) -> list[dict]:
     """events: (ts, kind, side, price, size, best_bid, best_ask) in order. kind 0 = level set to `size`, 1 = level of a
     snapshot, 2 = public trade where `side` is the taker's (0 buys, 1 sells), 3 = our fair value from now on (`price`, None = unknown).
     One order of `size` per side. With `need`, an order is placed only if fair value beats its price by `need` and is
-    cancelled when that edge falls to `keep` or less."""
+    cancelled when that edge falls to `keep` or less. With `improve`, an order goes one tick better than the best price
+    while the spread is at least that many ticks; it stays while it is at or ahead of the best price.
+    With `wide`, orders are sent only while the spread is at least that; they stay when it narrows."""
     levels: tuple[dict, dict] = ({}, {})
     orders: list[Order] = []
     fills: list[dict] = []
@@ -49,13 +51,17 @@ def simulate(events, size: float, latency: float, start: float, end: float, fron
         for side, touch in ((BID, bb), (ASK, ba)):
             mine = [o for o in orders if o.side == side and o.dies == float("inf")]
             room = min(size, limit - pos if side == BID else limit + pos)
+            better = touch
+            if improve and on and ba - bb > (improve - .5) * tick:
+                better = round(touch + (tick if side == BID else -tick), 4)
             for o in mine:
-                if not on or abs(o.price - touch) > EPS or room <= EPS or o.left <= EPS or (need is not None and edge(side, o.price) <= keep):
+                ahead = (o.price - touch if side == BID else touch - o.price) if on else 0.0        # ticks ahead of the other orders
+                if not on or ahead < -EPS or ahead > (tick if improve else 0.0) + EPS or room <= EPS or o.left <= EPS or (need is not None and edge(side, o.price) <= keep):
                     o.dies = ts + latency if o.left > EPS else ts
-            if on and room > EPS and (need is None or edge(side, touch) > need) and not any(o.dies == float("inf") for o in mine):
+            if on and ba - bb > wide - EPS and room > EPS and (need is None or edge(side, better) > need) and not any(o.dies == float("inf") for o in mine):
                 i = bisect_right(mt, ts - 30)
                 mid = (bb + ba) / 2
-                orders.append(Order(side, touch, ts, ts + latency, room, ba - bb, mid, mid - mm[i - 1] if i else 0.0))
+                orders.append(Order(side, better, ts, ts + latency, room, ba - bb, mid, mid - mm[i - 1] if i else 0.0))
 
     def pending(ts: float) -> float:
         """Next moment at which an order arrives or dies, or quoting starts or ends."""
