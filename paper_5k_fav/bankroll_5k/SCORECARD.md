@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 121 (104.1 h of data).
-- **Reward:** $1,250.68 (pessimistic $556.38, optimistic $1,681.10).
-- **Fill PnL** (marked to mid): $-688.39 on 2,737 fills, $42,311 traded.
-- **Net:** $562.28, pessimistic $-132.02. That is about $130 per day (pessimistic $-30).
-- **Hours with a positive net:** 72 of 121.
+- **Hours replayed:** 122 (105.1 h of data).
+- **Reward:** $1,256.08 (pessimistic $558.48, optimistic $1,688.48).
+- **Fill PnL** (marked to mid): $-691.01 on 2,744 fills, $42,358 traded.
+- **Net:** $565.07, pessimistic $-132.53. That is about $129 per day (pessimistic $-30).
+- **Hours with a positive net:** 73 of 122.
 
-- **Open inventory now:** $4,325.83 across 154 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $273.80, pessimistic $-420.50. Inventory at liquidation $4,037.35 against $4,325.83 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.25% (pessimistic -2.64%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,500 of bids.
+- **Open inventory now:** $4,330.54 across 154 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $273.93, pessimistic $-423.67. Inventory at liquidation $4,039.40 against $4,330.54 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +11.30% (pessimistic -2.65%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 17 markets with about $1,900 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $144.38 (pessimistic $59.88, optimistic $204.09).
-- **Fill PnL** (marked to mid): $-10.17 on 284 fills, $5,260 traded.
-- **Net:** $134.20, pessimistic $49.71. That is about $155 per day (pessimistic $57).
+- **Reward:** $139.95 (pessimistic $57.97, optimistic $198.91).
+- **Fill PnL** (marked to mid): $-22.42 on 276 fills, $5,060 traded.
+- **Net:** $117.52, pessimistic $35.55. That is about $135 per day (pessimistic $41).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/18 | 43 | 7 | 14.01 | 14.51 | 28.52 | 21.04 | -2.94 | 3,611 |
 | 20261223/19 | 36 | 18 | 13.52 | 6.47 | 19.99 | 12.28 | -0.21 | 3,688 |
 | 20261223/19 | 27 | 0 | 0.67 | -0.31 | 0.36 | 0.03 | +nan | 3,687 |
 | 20261223/20 | 39 | 14 | 12.72 | -35.36 | -22.65 | -29.44 | -2.09 | 3,730 |
@@ -73,12 +72,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/12 | 21 | 12 | 5.37 | 0.07 | 5.44 | 2.39 | -4.18 | 4,338 |
 | 20261225/13 | 22 | 3 | 5.35 | 0.84 | 6.19 | 3.06 | -1.00 | 4,310 |
 | 20261225/17 | 13 | 0 | 2.50 | 15.86 | 18.36 | 16.84 | +nan | 4,326 |
+| 20261225/18 | 17 | 7 | 5.40 | -2.62 | 2.78 | -0.52 | -8.44 | 4,331 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 83.57 | -236.53 | -152.96 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 83.80 | -236.53 | -152.73 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.70 | -68.87 | -67.17 |
 | Will Trump veto the chip export bill? | 27.46 | -84.64 | -57.18 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.53 | -57.01 | -56.48 |
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will MrBeast's next video get between 70 and 80 million views on week 1? | 30.34 | 20.12 | 50.45 |
 | Will the highest temperature in London be 9°C on December 21? | 7.06 | 46.83 | 53.89 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 16.56 | 45.87 | 62.44 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 16.62 | 42.82 | 59.43 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 3.96 | 71.33 | 75.29 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will Doumbe win by KO/TKO/DQ? | 13.94 | 86.54 | 100.47 |
