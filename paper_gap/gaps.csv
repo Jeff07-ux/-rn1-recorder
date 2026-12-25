@@ -2869,3 +2869,43 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T12:21:21.051,exclusive,TIME CEO of the Year 2026,10,3.922,1.13111,55.19055
 2026-12-25T12:24:25.501,number,Will US unemployment reach at least 6.0% in 2026?,2,71.838,0.09303,19.98139
 2026-12-25T12:26:42.318,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.386,0.06513,24.99371
+2026-12-25T09:50:51.217,number,Reya FDV above $150M one day after launch?,2,9734.03352,0.097,9.9903
+2026-12-25T09:50:51.266,number,Reya FDV above $150M one day after launch?,2,9733.98425,0.19601,99.52454
+2026-12-25T09:50:51.309,number,Reya FDV above $150M one day after launch?,2,9733.94089,0.19601,99.52454
+2026-12-25T12:31:12.574,exclusive,Highest temperature in Munich on December 27?,11,0.004,0.03303,49.99835
+2026-12-25T12:31:20.067,exclusive,Highest temperature in Munich on December 27?,11,0.004,0.03303,49.99835
+2026-12-25T12:31:22.385,exclusive,Highest temperature in Munich on December 27?,11,0.005,0.13204,49.9934
+2026-12-25T12:31:24.905,exclusive,Highest temperature in Munich on December 27?,11,0.005,0.03304,49.99835
+2026-12-25T12:32:30.604,number,Will US unemployment reach at least 6.0% in 2026?,2,0.674,0.09303,0.0
+2026-12-25T12:32:31.403,number,Will US unemployment reach at least 6.0% in 2026?,2,5.958,0.29105,19.96159
+2026-12-25T12:32:37.702,number,Will US unemployment reach at least 6.0% in 2026?,2,35.585,0.68711,19.98139
+2026-12-25T12:32:43.510,number,Will US unemployment reach at least 5.5% in 2026?,2,5.509,0.18216,6.65446
+2026-12-25T12:36:43.935,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.484,0.06513,24.99371
+2026-12-25T12:22:48.721,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,1251.165,0.53058,19.99335
+2026-12-25T12:39:41.804,number,Abstract FDV above $800M one day after launch?,2,340.054,0.24841,114.94215
+2026-12-25T12:40:58.963,number,Will US unemployment reach at least 6.0% in 2026?,2,0.474,0.09303,0.0
+2026-12-25T12:40:59.925,number,Will US unemployment reach at least 6.0% in 2026?,2,5.651,0.19203,19.96159
+2026-12-25T12:41:05.969,number,Will US unemployment reach at least 6.0% in 2026?,2,444.103,0.29105,19.98139
+2026-12-25T12:46:45.887,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.429,0.06513,24.99371
+2026-12-25T12:48:30.174,number,Will US unemployment reach at least 6.0% in 2026?,2,35.954,0.29105,19.96159
+2026-12-25T12:19:59.384,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,1861.14,0.53058,19.90383
+2026-12-25T12:49:06.463,number,Will US unemployment reach at least 6.0% in 2026?,2,220.158,0.09303,19.98139
+2026-12-25T12:51:02.095,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,57.752,0.24533,19.96091
+2026-12-25T12:52:29.856,number,Abstract FDV above $800M one day after launch?,2,401.948,0.34747,21.18934
+2026-12-25T12:56:47.393,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.504,0.06513,24.99371
+2026-12-25T12:57:31.835,number,Will US unemployment reach at least 6.0% in 2026?,2,6.283,0.19203,0.0
+2026-12-25T12:57:43.583,exclusive,Highest temperature in Amsterdam on December 27?,11,0.201,0.24166,59.9855
+2026-12-25T12:57:43.839,exclusive,Highest temperature in Amsterdam on December 27?,11,0.0,0.05045,139.99294
+2026-12-25T12:57:43.846,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.05045,139.99294
+2026-12-25T12:57:43.856,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.05045,139.99294
+2026-12-25T12:57:43.868,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.05045,139.99294
+2026-12-25T12:57:43.908,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.05045,139.99294
+2026-12-25T12:57:43.918,exclusive,Highest temperature in Amsterdam on December 27?,11,0.006,0.05045,139.99294
+2026-12-25T12:57:43.930,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.05045,139.99294
+2026-12-25T12:57:43.940,exclusive,Highest temperature in Amsterdam on December 27?,11,0.006,0.05045,139.99294
+2026-12-25T12:57:43.951,exclusive,Highest temperature in Amsterdam on December 27?,11,0.006,0.05045,139.99294
+2026-12-25T12:57:43.966,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.05045,139.99294
+2026-12-25T12:57:43.977,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.05045,139.99294
+2026-12-25T12:58:00.072,exclusive,Highest temperature in Amsterdam on December 27?,11,0.004,0.14945,139.97908
+2026-12-25T12:58:00.255,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.05045,139.99294
+2026-12-25T12:58:00.331,exclusive,Highest temperature in Amsterdam on December 27?,11,0.005,0.14945,139.97908
