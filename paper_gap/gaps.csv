@@ -3057,3 +3057,73 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T14:51:50.435,exclusive,Which company has best AI model end of 2026?,5,0.259,0.00474,467.99445
 2026-12-25T14:51:50.740,number,Will US unemployment reach at least 6.0% in 2026?,2,80.11,0.39006,19.94179
 2026-12-25T14:56:10.927,exclusive,Which company has best AI model end of 2026?,5,0.023,0.19406,15.99224
+2026-12-25T14:57:00.749,number,Abstract FDV above $800M one day after launch?,2,432.7,0.34747,18.29079
+2026-12-25T15:01:53.851,number,Will US unemployment reach at least 6.0% in 2026?,2,6.151,0.19203,0.0
+2026-12-25T15:02:00.392,number,Will US unemployment reach at least 6.0% in 2026?,2,418.009,0.09303,19.98139
+2026-12-25T15:02:01.956,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.408,0.1,149.85
+2026-12-25T15:03:14.369,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,117.64,0.1,149.85
+2026-12-25T15:08:06.794,number,"Will Bitcoin reach $54,000 on December 25?",2,0.382,0.08511,49.95744
+2026-12-25T15:09:42.496,number,Will US unemployment reach at least 6.0% in 2026?,2,13.183,0.29105,0.0
+2026-12-25T15:09:55.732,number,Will US unemployment reach at least 6.0% in 2026?,2,39.155,0.39006,19.94179
+2026-12-25T15:10:35.692,number,Will US unemployment reach at least 6.0% in 2026?,2,0.705,0.09303,0.0
+2026-12-25T15:10:36.513,number,Will US unemployment reach at least 6.0% in 2026?,2,5.426,0.19203,19.96159
+2026-12-25T09:50:51.222,number,Will the average Ornn H100 rental price in January 2027 be above $3.90?,2,19797.10986,0.1,12.26772
+2026-12-25T09:50:51.222,number,Will the average Ornn H200 rental price in June 2027 be above $14.00?,2,19797.10986,0.1,1.55844
+2026-12-25T09:50:51.237,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,19797.09428,0.2,194.19084
+2026-12-25T09:50:51.282,number,Unit FDV above $1B one day after launch?,2,19797.04936,0.7965,567.94004
+2026-12-25T09:50:51.288,number,Will the average Ornn B300 rental price in December 2026 be above $12.50?,2,19797.04386,0.1,194.38542
+2026-12-25T09:50:51.293,number,Theo FDV above $100M one day after launch?,2,19797.0389,0.1861,123.07054
+2026-12-25T09:50:51.298,number,Abstract FDV above $800M one day after launch?,2,19797.03354,0.44652,34.97804
+2026-12-25T09:50:51.316,date,"Will Abstract launch a token by December 31, 2027?",2,19797.01584,0.00771,733.14351
+2026-12-25T09:50:51.316,date,"Will Abstract launch a token by September 30, 2027?",2,19797.01584,0.41134,730.18408
+2026-12-25T09:50:51.316,number,Will over 50 Senators vote for the Clarity Act?,2,19797.01584,0.68711,21.57076
+2026-12-25T09:50:51.321,number,Will Alphabet Inc. (GOOGL) hit (LOW) $220 in December?,2,19797.01097,0.18005,184.98633
+2026-12-25T09:50:51.321,number,Will over 50 Senators vote for the Clarity Act?,2,19797.01097,0.68711,59.85588
+2026-12-25T09:50:51.340,number,Will the average Ornn H200 rental price in January 2027 be above $9.50?,2,19796.99149,0.3,18.00582
+2026-12-25T14:06:03.424,number,Will US unemployment reach at least 6.0% in 2026?,2,4484.90803,0.09303,19.98139
+2026-12-25T15:10:42.272,number,Will US unemployment reach at least 6.0% in 2026?,2,39.617,0.19203,19.98139
+2026-12-25T15:10:43.237,number,"Will Bitcoin reach $55,000 on December 25?",2,120.607,0.09104,1.97916
+2026-12-25T15:11:22.062,number,Will US unemployment reach at least 6.0% in 2026?,2,5.462,0.39006,19.94179
+2026-12-25T15:11:27.771,number,Will US unemployment reach at least 6.0% in 2026?,2,42.328,0.19203,19.98139
+2026-12-25T15:12:57.508,number,"Will Bitcoin reach $55,000 on December 25?",2,1.143,0.09104,1.97916
+2026-12-25T15:13:02.935,number,"Will Bitcoin reach $55,000 on December 25?",2,1.136,0.09104,1.97916
+2026-12-25T15:13:05.011,number,"Will Bitcoin reach $55,000 on December 25?",2,1.063,0.09104,1.97916
+2026-12-25T15:13:07.058,number,"Will Bitcoin reach $55,000 on December 25?",2,1.078,0.09104,1.97916
+2026-12-25T15:13:12.186,number,"Will Bitcoin reach $55,000 on December 25?",2,1.1,0.09104,1.97916
+2026-12-25T15:13:15.902,number,"Will Bitcoin reach $55,000 on December 25?",2,1.076,0.09104,1.97916
+2026-12-25T15:13:18.973,number,"Will Bitcoin reach $55,000 on December 25?",2,1.078,0.09104,1.97916
+2026-12-25T15:13:22.413,number,"Will Bitcoin reach $55,000 on December 25?",2,1.118,0.09104,1.97916
+2026-12-25T15:13:27.755,number,"Will Bitcoin reach $55,000 on December 25?",2,1.117,0.09104,1.97916
+2026-12-25T15:13:29.492,number,"Will Bitcoin reach $55,000 on December 25?",2,1.121,0.09104,1.97916
+2026-12-25T15:13:36.606,number,"Will Bitcoin reach $55,000 on December 25?",2,1.074,0.09104,1.97916
+2026-12-25T15:13:43.760,number,"Will Bitcoin reach $55,000 on December 25?",2,1.103,0.09104,1.97916
+2026-12-25T15:13:55.967,number,"Will Bitcoin reach $55,000 on December 25?",2,1.081,0.09104,1.97916
+2026-12-25T15:14:00.046,number,"Will Bitcoin reach $55,000 on December 25?",2,1.079,0.09104,1.97916
+2026-12-25T15:14:08.192,number,"Will Bitcoin reach $55,000 on December 25?",2,1.141,0.09104,1.97916
+2026-12-25T15:14:15.284,number,"Will Bitcoin reach $55,000 on December 25?",2,1.06,0.09104,1.97916
+2026-12-25T15:14:19.850,number,"Will Bitcoin reach $55,000 on December 25?",2,1.109,0.09104,1.97916
+2026-12-25T15:14:25.744,number,"Will Bitcoin reach $55,000 on December 25?",2,1.083,0.09104,1.97916
+2026-12-25T15:14:27.803,number,"Will Bitcoin reach $55,000 on December 25?",2,1.12,0.09104,1.97916
+2026-12-25T15:14:29.858,number,"Will Bitcoin reach $55,000 on December 25?",2,1.115,0.09104,1.97916
+2026-12-25T15:14:37.628,number,"Will Bitcoin reach $55,000 on December 25?",2,1.063,0.09104,1.97916
+2026-12-25T15:14:39.675,number,"Will Bitcoin reach $55,000 on December 25?",2,1.068,0.09104,1.97916
+2026-12-25T15:14:47.176,number,"Will Bitcoin reach $55,000 on December 25?",2,1.065,0.09104,1.97916
+2026-12-25T15:14:58.657,number,"Will Bitcoin reach $55,000 on December 25?",2,1.071,0.09104,1.97916
+2026-12-25T15:15:00.203,number,"Will Bitcoin reach $55,000 on December 25?",2,1.065,0.09104,1.97916
+2026-12-25T15:15:02.229,number,"Will Bitcoin reach $55,000 on December 25?",2,1.087,0.09104,1.97916
+2026-12-25T15:15:04.273,number,"Will Bitcoin reach $55,000 on December 25?",2,1.08,0.09104,1.97916
+2026-12-25T15:15:06.314,number,"Will Bitcoin reach $55,000 on December 25?",2,1.062,0.09104,1.97916
+2026-12-25T15:15:08.380,number,"Will Bitcoin reach $55,000 on December 25?",2,1.074,0.09104,1.97916
+2026-12-25T15:15:10.413,number,"Will Bitcoin reach $55,000 on December 25?",2,1.092,0.09104,1.97916
+2026-12-25T15:15:12.469,number,"Will Bitcoin reach $55,000 on December 25?",2,1.084,0.09104,1.97916
+2026-12-25T15:15:14.527,number,"Will Bitcoin reach $55,000 on December 25?",2,1.073,0.09104,1.97916
+2026-12-25T15:15:16.584,number,"Will Bitcoin reach $55,000 on December 25?",2,1.065,0.09104,1.97916
+2026-12-25T15:15:20.672,number,"Will Bitcoin reach $55,000 on December 25?",2,1.088,0.09104,1.97916
+2026-12-25T15:15:22.726,number,"Will Bitcoin reach $55,000 on December 25?",2,1.065,0.09104,1.97916
+2026-12-25T15:15:28.881,number,"Will Bitcoin reach $55,000 on December 25?",2,1.097,0.09104,1.97916
+2026-12-25T15:15:30.933,number,"Will Bitcoin reach $55,000 on December 25?",2,1.094,0.09104,1.97916
+2026-12-25T15:15:35.013,number,"Will Bitcoin reach $55,000 on December 25?",2,1.094,0.09104,1.97916
+2026-12-25T15:15:37.077,number,"Will Bitcoin reach $55,000 on December 25?",2,1.089,0.09104,1.97916
+2026-12-25T15:20:39.420,number,Abstract FDV above $800M one day after launch?,2,8.91203,0.14935,18.29079
+2026-12-25T15:20:44.658,number,"Will Bitcoin reach $55,000 on December 25?",2,1.099,0.09104,1.97916
+2026-12-25T15:20:47.066,number,"Will Bitcoin reach $55,000 on December 25?",2,1.08,0.09104,1.97916
