@@ -291,3 +291,17 @@ jobs:
             gh workflow run record-reward-comp.yml --ref "$GITHUB_REF_NAME"
             echo "record-reward-comp restarted"
           fi
+      - name: Restart the weather millisecond recorder if it has stopped (until 2027-01-01)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          UNTIL: "2027-01-01T18:00:00Z"   # keep the same value in record-weather-ms.yml
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          active=$(gh run list --workflow record-weather-ms.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting" or .status == "pending")] | length')
+          echo "active record-weather-ms runs: $active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run record-weather-ms.yml --ref "$GITHUB_REF_NAME"
+            echo "record-weather-ms restarted"
+          fi

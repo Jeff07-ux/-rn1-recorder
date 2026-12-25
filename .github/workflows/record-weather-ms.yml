@@ -1,0 +1,63 @@
+name: record-weather-ms
+
+# Read-only millisecond recorder (2026-12-25, approved by the user): when do airport reports become public at NOAA's file server,
+# at aviationweather.gov and at Iowa Mesonet, and when do Polymarket's US temperature prices move? See weather_ms/fast.py.
+# No orders, no accounts, no keys. Hours and one text report per run go to releases wxms-YYYYMMDD.
+# A push of this file or of the recorder starts a 10-minute check, which then starts the long runs (330 minutes each) until UNTIL.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/record-weather-ms.yml
+      - weather_ms/*.py
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to record in this run (max 335)"
+        default: "330"
+
+permissions:
+  contents: write  # hourly uploads to GitHub Releases
+  actions: write   # needed to start the next run
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MINUTES: ${{ inputs.minutes || '10' }}
+      UNTIL: "2027-01-01T18:00:00Z"   # keep the same value in watchdog.yml
+      REC_TAG_PREFIX: wxms
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q httpx websockets numpy tzdata pytest
+      - run: python -m pytest -q weather_ms
+      - name: Record, and start the next run near the end
+        run: |
+          ( sleep $(( MINUTES * 60 - 180 ))
+            if [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+              for i in 1 2 3; do gh workflow run record-weather-ms.yml --ref "$GITHUB_REF_NAME" && break; sleep 20; done
+            fi ) &
+          chain=$!
+          ( while sleep 600; do python upload_hours.py || true; done ) &
+          uploader=$!
+          python -m weather_ms.fast --minutes "$MINUTES"
+          wait $chain
+          kill $uploader || true
+      - name: Upload the last hours
+        if: always()
+        run: python upload_hours.py --all
+      - name: Report of this run in milliseconds
+        if: always()
+        run: |
+          f="report_$(date -u +%H%M)_${GITHUB_RUN_ID}.txt"
+          python -m weather_ms.react > "$f" 2>&1 || true
+          cat "$f"
+          for i in 1 2 3; do gh release upload "wxms-$(date -u +%Y%m%d)" "$f" --clobber && break; gh release create "wxms-$(date -u +%Y%m%d)" --title "Recordings $(date -u +%Y%m%d) (wxms)" --notes "Weather reports and prices in milliseconds." || true; sleep 5; done
