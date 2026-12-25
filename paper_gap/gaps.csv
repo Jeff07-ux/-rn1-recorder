@@ -2530,3 +2530,44 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T08:52:26.910,number,Huddle FDV above $10M one day after launch?,2,42.549,0.46177,29.96101
 2026-12-25T08:52:41.451,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.378,0.06513,24.99371
 2026-12-25T08:57:03.027,number,Will Microsoft Corporation (MSFT) hit (LOW) $420 in December?,2,56.46,0.1305,19.9739
+2026-12-25T04:20:13.557,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,17137.435,0.1,160.52931
+2026-12-25T09:02:03.486,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,212.062,0.1,149.85
+2026-12-25T09:02:43.891,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.688,0.06513,24.99371
+2026-12-25T09:03:04.671,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,114.626,0.15026,19.97993
+2026-12-25T09:03:49.208,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.099,0.1,249.75
+2026-12-25T09:03:59.306,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,0.096,0.1,249.75
+2026-12-25T09:04:01.802,number,Abstract FDV above $800M one day after launch?,2,70.066,0.0503,114.94215
+2026-12-25T09:04:45.040,number,"Will Tesla, Inc. (TSLA) hit (LOW) $300 in December?",2,60.334,0.02557,20.09486
+2026-12-25T09:04:51.315,exclusive,Highest temperature in Panama City on December 26?,9,0.795,2.07598,39.9462
+2026-12-25T09:05:21.805,number,Abstract FDV above $800M one day after launch?,2,70.361,0.0503,114.94215
+2026-12-25T09:06:26.204,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,6.499,0.1,249.75
+2026-12-25T09:06:41.804,number,Abstract FDV above $800M one day after launch?,2,29.999,0.0503,114.94215
+2026-12-25T09:06:47.304,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,32.762,0.1,132.02784
+2026-12-25T09:06:53.745,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,114.587,0.1,149.85
+2026-12-25T09:07:17.602,number,Abstract FDV above $800M one day after launch?,2,154.2,0.24841,19.37103
+2026-12-25T09:06:35.608,number,"Will Solana dip to $40 by December 31, 2026?",2,340.691,0.09501,0.0
+2026-12-25T09:06:35.608,number,"Will Solana dip to $40 by December 31, 2026?",2,340.691,0.68909,0.0
+2026-12-25T09:10:03.752,number,Abstract FDV above $800M one day after launch?,2,228.057,0.34747,17.15727
+2026-12-25T09:12:45.632,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.352,0.06513,24.99371
+2026-12-25T09:15:35.066,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.425,0.1,149.85
+2026-12-25T09:18:21.803,number,Abstract FDV above $800M one day after launch?,2,130.069,0.0503,114.94215
+2026-12-25T09:20:46.831,number,Abstract FDV above $800M one day after launch?,2,215.078,0.24841,21.76744
+2026-12-25T09:22:47.067,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.409,0.06513,24.99371
+2026-12-25T09:23:23.957,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,30.984,0.1,149.85
+2026-12-25T09:26:23.473,exclusive,ISM Services PMI - December 2026,10,0.011,2.02322,0.0
+2026-12-25T09:26:45.485,exclusive,How many gifts will Santa deliver in 2026?,2,0.004,0.4637,5.0664
+2026-12-25T09:26:59.770,exclusive,Highest temperature in Seattle on December 25?,8,0.004,0.0298,34.99851
+2026-12-25T09:27:04.715,exclusive,ISM Services PMI - December 2026,10,0.091,1.51605,16.59582
+2026-12-25T09:27:14.912,exclusive,ISM Services PMI - December 2026,10,0.09,0.52707,26.46128
+2026-12-25T09:27:25.110,exclusive,ISM Services PMI - December 2026,10,0.096,0.23148,26.46998
+2026-12-25T09:28:31.311,exclusive,ISM Services PMI - December 2026,10,0.52,0.1355,16.603
+2026-12-25T09:28:32.473,exclusive,ISM Services PMI - December 2026,10,0.755,0.1337,16.60304
+2026-12-25T09:28:36.321,exclusive,ISM Services PMI - December 2026,10,0.141,1.1274,44.97334
+2026-12-25T09:28:39.436,exclusive,ISM Services PMI - December 2026,10,0.393,0.1359,44.9932
+2026-12-25T09:28:42.475,exclusive,ISM Services PMI - December 2026,10,0.607,0.1351,44.99325
+2026-12-25T09:29:06.743,exclusive,ISM Services PMI - December 2026,10,0.802,0.83407,44.9583
+2026-12-25T09:29:08.447,exclusive,ISM Services PMI - December 2026,10,0.115,0.83407,44.9583
+2026-12-25T09:29:31.011,exclusive,ISM Services PMI - December 2026,10,0.094,0.43717,26.51353
+2026-12-25T09:29:31.382,exclusive,ISM Services PMI - December 2026,10,0.515,1.42847,26.51353
+2026-12-25T09:29:34.796,exclusive,ISM Services PMI - December 2026,10,0.802,0.1375,16.60297
+2026-12-25T09:29:36.616,exclusive,ISM Services PMI - December 2026,10,1.088,0.1381,16.60296
