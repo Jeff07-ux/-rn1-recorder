@@ -1,27 +1,27 @@
 # Low bids on both sides, Bitcoin 5-minute windows: paper test
 
-Updated 25 Dec 2026 00:56 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
+Updated 25 Dec 2026 01:26 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
 Both bids are kept only if at most 100 shares wait ahead on each side when our order arrives.
 
-**Too early: 1 windows raced, at least 100 needed for the first look.**
+**Too early: 7 windows raced, at least 100 needed for the first look.**
 
 ## Queue race
 
 | Our order arrives | Windows | Worse side, middle value | Both sides at most 100 | Both sides at most 1,000 |
 |---|---|---|---|---|
-| **as measured (round trip + 0.05 s)** | 1 | 0 | 100% | 100% |
-| 0.0 s after sending | 1 | 0 | 100% | 100% |
-| 0.1 s after sending | 1 | 0 | 100% | 100% |
-| 0.25 s after sending | 1 | 0 | 100% | 100% |
-| 0.5 s after sending | 1 | 0 | 100% | 100% |
-| 1.0 s after sending | 1 | 0 | 100% | 100% |
-| 2.0 s after sending | 1 | 106,615 | 0% | 0% |
-| 4.0 s after sending | 1 | 102,516 | 0% | 0% |
+| **as measured (round trip + 0.05 s)** | 7 | 0 | 100% | 100% |
+| 0.0 s after sending | 7 | 0 | 100% | 100% |
+| 0.1 s after sending | 7 | 0 | 100% | 100% |
+| 0.25 s after sending | 7 | 0 | 100% | 100% |
+| 0.5 s after sending | 7 | 0 | 100% | 100% |
+| 1.0 s after sending | 7 | 0 | 100% | 100% |
+| 2.0 s after sending | 7 | 0 | 57% | 57% |
+| 4.0 s after sending | 7 | 102,516 | 0% | 0% |
 
-Middle values: round trip 108 ms, order sent 22.4 s after the 5-minute mark, our clock is 3 ms behind the exchange (corrected).
-Queue read from the live book in 1 windows, from a later HTTP look in 0.
+Middle values: round trip 109 ms, order sent 20.4 s after the 5-minute mark, our clock is 4 ms behind the exchange (corrected).
+Queue read from the live book in 6 windows, from a later HTTP look in 1.
 
-Windows: kept 1.
+Windows: kept 7.
 
 ## Money (settled windows)
 
