@@ -2,14 +2,14 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-25T12:30Z. Minutes without a good read: 7 of 2012. Signals: 63.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-25T13:00Z. Minutes without a good read: 7 of 2042. Signals: 63.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
-| Control | $1017.61 | $1013.67 | -2% | 33 | 4 | +8.0 | too few days | -3.2 | too few days |
-| Main | $1016.92 | $1012.74 | -2% | 33 | 2 | +19.2 | too few days | -2.0 | too few days |
-| Strong | $1031.08 | $1023.75 | -3% | 33 | 2 | +19.2 | too few days | -2.0 | too few days |
-| Experiment | $1004.26 | $998.35 | -2% | 44 | 2 | +19.2 | too few days | -2.0 | too few days |
+| Control | $1010.18 | $1006.62 | -2% | 33 | 4 | +8.0 | too few days | -3.2 | too few days |
+| Main | $1009.88 | $1006.09 | -2% | 33 | 2 | +19.2 | too few days | -2.0 | too few days |
+| Strong | $1019.22 | $1012.38 | -3% | 33 | 2 | +19.2 | too few days | -2.0 | too few days |
+| Experiment | $1000.9 | $995.25 | -2% | 44 | 2 | +19.2 | too few days | -2.0 | too few days |
 
 ## Questions
 
