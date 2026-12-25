@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 125 (108.0 h of data).
-- **Reward:** $93.75 (pessimistic $41.83, optimistic $128.71).
+- **Hours replayed:** 126 (109.0 h of data).
+- **Reward:** $93.94 (pessimistic $41.88, optimistic $128.89).
 - **Fill PnL** (marked to mid): $-100.15 on 200 fills, $3,519 traded.
-- **Net:** $-6.40, pessimistic $-58.33. That is about $-1 per day (pessimistic $-13).
-- **Hours with a positive net:** 67 of 125.
+- **Net:** $-6.22, pessimistic $-58.28. That is about $-1 per day (pessimistic $-13).
+- **Hours with a positive net:** 68 of 126.
 
 - **Open inventory now:** $420.92 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-15.76, pessimistic $-67.69. Inventory at liquidation $411.56 against $420.92 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.28% (pessimistic -11.67%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-16.08, pessimistic $-68.14. Inventory at liquidation $411.06 against $420.92 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -1.24% (pessimistic -11.66%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $8.97 (pessimistic $3.60, optimistic $13.78).
-- **Fill PnL** (marked to mid): $-50.88 on 26 fills, $376 traded.
-- **Net:** $-41.92, pessimistic $-47.28. That is about $-49 per day (pessimistic $-55).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (21.1 h of data).
+- **Reward:** $8.84 (pessimistic $3.52, optimistic $13.39).
+- **Fill PnL** (marked to mid): $-50.52 on 23 fills, $323 traded.
+- **Net:** $-41.68, pessimistic $-46.99. That is about $-47 per day (pessimistic $-53).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/05 | 2 | 1 | 0.47 | 3.17 | 3.64 | 3.35 | -2.10 | 368 |
 | 20261223/06 | 4 | 8 | 2.28 | -4.10 | -1.82 | -3.41 | -0.99 | 413 |
 | 20261223/07 | 3 | 10 | 1.93 | -0.47 | 1.46 | 0.24 | +1.25 | 394 |
 | 20261223/08 | 2 | 5 | 1.63 | 1.44 | 3.08 | 2.20 | +0.65 | 378 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/23 | 4 | 1 | 0.20 | 0.69 | 0.89 | 0.75 | +1.00 | 421 |
 | 20261225/00 | 3 | 0 | 0.16 | -0.00 | 0.16 | 0.05 | +nan | 421 |
 | 20261225/01 | 3 | 0 | 0.18 | -0.00 | 0.18 | 0.05 | +nan | 421 |
+| 20261225/02 | 4 | 0 | 0.18 | -0.00 | 0.18 | 0.05 | +nan | 421 |
 
 ## Worst and best markets since start
 
@@ -89,7 +89,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.04 | 0.00 | 1.04 |
 | Will UK annual inflation be between 3.2% and 3.4% in December? | 1.11 | 0.00 | 1.11 |
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
-| Will no Fed rate cuts happen in 2027? | 1.05 | 0.50 | 1.55 |
+| Will no Fed rate cuts happen in 2027? | 1.24 | 0.50 | 1.74 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.68 | 24.20 | 33.88 |

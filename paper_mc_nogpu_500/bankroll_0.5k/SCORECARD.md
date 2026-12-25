@@ -4,22 +4,22 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 35 (30.2 h of data).
-- **Reward:** $113.82 (pessimistic $55.46, optimistic $139.34).
-- **Fill PnL** (marked to mid): $-9.35 on 126 fills, $2,228 traded.
-- **Net:** $104.46, pessimistic $46.11. That is about $83 per day (pessimistic $37).
-- **Hours with a positive net:** 19 of 35.
+- **Hours replayed:** 36 (31.2 h of data).
+- **Reward:** $115.36 (pessimistic $56.04, optimistic $141.65).
+- **Fill PnL** (marked to mid): $-7.55 on 128 fills, $2,240 traded.
+- **Net:** $107.81, pessimistic $48.49. That is about $83 per day (pessimistic $37).
+- **Hours with a positive net:** 20 of 36.
 
-- **Open inventory now:** $161.04 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $102.50, pessimistic $44.15. Inventory at liquidation $159.08 against $161.04 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +20.89% (pessimistic +9.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $174.84 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $105.23, pessimistic $45.91. Inventory at liquidation $172.26 against $174.84 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +21.56% (pessimistic +9.70%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $60.28 (pessimistic $27.91, optimistic $76.03).
-- **Fill PnL** (marked to mid): $-1.15 on 91 fills, $1,773 traded.
-- **Net:** $59.13, pessimistic $26.76. That is about $69 per day (pessimistic $31).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (21.1 h of data).
+- **Reward:** $59.06 (pessimistic $27.31, optimistic $74.67).
+- **Fill PnL** (marked to mid): $7.33 on 91 fills, $1,733 traded.
+- **Net:** $66.40, pessimistic $34.65. That is about $76 per day (pessimistic $39).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
@@ -60,6 +60,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/23 | 6 | 3 | 1.12 | 3.80 | 4.92 | 4.17 | -0.96 | 246 |
 | 20261225/00 | 7 | 5 | 0.70 | 76.95 | 77.66 | 77.23 | +6.02 | 236 |
 | 20261225/01 | 5 | 3 | 0.98 | 3.58 | 4.56 | 3.97 | +0.50 | 161 |
+| 20261225/02 | 7 | 2 | 1.55 | 1.80 | 3.35 | 2.38 | +1.33 | 175 |
 
 ## Worst and best markets since start
 
@@ -70,7 +71,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 2.54 | -3.15 | -0.61 |
+| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 2.95 | -3.15 | -0.20 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.04 | 0.00 | 0.04 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
@@ -79,5 +80,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 6.22 | 0.00 | 6.22 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 16.23 | 0.09 | 16.32 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 20.72 | -3.12 | 17.61 |
-| Will Trump veto the chip export bill? | 21.85 | 3.07 | 24.91 |
+| Will Trump veto the chip export bill? | 21.87 | 3.07 | 24.94 |
 | O/U 7.5 Rounds | 8.30 | 83.21 | 91.50 |

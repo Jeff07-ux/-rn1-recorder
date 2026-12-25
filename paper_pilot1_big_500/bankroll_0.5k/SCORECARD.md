@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/13.
 
 ## Since start
-- **Hours replayed:** 91 (78.2 h of data).
-- **Reward:** $204.69 (pessimistic $84.75, optimistic $289.72).
-- **Fill PnL** (marked to mid): $-307.17 on 345 fills, $6,066 traded.
-- **Net:** $-102.47, pessimistic $-222.41. That is about $-31 per day (pessimistic $-68).
-- **Hours with a positive net:** 46 of 91.
+- **Hours replayed:** 92 (79.2 h of data).
+- **Reward:** $206.15 (pessimistic $85.31, optimistic $291.92).
+- **Fill PnL** (marked to mid): $-305.93 on 346 fills, $6,068 traded.
+- **Net:** $-99.78, pessimistic $-220.62. That is about $-30 per day (pessimistic $-67).
+- **Hours with a positive net:** 47 of 92.
 
-- **Open inventory now:** $191.61 across 9 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-104.91, pessimistic $-224.85. Inventory at liquidation $189.17 against $191.61 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -20.49% (pessimistic -44.48%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $1,000 of bids.
+- **Open inventory now:** $194.85 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-103.68, pessimistic $-224.52. Inventory at liquidation $190.95 against $194.85 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -19.96% (pessimistic -44.12%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $34.32 (pessimistic $14.32, optimistic $48.75).
-- **Fill PnL** (marked to mid): $-60.68 on 58 fills, $951 traded.
-- **Net:** $-26.36, pessimistic $-46.36. That is about $-31 per day (pessimistic $-54).
+- **Hours replayed:** 24 (21.1 h of data).
+- **Reward:** $33.91 (pessimistic $14.17, optimistic $48.14).
+- **Fill PnL** (marked to mid): $-59.12 on 56 fills, $900 traded.
+- **Net:** $-25.21, pessimistic $-44.95. That is about $-29 per day (pessimistic $-51).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/05 | 9 | 1 | 3.46 | -28.31 | -24.85 | -26.87 | -2.10 | 213 |
 | 20261223/06 | 9 | 15 | 3.20 | -28.10 | -24.90 | -26.99 | -2.53 | 200 |
 | 20261223/07 | 7 | 0 | 1.51 | 1.64 | 3.15 | 2.18 | +nan | 202 |
 | 20261223/08 | 7 | 4 | 2.48 | 3.22 | 5.70 | 4.28 | +0.59 | 253 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/23 | 9 | 1 | 2.36 | -9.60 | -7.24 | -8.67 | +0.50 | 237 |
 | 20261225/00 | 8 | 3 | 1.62 | 8.57 | 10.18 | 9.16 | -0.50 | 193 |
 | 20261225/01 | 8 | 0 | 0.97 | -0.94 | 0.03 | -0.56 | +nan | 192 |
+| 20261225/02 | 9 | 1 | 1.46 | 1.24 | 2.69 | 1.79 | +0.50 | 195 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jake Paul win by decision? | 6.00 | 0.41 | 6.41 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 4.07 | 4.86 | 8.93 |
 | Liu Guoliang purged by March 31, 2027? | 3.95 | 6.54 | 10.49 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 28.08 | -8.05 | 20.04 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 28.75 | -8.05 | 20.70 |
 | O/U 7.5 Rounds | 18.28 | 3.38 | 21.66 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 13.54 | 9.55 | 23.09 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 13.61 | 10.49 | 24.10 |
