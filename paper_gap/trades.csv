@@ -64,3 +64,9 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-25T11:34:03.589,ms50,exclusive,undone,University of Michigan Consumer Sentiment - January 2027,7,5,0.0,-0.98774
 2026-12-25T11:34:04.089,ms300,exclusive,undone,University of Michigan Consumer Sentiment - January 2027,7,5,0.0,-1.89583
 2026-12-25T11:34:05.089,ms800,exclusive,undone,University of Michigan Consumer Sentiment - January 2027,7,5,0.0,-1.84056
+2026-12-25T14:13:58.971,ms50,exclusive,undone,Highest temperature in Madrid on December 25?,6,6,0.0,-0.31406
+2026-12-25T14:13:59.471,ms300,exclusive,undone,Highest temperature in Madrid on December 25?,6,6,0.0,-0.24763
+2026-12-25T14:14:00.471,ms800,exclusive,undone,Highest temperature in Madrid on December 25?,6,6,0.0,-0.38642
+2026-12-25T14:22:17.887,ms50,exclusive,undone,Highest temperature in Toronto on December 25?,5,5,0.0,-0.0102
+2026-12-25T14:22:18.387,ms300,exclusive,undone,Highest temperature in Toronto on December 25?,5,5,0.0,-0.0102
+2026-12-25T14:22:19.387,ms800,exclusive,undone,Highest temperature in Toronto on December 25?,5,5,0.0,-0.0102
