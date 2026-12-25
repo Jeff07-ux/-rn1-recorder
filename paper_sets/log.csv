@@ -791,3 +791,15 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-25T20:37:56Z,C,137,buy,"Yes Will the price of Ethereum be above $1,500 on December 26?",20,0.97822,0.99299,,1503,1798304400
 2026-12-25T20:41:14Z,C,138,buy,"No Will the price of Bitcoin be above $50,000 on December 26?",20,0.75386,0.7452,,1064,1798304400
 2026-12-25T21:04:42Z,C,137,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 26?",20,0.23177,0.20949,,3109,1798304400
+2026-12-25T21:28:43Z,C,140,buy,"No Will the price of Bitcoin be above $50,000 on December 26?",5,0.61637,0.62423,,53,1798304400
+2026-12-25T21:28:45Z,A,74,buy,"Yes Will the price of Bitcoin be above $48,000 on December 26?",8,0.96038,0.98418,,2,1798304400
+2026-12-25T21:28:45Z,A,74,buy,"No Will the price of Bitcoin be above $50,000 on December 26?",8,0.63433,0.62423,,2,1798304400
+2026-12-25T21:28:45Z,B,74,buy,"Yes Will the price of Bitcoin be above $48,000 on December 26?",8,0.96038,0.98418,,2,1798304400
+2026-12-25T21:28:45Z,B,74,buy,"No Will the price of Bitcoin be above $50,000 on December 26?",8,0.63433,0.62423,,2,1798304400
+2026-12-25T21:28:45Z,C,140,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 26?",5,0.41242,0.39159,,55,1798304400
+2026-12-25T21:28:45Z,C,140,buy,"Yes Will the price of Bitcoin be above $48,000 on December 26?",5,0.96038,0.98418,,55,1798304400
+2026-12-25T21:28:45Z,D,59,buy,"Yes Will the price of Bitcoin be above $48,000 on December 26?",8,0.96038,0.98418,,2,1798304400
+2026-12-25T21:28:45Z,D,59,buy,"No Will the price of Bitcoin be above $50,000 on December 26?",8,0.63433,0.62423,,2,1798304400
+2026-12-25T21:33:25Z,C,139,buy,"No Will the price of Bitcoin be above $52,000 on December 26?",20,0.96831,0.99592,,3307,1798304400
+2026-12-25T21:33:27Z,C,139,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 26?",20,0.63482,0.61146,,3309,1798304400
+2026-12-25T21:35:36Z,C,139,buy,"Yes Will the price of Bitcoin be above $50,000 on December 26?",20,0.39338,0.37502,,3438,1798304400
