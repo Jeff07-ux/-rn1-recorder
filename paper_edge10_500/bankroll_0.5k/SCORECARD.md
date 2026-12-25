@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 65 (65.4 h of data).
-- **Reward:** $64.38 (pessimistic $20.34, optimistic $74.98).
+- **Hours replayed:** 66 (66.4 h of data).
+- **Reward:** $66.11 (pessimistic $20.67, optimistic $76.08).
 - **Fill PnL** (marked to mid): $-28.94 on 88 fills, $1,966 traded.
-- **Net:** $35.45, pessimistic $-8.60. That is about $13 per day (pessimistic $-3).
-- **Hours with a positive net:** 45 of 65.
+- **Net:** $37.17, pessimistic $-8.26. That is about $13 per day (pessimistic $-3).
+- **Hours with a positive net:** 46 of 66.
 
 - **Open inventory now:** $203.96 across 2 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $35.22, pessimistic $-8.83. Inventory at liquidation $203.73 against $203.96 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.09% (pessimistic -1.72%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $36.94, pessimistic $-8.49. Inventory at liquidation $203.73 against $203.96 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.43% (pessimistic -1.65%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (24.2 h of data).
-- **Reward:** $23.18 (pessimistic $7.83, optimistic $24.40).
-- **Fill PnL** (marked to mid): $-4.19 on 6 fills, $116 traded.
-- **Net:** $19.00, pessimistic $3.65. That is about $19 per day (pessimistic $4).
-- **Hours with a positive net:** 18 of 24.
+- **Hours replayed:** 24 (24.1 h of data).
+- **Reward:** $24.85 (pessimistic $8.16, optimistic $25.43).
+- **Fill PnL** (marked to mid): $-3.80 on 6 fills, $116 traded.
+- **Net:** $21.05, pessimistic $4.36. That is about $21 per day (pessimistic $4).
+- **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261222/20 | 4 | 2 | 1.92 | 0.75 | 2.67 | 1.45 | +0.45 | 185 |
 | 20261222/21 | 5 | 15 | 1.21 | -6.98 | -5.77 | -6.62 | -1.56 | 165 |
 | 20261222/22 | 4 | 4 | 4.74 | 4.03 | 8.77 | 4.67 | +0.56 | 172 |
 | 20261222/23 | 5 | 0 | 1.37 | -2.94 | -1.57 | -2.51 | +nan | 167 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261224/20 | 3 | 0 | 0.18 | -0.30 | -0.12 | -0.21 | +nan | 302 |
 | 20261224/21 | 3 | 0 | 0.02 | 0.73 | 0.76 | 0.74 | +nan | 302 |
 | 20261224/22 | 3 | 4 | 1.47 | 0.64 | 2.12 | 0.86 | +2.64 | 204 |
+| 20261224/23 | 3 | 0 | 1.72 | 0.00 | 1.72 | 0.34 | +nan | 204 |
 
 ## Worst and best markets since start
 
@@ -86,8 +86,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.02 | 0.00 | 0.02 |
-| Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 1.50 | 0.00 | 1.50 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 1.57 | 0.00 | 1.57 |
+| Will Édouard Philippe win the most votes in the first round of the 2027 French p | 2.46 | 0.00 | 2.46 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 6.33 | -3.40 | 2.93 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.30 | 0.00 | 3.30 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 5.06 | 0.00 | 5.06 |
