@@ -55,3 +55,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-25T05:11:56.078,ms50,exclusive,undone,What will be the top US Netflix movie this week? (December 29),7,33,0.0,-1.80284
 2026-12-25T05:11:56.578,ms300,exclusive,undone,What will be the top US Netflix movie this week? (December 29),7,33,0.0,-1.76951
 2026-12-25T05:11:57.578,ms800,exclusive,undone,What will be the top US Netflix movie this week? (December 29),7,33,0.0,-1.76951
+2026-12-25T05:48:05.994,ms50,exclusive,undone,Highest temperature in NYC on December 25?,10,5,0.0,-0.50198
+2026-12-25T05:48:06.494,ms300,exclusive,undone,Highest temperature in NYC on December 25?,10,5,0.0,-0.50198
+2026-12-25T05:48:07.494,ms800,exclusive,undone,Highest temperature in NYC on December 25?,10,5,0.0,-0.49189
