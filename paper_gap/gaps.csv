@@ -2084,3 +2084,20 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T00:51:10.827,number,Abstract FDV above $800M one day after launch?,2,206.848,0.25031,22.36612
 2026-12-25T00:54:48.545,number,Abstract FDV above $800M one day after launch?,2,213.259,0.44842,20.02978
 2026-12-25T00:55:07.135,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,5.187,0.1,149.85
+2026-12-25T00:54:26.563,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,509.437,0.1,189.81
+2026-12-25T01:02:29.189,exclusive,Highest temperature in Seattle on December 25?,10,0.005,0.09616,29.60684
+2026-12-25T01:08:30.990,exclusive,Core PCE MoM - December 2026,7,0.004,0.05123,36.17691
+2026-12-25T01:03:33.008,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,467.992,0.1,189.81
+2026-12-25T01:12:22.017,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,108.869,0.1,149.85
+2026-12-25T01:12:33.451,number,Abstract FDV above $800M one day after launch?,2,208.352,0.15125,18.59029
+2026-12-25T01:15:21.958,exclusive,Highest temperature in Wuhan on December 25?,7,0.005,0.38231,29.98088
+2026-12-25T01:15:24.866,exclusive,Highest temperature in Wuhan on December 25?,7,0.014,1.25959,29.93702
+2026-12-25T01:15:27.758,exclusive,"""Avengers: Doomsday"" total domestic gross by December 31?",6,0.361,0.41764,61.39867
+2026-12-25T01:12:19.013,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,482.987,0.1,189.81
+2026-12-25T01:16:10.583,number,Abstract FDV above $800M one day after launch?,2,227.568,0.34936,19.35144
+2026-12-25T01:20:09.283,number,Abstract FDV above $800M one day after launch?,2,162.52,0.44842,19.83048
+2026-12-25T01:20:45.011,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,463.989,0.1,189.81
+2026-12-25T01:20:51.069,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,13.844,0.1,149.85
+2026-12-25T01:26:00.897,exclusive,OpenAI’s valuation end of January 2027?,8,0.683,0.0598,0.06999
+2026-12-25T01:27:11.804,number,Abstract FDV above $800M one day after launch?,2,30.007,0.0522,79.76834
+2026-12-25T01:27:51.804,number,Abstract FDV above $800M one day after launch?,2,60.004,0.0522,79.76834
