@@ -420,3 +420,4 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-25T00:19:39Z,C,63,done,,20,,,-2.01877,14401,1798218000
 2026-12-25T01:12:04Z,C,66,buy,"Yes Will the price of Ethereum be above $1,500 on December 25?",20,0.95047,0.96017,,107,1798218000
 2026-12-25T01:12:06Z,C,66,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 25?",20,0.23177,0.22699,,109,1798218000
+2026-12-25T01:58:29Z,C,66,buy,"No Will the price of Ethereum be above $1,600 on December 25?",20,0.81154,0.79418,,2892,1798218000
