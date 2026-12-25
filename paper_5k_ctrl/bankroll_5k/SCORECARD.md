@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 127 (109.2 h of data).
-- **Reward:** $1,393.16 (pessimistic $630.15, optimistic $1,866.67).
-- **Fill PnL** (marked to mid): $-426.80 on 2,928 fills, $45,904 traded.
-- **Net:** $966.36, pessimistic $203.35. That is about $212 per day (pessimistic $45).
-- **Hours with a positive net:** 83 of 127.
+- **Hours replayed:** 128 (110.2 h of data).
+- **Reward:** $1,394.79 (pessimistic $630.78, optimistic $1,869.54).
+- **Fill PnL** (marked to mid): $-453.19 on 2,933 fills, $45,933 traded.
+- **Net:** $941.60, pessimistic $177.59. That is about $205 per day (pessimistic $39).
+- **Hours with a positive net:** 83 of 128.
 
-- **Open inventory now:** $4,453.40 across 156 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $663.39, pessimistic $-99.62. Inventory at liquidation $4,150.43 against $4,453.40 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.33% (pessimistic +4.07%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,400 of bids.
+- **Open inventory now:** $4,433.87 across 156 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $632.58, pessimistic $-131.43. Inventory at liquidation $4,124.85 against $4,433.87 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +18.83% (pessimistic +3.55%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 18 markets with about $2,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $113.64 (pessimistic $46.95, optimistic $165.42).
-- **Fill PnL** (marked to mid): $68.86 on 243 fills, $4,281 traded.
-- **Net:** $182.50, pessimistic $115.80. That is about $210 per day (pessimistic $133).
-- **Hours with a positive net:** 14 of 24.
+- **Hours replayed:** 24 (20.9 h of data).
+- **Reward:** $107.61 (pessimistic $44.43, optimistic $156.61).
+- **Fill PnL** (marked to mid): $44.60 on 233 fills, $3,773 traded.
+- **Net:** $152.22, pessimistic $89.04. That is about $174 per day (pessimistic $102).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/20 | 38 | 12 | 14.23 | -23.53 | -9.30 | -17.15 | +0.04 | 3,704 |
 | 20261223/21 | 38 | 35 | 16.60 | 6.25 | 22.85 | 14.07 | -0.65 | 3,754 |
 | 20261223/22 | 41 | 24 | 14.16 | -26.97 | -12.81 | -20.76 | +0.14 | 3,748 |
 | 20261223/23 | 32 | 12 | 11.68 | 25.32 | 37.00 | 30.58 | -2.45 | 3,836 |
@@ -73,13 +72,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/18 | 19 | 7 | 4.33 | -6.06 | -1.73 | -4.41 | -6.93 | 4,499 |
 | 20261225/19 | 20 | 4 | 4.14 | 3.16 | 7.29 | 4.97 | -0.28 | 4,487 |
 | 20261225/20 | 22 | 8 | 1.85 | 4.13 | 5.99 | 4.89 | +0.02 | 4,453 |
+| 20261225/21 | 18 | 5 | 1.63 | -26.40 | -24.77 | -25.76 | +0.19 | 4,434 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Variational launch a token by December 31, 2026? | 12.97 | -102.59 | -89.62 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 79.76 | -167.07 | -87.30 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 79.79 | -167.07 | -87.27 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 15.98 | -95.13 | -79.16 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.81 | -69.58 | -67.77 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
