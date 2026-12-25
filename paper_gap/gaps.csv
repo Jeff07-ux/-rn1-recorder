@@ -2119,3 +2119,31 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T01:55:01.804,number,Abstract FDV above $800M one day after launch?,2,60.003,0.0522,79.76834
 2026-12-25T01:56:11.804,number,Abstract FDV above $800M one day after launch?,2,60.003,0.0522,79.76834
 2026-12-25T01:57:21.804,number,Abstract FDV above $800M one day after launch?,2,30.003,0.0522,79.76834
+2026-12-25T01:54:17.220,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,523.78,0.1,189.81
+2026-12-25T01:57:55.517,number,Abstract FDV above $800M one day after launch?,2,206.285,0.25031,18.27232
+2026-12-25T02:01:30.568,number,Abstract FDV above $800M one day after launch?,2,221.232,0.44842,19.63118
+2026-12-25T02:01:33.444,exclusive,Bank of Brazil Decision in January?,4,0.007,0.05578,28.77759
+2026-12-25T02:05:18.515,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,24.951,0.1,149.85
+2026-12-25T02:08:51.699,exclusive,South Korean SA Unemployment Up/Down in December?,3,1.334,1.693,6.58379
+2026-12-25T02:09:06.323,exclusive,Highest temperature in Shanghai on December 26?,5,0.029,0.22764,5.59681
+2026-12-25T02:03:29.476,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,442.524,0.1,189.81
+2026-12-25T02:09:11.805,number,Abstract FDV above $800M one day after launch?,2,20.002,0.0522,79.76834
+2026-12-25T02:09:41.802,number,Abstract FDV above $800M one day after launch?,2,60.005,0.0522,79.76834
+2026-12-25T02:10:51.803,number,Abstract FDV above $800M one day after launch?,2,60.004,0.0522,79.76834
+2026-12-25T02:12:01.801,number,Abstract FDV above $800M one day after launch?,2,20.001,0.0522,79.76834
+2026-12-25T02:12:32.456,number,Abstract FDV above $800M one day after launch?,2,209.346,0.25031,18.27232
+2026-12-25T02:13:25.752,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,6.068,0.1,149.85
+2026-12-25T02:13:48.792,exclusive,Highest temperature in San Francisco on December 24?,3,0.005,2.13341,0.0
+2026-12-25T02:13:51.419,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,7.406,0.1,149.85
+2026-12-25T02:14:36.636,exclusive,Lowest temperature in Hong Kong on December 25?,6,0.005,0.89731,24.95513
+2026-12-24T22:49:23.925,number,Will the average Ornn H100 rental price in January 2027 be above $3.50?,2,13163.90206,0.1,25.7742
+2026-12-25T02:12:25.374,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,493.626,0.1,189.81
+2026-12-25T02:16:07.526,number,Abstract FDV above $800M one day after launch?,2,224.276,0.44842,19.63118
+2026-12-25T02:19:25.254,exclusive,Bank of Brazil Decision in January?,3,0.004,0.07917,47.981
+2026-12-25T02:21:52.621,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,442.379,0.1,189.81
+2026-12-25T02:22:26.672,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.44,0.1,149.85
+2026-12-25T02:24:01.802,number,Abstract FDV above $800M one day after launch?,2,40.003,0.0522,79.76834
+2026-12-25T02:24:23.364,number,Will over 50 Senators vote for the Clarity Act?,2,0.122,0.68711,99.31289
+2026-12-25T02:24:51.802,number,Abstract FDV above $800M one day after launch?,2,60.005,0.0522,79.76834
+2026-12-25T02:26:01.802,number,Abstract FDV above $800M one day after launch?,2,60.006,0.0522,79.76834
+2026-12-25T02:27:57.528,date,"Will Marco Rubio visit Cuba by December 31, 2027?",2,0.03,3.5346,0.96465
