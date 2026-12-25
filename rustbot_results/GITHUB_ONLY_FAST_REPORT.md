@@ -1,22 +1,22 @@
 # Crypto Up or Down, fast live paper test
 
-Paper buys 77510 over four speeds, finished 77355. Judged group: 90-97c, last hour, 1 second.
+Paper buys 78184 over four speeds, finished 78082. Judged group: 90-97c, last hour, 1 second.
 
 | Group | Buys | Separate events | Losses | Avg cost | Won | Return per buy | 95% range |
 |---|---|---|---|---|---|---|---|
-| 90-97c, 0 s after the signal | 11145 | 654 | 866 | 93.26c | 92.23% | -1.11% | -2.11% to -0.14% |
-| 90-97c, 1 s after the signal (MAIN) | 10129 | 653 | 746 | 93.44c | 92.64% | -0.86% | -1.83% to +0.03% |
-| 90-97c, 2 s after the signal | 9388 | 654 | 668 | 93.47c | 92.88% | -0.61% | -1.59% to +0.34% |
-| 90-97c, 5 s after the signal | 7787 | 652 | 520 | 93.51c | 93.32% | -0.19% | -1.20% to +0.76% |
-| 1 s, price 90.0-95.0c | 5407 | 653 | 494 | 91.50c | 90.86% | -0.70% | -1.87% to +0.43% |
-| 1 s, price 95.0-97.0c | 4722 | 652 | 252 | 95.65c | 94.66% | -1.04% | -1.94% to -0.12% |
-| 1 s, price 97.0-98.5c | 4925 | 652 | 158 | 97.55c | 96.79% | -0.78% | -1.42% to -0.16% |
-| 1 s, price 98.5-99.5c | 5210 | 654 | 90 | 98.96c | 98.27% | -0.70% | -1.19% to -0.29% |
-| 1 s, 90-97c, 5 minutes markets | 6622 | 653 | 487 | 93.52c | 92.65% | -0.94% | -2.12% to +0.19% |
-| 1 s, 90-97c, 15 minutes markets | 2668 | 219 | 205 | 93.32c | 92.32% | -1.08% | -2.88% to +0.52% |
-| 1 s, 90-97c, 1 hour markets | 729 | 55 | 50 | 93.06c | 93.14% | +0.10% | -4.26% to +3.49% |
+| 90-97c, 0 s after the signal | 11251 | 661 | 873 | 93.26c | 92.24% | -1.09% | -2.10% to -0.14% |
+| 90-97c, 1 s after the signal (MAIN) | 10225 | 660 | 752 | 93.44c | 92.65% | -0.85% | -1.81% to +0.05% |
+| 90-97c, 2 s after the signal | 9476 | 661 | 674 | 93.47c | 92.89% | -0.61% | -1.60% to +0.36% |
+| 90-97c, 5 s after the signal | 7861 | 659 | 523 | 93.51c | 93.35% | -0.17% | -1.17% to +0.76% |
+| 1 s, price 90.0-95.0c | 5458 | 660 | 498 | 91.50c | 90.88% | -0.69% | -1.83% to +0.43% |
+| 1 s, price 95.0-97.0c | 4767 | 659 | 254 | 95.65c | 94.67% | -1.03% | -1.96% to -0.16% |
+| 1 s, price 97.0-98.5c | 4970 | 659 | 159 | 97.55c | 96.80% | -0.77% | -1.40% to -0.13% |
+| 1 s, price 98.5-99.5c | 5260 | 661 | 91 | 98.96c | 98.27% | -0.70% | -1.19% to -0.28% |
+| 1 s, 90-97c, 5 minutes markets | 6685 | 660 | 492 | 93.52c | 92.64% | -0.94% | -2.12% to +0.22% |
+| 1 s, 90-97c, 15 minutes markets | 2687 | 221 | 205 | 93.32c | 92.37% | -1.02% | -2.68% to +0.78% |
+| 1 s, 90-97c, 1 hour markets | 743 | 56 | 51 | 93.05c | 93.14% | +0.09% | -4.41% to +3.30% |
 | 1 s, 90-97c, 4 hours markets | 104 | 12 | 4 | 93.60c | 96.15% | +2.79% | -2.90% to +7.22% |
-| 1 s, 90-97c, Binance check YES | 1338 | 417 | 87 | 92.46c | 93.50% | +1.13% | -0.85% to +3.08% |
-| 1 s, 90-97c, Binance check NO | 8788 | 653 | 659 | 93.59c | 92.50% | -1.16% | -2.18% to -0.22% |
+| 1 s, 90-97c, Binance check YES | 1349 | 419 | 88 | 92.45c | 93.48% | +1.12% | -0.90% to +2.99% |
+| 1 s, 90-97c, Binance check NO | 8873 | 660 | 664 | 93.59c | 92.52% | -1.15% | -2.16% to -0.15% |
 
-$500 account 1 s, 90-97c, $25 a buy: end $157.57, 653 buys, 72 losses, 0 skipped for lack of cash, worst drop $389.72, 2.3 days.
+$500 account 1 s, 90-97c, $25 a buy: end $170.66, 660 buys, 72 losses, 0 skipped for lack of cash, worst drop $389.72, 2.3 days.
