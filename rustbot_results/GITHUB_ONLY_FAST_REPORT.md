@@ -1,12 +1,12 @@
 # Crypto Up or Down, fast live paper test
 
-Paper buys 67551 over four speeds, finished 67536. Judged group: 90-97c, last hour, 1 second.
+Paper buys 67774 over four speeds, finished 67538. Judged group: 90-97c, last hour, 1 second.
 
 | Group | Buys | Separate events | Losses | Avg cost | Won | Return per buy | 95% range |
 |---|---|---|---|---|---|---|---|
-| 90-97c, 0 s after the signal | 9733 | 570 | 765 | 93.26c | 92.14% | -1.20% | -2.23% to -0.20% |
+| 90-97c, 0 s after the signal | 9734 | 571 | 766 | 93.26c | 92.13% | -1.21% | -2.26% to -0.24% |
 | 90-97c, 1 s after the signal (MAIN) | 8857 | 570 | 662 | 93.44c | 92.53% | -0.97% | -2.05% to +0.03% |
-| 90-97c, 2 s after the signal | 8186 | 570 | 587 | 93.46c | 92.83% | -0.67% | -1.76% to +0.33% |
+| 90-97c, 2 s after the signal | 8187 | 571 | 588 | 93.46c | 92.82% | -0.68% | -1.64% to +0.36% |
 | 90-97c, 5 s after the signal | 6789 | 569 | 460 | 93.52c | 93.22% | -0.30% | -1.32% to +0.70% |
 | 1 s, price 90.0-95.0c | 4717 | 570 | 433 | 91.50c | 90.82% | -0.74% | -1.93% to +0.41% |
 | 1 s, price 95.0-97.0c | 4140 | 569 | 229 | 95.65c | 94.47% | -1.24% | -2.17% to -0.35% |

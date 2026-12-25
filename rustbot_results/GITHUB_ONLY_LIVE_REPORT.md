@@ -1,6 +1,6 @@
 # Near-certain strategy, live paper test
 
-Paper buys 19329, finished 17251, waiting 2078. Updated 2026-12-25T15:39:00Z.
+Paper buys 19370, finished 17251, waiting 2119. Updated 2026-12-25T15:44:45Z.
 
 | Group | Buys | Separate events | Losses | Avg cost | Won | Return per buy | 95% range |
 |---|---|---|---|---|---|---|---|
