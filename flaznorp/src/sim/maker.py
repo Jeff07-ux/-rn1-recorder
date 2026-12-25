@@ -87,8 +87,8 @@ def simulate(events, size: float, latency: float, start: float, end: float, fron
                 if o.side != hit or o.live > ts:
                     continue
                 gap = o.price - price if hit == BID else price - o.price
-                if gap > EPS:                                   # traded beyond our price: we were filled first
-                    fill(o, o.left, ts, True)
+                if gap > EPS:                                   # traded beyond our price: we were filled first, up to the size traded
+                    fill(o, sz, ts, True)
                 elif gap > -EPS:
                     if sz > o.ahead:
                         fill(o, sz - o.ahead, ts, False)

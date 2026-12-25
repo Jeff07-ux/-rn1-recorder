@@ -1,4 +1,4 @@
 # Line 1: what to replay (blind, panel, engine, flow : fresh or old matches). Line 2: number of this run, used in the result names. Line 3: earlier run to take live model prices from.
-panel:fresh blind:fresh engine:old engine:fresh flow:old flow:fresh
+blind:old blind:fresh engine:old engine:fresh flow:old flow:fresh
+4
 3
-
