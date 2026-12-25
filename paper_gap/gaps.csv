@@ -1995,3 +1995,42 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T23:28:04.847,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.144,0.1,100.899
 2026-12-24T23:28:57.913,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.035,0.3,100.697
 2026-12-24T23:28:57.913,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.035,0.1,100.899
+2026-12-24T22:49:23.874,number,Theo FDV above $100M one day after launch?,2,2722.47201,0.1861,123.07054
+2026-12-24T23:27:54.226,number,Abstract FDV above $1.5B one day after launch?,2,358.679,0.24463,0.0
+2026-12-24T23:28:10.016,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,498.984,0.1,189.81
+2026-12-24T23:29:51.536,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.142,0.3,100.697
+2026-12-24T23:29:51.536,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.142,0.1,100.899
+2026-12-24T23:31:10.703,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.47,0.3,101.694
+2026-12-24T23:31:10.703,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.47,0.1,101.898
+2026-12-24T23:33:33.707,exclusive,Highest temperature in Guangzhou on December 25?,5,0.004,0.14838,27.98961
+2026-12-24T23:36:36.769,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,480.119,0.1,149.85
+2026-12-24T23:36:39.925,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,497.075,0.1,189.81
+2026-12-24T23:40:09.798,number,Will Microsoft Corporation (MSFT) hit (LOW) $420 in December?,2,56.09,0.15026,19.96995
+2026-12-24T23:40:45.371,number,Abstract FDV above $1.5B one day after launch?,2,189.352,0.04274,5.23776
+2026-12-24T23:41:24.675,number,Will Microsoft Corporation (MSFT) hit (LOW) $420 in December?,2,22.753,0.15026,19.96995
+2026-12-24T23:48:20.472,exclusive,Oscars 2027: Best Costume Design Winner,12,0.226,0.13116,6.59921
+2026-12-24T22:49:23.946,number,Base FDV above $8B one day after launch?,2,4058.08982,0.7665,354.76969
+2026-12-24T23:45:27.667,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,483.333,0.1,189.81
+2026-12-24T23:50:59.031,number,Abstract FDV above $1.5B one day after launch?,2,156.128,0.04274,12.09483
+2026-12-24T23:53:48.577,number,Abstract FDV above $1.5B one day after launch?,2,3.23,0.04462,32.28559
+2026-12-24T23:53:53.571,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.101,0.2,299.4
+2026-12-24T23:53:53.571,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.101,0.1,299.7
+2026-12-24T23:53:53.631,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.045,0.1,169.83
+2026-12-24T23:54:01.808,number,Abstract FDV above $1.5B one day after launch?,2,10.003,0.04462,74.96653
+2026-12-24T23:54:21.816,number,Abstract FDV above $1.5B one day after launch?,2,9.996,0.04462,74.96653
+2026-12-24T23:54:41.810,number,Abstract FDV above $1.5B one day after launch?,2,9.999,0.04462,74.96653
+2026-12-24T23:54:45.597,exclusive,November Unemployment Rate - Japan,2,2.11,0.39204,14.94119
+2026-12-24T23:55:01.813,number,Abstract FDV above $1.5B one day after launch?,2,9.994,0.04462,0.0
+2026-12-24T23:55:02.954,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.126,0.2,99.8
+2026-12-24T23:55:02.954,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.126,0.1,99.9
+2026-12-24T23:55:02.966,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.119,0.1,99.9
+2026-12-24T23:55:07.651,exclusive,Highest temperature in Beijing on December 26?,10,0.005,0.74159,27.84104
+2026-12-24T23:55:21.810,number,Abstract FDV above $1.5B one day after launch?,2,9.997,0.04462,0.0
+2026-12-24T23:55:37.734,number,Will the average Ornn H100 rental price in December 2026 be above $3.10?,2,1.142,0.2,99.8
+2026-12-24T23:55:37.734,number,Will the average Ornn H100 rental price in December 2026 be above $3.20?,2,1.142,0.1,99.9
+2026-12-24T23:55:41.811,number,Abstract FDV above $1.5B one day after launch?,2,29.991,0.14368,0.0
+2026-12-24T23:56:11.807,number,Abstract FDV above $1.5B one day after launch?,2,19.996,0.14368,55.57519
+2026-12-24T23:56:31.809,number,Abstract FDV above $1.5B one day after launch?,2,19.994,0.14368,55.57519
+2026-12-24T23:56:51.808,number,Abstract FDV above $1.5B one day after launch?,2,19.994,0.14368,55.57519
+2026-12-24T23:57:02.287,number,Base FDV above $10B one day after launch?,2,0.029,1.8044,29.45868
+2026-12-24T23:57:11.807,number,Abstract FDV above $1.5B one day after launch?,2,10.016,0.14368,55.57519
