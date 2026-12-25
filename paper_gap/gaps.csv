@@ -2034,3 +2034,37 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-24T23:56:51.808,number,Abstract FDV above $1.5B one day after launch?,2,19.994,0.14368,55.57519
 2026-12-24T23:57:02.287,number,Base FDV above $10B one day after launch?,2,0.029,1.8044,29.45868
 2026-12-24T23:57:11.807,number,Abstract FDV above $1.5B one day after launch?,2,10.016,0.14368,55.57519
+2026-12-24T23:52:56.934,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,519.897,0.1,149.85
+2026-12-24T23:53:32.515,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,524.485,0.1,189.81
+2026-12-24T23:57:28.659,number,Abstract FDV above $1.5B one day after launch?,2,482.092,0.34558,4.99282
+2026-12-25T00:00:47.610,exclusive,Highest temperature in Amsterdam on December 26?,7,0.009,0.51163,12.16961
+2026-12-25T00:02:48.306,number,Will WTI Crude Oil (WTI) hit (HIGH) $90 in December?,2,39.436,0.56592,19.98625
+2026-12-25T00:06:29.707,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,29.354,0.16017,20.06781
+2026-12-25T00:06:59.606,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,39.225,0.63555,19.97226
+2026-12-25T00:07:39.156,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $75 in December?",2,59.74,0.6994,19.89103
+2026-12-25T00:07:39.156,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,59.74,2.06317,19.6853
+2026-12-25T00:08:57.937,exclusive,What will the median home value in Chicago Metro be on December 31?,7,0.005,1.79107,80.10018
+2026-12-24T22:49:23.874,date,"Will Abstract launch a token by September 30, 2027?",2,4812.07311,0.41134,789.65843
+2026-12-24T22:49:23.925,date,"Will Abstract launch a token by December 31, 2027?",2,4804.02906,0.00771,792.85891
+2026-12-25T00:02:17.516,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,515.484,0.1,189.81
+2026-12-25T00:05:44.160,number,Abstract FDV above $1.5B one day after launch?,2,224.267,0.34558,4.98272
+2026-12-25T00:09:24.267,exclusive,What will the median home value in Chicago Metro be on December 31?,7,0.005,1.88591,62.32349
+2026-12-25T00:09:54.429,exclusive,What will the median home value in Chicago Metro be on December 31?,7,0.005,1.60327,62.35294
+2026-12-25T00:10:24.242,exclusive,What will the median home value in Chicago Metro be on December 31?,7,0.005,0.82033,64.05231
+2026-12-25T00:10:32.185,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.364,0.1,149.85
+2026-12-25T00:12:53.644,exclusive,What will the median home value in Chicago Metro be on December 31?,7,0.005,0.76633,47.27954
+2026-12-25T00:17:13.063,exclusive,Highest temperature in Shenzhen on December 25?,3,0.232,0.1212,51.56873
+2026-12-24T22:49:23.938,number,Ink FDV above $250M one day after launch?,2,5753.49632,0.19402,42.81677
+2026-12-25T00:11:27.274,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,512.726,0.1,189.81
+2026-12-25T00:18:08.745,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,138.025,0.1,149.85
+2026-12-25T00:20:04.876,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,452.124,0.1,189.81
+2026-12-25T00:20:53.579,exclusive,What will the median home value in Chicago Metro be on December 31?,7,0.005,0.77551,0.14262
+2026-12-25T00:21:53.943,exclusive,What will the median home value in Chicago Metro be on December 31?,7,0.029,1.3477,0.14248
+2026-12-25T00:23:03.427,exclusive,Highest temperature in Guangzhou on December 25?,5,0.028,0.31859,31.33003
+2026-12-25T00:26:41.805,number,Abstract FDV above $800M one day after launch?,2,70.047,0.0522,79.76834
+2026-12-25T00:27:03.934,number,Will SpaceX report more than 31 rocket launches in Q1 2027?,2,0.029,9.636,18.0728
+2026-12-25T00:27:10.865,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,56.715,1.01603,19.89578
+2026-12-25T00:28:01.804,number,Abstract FDV above $800M one day after launch?,2,60.006,0.0522,79.76834
+2026-12-25T00:28:07.751,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,40.853,1.49185,205.79589
+2026-12-25T00:28:48.047,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $75 in December?",2,0.557,0.44265,19.92143
+2026-12-25T00:28:58.749,number,"Will Netflix, Inc. (NFLX) hit (HIGH) $85 in December?",2,1.299,0.06513,126.7474

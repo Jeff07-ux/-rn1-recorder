@@ -49,3 +49,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-24T22:44:09.562,ms50,number,bought,Will Palantir Technologies Inc. (PLTR) hit (LOW) $180 in December?,2,20,0.9484,0.0
 2026-12-24T22:44:09.812,ms300,number,missed,Will Palantir Technologies Inc. (PLTR) hit (LOW) $180 in December?,2,20,0.0,0.0
 2026-12-24T22:44:10.312,ms800,number,missed,Will Palantir Technologies Inc. (PLTR) hit (LOW) $180 in December?,2,20,0.0,0.0
+2026-12-25T00:27:04.034,ms50,number,undone,Will SpaceX report more than 31 rocket launches in Q1 2027?,2,20,0.0,-1.8975
+2026-12-25T00:27:04.534,ms300,number,undone,Will SpaceX report more than 31 rocket launches in Q1 2027?,2,20,0.0,-1.8975
+2026-12-25T00:27:05.534,ms800,number,undone,Will SpaceX report more than 31 rocket launches in Q1 2027?,2,20,0.0,-1.8975
