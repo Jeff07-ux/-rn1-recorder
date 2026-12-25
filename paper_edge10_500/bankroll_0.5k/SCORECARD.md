@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 73 (73.4 h of data).
-- **Reward:** $73.24 (pessimistic $21.74, optimistic $80.58).
-- **Fill PnL** (marked to mid): $-29.06 on 92 fills, $2,005 traded.
-- **Net:** $44.19, pessimistic $-7.32. That is about $14 per day (pessimistic $-2).
-- **Hours with a positive net:** 52 of 73.
+- **Hours replayed:** 74 (74.4 h of data).
+- **Reward:** $73.52 (pessimistic $21.85, optimistic $81.11).
+- **Fill PnL** (marked to mid): $-29.22 on 92 fills, $2,005 traded.
+- **Net:** $44.30, pessimistic $-7.37. That is about $14 per day (pessimistic $-2).
+- **Hours with a positive net:** 53 of 74.
 
-- **Open inventory now:** $207.72 across 2 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $44.03, pessimistic $-7.48. Inventory at liquidation $207.56 against $207.72 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +8.84% (pessimistic -1.46%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $400 of bids.
+- **Open inventory now:** $207.56 across 2 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $44.09, pessimistic $-7.58. Inventory at liquidation $207.35 against $207.56 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +8.86% (pessimistic -1.47%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.1 h of data).
-- **Reward:** $18.27 (pessimistic $3.86, optimistic $13.61).
-- **Fill PnL** (marked to mid): $-2.27 on 10 fills, $156 traded.
-- **Net:** $16.00, pessimistic $1.60. That is about $16 per day (pessimistic $2).
+- **Reward:** $18.26 (pessimistic $3.87, optimistic $13.64).
+- **Fill PnL** (marked to mid): $-2.39 on 10 fills, $156 traded.
+- **Net:** $15.87, pessimistic $1.48. That is about $16 per day (pessimistic $1).
 - **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/04 | 5 | 5 | 0.69 | -5.92 | -5.23 | -5.71 | -5.25 | 183 |
 | 20261223/05 | 5 | 1 | 1.72 | 1.14 | 2.87 | 1.39 | -0.90 | 94 |
 | 20261223/06 | 6 | 4 | 0.87 | 1.36 | 2.23 | 1.59 | -2.02 | 39 |
 | 20261223/07 | 5 | 3 | 1.22 | 2.61 | 3.83 | 2.98 | -0.40 | 39 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/04 | 4 | 0 | 1.30 | 0.18 | 1.48 | 0.27 | +nan | 218 |
 | 20261225/05 | 4 | 0 | 0.24 | 0.11 | 0.35 | 0.17 | +nan | 218 |
 | 20261225/06 | 3 | 1 | 0.19 | -0.00 | 0.19 | 0.07 | +0.20 | 208 |
+| 20261225/07 | 4 | 0 | 0.28 | -0.17 | 0.11 | -0.05 | +nan | 208 |
 
 ## Worst and best markets since start
 
@@ -83,9 +83,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.44 | -6.90 | -5.46 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.76 | -3.00 | -2.24 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.02 | -0.08 | -0.06 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.02 | 0.00 | 0.02 |
+| Will Édouard Philippe win the most votes in the first round of the 2027 French p | 0.03 | 0.00 | 0.03 |
 | Will Édouard Philippe win the most votes in the first round of the 2027 French p | 2.46 | 0.00 | 2.46 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 6.33 | -3.40 | 2.93 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.30 | 0.00 | 3.30 |
