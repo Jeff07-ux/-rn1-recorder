@@ -1,11 +1,11 @@
 # Oracle3 constraint scan, Polymarket sports, paper only
 
-2026-12-25T03:11:00+00:00 to 2026-12-25T14:02:54+00:00 UTC. No real orders.
+2026-12-25T03:11:00+00:00 to 2026-12-25T14:30:58+00:00 UTC. No real orders.
 
-- Order book sweeps: 3,644; basket checks: 1,235,122
-- Failed batches: 0 of 122
-- Last batch: 321 markets, 274 deep enough, 418 relations
-- Different baskets with an edge before fees: 11; after fees: 4
+- Order book sweeps: 3,794; basket checks: 1,300,176
+- Failed batches: 0 of 127
+- Last batch: 328 markets, 281 deep enough, 443 relations
+- Different baskets with an edge before fees: 12; after fees: 5
 - Paper trades: 0, settled: 0, expected $0.00, actual $0.00
 
 | Time | Game | Relation | Basket | Cost | Gross | Fees | Net | Sweeps seen | Paper order |
@@ -14,8 +14,10 @@
 | 2026-12-25T04:06 | Texans vs. Eagles | implication | Eagles [Spread: Texans (-8.5)] @ 0.956 + Texans [Spread: Texans (-7.5)] @ 0.036 | $99.20 | $0.80 | $0.38 | $0.42 | 3 | No (edge gone on re-check) |
 | 2026-12-25T04:06 | Texans vs. Eagles | implication | Eagles [Spread: Texans (-10.5)] @ 0.988 + Texans [Spread: Texans (-9.5)] @ 0.009 | $99.70 | $0.30 | $0.10 | $0.20 | 2 | No (market 7837748: size over 20% of depth (100 of 238 contracts)) |
 | 2026-12-25T04:06 | Texans vs. Eagles | implication | Eagles [Spread: Texans (-10.5)] @ 0.988 + Texans [Spread: Texans (-7.5)] @ 0.01 | $99.80 | $0.20 | $0.11 | $0.09 | 1 | No (market 7837748: size over 20% of depth (100 of 238 contracts)) |
+| 2026-12-25T14:08 | Al Jazira (UAE) vs. Al Dhafra SSC | exclusivity | No [Will Al Jazira (UAE) win on 2026-12-25?] @ 0.013 + No [Will Al Jazira (UAE) vs. Al Dhafra SSC end in a draw?] @ 0.985 | $99.80 | $0.20 | $0.14 | $0.06 | 2 | No (market 7906810: size over 20% of depth (100 of 50 contracts)) |
+| 2026-12-25T14:19 | Al Jazira (UAE) vs. Al Dhafra SSC | exclusivity | No [Will Al Jazira (UAE) win on 2026-12-25?] @ 0.007 + No [Will Al Jazira (UAE) vs. Al Dhafra SSC end in a draw?] @ 0.992 | $99.90 | $0.10 | $0.07 | $0.03 | 1 | No (edge gone on re-check) |
 
 Closest basket so far, net per $100:
 - event_sum: $1.75
-- exclusivity: $-0.23
+- exclusivity: $0.06
 - implication: $0.42
