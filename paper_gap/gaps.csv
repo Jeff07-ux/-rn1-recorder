@@ -2608,3 +2608,15 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T09:43:08.020,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,0.376,0.1,149.85
 2026-12-25T09:48:20.712,number,Will the average Ornn B300 rental price in December 2026 be above $12.00?,2,109.79986,0.1,149.85
 2026-12-25T09:50:08.131,number,Huddle FDV above $10M one day after launch?,2,2.38086,0.65986,29.90138
+2026-12-25T09:50:51.243,number,Huddle FDV above $10M one day after launch?,2,11.34136,0.65986,29.90138
+2026-12-25T09:52:53.461,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.497,0.06513,24.99371
+2026-12-25T09:53:00.488,exclusive,Highest temperature in London on December 27?,11,0.004,0.10629,57.3939
+2026-12-25T09:53:09.193,exclusive,Highest temperature in London on December 27?,11,0.005,0.10629,57.3939
+2026-12-25T09:53:09.819,exclusive,Highest temperature in London on December 27?,11,0.006,0.10629,57.3939
+2026-12-25T09:53:11.440,exclusive,Highest temperature in London on December 27?,11,0.004,0.10629,57.3939
+2026-12-25T09:53:11.803,number,Abstract FDV above $800M one day after launch?,2,10.008,0.0503,114.94215
+2026-12-25T09:53:31.806,number,Abstract FDV above $800M one day after launch?,2,60.005,0.0503,114.94215
+2026-12-25T09:54:41.803,number,Abstract FDV above $800M one day after launch?,2,60.005,0.0503,114.94215
+2026-12-25T09:55:51.803,number,Abstract FDV above $800M one day after launch?,2,40.004,0.0503,114.94215
+2026-12-25T09:56:52.375,exclusive,How many gifts will Santa deliver in 2026?,3,0.006,0.05215,35.33078
+2026-12-25T09:58:00.064,number,Will Microsoft Corporation (MSFT) hit (LOW) $420 in December?,2,60.703,0.22558,19.95488
