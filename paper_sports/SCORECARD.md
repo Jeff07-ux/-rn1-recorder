@@ -1,11 +1,11 @@
 # Oracle3 constraint scan, Polymarket sports, paper only
 
-2026-12-25T03:11:00+00:00 to 2026-12-25T17:01:58+00:00 UTC. No real orders.
+2026-12-25T03:11:00+00:00 to 2026-12-25T17:30:02+00:00 UTC. No real orders.
 
-- Order book sweeps: 4,604; basket checks: 1,724,876
-- Failed batches: 0 of 154
-- Last batch: 335 markets, 310 deep enough, 664 relations
-- Different baskets with an edge before fees: 14; after fees: 5
+- Order book sweeps: 4,754; basket checks: 1,834,159
+- Failed batches: 0 of 159
+- Last batch: 347 markets, 308 deep enough, 759 relations
+- Different baskets with an edge before fees: 15; after fees: 5
 - Paper trades: 0, settled: 0, expected $0.00, actual $0.00
 
 | Time | Game | Relation | Basket | Cost | Gross | Fees | Net | Sweeps seen | Paper order |
