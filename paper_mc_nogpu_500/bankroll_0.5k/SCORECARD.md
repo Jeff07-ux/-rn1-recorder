@@ -4,21 +4,21 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 45 (38.4 h of data).
-- **Reward:** $130.16 (pessimistic $62.25, optimistic $163.56).
-- **Fill PnL** (marked to mid): $-20.51 on 142 fills, $2,475 traded.
-- **Net:** $109.65, pessimistic $41.74. That is about $69 per day (pessimistic $26).
-- **Hours with a positive net:** 27 of 45.
+- **Hours replayed:** 46 (39.4 h of data).
+- **Reward:** $133.21 (pessimistic $63.58, optimistic $168.75).
+- **Fill PnL** (marked to mid): $-22.31 on 144 fills, $2,498 traded.
+- **Net:** $110.90, pessimistic $41.27. That is about $68 per day (pessimistic $25).
+- **Hours with a positive net:** 28 of 46.
 
-- **Open inventory now:** $48.62 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $109.09, pessimistic $41.18. Inventory at liquidation $48.06 against $48.62 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +21.93% (pessimistic +8.35%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $69.82 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $108.14, pessimistic $38.51. Inventory at liquidation $67.06 against $69.82 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +22.18% (pessimistic +8.25%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $41.78 (pessimistic $17.12, optimistic $57.32).
-- **Fill PnL** (marked to mid): $16.49 on 80 fills, $1,401 traded.
-- **Net:** $58.26, pessimistic $33.61. That is about $69 per day (pessimistic $40).
+- **Reward:** $42.29 (pessimistic $17.36, optimistic $59.48).
+- **Fill PnL** (marked to mid): $-2.88 on 80 fills, $1,404 traded.
+- **Net:** $39.40, pessimistic $14.48. That is about $47 per day (pessimistic $17).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
@@ -70,6 +70,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/08 | 6 | 0 | 0.80 | -0.21 | 0.59 | 0.07 | +nan | 67 |
 | 20261225/08 | 6 | 0 | 0.27 | 0.00 | 0.27 | 0.10 | +nan | 67 |
 | 20261225/09 | 7 | 0 | 2.58 | -0.64 | 1.94 | 0.48 | +nan | 49 |
+| 20261225/10 | 7 | 2 | 3.05 | -1.80 | 1.25 | -0.47 | -2.75 | 70 |
 
 ## Worst and best markets since start
 
@@ -81,7 +82,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Trump tries to fire Warsh by December 31, 2027? | 1.78 | -4.00 | -2.22 |
 | Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period endi | 3.24 | -5.08 | -1.84 |
-| Will no Fed rate cuts happen in 2027? | 1.51 | -2.25 | -0.74 |
+| Will no Fed rate cuts happen in 2027? | 1.56 | -2.25 | -0.69 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will the median home value in Miami be between $830,000 and $851,000 on December | 3.01 | 0.00 | 3.01 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.36 | 0.00 | 3.36 |
