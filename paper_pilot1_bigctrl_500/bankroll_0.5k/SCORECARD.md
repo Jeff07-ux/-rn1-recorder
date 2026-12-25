@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/13.
 
 ## Since start
-- **Hours replayed:** 94 (80.3 h of data).
-- **Reward:** $208.32 (pessimistic $86.26, optimistic $295.12).
-- **Fill PnL** (marked to mid): $-307.71 on 346 fills, $6,068 traded.
-- **Net:** $-99.39, pessimistic $-221.46. That is about $-30 per day (pessimistic $-66).
-- **Hours with a positive net:** 48 of 94.
+- **Hours replayed:** 95 (81.3 h of data).
+- **Reward:** $210.58 (pessimistic $87.08, optimistic $297.89).
+- **Fill PnL** (marked to mid): $-307.11 on 346 fills, $6,068 traded.
+- **Net:** $-96.53, pessimistic $-220.03. That is about $-29 per day (pessimistic $-65).
+- **Hours with a positive net:** 49 of 95.
 
-- **Open inventory now:** $183.53 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-102.65, pessimistic $-224.72. Inventory at liquidation $180.27 against $183.53 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -19.88% (pessimistic -44.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $1,000 of bids.
+- **Open inventory now:** $184.13 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-99.97, pessimistic $-223.47. Inventory at liquidation $180.69 against $184.13 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -19.31% (pessimistic -44.01%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.2 h of data).
-- **Reward:** $30.34 (pessimistic $12.30, optimistic $42.96).
-- **Fill PnL** (marked to mid): $-60.13 on 52 fills, $789 traded.
-- **Net:** $-29.79, pessimistic $-47.83. That is about $-35 per day (pessimistic $-57).
-- **Hours with a positive net:** 13 of 24.
+- **Reward:** $31.72 (pessimistic $12.80, optimistic $44.37).
+- **Fill PnL** (marked to mid): $-57.19 on 51 fills, $751 traded.
+- **Net:** $-25.47, pessimistic $-44.39. That is about $-30 per day (pessimistic $-53).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/08 | 7 | 4 | 2.48 | 3.22 | 5.70 | 4.28 | +0.59 | 253 |
 | 20261223/09 | 7 | 0 | 0.58 | 1.35 | 1.94 | 1.61 | +nan | 255 |
 | 20261223/09 | 9 | 9 | 2.95 | 6.53 | 9.47 | 7.69 | +0.11 | 160 |
 | 20261223/10 | 10 | 2 | 3.13 | -11.83 | -8.70 | -10.43 | -5.00 | 168 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/02 | 9 | 1 | 1.46 | 1.24 | 2.69 | 1.79 | +0.50 | 195 |
 | 20261225/03 | 8 | 0 | 0.59 | -1.13 | -0.55 | -0.91 | +nan | 194 |
 | 20261225/03 | 8 | 0 | 1.36 | -0.65 | 0.70 | -0.12 | +nan | 184 |
+| 20261225/04 | 9 | 0 | 2.26 | 0.60 | 2.86 | 1.42 | +nan | 184 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jake Paul win by decision? | 6.00 | 0.41 | 6.41 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 4.07 | 4.86 | 8.93 |
 | Liu Guoliang purged by March 31, 2027? | 3.95 | 6.54 | 10.49 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 29.12 | -8.05 | 21.07 |
 | O/U 7.5 Rounds | 18.30 | 3.38 | 21.68 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 13.69 | 9.55 | 23.24 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 30.59 | -8.05 | 22.54 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 13.74 | 10.49 | 24.23 |
