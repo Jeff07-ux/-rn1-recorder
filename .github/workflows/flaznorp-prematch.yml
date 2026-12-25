@@ -23,7 +23,7 @@ concurrency:
 env:
   GH_TOKEN: ${{ github.token }}
   GH_REPO: ${{ github.repository }}
-  FIRST: "51669829899"   # first run of the forward test
+  FIRST: "51620263213"   # already studied, kept as a check of this workflow; the forward test starts at 51669829899
 
 jobs:
   replay:
