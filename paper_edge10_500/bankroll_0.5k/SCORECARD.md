@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 81 (81.4 h of data).
-- **Reward:** $75.47 (pessimistic $22.59, optimistic $84.53).
-- **Fill PnL** (marked to mid): $-25.24 on 105 fills, $2,202 traded.
-- **Net:** $50.23, pessimistic $-2.65. That is about $15 per day (pessimistic $-1).
-- **Hours with a positive net:** 60 of 81.
+- **Hours replayed:** 82 (82.5 h of data).
+- **Reward:** $76.51 (pessimistic $23.20, optimistic $86.02).
+- **Fill PnL** (marked to mid): $-25.49 on 105 fills, $2,202 traded.
+- **Net:** $51.01, pessimistic $-2.29. That is about $15 per day (pessimistic $-1).
+- **Hours with a positive net:** 61 of 82.
 
-- **Open inventory now:** $207.75 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $49.99, pessimistic $-2.89. Inventory at liquidation $207.51 against $207.75 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.05% (pessimistic -0.53%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
+- **Open inventory now:** $207.50 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $50.87, pessimistic $-2.43. Inventory at liquidation $207.36 against $207.50 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.20% (pessimistic -0.46%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.1 h of data).
-- **Reward:** $16.72 (pessimistic $3.61, optimistic $13.41).
-- **Fill PnL** (marked to mid): $6.37 on 23 fills, $352 traded.
-- **Net:** $23.09, pessimistic $9.98. That is about $23 per day (pessimistic $10).
+- **Reward:** $16.03 (pessimistic $3.60, optimistic $13.36).
+- **Fill PnL** (marked to mid): $6.31 on 23 fills, $352 traded.
+- **Net:** $22.33, pessimistic $9.91. That is about $22 per day (pessimistic $10).
 - **Hours with a positive net:** 20 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/12 | 5 | 0 | 0.30 | 1.87 | 2.17 | 2.00 | +nan | 229 |
 | 20261223/13 | 5 | 1 | 0.32 | -4.64 | -4.33 | -4.51 | +0.35 | 224 |
 | 20261223/14 | 6 | 0 | 0.19 | 4.01 | 4.19 | 4.08 | +nan | 228 |
 | 20261223/15 | 6 | 0 | 0.26 | 0.32 | 0.59 | 0.41 | +nan | 229 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/12 | 4 | 0 | 0.66 | 0.01 | 0.67 | 0.28 | +nan | 208 |
 | 20261225/13 | 4 | 0 | 0.41 | 0.09 | 0.49 | 0.23 | +nan | 208 |
 | 20261225/14 | 2 | 0 | 0.09 | -0.00 | 0.09 | 0.04 | +nan | 208 |
+| 20261225/18 | 5 | 0 | 1.04 | -0.25 | 0.79 | 0.36 | +nan | 208 |
 
 ## Worst and best markets since start
 
@@ -88,7 +88,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 0.02 | 0.00 | 0.02 |
 | Will Jugoslav Gašić be the next Prime Minister of Serbia? | 6.33 | -3.40 | 2.93 |
 | Will the next governing coalition of New Zealand include National + ACT + NZF? | 3.30 | 0.00 | 3.30 |
-| Will Trump veto the chip export bill? | 0.27 | 3.79 | 4.07 |
+| Will Trump veto the chip export bill? | 0.29 | 3.79 | 4.08 |
 | Will Take-Two report between 30 million and 33 million GTA VI units sold before  | 4.48 | 0.00 | 4.48 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 5.06 | 0.00 | 5.06 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 4.76 | 0.70 | 5.46 |
