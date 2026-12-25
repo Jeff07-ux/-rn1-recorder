@@ -98,3 +98,9 @@
 {"time": "2026-12-25T11:54:16+00:00", "error": null, "sweeps": 30, "markets": 309, "deep": 270, "relations": 365, "checks": 10962, "best": {"exclusivity": -6.719, "implication": -0.853, "event_sum": -1.174}}
 {"time": "2026-12-25T11:59:38+00:00", "error": null, "sweeps": 30, "markets": 310, "deep": 265, "relations": 361, "checks": 10874, "best": {"exclusivity": -6.242, "implication": -0.853, "event_sum": -1.174}}
 {"time": "2026-12-25T12:05:01+00:00", "error": null, "sweeps": 30, "markets": 308, "deep": 268, "relations": 364, "checks": 10903, "best": {"exclusivity": -6.242, "implication": -0.853, "event_sum": -1.174}}
+{"time": "2026-12-25T12:10:24+00:00", "error": null, "sweeps": 30, "markets": 310, "deep": 268, "relations": 364, "checks": 10920, "best": {"exclusivity": -6.242, "implication": -0.853, "event_sum": -1.174}}
+{"time": "2026-12-25T12:15:47+00:00", "error": null, "sweeps": 30, "markets": 309, "deep": 267, "relations": 363, "checks": 10912, "best": {"exclusivity": -6.242, "implication": -0.853, "event_sum": -1.174}}
+{"time": "2026-12-25T12:21:10+00:00", "error": null, "sweeps": 30, "markets": 308, "deep": 270, "relations": 378, "checks": 11332, "best": {"exclusivity": -6.242, "implication": -0.853, "event_sum": -1.174}}
+{"time": "2026-12-25T12:26:33+00:00", "error": null, "sweeps": 30, "markets": 315, "deep": 273, "relations": 379, "checks": 11343, "best": {"exclusivity": -6.242, "implication": -0.853, "event_sum": -2.074}}
+{"time": "2026-12-25T12:31:56+00:00", "error": null, "sweeps": 30, "markets": 299, "deep": 272, "relations": 378, "checks": 11349, "best": {"exclusivity": -5.798, "implication": -0.853, "event_sum": -1.134}}
+{"time": "2026-12-25T12:37:16+00:00", "error": null, "sweeps": 30, "markets": 297, "deep": 272, "relations": 379, "checks": 11340, "best": {"exclusivity": -5.798, "implication": -0.853, "event_sum": -1.134}}
