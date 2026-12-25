@@ -1,27 +1,27 @@
 # Low bids on both sides, Bitcoin 5-minute windows: paper test
 
-Updated 25 Dec 2026 11:21 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
+Updated 25 Dec 2026 11:40 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
 Both bids are kept only if at most 100 shares wait ahead on each side when our order arrives.
 
-**Queue rule holds so far (94% of windows). Money: wait for 14 settled days, now 0.**
+**Queue rule holds so far (95% of windows). Money: wait for 14 settled days, now 0.**
 
 ## Queue race
 
 | Our order arrives | Windows | Worse side, middle value | Both sides at most 100 | Both sides at most 1,000 |
 |---|---|---|---|---|
-| **as measured (round trip + 0.05 s)** | 126 | 0 | 94% | 97% |
-| 0.0 s after sending | 126 | 0 | 97% | 97% |
-| 0.1 s after sending | 126 | 0 | 94% | 97% |
-| 0.25 s after sending | 126 | 0 | 94% | 97% |
-| 0.5 s after sending | 126 | 0 | 93% | 97% |
-| 1.0 s after sending | 126 | 0 | 88% | 94% |
-| 2.0 s after sending | 126 | 605 | 48% | 52% |
-| 4.0 s after sending | 126 | 102,204 | 2% | 2% |
+| **as measured (round trip + 0.05 s)** | 130 | 0 | 95% | 97% |
+| 0.0 s after sending | 130 | 0 | 97% | 97% |
+| 0.1 s after sending | 130 | 0 | 95% | 97% |
+| 0.25 s after sending | 130 | 0 | 95% | 97% |
+| 0.5 s after sending | 130 | 0 | 93% | 97% |
+| 1.0 s after sending | 130 | 0 | 88% | 95% |
+| 2.0 s after sending | 130 | 605 | 48% | 52% |
+| 4.0 s after sending | 130 | 102,204 | 2% | 2% |
 
-Middle values: round trip 114 ms, order sent 18.9 s after the 5-minute mark, our clock is 4 ms behind the exchange (corrected).
-Queue read from the live book in 109 windows, from a later HTTP look in 17.
+Middle values: round trip 133 ms, order sent 18.9 s after the 5-minute mark, our clock is 4 ms behind the exchange (corrected).
+Queue read from the live book in 113 windows, from a later HTTP look in 17.
 
-Windows: cancelled 7, kept 119.
+Windows: cancelled 7, kept 123.
 
 ## Money (settled windows)
 
