@@ -2,20 +2,20 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-25T07:30Z. Minutes without a good read: 6 of 1716. Signals: 47.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-25T08:00Z. Minutes without a good read: 6 of 1746. Signals: 51.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
-| Control | $981.63 | $978.41 | -2% | 26 | 0 | none yet | too few days | none yet | too few days |
-| Main | $981.63 | $978.41 | -2% | 26 | 0 | none yet | too few days | none yet | too few days |
-| Strong | $966.29 | $960.05 | -3% | 26 | 0 | none yet | too few days | none yet | too few days |
-| Experiment | $991.29 | $986.75 | -2% | 35 | 0 | none yet | too few days | none yet | too few days |
+| Control | $992.08 | $983.82 | -2% | 27 | 3 | +13.4 | too few days | +0.5 | too few days |
+| Main | $992.08 | $983.82 | -2% | 27 | 2 | +19.2 | too few days | -2.0 | too few days |
+| Strong | $985.1 | $969.15 | -3% | 27 | 2 | +19.2 | too few days | -2.0 | too few days |
+| Experiment | $993.52 | $983.06 | -2% | 38 | 2 | +19.2 | too few days | -2.0 | too few days |
 
 ## Questions
 
-- Smart exit against 24 hours, same buys (0): none yet cents a share, 95% range too few days.
+- Smart exit against 24 hours, same buys (2): +0.0 cents a share, 95% range too few days.
 - Extra signal alone against random buys (0): none yet cents a share, 95% range too few days.
-- Random buys finished: 35 pairs; 24 hours -2.9, smart exit -2.1 cents a share.
+- Random buys finished: 52 pairs; 24 hours -0.2, smart exit -0.4 cents a share.
 
 ## Prices we got
 
@@ -23,8 +23,8 @@ Cents a share, plus means worse for us. A real trade counts when it is on the sa
 
 | | Trades | Worse than middle price | With a real trade | Worse than that trade | Middle price one minute later, minus before |
 |---|---|---|---|---|---|
-| buy | 38 | +0.5 | 18 | +0.1 | +0.1 |
-| sell | 0 | none yet | 0 | none yet | none yet |
+| buy | 41 | +0.7 | 21 | +0.7 | +0.0 |
+| sell | 1 | +0.5 | 0 | none yet | +0.0 |
 
 Seconds from reading the books to the paper buy: 0.1 (middle value).
 
