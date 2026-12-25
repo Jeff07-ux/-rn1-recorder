@@ -1,10 +1,10 @@
 # Oracle3 constraint scan, Polymarket sports, paper only
 
-2026-12-25T03:11:00+00:00 to 2026-12-25T10:33:39+00:00 UTC. No real orders.
+2026-12-25T03:11:00+00:00 to 2026-12-25T11:05:53+00:00 UTC. No real orders.
 
-- Order book sweeps: 2,480; basket checks: 796,205
-- Failed batches: 0 of 83
-- Last batch: 300 markets, 268 deep enough, 348 relations
+- Order book sweeps: 2,660; basket checks: 860,228
+- Failed batches: 0 of 89
+- Last batch: 314 markets, 279 deep enough, 358 relations
 - Different baskets with an edge before fees: 10; after fees: 3
 - Paper trades: 0, settled: 0, expected $0.00, actual $0.00
 
@@ -15,6 +15,6 @@
 | 2026-12-25T04:06 | Texans vs. Eagles | implication | Eagles [Spread: Texans (-10.5)] @ 0.988 + Texans [Spread: Texans (-7.5)] @ 0.01 | $99.80 | $0.20 | $0.11 | $0.09 | 1 | No (market 7837748: size over 20% of depth (100 of 238 contracts)) |
 
 Closest basket so far, net per $100:
-- event_sum: $-1.17
-- exclusivity: $-0.95
+- event_sum: $-1.14
+- exclusivity: $-0.26
 - implication: $0.42
