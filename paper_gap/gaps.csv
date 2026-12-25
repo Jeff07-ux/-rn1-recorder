@@ -2844,3 +2844,28 @@ time,kind,name,legs,seconds,best_gain_c,usd_at_start
 2026-12-25T11:58:09.799,exclusive,Highest temperature in Miami on December 26?,6,0.004,0.19883,64.27443
 2026-12-25T11:59:36.727,number,Will US unemployment reach at least 6.0% in 2026?,2,0.599,0.09303,0.0
 2026-12-25T11:59:37.560,number,Will US unemployment reach at least 6.0% in 2026?,2,50.434,0.48907,19.96159
+2026-12-25T11:13:14.657,number,Base FDV above $8B one day after launch?,2,3444.318,0.7965,13.57104
+2026-12-25T12:00:28.449,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,366.365,0.53058,19.99335
+2026-12-25T12:01:56.594,exclusive,Highest temperature in Denver on December 26?,11,0.005,0.18196,99.9818
+2026-12-25T12:01:59.317,exclusive,Highest temperature in Denver on December 26?,11,0.029,0.47898,99.9521
+2026-12-25T12:01:59.603,exclusive,Highest temperature in Denver on December 26?,11,0.025,0.37997,99.962
+2026-12-25T12:05:31.071,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.378,0.06513,24.99371
+2026-12-25T12:05:41.803,number,Abstract FDV above $800M one day after launch?,2,70.143,0.0503,114.94215
+2026-12-25T12:07:01.803,number,Abstract FDV above $800M one day after launch?,2,50.004,0.0503,114.94215
+2026-12-25T12:08:01.805,number,Abstract FDV above $800M one day after launch?,2,60.008,0.0503,114.94215
+2026-12-25T12:08:03.249,number,Will US unemployment reach at least 6.0% in 2026?,2,0.764,0.09303,0.0
+2026-12-25T12:08:04.149,number,Will US unemployment reach at least 6.0% in 2026?,2,87.462,0.19203,19.96159
+2026-12-25T12:09:11.803,number,Abstract FDV above $800M one day after launch?,2,20.001,0.0503,114.94215
+2026-12-25T11:53:03.156,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,1496.496,0.53058,19.90383
+2026-12-25T12:09:36.370,number,Abstract FDV above $800M one day after launch?,2,205.436,0.24841,19.37103
+2026-12-25T12:11:05.116,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,360.597,0.53058,19.99335
+2026-12-25T12:13:08.525,number,Abstract FDV above $800M one day after launch?,2,213.278,0.34747,17.15727
+2026-12-25T12:13:48.791,exclusive,Highest temperature in Amsterdam on December 25?,3,0.005,0.004,0.0
+2026-12-25T12:16:30.187,number,Will US unemployment reach at least 6.0% in 2026?,2,6.047,0.19203,0.0
+2026-12-25T12:16:40.121,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.509,0.06513,24.99371
+2026-12-25T12:17:59.934,number,Will Apple (AAPL) hit (LOW) $304 in December?,2,119.376,0.53058,30.30744
+2026-12-25T12:16:36.580,number,Will US unemployment reach at least 6.0% in 2026?,2,468.544,0.39006,19.98139
+2026-12-25T12:19:59.462,number,Will Microsoft Corporation (MSFT) hit (LOW) $420 in December?,2,60.29,0.1305,19.9739
+2026-12-25T12:21:21.051,exclusive,TIME CEO of the Year 2026,10,3.922,1.13111,55.19055
+2026-12-25T12:24:25.501,number,Will US unemployment reach at least 6.0% in 2026?,2,71.838,0.09303,19.98139
+2026-12-25T12:26:42.318,number,Will US Dollar Index (DXY) hit (LOW) 102.00 in December?,2,5.386,0.06513,24.99371
