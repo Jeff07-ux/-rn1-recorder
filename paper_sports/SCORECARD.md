@@ -1,17 +1,20 @@
 # Oracle3 constraint scan, Polymarket sports, paper only
 
-2026-12-25T03:11:00+00:00 to 2026-12-25T21:29:42+00:00 UTC. No real orders.
+2026-12-25T03:11:00+00:00 to 2026-12-25T21:57:24+00:00 UTC. No real orders.
 
-- Order book sweeps: 6,035; basket checks: 3,023,103
-- Failed batches: 0 of 202
-- Last batch: 380 markets, 314 deep enough, 963 relations
-- Different baskets with an edge before fees: 34; after fees: 18
+- Order book sweeps: 6,185; basket checks: 3,148,415
+- Failed batches: 0 of 207
+- Last batch: 356 markets, 282 deep enough, 691 relations
+- Different baskets with an edge before fees: 37; after fees: 21
 - Paper trades: 0, settled: 0, expected $0.00, actual $0.00
 
 | Time | Game | Relation | Basket | Cost | Gross | Fees | Net | Sweeps seen | Paper order |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-25T21:40 | Heat vs. Celtics | implication | Under [Heat vs. Celtics: O/U 226.5] @ 0.969 + Over [Heat vs. Celtics: O/U 225.5] @ 0.01 | $99.86 | $2.14 | $0.20 | $1.94 | 12 | No (market 7979197: size over 20% of depth (102 of 1 contracts)) |
 | 2026-12-25T13:14 | Al Jazira (UAE) vs. Al Dhafra SSC | event_sum | Yes [Will Al Jazira (UAE) win on 2026-12-25?] @ 0.949 + Yes [Will Al Jazira (UAE) vs. Al Dhafra SSC end in a draw?] @ 0.028 + Yes [Will Al Dhafra SSC win on 2026-12-25?] @ 0.002 | $99.86 | $2.14 | $0.40 | $1.75 | 1 | No (market 7906809: size over 20% of depth (102 of 90 contracts)) |
 | 2026-12-25T04:06 | Texans vs. Eagles | implication | Eagles [Spread: Texans (-8.5)] @ 0.956 + Texans [Spread: Texans (-7.5)] @ 0.036 | $99.20 | $0.80 | $0.38 | $0.42 | 3 | No (edge gone on re-check) |
+| 2026-12-25T21:40 | Heat vs. Celtics | implication | Under [Heat vs. Celtics: O/U 228.5] @ 0.985 + Over [Heat vs. Celtics: O/U 227.5] @ 0.01 | $99.50 | $0.50 | $0.12 | $0.38 | 5 | No (market 7989565: size over 20% of depth (100 of 30 contracts)) |
+| 2026-12-25T21:40 | Heat vs. Celtics | implication | Under [Heat vs. Celtics: O/U 228.5] @ 0.985 + Over [Heat vs. Celtics: O/U 225.5] @ 0.01 | $99.50 | $0.50 | $0.12 | $0.38 | 4 | No (market 7989565: size over 20% of depth (100 of 30 contracts)) |
 | 2026-12-25T19:23 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 212.5] @ 0.994 + Over [Spurs vs. Knicks: O/U 210.5] @ 0.002 | $99.60 | $0.40 | $0.04 | $0.36 | 20 | No (market 7978300: size over 20% of depth (100 of 0 contracts)) |
 | 2026-12-25T19:23 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 212.5] @ 0.994 + Over [Spurs vs. Knicks: O/U 198.5] @ 0.002 | $99.60 | $0.40 | $0.04 | $0.36 | 5 | No (market 7978300: size over 20% of depth (100 of 0 contracts)) |
 | 2026-12-25T21:02 | Packers vs. Bears | implication | Packers [Spread: Bears (-21.5)] @ 0.99 + Bears [Spread: Bears (-17.5)] @ 0.006 | $99.60 | $0.40 | $0.08 | $0.32 | 1 | No (market 7838187: size over 20% of depth (100 of 0 contracts)) |
@@ -37,4 +40,4 @@
 Closest basket so far, net per $100:
 - event_sum: $1.75
 - exclusivity: $0.06
-- implication: $0.42
+- implication: $1.94
