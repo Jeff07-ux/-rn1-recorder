@@ -1,11 +1,11 @@
 # Oracle3 constraint scan, Polymarket sports, paper only
 
-2026-12-25T03:11:00+00:00 to 2026-12-25T20:56:40+00:00 UTC. No real orders.
+2026-12-25T03:11:00+00:00 to 2026-12-25T21:29:42+00:00 UTC. No real orders.
 
-- Order book sweeps: 5,855; basket checks: 2,860,616
-- Failed batches: 0 of 196
-- Last batch: 355 markets, 332 deep enough, 1130 relations
-- Different baskets with an edge before fees: 30; after fees: 14
+- Order book sweeps: 6,035; basket checks: 3,023,103
+- Failed batches: 0 of 202
+- Last batch: 380 markets, 314 deep enough, 963 relations
+- Different baskets with an edge before fees: 34; after fees: 18
 - Paper trades: 0, settled: 0, expected $0.00, actual $0.00
 
 | Time | Game | Relation | Basket | Cost | Gross | Fees | Net | Sweeps seen | Paper order |
@@ -14,12 +14,16 @@
 | 2026-12-25T04:06 | Texans vs. Eagles | implication | Eagles [Spread: Texans (-8.5)] @ 0.956 + Texans [Spread: Texans (-7.5)] @ 0.036 | $99.20 | $0.80 | $0.38 | $0.42 | 3 | No (edge gone on re-check) |
 | 2026-12-25T19:23 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 212.5] @ 0.994 + Over [Spurs vs. Knicks: O/U 210.5] @ 0.002 | $99.60 | $0.40 | $0.04 | $0.36 | 20 | No (market 7978300: size over 20% of depth (100 of 0 contracts)) |
 | 2026-12-25T19:23 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 212.5] @ 0.994 + Over [Spurs vs. Knicks: O/U 198.5] @ 0.002 | $99.60 | $0.40 | $0.04 | $0.36 | 5 | No (market 7978300: size over 20% of depth (100 of 0 contracts)) |
+| 2026-12-25T21:02 | Packers vs. Bears | implication | Packers [Spread: Bears (-21.5)] @ 0.99 + Bears [Spread: Bears (-17.5)] @ 0.006 | $99.60 | $0.40 | $0.08 | $0.32 | 1 | No (market 7838187: size over 20% of depth (100 of 0 contracts)) |
+| 2026-12-25T21:07 | Packers vs. Bears | implication | Bears [Spread: Packers (-1.5)] @ 0.996 + Packers [Packers vs. Bears] @ 0.001 | $99.70 | $0.30 | $0.02 | $0.28 | 1 | No (market 7838154: size over 20% of depth (100 of 0 contracts)) |
 | 2026-12-25T19:17 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 212.5] @ 0.994 + Over [Spurs vs. Knicks: O/U 208.5] @ 0.003 | $99.70 | $0.30 | $0.04 | $0.26 | 5 | No (market 7978300: size over 20% of depth (100 of 0 contracts)) |
 | 2026-12-25T19:23 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 212.5] @ 0.994 + Over [Spurs vs. Knicks: O/U 208.5] @ 0.003 | $99.70 | $0.30 | $0.04 | $0.26 | 20 | No (market 7978300: size over 20% of depth (100 of 0 contracts)) |
+| 2026-12-25T21:02 | Packers vs. Bears | implication | Packers [Spread: Bears (-21.5)] @ 0.99 + Bears [Spread: Bears (-14.5)] @ 0.007 | $99.70 | $0.30 | $0.08 | $0.22 | 1 | No (market 7838187: size over 20% of depth (100 of 0 contracts)) |
 | 2026-12-25T04:06 | Texans vs. Eagles | implication | Eagles [Spread: Texans (-10.5)] @ 0.988 + Texans [Spread: Texans (-9.5)] @ 0.009 | $99.70 | $0.30 | $0.10 | $0.20 | 2 | No (market 7837748: size over 20% of depth (100 of 238 contracts)) |
 | 2026-12-25T19:23 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 213.5] @ 0.996 + Over [Spurs vs. Knicks: O/U 210.5] @ 0.002 | $99.80 | $0.20 | $0.03 | $0.17 | 14 | No (market 8028177: size over 20% of depth (100 of 453 contracts)) |
 | 2026-12-25T19:23 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 213.5] @ 0.996 + Over [Spurs vs. Knicks: O/U 198.5] @ 0.002 | $99.80 | $0.20 | $0.03 | $0.17 | 2 | No (market 8028177: size over 20% of depth (100 of 253 contracts)) |
 | 2026-12-25T04:06 | Texans vs. Eagles | implication | Eagles [Spread: Texans (-10.5)] @ 0.988 + Texans [Spread: Texans (-7.5)] @ 0.01 | $99.80 | $0.20 | $0.11 | $0.09 | 1 | No (market 7837748: size over 20% of depth (100 of 238 contracts)) |
+| 2026-12-25T21:07 | Packers vs. Bears | implication | Under [Packers vs. Bears: O/U 48.5] @ 0.998 + Over [Packers vs. Bears: O/U 46.5] @ 0.001 | $99.90 | $0.10 | $0.01 | $0.09 | 1 | No (edge gone on re-check) |
 | 2026-12-25T19:28 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 220.5] @ 0.997 + Over [Spurs vs. Knicks: O/U 210.5] @ 0.002 | $99.90 | $0.10 | $0.02 | $0.08 | 1 | No (market 7978308: size over 20% of depth (100 of 3 contracts)) |
 | 2026-12-25T19:28 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 220.5] @ 0.997 + Over [Spurs vs. Knicks: O/U 215.5] @ 0.002 | $99.90 | $0.10 | $0.02 | $0.08 | 1 | No (market 7978308: size over 20% of depth (100 of 3 contracts)) |
 | 2026-12-25T19:17 | Spurs vs. Knicks | implication | Under [Spurs vs. Knicks: O/U 210.5] @ 0.996 + Over [Spurs vs. Knicks: O/U 208.5] @ 0.003 | $99.90 | $0.10 | $0.03 | $0.07 | 2 | No (market 7978316: size over 20% of depth (100 of 216 contracts)) |
