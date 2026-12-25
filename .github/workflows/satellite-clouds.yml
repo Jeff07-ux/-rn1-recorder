@@ -1,0 +1,50 @@
+name: satellite-clouds
+
+# One-time, read-only job (2026-12-25): cloud around 11 US airports at 15, 18 and 21 UTC, October 2020 to 24 December 2026, from public GOES files.
+# About 150 GB is read and thrown away; seven small tables go to release satellite-clouds. No orders, no accounts, no keys.
+# At most two years at a time, so that the recorders always find a free machine. See satellite/clouds.py.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/satellite-clouds.yml
+      - satellite/*.py
+  workflow_dispatch:
+
+permissions:
+  contents: write  # tables go to a GitHub Release
+
+concurrency:
+  group: satellite-clouds
+  cancel-in-progress: true
+
+jobs:
+  year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        year: [2025, 2026, 2024, 2023, 2022, 2021, 2020]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q h5py httpx numpy pytest
+      - run: python -m pytest -q satellite
+      - run: python -m satellite.clouds ${{ matrix.year }} clouds_${{ matrix.year }}.csv.gz
+      - name: Save the table
+        run: |
+          for i in 1 2 3 4; do
+            gh release upload satellite-clouds "clouds_${{ matrix.year }}.csv.gz" --clobber && exit 0
+            gh release create satellite-clouds --title "Clouds around 11 airports" --notes "Cloud share and thickness from public GOES pictures at 15, 18 and 21 UTC." || true
+            sleep 5
+          done
+          exit 1
