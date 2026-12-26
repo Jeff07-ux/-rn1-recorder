@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 162 (138.6 h of data).
-- **Reward:** $1,085.24 (pessimistic $441.20, optimistic $1,634.43).
-- **Fill PnL** (marked to mid): $-870.60 on 2,153 fills, $49,585 traded.
-- **Net:** $214.64, pessimistic $-429.40. That is about $37 per day (pessimistic $-74).
-- **Hours with a positive net:** 92 of 162.
+- **Hours replayed:** 163 (139.6 h of data).
+- **Reward:** $1,092.02 (pessimistic $444.02, optimistic $1,643.78).
+- **Fill PnL** (marked to mid): $-857.35 on 2,172 fills, $49,943 traded.
+- **Net:** $234.67, pessimistic $-413.32. That is about $40 per day (pessimistic $-71).
+- **Hours with a positive net:** 93 of 163.
 
-- **Open inventory now:** $3,776.25 across 113 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $42.04, pessimistic $-602.00. Inventory at liquidation $3,603.65 against $3,776.25 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.29% (pessimistic -8.59%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 43 markets with about $5,200 of bids.
+- **Open inventory now:** $3,726.40 across 114 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $73.16, pessimistic $-574.83. Inventory at liquidation $3,564.89 against $3,726.40 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +4.69% (pessimistic -8.27%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 45 markets with about $5,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $112.43 (pessimistic $45.10, optimistic $166.54).
-- **Fill PnL** (marked to mid): $-206.57 on 196 fills, $4,361 traded.
-- **Net:** $-94.15, pessimistic $-161.48. That is about $-109 per day (pessimistic $-186).
+- **Reward:** $116.26 (pessimistic $46.82, optimistic $171.31).
+- **Fill PnL** (marked to mid): $-214.94 on 212 fills, $4,643 traded.
+- **Net:** $-98.67, pessimistic $-168.11. That is about $-114 per day (pessimistic $-194).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261223/23 | 58 | 10 | 7.30 | -10.13 | -2.83 | -7.43 | +0.30 | 3,485 |
 | 20261224/00 | 57 | 34 | 7.20 | -9.97 | -2.78 | -7.28 | +1.12 | 3,373 |
 | 20261224/01 | 53 | 4 | 2.75 | -15.78 | -13.04 | -14.69 | +0.29 | 3,328 |
 | 20261224/01 | 55 | 8 | 3.54 | -11.78 | -8.25 | -10.40 | -2.72 | 3,389 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/21 | 48 | 12 | 6.44 | -32.51 | -26.07 | -29.87 | -3.35 | 3,895 |
 | 20261225/22 | 47 | 41 | 4.93 | -18.96 | -14.03 | -17.01 | -0.07 | 3,758 |
 | 20261225/22 | 43 | 10 | 1.18 | 3.79 | 4.96 | 4.24 | +0.36 | 3,776 |
+| 20261225/23 | 45 | 19 | 6.78 | 13.26 | 20.04 | 16.08 | +0.20 | 3,726 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Paul vs. Doumbe go the distance? | 4.13 | 41.45 | 45.59 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 12.57 | 34.12 | 46.70 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 24.23 | 51.70 | 75.93 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 24.30 | 52.90 | 77.20 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 18.90 | 63.29 | 82.19 |
