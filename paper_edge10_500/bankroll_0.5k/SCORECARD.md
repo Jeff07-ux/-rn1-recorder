@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 98 (98.6 h of data).
-- **Reward:** $94.65 (pessimistic $29.89, optimistic $105.48).
-- **Fill PnL** (marked to mid): $-35.56 on 175 fills, $3,548 traded.
-- **Net:** $59.09, pessimistic $-5.67. That is about $14 per day (pessimistic $-1).
-- **Hours with a positive net:** 74 of 98.
+- **Hours replayed:** 99 (99.6 h of data).
+- **Reward:** $95.76 (pessimistic $30.29, optimistic $107.17).
+- **Fill PnL** (marked to mid): $-35.72 on 175 fills, $3,548 traded.
+- **Net:** $60.04, pessimistic $-5.42. That is about $14 per day (pessimistic $-1).
+- **Hours with a positive net:** 75 of 99.
 
-- **Open inventory now:** $153.05 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $57.59, pessimistic $-7.17. Inventory at liquidation $151.55 against $153.05 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +11.82% (pessimistic -1.13%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $152.90 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $58.96, pessimistic $-6.50. Inventory at liquidation $151.82 against $152.90 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +12.01% (pessimistic -1.08%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.1 h of data).
-- **Reward:** $21.13 (pessimistic $8.04, optimistic $24.37).
-- **Fill PnL** (marked to mid): $-6.34 on 83 fills, $1,542 traded.
-- **Net:** $14.80, pessimistic $1.70. That is about $15 per day (pessimistic $2).
+- **Reward:** $22.13 (pessimistic $8.40, optimistic $25.87).
+- **Fill PnL** (marked to mid): $-7.38 on 80 fills, $1,449 traded.
+- **Net:** $14.75, pessimistic $1.02. That is about $15 per day (pessimistic $1).
 - **Hours with a positive net:** 21 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/05 | 5 | 0 | 0.61 | -3.00 | -2.39 | -2.87 | +nan | 217 |
 | 20261224/06 | 5 | 0 | 1.66 | -0.43 | 1.23 | 0.16 | +nan | 217 |
 | 20261224/10 | 4 | 0 | 0.01 | -2.42 | -2.42 | -2.42 | +nan | 215 |
 | 20261224/11 | 4 | 0 | 0.21 | -0.15 | 0.06 | -0.07 | +nan | 214 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/08 | 7 | 2 | 1.21 | 3.28 | 4.49 | 3.62 | +0.22 | 146 |
 | 20261226/09 | 6 | 23 | 0.15 | 5.09 | 5.23 | 5.14 | -1.04 | 147 |
 | 20261226/10 | 7 | 1 | 0.97 | 0.16 | 1.13 | 0.53 | +2.00 | 153 |
+| 20261226/11 | 7 | 0 | 1.11 | -0.16 | 0.95 | 0.25 | +nan | 153 |
 
 ## Worst and best markets since start
 
@@ -81,7 +81,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 4.22 | -21.27 | -17.04 |
 | Will Artemis III launch by June 30, 2027? | 0.22 | -6.00 | -5.78 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.75? | 3.84 | -9.44 | -5.59 |
-| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.44 | -4.56 | -3.12 |
+| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.44 | -4.72 | -3.28 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.76 | -3.00 | -2.24 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.02 | -0.08 | -0.06 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
