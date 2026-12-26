@@ -1,0 +1,39 @@
+name: record-updown-check
+
+# Restarts record-updown when no run is active. When the data is late or bad, this run fails and opens one issue: GitHub then sends an email.
+
+on:
+  schedule:
+    - cron: "9,39 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      UNTIL: "2027-01-31T00:00:00Z"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restart a stopped recorder
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          n=$(gh run list --workflow record-updown.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length')
+          echo "active runs: $n"
+          if [ "$n" -eq 0 ]; then gh workflow run record-updown.yml --ref "$GITHUB_REF_NAME"; echo "restarted"; fi
+      - name: Check the data
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          pip install -q "pyarrow>=20"
+          if python updown_rec/alert.py "$GH_REPO" eth > out.txt; then cat out.txt; exit 0; fi
+          cat out.txt
+          open=$(gh issue list --state open --search "in:title Recorder problem" --json number --jq length)
+          if [ "$open" -eq 0 ]; then gh issue create --title "Recorder problem" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file out.txt; fi
+          exit 1

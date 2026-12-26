@@ -1,0 +1,60 @@
+name: record-updown
+
+# Read-only recorder of Polymarket crypto Up/Down markets (5m, 15m): updown_rec/rec.py. Places no orders.
+# ETH from the start; BTC joins on BTC_FROM, one hour before the older record-btc ends. Files go to releases eth-YYYYMMDD / btcud-YYYYMMDD.
+# Each run starts the next one 3 minutes before it ends, so the two overlap and no gap appears. record-updown-check restarts a broken chain.
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/record-updown.yml]
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to record"
+        default: "330"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MINUTES: ${{ inputs.minutes || '330' }}
+      UNTIL: "2027-01-31T00:00:00Z"      # keep the same value in record-updown-check.yml
+      BTC_FROM: "2027-01-06T17:00:00Z"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q "websockets>=15" "orjson>=3.10" "pyarrow>=20"
+      - name: Record
+        env:
+          POLY_API_KEY: ${{ secrets.POLY_API_KEY }}
+          POLY_API_SECRET: ${{ secrets.POLY_API_SECRET }}
+          POLY_API_PASSPHRASE: ${{ secrets.POLY_API_PASSPHRASE }}
+          CHAINLINK_API_KEY: ${{ secrets.CHAINLINK_API_KEY }}
+        run: |
+          if [ "$(( $(date -u +%s) + MINUTES * 60 ))" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+            ( sleep "$(( (MINUTES - 3) * 60 ))"
+              for i in 1 2 3; do gh workflow run record-updown.yml --ref "$GITHUB_REF_NAME" -f minutes="$MINUTES" && echo "next run started" && break; sleep 20; done ) &
+          fi
+          ( while sleep 300; do
+              python updown_rec/upload.py live/eth eth || true
+              [ -d live/btc ] && python updown_rec/upload.py live/btc btcud || true
+            done ) &
+          if [ "$(date -u +%s)" -ge "$(date -u -d "$BTC_FROM" +%s)" ]; then
+            ( python updown_rec/rec.py --coins btc --minutes "$MINUTES" --root live/btc 2>&1 | sed -u 's/^/btc /' ) &
+          fi
+          python updown_rec/rec.py --coins eth --minutes "$MINUTES" --root live/eth
+          sleep 5
+      - name: Upload the rest
+        if: always()
+        run: |
+          python updown_rec/upload.py live/eth eth --all
+          if [ -d live/btc ]; then python updown_rec/upload.py live/btc btcud --all; fi
