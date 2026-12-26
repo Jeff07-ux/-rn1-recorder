@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 139 (119.4 h of data).
-- **Reward:** $250.54 (pessimistic $105.65, optimistic $361.11).
-- **Fill PnL** (marked to mid): $-138.00 on 636 fills, $12,069 traded.
-- **Net:** $112.54, pessimistic $-32.35. That is about $23 per day (pessimistic $-7).
-- **Hours with a positive net:** 82 of 139.
+- **Hours replayed:** 140 (120.4 h of data).
+- **Reward:** $254.16 (pessimistic $107.05, optimistic $365.88).
+- **Fill PnL** (marked to mid): $-136.57 on 669 fills, $12,615 traded.
+- **Net:** $117.59, pessimistic $-29.52. That is about $23 per day (pessimistic $-6).
+- **Hours with a positive net:** 83 of 140.
 
-- **Open inventory now:** $264.07 across 10 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $104.24, pessimistic $-40.65. Inventory at liquidation $255.77 against $264.07 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +22.51% (pessimistic -6.47%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,300 of bids.
+- **Open inventory now:** $138.78 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $116.18, pessimistic $-30.93. Inventory at liquidation $137.37 against $138.78 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +23.52% (pessimistic -5.90%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $39.85 (pessimistic $15.27, optimistic $58.23).
-- **Fill PnL** (marked to mid): $-35.52 on 109 fills, $2,121 traded.
-- **Net:** $4.33, pessimistic $-20.25. That is about $5 per day (pessimistic $-23).
+- **Reward:** $42.42 (pessimistic $16.28, optimistic $61.29).
+- **Fill PnL** (marked to mid): $-34.74 on 141 fills, $2,640 traded.
+- **Net:** $7.68, pessimistic $-18.46. That is about $9 per day (pessimistic $-21).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/01 | 9 | 1 | 1.71 | 4.05 | 5.76 | 4.77 | +0.50 | 242 |
 | 20261224/01 | 8 | 0 | 1.31 | -0.46 | 0.85 | 0.09 | +nan | 241 |
 | 20261224/02 | 8 | 9 | 1.70 | -11.23 | -9.53 | -10.51 | -1.53 | 241 |
 | 20261224/03 | 9 | 0 | 2.38 | 2.43 | 4.81 | 3.34 | +nan | 243 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261225/22 | 9 | 0 | 0.31 | -0.28 | 0.03 | -0.15 | +nan | 151 |
 | 20261225/23 | 10 | 5 | 1.51 | 1.28 | 2.79 | 1.79 | -0.15 | 154 |
 | 20261226/00 | 11 | 6 | 1.36 | -5.58 | -4.21 | -5.01 | -5.29 | 264 |
+| 20261226/01 | 11 | 33 | 3.63 | 1.43 | 5.05 | 2.82 | +0.26 | 139 |
 
 ## Worst and best markets since start
 
@@ -89,8 +89,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 6.30 | 0.00 | 6.30 |
 | Liu Guoliang purged by March 31, 2027? | 3.15 | 3.40 | 6.55 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 4.24 | 3.11 | 7.35 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 20.29 | -12.04 | 8.25 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 11.39 | 5.29 | 16.68 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 20.50 | -12.85 | 7.65 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 11.43 | 5.29 | 16.72 |
 | O/U 7.5 Rounds | 18.13 | 3.38 | 21.51 |
 | Will Trump veto the chip export bill? | 22.41 | 21.27 | 43.68 |
 | Will Spider-Man die in Avengers: Doomsday? | 18.07 | 62.15 | 80.21 |
