@@ -2,6 +2,7 @@ name: rustbot
 
 # Two Rust paper bots, moved from a PC on 2026-12-23 (approved by the user): near-certain outcomes (live) and fast crypto Up / Down (fast).
 # See rustbot/README.md. Reads public prices, places no orders, uses no secrets. Results: rustbot_results/ and the release rustbot-state.
+# Stopped on 2026-12-26 at the owner's request (both bots lose): after UNTIL a run buys nothing, it only fetches results of open paper buys.
 # Each run starts the next one until UNTIL; the watchdog restarts a broken chain and fetches the last results after UNTIL.
 
 on:
@@ -37,7 +38,7 @@ jobs:
       - name: Run both bots, save every 30 minutes, start the next run near the end
         env:
           GH_TOKEN: ${{ github.token }}
-          UNTIL: "2026-12-30T15:27:00Z"   # keep the same value in watchdog.yml
+          UNTIL: "2026-12-26T02:20:00Z"   # keep the same value in watchdog.yml
         run: |
           until=$(date -u -d "$UNTIL" +%s)
           export STOP=$(( $(date -u +%s) + 19500 ))

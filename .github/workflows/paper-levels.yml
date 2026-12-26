@@ -47,4 +47,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: for w in paper-maker paper-twins; do gh workflow run $w.yml --ref "$GITHUB_REF_NAME" || true; done
+        run: for w in paper-twins; do gh workflow run $w.yml --ref "$GITHUB_REF_NAME" || true; done
