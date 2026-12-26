@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 185 (158.9 h of data).
-- **Reward:** $1,202.57 (pessimistic $488.49, optimistic $1,811.99).
-- **Fill PnL** (marked to mid): $-841.14 on 2,653 fills, $60,500 traded.
-- **Net:** $361.43, pessimistic $-352.66. That is about $55 per day (pessimistic $-53).
-- **Hours with a positive net:** 107 of 185.
+- **Hours replayed:** 186 (159.9 h of data).
+- **Reward:** $1,205.48 (pessimistic $489.81, optimistic $1,816.52).
+- **Fill PnL** (marked to mid): $-841.67 on 2,676 fills, $61,085 traded.
+- **Net:** $363.81, pessimistic $-351.87. That is about $55 per day (pessimistic $-53).
+- **Hours with a positive net:** 108 of 186.
 
-- **Open inventory now:** $4,037.53 across 121 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $197.72, pessimistic $-516.37. Inventory at liquidation $3,873.82 against $4,037.53 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +7.23% (pessimistic -7.05%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 47 markets with about $5,500 of bids.
+- **Open inventory now:** $4,242.21 across 121 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $205.73, pessimistic $-509.95. Inventory at liquidation $4,084.13 against $4,242.21 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +7.28% (pessimistic -7.04%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 48 markets with about $5,600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $118.51 (pessimistic $47.74, optimistic $179.13).
-- **Fill PnL** (marked to mid): $33.25 on 510 fills, $11,110 traded.
-- **Net:** $151.76, pessimistic $80.98. That is about $178 per day (pessimistic $95).
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $120.24 (pessimistic $48.61, optimistic $182.10).
+- **Fill PnL** (marked to mid): $28.93 on 523 fills, $11,500 traded.
+- **Net:** $149.17, pessimistic $77.54. That is about $169 per day (pessimistic $88).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/22 | 56 | 43 | 5.95 | 51.18 | 57.12 | 54.00 | -6.13 | 3,678 |
 | 20261224/23 | 49 | 3 | 2.95 | 21.62 | 24.56 | 22.71 | -1.10 | 3,635 |
 | 20261225/00 | 49 | 19 | 3.11 | -153.76 | -150.65 | -152.53 | -1.12 | 3,413 |
 | 20261225/01 | 50 | 6 | 3.94 | 4.34 | 8.28 | 5.87 | -2.74 | 3,372 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/16 | 48 | 15 | 4.06 | 19.63 | 23.69 | 21.53 | -1.23 | 4,076 |
 | 20261226/17 | 48 | 2 | 5.16 | 9.21 | 14.37 | 11.63 | -0.50 | 4,030 |
 | 20261226/18 | 47 | 15 | 3.78 | -14.31 | -10.53 | -12.87 | -0.91 | 4,038 |
+| 20261226/19 | 48 | 23 | 2.91 | -0.53 | 2.38 | 0.79 | -0.47 | 4,242 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Paul vs. Doumbe go the distance? | 4.13 | 41.45 | 45.59 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 12.57 | 34.12 | 46.70 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 25.98 | 54.58 | 80.56 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 18.90 | 63.29 | 82.19 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 26.05 | 56.58 | 82.63 |

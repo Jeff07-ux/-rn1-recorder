@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 154 (132.5 h of data).
-- **Reward:** $317.53 (pessimistic $134.22, optimistic $453.30).
-- **Fill PnL** (marked to mid): $-200.76 on 728 fills, $15,975 traded.
-- **Net:** $116.77, pessimistic $-66.55. That is about $21 per day (pessimistic $-12).
-- **Hours with a positive net:** 96 of 154.
+- **Hours replayed:** 155 (133.5 h of data).
+- **Reward:** $319.91 (pessimistic $135.28, optimistic $456.61).
+- **Fill PnL** (marked to mid): $-191.93 on 742 fills, $16,159 traded.
+- **Net:** $127.98, pessimistic $-56.65. That is about $23 per day (pessimistic $-10).
+- **Hours with a positive net:** 97 of 155.
 
-- **Open inventory now:** $102.86 across 9 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $113.92, pessimistic $-69.40. Inventory at liquidation $100.01 against $102.86 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +23.35% (pessimistic -13.31%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $1,000 of bids.
+- **Open inventory now:** $108.65 across 9 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $121.35, pessimistic $-63.28. Inventory at liquidation $102.02 against $108.65 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +25.60% (pessimistic -11.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $48.61 (pessimistic $19.67, optimistic $71.25).
-- **Fill PnL** (marked to mid): $-13.09 on 146 fills, $3,221 traded.
-- **Net:** $35.52, pessimistic $6.58. That is about $42 per day (pessimistic $8).
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $50.77 (pessimistic $20.65, optimistic $74.18).
+- **Fill PnL** (marked to mid): $-4.25 on 160 fills, $3,405 traded.
+- **Net:** $46.51, pessimistic $16.40. That is about $53 per day (pessimistic $19).
 - **Hours with a positive net:** 20 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/22 | 11 | 1 | 0.95 | -18.24 | -17.29 | -17.87 | +0.00 | 136 |
 | 20261224/23 | 10 | 1 | 1.44 | -8.51 | -7.07 | -7.97 | -6.80 | 183 |
 | 20261225/00 | 8 | 2 | 1.45 | 9.42 | 10.87 | 9.97 | -0.85 | 199 |
 | 20261225/01 | 7 | 1 | 1.13 | 1.70 | 2.83 | 2.11 | -1.40 | 138 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/16 | 11 | 11 | 2.41 | 6.58 | 8.99 | 7.69 | -0.94 | 97 |
 | 20261226/17 | 12 | 2 | 3.39 | -0.09 | 3.30 | 1.38 | -0.73 | 161 |
 | 20261226/18 | 8 | 11 | 1.56 | -1.33 | 0.23 | -0.73 | -0.01 | 103 |
+| 20261226/19 | 8 | 14 | 2.38 | 8.84 | 11.21 | 9.90 | +0.99 | 109 |
 
 ## Worst and best markets since start
 
@@ -89,8 +89,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Sheikh Hasina return to Bangladesh by March 31, 2027? | 5.65 | -0.73 | 4.92 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.04 | 0.00 | 5.04 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 2.39 | 3.34 | 5.73 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 17.06 | -0.53 | 16.53 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 18.22 | 3.77 | 21.98 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 17.70 | -0.53 | 17.17 |
 | O/U 7.5 Rounds | 19.92 | 3.38 | 23.29 |
-| Will Sheikh Hasina return to Bangladesh by December 31? | 12.76 | 12.24 | 25.00 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 18.31 | 5.77 | 24.07 |
+| Will Sheikh Hasina return to Bangladesh by December 31? | 13.94 | 18.77 | 32.71 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.80 | 45.94 | 58.74 |
