@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 232 (200.3 h of data).
-- **Reward:** $13,876.27 (pessimistic $6,328.80, optimistic $18,853.62).
-- **Fill PnL** (marked to mid): $-6,280.34 on 21,711 fills, $432,014 traded.
-- **Net:** $7,595.92, pessimistic $48.45. That is about $910 per day (pessimistic $6).
-- **Hours with a positive net:** 137 of 232.
+- **Hours replayed:** 233 (201.3 h of data).
+- **Reward:** $13,938.33 (pessimistic $6,359.73, optimistic $18,935.23).
+- **Fill PnL** (marked to mid): $-6,670.37 on 21,843 fills, $434,741 traded.
+- **Net:** $7,267.97, pessimistic $-310.64. That is about $866 per day (pessimistic $-37).
+- **Hours with a positive net:** 137 of 233.
 
-- **Open inventory now:** $93,665.65 across 1611 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $3,457.59, pessimistic $-4,089.88. Inventory at liquidation $89,527.32 against $93,665.65 at mid.
-- **Resting bids:** about $73,600 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $92,683.57 across 1617 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $3,129.70, pessimistic $-4,448.91. Inventory at liquidation $88,545.30 against $92,683.57 at mid.
+- **Resting bids:** about $76,000 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $1,193.90 (pessimistic $531.03, optimistic $1,623.90).
-- **Fill PnL** (marked to mid): $1,625.83 on 2,262 fills, $54,308 traded.
-- **Net:** $2,819.73, pessimistic $2,156.85. That is about $3,249 per day (pessimistic $2,485).
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $1,225.12 (pessimistic $549.33, optimistic $1,663.38).
+- **Fill PnL** (marked to mid): $1,336.45 on 2,354 fills, $56,334 traded.
+- **Net:** $2,561.56, pessimistic $1,885.77. That is about $2,894 per day (pessimistic $2,130).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/17 | 379 | 138 | 56.54 | -11.77 | 44.77 | 12.44 | -1.56 | 75,863 |
 | 20261224/18 | 360 | 78 | 54.71 | 28.73 | 83.44 | 52.97 | -1.16 | 75,980 |
 | 20261224/19 | 364 | 80 | 60.61 | 99.35 | 159.96 | 127.27 | -1.50 | 77,374 |
 | 20261224/20 | 373 | 79 | 55.42 | 552.71 | 608.13 | 578.11 | -3.82 | 78,023 |
@@ -73,13 +72,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/11 | 362 | 63 | 45.63 | -66.19 | -20.56 | -45.46 | -1.30 | 91,615 |
 | 20261226/12 | 353 | 108 | 62.47 | -539.37 | -476.90 | -510.94 | -2.28 | 91,587 |
 | 20261226/13 | 346 | 157 | 70.80 | 338.80 | 409.60 | 366.98 | -1.16 | 93,666 |
+| 20261226/14 | 344 | 132 | 62.07 | -390.03 | -327.96 | -359.10 | -0.40 | 92,684 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Falcons vs. Commanders | 20.53 | -920.34 | -899.81 |
-| Will Aston Villa FC win on 2026-12-26? | 0.92 | -562.68 | -561.76 |
+| Will Aston Villa FC win on 2026-12-26? | 0.92 | -602.75 | -601.83 |
 | Stanford vs. Oregon State: O/U 65.5 | 4.30 | -480.04 | -475.74 |
 | Spread: Vikings (-4.5) | 6.37 | -455.47 | -449.10 |
 | Arizona State vs. Washington: O/U 47.5 | 0.28 | -445.50 | -445.22 |
