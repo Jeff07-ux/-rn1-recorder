@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/13.
 
 ## Since start
-- **Hours replayed:** 131 (112.4 h of data).
-- **Reward:** $294.77 (pessimistic $119.93, optimistic $418.02).
-- **Fill PnL** (marked to mid): $-318.17 on 551 fills, $11,023 traded.
-- **Net:** $-23.40, pessimistic $-198.23. That is about $-5 per day (pessimistic $-42).
-- **Hours with a positive net:** 74 of 131.
+- **Hours replayed:** 132 (113.3 h of data).
+- **Reward:** $296.09 (pessimistic $120.43, optimistic $419.88).
+- **Fill PnL** (marked to mid): $-315.93 on 559 fills, $11,114 traded.
+- **Net:** $-19.84, pessimistic $-195.50. That is about $-4 per day (pessimistic $-41).
+- **Hours with a positive net:** 75 of 132.
 
-- **Open inventory now:** $105.37 across 9 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-28.86, pessimistic $-203.69. Inventory at liquidation $99.91 against $105.37 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -4.68% (pessimistic -39.65%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,400 of bids.
+- **Open inventory now:** $115.19 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-27.65, pessimistic $-203.31. Inventory at liquidation $107.38 against $115.19 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -3.97% (pessimistic -39.10%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,200 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $51.65 (pessimistic $19.95, optimistic $78.34).
-- **Fill PnL** (marked to mid): $-13.80 on 172 fills, $4,033 traded.
-- **Net:** $37.85, pessimistic $6.15. That is about $44 per day (pessimistic $7).
-- **Hours with a positive net:** 16 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $51.15 (pessimistic $19.79, optimistic $77.96).
+- **Fill PnL** (marked to mid): $-9.65 on 179 fills, $4,123 traded.
+- **Net:** $41.51, pessimistic $10.15. That is about $49 per day (pessimistic $12).
+- **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/19 | 9 | 0 | 1.73 | -4.11 | -2.38 | -3.41 | +nan | 243 |
 | 20261224/20 | 10 | 3 | 1.99 | 0.50 | 2.49 | 1.38 | +1.00 | 194 |
 | 20261224/21 | 10 | 1 | 0.53 | -2.03 | -1.50 | -1.83 | -0.00 | 244 |
 | 20261224/21 | 10 | 0 | 0.21 | -0.94 | -0.74 | -0.85 | +nan | 243 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/13 | 9 | 33 | 4.08 | 9.94 | 14.01 | 11.46 | -0.81 | 142 |
 | 20261226/14 | 9 | 11 | 2.65 | 4.57 | 7.21 | 5.50 | +0.30 | 105 |
 | 20261226/15 | 11 | 0 | 0.42 | 0.00 | 0.42 | 0.15 | +nan | 105 |
+| 20261226/15 | 9 | 8 | 1.32 | 2.24 | 3.56 | 2.74 | -1.08 | 115 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Liu Guoliang purged by March 31, 2027? | 3.95 | 6.54 | 10.49 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 9.26 | 5.87 | 15.14 |
 | O/U 7.5 Rounds | 18.30 | 3.38 | 21.68 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 17.82 | 11.41 | 29.23 |
-| US strike on Cuba by December 31? | 14.90 | 21.76 | 36.65 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 17.94 | 12.72 | 30.66 |
+| US strike on Cuba by December 31? | 15.33 | 21.76 | 37.09 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 53.60 | -0.43 | 53.17 |

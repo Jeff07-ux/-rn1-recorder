@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 182 (156.0 h of data).
-- **Reward:** $330.76 (pessimistic $145.87, optimistic $477.08).
-- **Fill PnL** (marked to mid): $-272.12 on 649 fills, $11,644 traded.
-- **Net:** $58.65, pessimistic $-126.25. That is about $9 per day (pessimistic $-19).
-- **Hours with a positive net:** 100 of 182.
+- **Hours replayed:** 183 (156.9 h of data).
+- **Reward:** $332.12 (pessimistic $146.51, optimistic $479.02).
+- **Fill PnL** (marked to mid): $-271.43 on 658 fills, $11,781 traded.
+- **Net:** $60.69, pessimistic $-124.93. That is about $9 per day (pessimistic $-19).
+- **Hours with a positive net:** 101 of 183.
 
-- **Open inventory now:** $795.66 across 35 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $28.54, pessimistic $-156.36. Inventory at liquidation $765.55 against $795.66 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +5.86% (pessimistic -12.62%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
+- **Open inventory now:** $853.71 across 36 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $23.65, pessimistic $-161.97. Inventory at liquidation $816.67 against $853.71 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +6.07% (pessimistic -12.49%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $24.27 (pessimistic $10.03, optimistic $34.84).
-- **Fill PnL** (marked to mid): $-25.36 on 87 fills, $1,504 traded.
-- **Net:** $-1.08, pessimistic $-15.33. That is about $-1 per day (pessimistic $-18).
-- **Hours with a positive net:** 10 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $25.06 (pessimistic $10.46, optimistic $35.88).
+- **Fill PnL** (marked to mid): $-24.08 on 95 fills, $1,583 traded.
+- **Net:** $0.98, pessimistic $-13.62. That is about $1 per day (pessimistic $-16).
+- **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/19 | 6 | 2 | 1.78 | -5.93 | -4.14 | -5.15 | -2.50 | 794 |
 | 20261224/20 | 6 | 6 | 2.24 | 9.03 | 11.27 | 10.03 | +1.01 | 713 |
 | 20261224/21 | 6 | 4 | 1.73 | 7.07 | 8.80 | 7.79 | -0.17 | 760 |
 | 20261224/21 | 7 | 0 | 0.41 | -2.44 | -2.04 | -2.24 | +nan | 758 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/13 | 10 | 4 | 1.33 | 5.85 | 7.18 | 6.36 | +1.14 | 766 |
 | 20261226/14 | 9 | 9 | 1.45 | 1.35 | 2.79 | 1.89 | +0.29 | 796 |
 | 20261226/15 | 8 | 0 | 0.08 | -0.36 | -0.28 | -0.33 | +nan | 796 |
+| 20261226/15 | 9 | 9 | 1.36 | 0.68 | 2.05 | 1.32 | -1.38 | 854 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |
 | O/U 7.5 Rounds | 12.56 | 17.10 | 29.65 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.63 | 6.35 | 32.98 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.65 | 6.71 | 33.36 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 12.24 | 28.92 | 41.16 |

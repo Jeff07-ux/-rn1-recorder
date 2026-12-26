@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 150 (128.6 h of data).
-- **Reward:** $308.71 (pessimistic $130.41, optimistic $439.98).
-- **Fill PnL** (marked to mid): $-206.30 on 697 fills, $15,227 traded.
-- **Net:** $102.41, pessimistic $-75.89. That is about $19 per day (pessimistic $-14).
-- **Hours with a positive net:** 92 of 150.
+- **Hours replayed:** 151 (129.5 h of data).
+- **Reward:** $310.18 (pessimistic $131.05, optimistic $442.51).
+- **Fill PnL** (marked to mid): $-205.93 on 704 fills, $15,316 traded.
+- **Net:** $104.25, pessimistic $-74.88. That is about $19 per day (pessimistic $-14).
+- **Hours with a positive net:** 93 of 151.
 
-- **Open inventory now:** $82.89 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $97.27, pessimistic $-81.03. Inventory at liquidation $77.75 against $82.89 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +20.48% (pessimistic -15.18%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,300 of bids.
+- **Open inventory now:** $128.16 across 9 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $91.87, pessimistic $-87.26. Inventory at liquidation $115.78 against $128.16 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +20.85% (pessimistic -14.98%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $45.69 (pessimistic $17.90, optimistic $65.96).
-- **Fill PnL** (marked to mid): $-27.64 on 133 fills, $2,805 traded.
-- **Net:** $18.04, pessimistic $-9.74. That is about $21 per day (pessimistic $-11).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $45.21 (pessimistic $17.80, optimistic $65.65).
+- **Fill PnL** (marked to mid): $-27.54 on 137 fills, $2,853 traded.
+- **Net:** $17.67, pessimistic $-9.74. That is about $21 per day (pessimistic $-11).
 - **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/19 | 8 | 1 | 2.36 | -5.20 | -2.84 | -4.24 | -0.95 | 150 |
 | 20261224/20 | 9 | 3 | 2.20 | 0.75 | 2.95 | 1.76 | +1.00 | 102 |
 | 20261224/21 | 9 | 1 | 1.41 | 0.78 | 2.20 | 1.36 | -0.00 | 154 |
 | 20261224/21 | 10 | 0 | 0.46 | -0.94 | -0.48 | -0.72 | +nan | 153 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/13 | 8 | 3 | 1.13 | 1.57 | 2.70 | 2.04 | +0.99 | 96 |
 | 20261226/14 | 10 | 10 | 1.85 | 4.75 | 6.60 | 5.43 | +0.32 | 83 |
 | 20261226/15 | 11 | 0 | 0.42 | -0.06 | 0.36 | 0.10 | +nan | 83 |
+| 20261226/15 | 9 | 7 | 1.47 | 0.37 | 1.84 | 1.01 | -2.01 | 128 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 2.39 | 3.34 | 5.73 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 11.75 | 1.32 | 13.06 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 15.51 | 4.41 | 19.91 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 17.95 | 3.08 | 21.03 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 18.04 | 3.60 | 21.64 |
 | O/U 7.5 Rounds | 19.92 | 3.38 | 23.29 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.80 | 45.94 | 58.74 |
