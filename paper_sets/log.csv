@@ -1019,3 +1019,18 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-26T04:02:18Z,B,89,buy,"Yes Will the price of Bitcoin be above $52,000 on December 26?",10,0.01515,0.00026,,251,1798304400
 2026-12-26T04:06:01Z,C,153,buy,"Yes Will the price of Bitcoin be above $50,000 on December 26?",7,0.1009,0.11355,,246,1798304400
 2026-12-26T04:06:01Z,C,153,buy,"No Will the price of Bitcoin be above $52,000 on December 26?",7,0.98911,0.99973,,246,1798304400
+2026-12-26T06:45:47Z,A,83,sell,"No Will the price of Bitcoin be above $48,000 on December 26?",5,0.07232,,0.19502,14401,1798304400
+2026-12-26T06:45:47Z,A,83,sell,"Yes Will the price of Bitcoin be above $50,000 on December 26?",5,0.05745,,-1.63955,14401,1798304400
+2026-12-26T06:45:47Z,A,83,done,,5,,,-1.44453,14401,1798304400
+2026-12-26T06:45:47Z,B,83,sell,"No Will the price of Bitcoin be above $48,000 on December 26?",5,0.07232,,0.19502,14401,1798304400
+2026-12-26T06:45:47Z,B,83,sell,"Yes Will the price of Bitcoin be above $50,000 on December 26?",5,0.05745,,-1.63955,14401,1798304400
+2026-12-26T06:45:47Z,B,83,done,,5,,,-1.44453,14401,1798304400
+2026-12-26T06:45:47Z,D,68,sell,"No Will the price of Bitcoin be above $48,000 on December 26?",5,0.07232,,0.19502,14401,1798304400
+2026-12-26T06:45:47Z,D,68,sell,"Yes Will the price of Bitcoin be above $50,000 on December 26?",5,0.05745,,-1.63955,14401,1798304400
+2026-12-26T06:45:47Z,D,68,done,,5,,,-1.44453,14401,1798304400
+2026-12-26T06:46:42Z,A,85,sell,"Yes Will the price of Bitcoin be above $50,000 on December 26?",20,0.05349,,-6.71265,14401,1798304400
+2026-12-26T06:46:42Z,A,85,sell,"No Will the price of Bitcoin be above $52,000 on December 26?",20,0.99192,,0.35335,14401,1798304400
+2026-12-26T06:46:42Z,A,85,done,,20,,,-6.3593,14401,1798304400
+2026-12-26T06:46:42Z,D,70,sell,"Yes Will the price of Bitcoin be above $50,000 on December 26?",20,0.05349,,-6.71265,14401,1798304400
+2026-12-26T06:46:42Z,D,70,sell,"No Will the price of Bitcoin be above $52,000 on December 26?",20,0.99192,,0.35335,14401,1798304400
+2026-12-26T06:46:42Z,D,70,done,,20,,,-6.3593,14401,1798304400
