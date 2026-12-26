@@ -4,30 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 140 (120.3 h of data).
-- **Reward:** $1,430.59 (pessimistic $645.44, optimistic $1,924.32).
-- **Fill PnL** (marked to mid): $-468.34 on 3,047 fills, $47,796 traded.
-- **Net:** $962.24, pessimistic $177.09. That is about $192 per day (pessimistic $35).
-- **Hours with a positive net:** 90 of 140.
+- **Hours replayed:** 143 (122.4 h of data).
+- **Reward:** $1,438.59 (pessimistic $648.73, optimistic $1,936.06).
+- **Fill PnL** (marked to mid): $-489.16 on 3,065 fills, $48,206 traded.
+- **Net:** $949.43, pessimistic $159.57. That is about $186 per day (pessimistic $31).
+- **Hours with a positive net:** 91 of 143.
 
-- **Open inventory now:** $4,556.25 across 159 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $652.99, pessimistic $-132.16. Inventory at liquidation $4,247.00 against $4,556.25 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.24% (pessimistic +3.54%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 16 markets with about $1,800 of bids.
+- **Open inventory now:** $4,479.91 across 159 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $631.39, pessimistic $-158.47. Inventory at liquidation $4,161.87 against $4,479.91 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +18.99% (pessimistic +3.19%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 18 markets with about $2,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $82.00 (pessimistic $33.52, optimistic $121.34).
-- **Fill PnL** (marked to mid): $-74.44 on 195 fills, $3,248 traded.
-- **Net:** $7.56, pessimistic $-40.92. That is about $9 per day (pessimistic $-47).
+- **Reward:** $78.94 (pessimistic $32.55, optimistic $118.96).
+- **Fill PnL** (marked to mid): $-68.73 on 181 fills, $3,188 traded.
+- **Net:** $10.21, pessimistic $-36.18. That is about $12 per day (pessimistic $-42).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/11 | 34 | 16 | 9.44 | -23.21 | -13.77 | -19.13 | -2.94 | 3,881 |
-| 20261224/12 | 34 | 17 | 10.90 | -8.87 | 2.03 | -4.07 | +0.27 | 3,778 |
-| 20261224/13 | 32 | 15 | 5.42 | 6.01 | 11.43 | 8.21 | +0.74 | 3,943 |
 | 20261224/14 | 33 | 12 | 7.99 | 19.29 | 27.27 | 22.76 | -3.86 | 3,803 |
 | 20261224/15 | 35 | 17 | 8.31 | -34.91 | -26.60 | -31.42 | -3.16 | 3,964 |
 | 20261224/16 | 32 | 19 | 4.95 | -2.64 | 2.32 | -0.30 | -0.74 | 3,890 |
@@ -73,12 +70,15 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/05 | 19 | 12 | 2.97 | 0.09 | 3.06 | 1.23 | -0.26 | 4,353 |
 | 20261226/06 | 21 | 8 | 3.86 | 11.82 | 15.68 | 13.43 | +0.69 | 4,441 |
 | 20261226/07 | 16 | 26 | 4.43 | -10.20 | -5.77 | -8.46 | -1.43 | 4,556 |
+| 20261226/08 | 18 | 4 | 5.24 | -18.17 | -12.93 | -15.92 | -2.32 | 4,553 |
+| 20261226/09 | 17 | 7 | 1.47 | -10.30 | -8.84 | -9.77 | -0.36 | 4,475 |
+| 20261226/09 | 18 | 7 | 1.29 | 7.66 | 8.95 | 8.17 | +0.68 | 4,480 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 80.60 | -172.77 | -92.17 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 80.60 | -177.19 | -96.59 |
 | Will Variational launch a token by December 31, 2026? | 12.97 | -102.59 | -89.62 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 15.98 | -95.13 | -79.16 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.81 | -69.58 | -67.77 |
