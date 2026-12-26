@@ -1202,3 +1202,15 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-26T20:08:29Z,C,191,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",20,0.28302,0.28078,,3483,1798390800
 2026-12-26T20:30:05Z,C,188,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.24182,0.25171,,8673,1798390800
 2026-12-26T20:30:07Z,C,188,buy,"No Will the price of Ethereum be above $1,500 on December 27?",5,0.03231,0.00564,,8675,1798390800
+2026-12-26T21:29:06Z,A,100,buy,"No Will the price of Ethereum be above $1,700 on December 27?",20,0.99109,0.99998,,2,1798390800
+2026-12-26T21:29:06Z,D,85,buy,"No Will the price of Ethereum be above $1,700 on December 27?",20,0.99109,0.99998,,2,1798390800
+2026-12-26T21:29:08Z,A,100,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.18085,0.1613,,4,1798390800
+2026-12-26T21:29:08Z,D,85,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.18085,0.1613,,4,1798390800
+2026-12-26T21:29:20Z,A,100,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.17141,0.16088,,16,1798390800
+2026-12-26T21:29:20Z,D,85,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.17141,0.16088,,16,1798390800
+2026-12-26T21:29:29Z,A,100,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.17141,0.16022,,25,1798390800
+2026-12-26T21:29:29Z,D,85,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.17141,0.16022,,25,1798390800
+2026-12-26T21:29:36Z,A,100,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.17141,0.16579,,32,1798390800
+2026-12-26T21:29:36Z,D,85,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",5,0.17141,0.16579,,32,1798390800
+2026-12-26T21:41:44Z,A,100,buy,"No Will the price of Ethereum be between $1,600 and $1,700 on December 27?",20,0.82644,0.81148,,760,1798390800
+2026-12-26T21:41:44Z,D,85,buy,"No Will the price of Ethereum be between $1,600 and $1,700 on December 27?",20,0.82644,0.81148,,760,1798390800
