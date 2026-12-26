@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 137 (117.3 h of data).
-- **Reward:** $1,416.58 (pessimistic $639.49, optimistic $1,913.40).
-- **Fill PnL** (marked to mid): $-641.70 on 2,805 fills, $44,285 traded.
-- **Net:** $774.87, pessimistic $-2.21. That is about $158 per day (pessimistic $-0).
-- **Hours with a positive net:** 85 of 137.
+- **Hours replayed:** 138 (118.3 h of data).
+- **Reward:** $1,420.22 (pessimistic $640.91, optimistic $1,919.45).
+- **Fill PnL** (marked to mid): $-639.52 on 2,818 fills, $44,549 traded.
+- **Net:** $780.70, pessimistic $1.40. That is about $158 per day (pessimistic $0).
+- **Hours with a positive net:** 86 of 138.
 
-- **Open inventory now:** $4,397.00 across 158 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $461.35, pessimistic $-315.73. Inventory at liquidation $4,083.48 against $4,397.00 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +15.50% (pessimistic -0.04%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 24 markets with about $2,600 of bids.
+- **Open inventory now:** $4,290.97 across 159 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $471.69, pessimistic $-307.61. Inventory at liquidation $3,981.96 against $4,290.97 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +15.61% (pessimistic +0.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 21 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $127.36 (pessimistic $53.07, optimistic $182.47).
-- **Fill PnL** (marked to mid): $-140.95 on 242 fills, $4,255 traded.
-- **Net:** $-13.60, pessimistic $-87.88. That is about $-16 per day (pessimistic $-101).
+- **Reward:** $122.63 (pessimistic $51.00, optimistic $175.84).
+- **Fill PnL** (marked to mid): $-148.84 on 251 fills, $4,311 traded.
+- **Net:** $-26.21, pessimistic $-97.83. That is about $-30 per day (pessimistic $-113).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/05 | 31 | 27 | 10.50 | 19.36 | 29.86 | 24.01 | -1.09 | 4,129 |
 | 20261224/06 | 31 | 8 | 7.78 | 10.26 | 18.04 | 13.56 | +0.77 | 4,193 |
 | 20261224/10 | 26 | 0 | 0.20 | 7.03 | 7.23 | 7.10 | +nan | 4,200 |
 | 20261224/11 | 32 | 10 | 8.48 | -21.34 | -12.86 | -17.59 | -3.95 | 4,091 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/03 | 25 | 22 | 4.98 | -8.75 | -3.77 | -6.81 | +0.42 | 4,672 |
 | 20261226/04 | 23 | 5 | 1.38 | 3.89 | 5.27 | 4.43 | -0.19 | 4,456 |
 | 20261226/04 | 24 | 10 | 2.97 | -14.80 | -11.83 | -13.60 | -1.22 | 4,397 |
+| 20261226/05 | 21 | 13 | 3.64 | 2.19 | 5.83 | 3.61 | +0.09 | 4,291 |
 
 ## Worst and best markets since start
 
@@ -80,7 +80,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 15.07 | -117.05 | -101.98 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.74 | -69.58 | -67.84 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 95.69 | -155.28 | -59.59 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 95.69 | -156.81 | -61.11 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 21.29 | -74.98 | -53.69 |
 | Will "Emily in Paris: Season 6" be the top US Netflix show this week? | 3.64 | -53.91 | -50.27 |

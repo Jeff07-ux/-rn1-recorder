@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 133 (114.2 h of data).
-- **Reward:** $1,415.86 (pessimistic $634.62, optimistic $1,925.09).
-- **Fill PnL** (marked to mid): $-807.62 on 2,963 fills, $45,083 traded.
-- **Net:** $608.23, pessimistic $-173.00. That is about $128 per day (pessimistic $-36).
-- **Hours with a positive net:** 80 of 133.
+- **Hours replayed:** 134 (115.2 h of data).
+- **Reward:** $1,423.45 (pessimistic $637.79, optimistic $1,936.59).
+- **Fill PnL** (marked to mid): $-813.20 on 2,984 fills, $45,505 traded.
+- **Net:** $610.25, pessimistic $-175.41. That is about $127 per day (pessimistic $-37).
+- **Hours with a positive net:** 81 of 134.
 
-- **Open inventory now:** $4,309.21 across 158 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $261.54, pessimistic $-519.69. Inventory at liquidation $3,962.52 against $4,309.21 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +12.16% (pessimistic -3.46%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 26 markets with about $2,800 of bids.
+- **Open inventory now:** $4,240.05 across 159 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $266.59, pessimistic $-519.07. Inventory at liquidation $3,896.39 against $4,240.05 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +12.21% (pessimistic -3.51%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $137.65 (pessimistic $58.33, optimistic $197.38).
-- **Fill PnL** (marked to mid): $-64.37 on 235 fills, $3,862 traded.
-- **Net:** $73.28, pessimistic $-6.04. That is about $84 per day (pessimistic $-7).
+- **Reward:** $135.98 (pessimistic $57.57, optimistic $194.56).
+- **Fill PnL** (marked to mid): $-71.81 on 252 fills, $4,077 traded.
+- **Net:** $64.17, pessimistic $-14.24. That is about $74 per day (pessimistic $-16).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/05 | 33 | 26 | 8.06 | 2.52 | 10.58 | 6.13 | -1.77 | 4,042 |
 | 20261224/06 | 33 | 10 | 7.44 | -5.78 | 1.66 | -2.65 | +0.35 | 4,129 |
 | 20261224/10 | 26 | 0 | 0.19 | 9.80 | 9.99 | 9.87 | +nan | 4,138 |
 | 20261224/11 | 33 | 13 | 10.18 | -29.28 | -19.10 | -24.86 | -4.52 | 4,027 |
@@ -73,13 +72,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/03 | 26 | 13 | 4.79 | -14.89 | -10.11 | -12.93 | -0.16 | 4,448 |
 | 20261226/04 | 25 | 4 | 1.66 | -0.57 | 1.10 | 0.11 | +0.58 | 4,358 |
 | 20261226/04 | 26 | 9 | 4.10 | -13.90 | -9.79 | -12.18 | -0.74 | 4,309 |
+| 20261226/05 | 23 | 21 | 7.59 | -5.58 | 2.02 | -2.41 | -0.23 | 4,240 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 14.07 | -130.71 | -116.64 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 88.72 | -177.88 | -89.17 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 88.93 | -185.18 | -96.25 |
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 2.75 | -72.64 | -69.89 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 14.77 | -84.50 | -69.73 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.92 | -69.58 | -67.66 |
