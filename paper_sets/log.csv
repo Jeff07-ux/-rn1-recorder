@@ -1054,3 +1054,16 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-26T07:58:18Z,B,89,done,,10,,,-0.11057,14411,1798304400
 2026-12-26T08:00:13Z,C,155,buy,"No Will the price of Bitcoin be above $50,000 on December 26?",9,0.87857,0.8889,,14250,1798304400
 2026-12-26T08:00:15Z,C,155,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 26?",9,0.16134,0.13805,,14252,1798304400
+2026-12-26T08:02:44Z,C,155,sell,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 26?",9,0.14873,,-0.11357,14401,1798304400
+2026-12-26T08:02:44Z,C,155,sell,"No Will the price of Bitcoin be above $50,000 on December 26?",9,0.86988,,-0.07826,14401,1798304400
+2026-12-26T08:02:44Z,C,155,done,,9,,,-0.19183,14401,1798304400
+2026-12-26T08:09:51Z,A,92,buy,"Yes Will the price of Bitcoin be above $52,000 on December 26?",7,0.00909,2e-05,,2,1798304400
+2026-12-26T08:09:51Z,D,77,buy,"Yes Will the price of Bitcoin be above $52,000 on December 26?",20,0.00909,2e-05,,2,1798304400
+2026-12-26T08:09:53Z,A,92,buy,"No Will the price of Bitcoin be above $50,000 on December 26?",7,0.86915,0.86365,,4,1798304400
+2026-12-26T08:09:53Z,D,77,buy,"No Will the price of Bitcoin be above $50,000 on December 26?",20,0.86915,0.86365,,4,1798304400
+2026-12-26T08:12:13Z,C,172,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 26?",19,0.84134,0.8526,,786,1798304400
+2026-12-26T08:12:13Z,C,172,buy,"No Will the price of Bitcoin be above $48,000 on December 26?",19,0.04139,0.0247,,786,1798304400
+2026-12-26T08:14:41Z,D,77,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 26?",15,0.11736,0.12118,,292,1798304400
+2026-12-26T08:15:13Z,D,77,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 26?",5,0.11803,0.12212,,324,1798304400
+2026-12-26T08:15:35Z,A,92,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 26?",7,0.11803,0.11571,,346,1798304400
+2026-12-26T08:21:44Z,C,172,buy,"Yes Will the price of Bitcoin be above $50,000 on December 26?",19,0.11501,0.10354,,1357,1798304400
