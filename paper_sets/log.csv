@@ -888,3 +888,14 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-25T22:44:51Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 26?",14,1.0,,,,1798304400
 2026-12-25T22:44:51Z,D,64,done,,10,,,-0.65037,950,1798304400
 2026-12-25T22:49:18Z,C,144,buy,"Yes Will the price of Bitcoin be above $48,000 on December 26?",5,0.96435,0.9429,,1210,1798304400
+2026-12-26T00:11:55Z,A,81,buy,"No Will the price of Bitcoin be above $52,000 on December 26?",20,0.96831,0.97233,,10,1798304400
+2026-12-26T00:11:55Z,D,66,buy,"No Will the price of Bitcoin be above $52,000 on December 26?",20,0.96831,0.97233,,10,1798304400
+2026-12-26T00:12:00Z,A,81,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 26?",20,0.63582,0.60212,,15,1798304400
+2026-12-26T00:12:00Z,D,66,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 26?",20,0.63582,0.60212,,15,1798304400
+2026-12-26T00:13:11Z,A,81,buy,"Yes Will the price of Bitcoin be above $50,000 on December 26?",20,0.39338,0.41953,,86,1798304400
+2026-12-26T00:13:11Z,D,66,buy,"Yes Will the price of Bitcoin be above $50,000 on December 26?",20,0.39338,0.41953,,86,1798304400
+2026-12-26T00:13:39Z,B,81,buy,"Yes Will the price of Bitcoin be above $50,000 on December 26?",20,0.39138,0.4163,,114,1798304400
+2026-12-26T00:13:39Z,B,81,buy,"No Will the price of Bitcoin be above $52,000 on December 26?",20,0.96732,0.9739,,114,1798304400
+2026-12-26T00:14:04Z,B,81,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 26?",10,0.63832,0.60442,,139,1798304400
+2026-12-26T00:14:11Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 26?",6,1.0,,,,1798304400
+2026-12-26T00:16:12Z,B,81,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 26?",10,0.63732,0.60376,,267,1798304400
