@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 135 (116.2 h of data).
-- **Reward:** $1,411.14 (pessimistic $632.31, optimistic $1,912.36).
-- **Fill PnL** (marked to mid): $-414.55 on 3,037 fills, $45,841 traded.
-- **Net:** $996.60, pessimistic $217.77. That is about $206 per day (pessimistic $45).
-- **Hours with a positive net:** 88 of 135.
+- **Hours replayed:** 136 (117.2 h of data).
+- **Reward:** $1,416.98 (pessimistic $634.73, optimistic $1,920.81).
+- **Fill PnL** (marked to mid): $-415.82 on 3,065 fills, $46,068 traded.
+- **Net:** $1,001.16, pessimistic $218.91. That is about $205 per day (pessimistic $45).
+- **Hours with a positive net:** 89 of 136.
 
-- **Open inventory now:** $4,256.34 across 166 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $667.55, pessimistic $-111.28. Inventory at liquidation $3,927.29 against $4,256.34 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.93% (pessimistic +4.36%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 28 markets with about $3,000 of bids.
+- **Open inventory now:** $4,307.87 across 167 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $652.22, pessimistic $-130.03. Inventory at liquidation $3,958.93 against $4,307.87 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +20.02% (pessimistic +4.38%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $104.06 (pessimistic $43.53, optimistic $152.15).
-- **Fill PnL** (marked to mid): $3.90 on 207 fills, $3,839 traded.
-- **Net:** $107.96, pessimistic $47.43. That is about $124 per day (pessimistic $55).
+- **Reward:** $102.34 (pessimistic $42.84, optimistic $148.88).
+- **Fill PnL** (marked to mid): $-0.90 on 226 fills, $3,772 traded.
+- **Net:** $101.44, pessimistic $41.95. That is about $117 per day (pessimistic $48).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/10 | 27 | 0 | 0.34 | 19.53 | 19.87 | 19.69 | +nan | 3,892 |
 | 20261224/11 | 35 | 15 | 9.44 | -23.87 | -14.43 | -19.74 | -7.45 | 3,816 |
 | 20261224/12 | 37 | 17 | 9.37 | -44.32 | -34.95 | -40.06 | +0.15 | 3,868 |
 | 20261224/13 | 35 | 12 | 5.49 | 10.39 | 15.88 | 12.49 | -1.46 | 3,805 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/04 | 28 | 11 | 2.82 | -10.52 | -7.70 | -9.33 | -0.26 | 4,237 |
 | 20261226/05 | 27 | 16 | 6.61 | -6.69 | -0.08 | -3.99 | -0.81 | 4,249 |
 | 20261226/06 | 28 | 14 | 5.39 | 23.74 | 29.13 | 25.97 | +0.13 | 4,256 |
+| 20261226/07 | 22 | 28 | 5.84 | -1.28 | 4.57 | 1.14 | -0.24 | 4,308 |
 
 ## Worst and best markets since start
 
@@ -83,7 +83,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 2.75 | -72.64 | -69.89 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 14.77 | -84.50 | -69.73 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.92 | -69.58 | -67.66 |
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 76.40 | -133.46 | -57.06 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 76.40 | -133.47 | -57.07 |
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
 | Will "Avengers: Doomsday" score at least 41 on the Rotten Tomatoes Tomatometer? | 11.22 | -47.13 | -35.91 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
