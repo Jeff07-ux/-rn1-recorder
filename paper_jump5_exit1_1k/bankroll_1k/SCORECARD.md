@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 186 (159.9 h of data).
-- **Reward:** $611.47 (pessimistic $271.53, optimistic $850.67).
-- **Fill PnL** (marked to mid): $-422.65 on 1,283 fills, $22,166 traded.
-- **Net:** $188.82, pessimistic $-151.11. That is about $28 per day (pessimistic $-23).
-- **Hours with a positive net:** 107 of 186.
+- **Hours replayed:** 187 (160.5 h of data).
+- **Reward:** $612.26 (pessimistic $271.84, optimistic $851.91).
+- **Fill PnL** (marked to mid): $-421.47 on 1,286 fills, $22,177 traded.
+- **Net:** $190.79, pessimistic $-149.63. That is about $29 per day (pessimistic $-22).
+- **Hours with a positive net:** 108 of 187.
 
-- **Open inventory now:** $780.22 across 45 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $114.17, pessimistic $-225.76. Inventory at liquidation $705.57 against $780.22 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +18.88% (pessimistic -15.11%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,400 of bids.
+- **Open inventory now:** $727.80 across 45 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $117.24, pessimistic $-223.18. Inventory at liquidation $654.25 against $727.80 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +19.08% (pessimistic -14.96%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $43.91 (pessimistic $18.40, optimistic $63.82).
-- **Fill PnL** (marked to mid): $-19.23 on 209 fills, $3,199 traded.
-- **Net:** $24.68, pessimistic $-0.84. That is about $28 per day (pessimistic $-1).
+- **Hours replayed:** 24 (20.8 h of data).
+- **Reward:** $43.10 (pessimistic $18.05, optimistic $62.58).
+- **Fill PnL** (marked to mid): $-18.33 on 207 fills, $3,119 traded.
+- **Net:** $24.77, pessimistic $-0.27. That is about $29 per day (pessimistic $-0).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/23 | 15 | 9 | 1.95 | 36.97 | 38.92 | 37.79 | -4.58 | 719 |
 | 20261225/00 | 10 | 10 | 3.33 | 40.97 | 44.30 | 42.25 | -0.31 | 756 |
 | 20261225/01 | 11 | 1 | 3.59 | -4.75 | -1.15 | -3.23 | +0.50 | 752 |
 | 20261225/02 | 14 | 7 | 3.03 | -1.27 | 1.75 | -0.09 | -0.02 | 774 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/17 | 13 | 7 | 2.01 | -0.10 | 1.91 | 0.86 | -1.23 | 772 |
 | 20261226/18 | 13 | 3 | 1.42 | 1.43 | 2.85 | 1.98 | +0.19 | 734 |
 | 20261226/19 | 12 | 27 | 2.49 | 1.18 | 3.67 | 2.20 | +0.11 | 780 |
+| 20261226/20 | 11 | 3 | 0.80 | 1.17 | 1.97 | 1.48 | +0.04 | 728 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will 4 Jensen Huang affairs be reported by December 31? | 20.72 | -3.58 | 17.14 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 20.84 | -2.49 | 18.35 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 13.68 | 29.03 | 42.72 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 34.78 | 14.45 | 49.23 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 34.96 | 14.45 | 49.41 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 24.50 | 30.03 | 54.53 |
 | O/U 7.5 Rounds | 25.64 | 34.73 | 60.37 |
