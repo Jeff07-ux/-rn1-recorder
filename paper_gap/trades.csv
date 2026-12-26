@@ -85,3 +85,6 @@ time,account,kind,what,name,legs,sets,price,profit
 2026-12-25T22:12:25.961,ms50,exclusive,undone,Serbia Presidential Election First Round: 2nd Place,2,20,0.0,-0.45399
 2026-12-25T22:12:26.461,ms300,exclusive,undone,Serbia Presidential Election First Round: 2nd Place,2,10,0.0,-0.227
 2026-12-25T22:12:26.661,ms800,exclusive,missed,Serbia Presidential Election First Round: 2nd Place,2,30,0.0,0.0
+2026-12-25T23:55:35.057,ms50,exclusive,undone,Highest temperature in Amsterdam on December 26?,3,15,0.0,-0.43339
+2026-12-25T23:55:35.557,ms300,exclusive,undone,Highest temperature in Amsterdam on December 26?,3,15,0.0,-0.43339
+2026-12-25T23:55:36.557,ms800,exclusive,undone,Highest temperature in Amsterdam on December 26?,3,15,0.0,-0.43339
