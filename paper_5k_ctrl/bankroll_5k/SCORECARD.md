@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 146 (125.4 h of data).
-- **Reward:** $1,452.81 (pessimistic $655.09, optimistic $1,956.00).
-- **Fill PnL** (marked to mid): $-483.40 on 3,079 fills, $48,623 traded.
-- **Net:** $969.41, pessimistic $171.69. That is about $186 per day (pessimistic $33).
-- **Hours with a positive net:** 94 of 146.
+- **Hours replayed:** 147 (126.4 h of data).
+- **Reward:** $1,455.56 (pessimistic $656.18, optimistic $1,960.15).
+- **Fill PnL** (marked to mid): $-487.70 on 3,090 fills, $48,852 traded.
+- **Net:** $967.87, pessimistic $168.49. That is about $184 per day (pessimistic $32).
+- **Hours with a positive net:** 94 of 147.
 
-- **Open inventory now:** $4,512.90 across 158 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $649.17, pessimistic $-148.55. Inventory at liquidation $4,192.66 against $4,512.90 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.39% (pessimistic +3.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 18 markets with about $2,000 of bids.
+- **Open inventory now:** $4,499.39 across 158 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $649.71, pessimistic $-149.67. Inventory at liquidation $4,181.23 against $4,499.39 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.36% (pessimistic +3.37%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $74.64 (pessimistic $31.00, optimistic $112.52).
-- **Fill PnL** (marked to mid): $-68.19 on 170 fills, $2,923 traded.
-- **Net:** $6.46, pessimistic $-37.19. That is about $7 per day (pessimistic $-43).
+- **Reward:** $74.59 (pessimistic $30.94, optimistic $111.63).
+- **Fill PnL** (marked to mid): $-56.90 on 181 fills, $3,152 traded.
+- **Net:** $17.69, pessimistic $-25.96. That is about $20 per day (pessimistic $-30).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/16 | 33 | 22 | 7.48 | 14.57 | 22.04 | 17.51 | +0.46 | 3,865 |
 | 20261224/17 | 36 | 38 | 9.24 | -48.52 | -39.28 | -44.56 | -3.93 | 3,980 |
 | 20261224/18 | 37 | 16 | 9.46 | -5.05 | 4.41 | -1.04 | +0.89 | 4,002 |
 | 20261224/19 | 33 | 9 | 10.52 | -47.49 | -36.97 | -42.94 | -1.52 | 4,051 |
@@ -73,12 +72,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/10 | 19 | 3 | 5.08 | 4.29 | 9.37 | 6.41 | -6.00 | 4,364 |
 | 20261226/11 | 19 | 8 | 4.52 | 4.41 | 8.93 | 6.47 | -0.71 | 4,416 |
 | 20261226/12 | 18 | 3 | 4.62 | -2.94 | 1.68 | -0.76 | +1.06 | 4,513 |
+| 20261226/13 | 15 | 11 | 2.76 | -4.30 | -1.54 | -3.21 | -0.11 | 4,499 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 81.26 | -178.24 | -96.97 |
+| Will the average Ornn B300 rental price in December 2026 be above $10.50? | 81.39 | -178.24 | -96.84 |
 | Will Variational launch a token by December 31, 2026? | 12.97 | -102.59 | -89.62 |
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 15.98 | -95.13 | -79.16 |
 | Will the highest temperature in Miami be between 76°F and 77°F on December 21? | 1.81 | -69.58 | -67.77 |
