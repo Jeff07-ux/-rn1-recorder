@@ -1,0 +1,46 @@
+name: record-slow
+
+# Read-only recorder of the slow Bitcoin Up/Down markets (1h, 4h, 1 day): updown_rec/rec_slow.py. Places no orders, uses no key.
+# Files go to releases btcslow-YYYYMMDD. Each run starts the next one 3 minutes before it ends, so the two overlap and no gap appears.
+# record-slow-check restarts a broken chain.
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/record-slow.yml]
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to record"
+        default: "330"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MINUTES: ${{ inputs.minutes || '330' }}
+      UNTIL: "2027-01-10T00:00:00Z"      # keep the same value in record-slow-check.yml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q "websockets>=15" "orjson>=3.10" "pyarrow>=20"
+      - name: Record
+        run: |
+          if [ "$(( $(date -u +%s) + MINUTES * 60 ))" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
+            ( sleep "$(( (MINUTES - 3) * 60 ))"
+              for i in 1 2 3; do gh workflow run record-slow.yml --ref "$GITHUB_REF_NAME" -f minutes="$MINUTES" && echo "next run started" && break; sleep 20; done ) &
+          fi
+          ( while sleep 300; do python updown_rec/upload.py live/btcslow btcslow || true; done ) &
+          python updown_rec/rec_slow.py --minutes "$MINUTES" --root live/btcslow
+          sleep 5
+      - name: Upload the rest
+        if: always()
+        run: python updown_rec/upload.py live/btcslow btcslow --all

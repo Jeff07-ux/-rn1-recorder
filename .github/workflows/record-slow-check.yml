@@ -1,0 +1,45 @@
+name: record-slow-check
+
+# Restarts record-slow when no run is active. When the data is late or bad, this run fails and opens one issue: GitHub then sends an email.
+
+on:
+  schedule:
+    - cron: "24,54 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DATA_FROM: "2026-12-27T02:00:00Z"  # before this time the first files may not be there yet
+      UNTIL: "2027-01-10T00:00:00Z"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restart a stopped recorder
+        run: |
+          [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          n=$(gh run list --workflow record-slow.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length')
+          echo "active runs: $n"
+          if [ "$n" -eq 0 ]; then gh workflow run record-slow.yml --ref "$GITHUB_REF_NAME"; echo "restarted"; fi
+      - name: Check the data
+        run: |
+          now=$(date -u +%s)
+          [ "$now" -ge "$(date -u -d "$DATA_FROM" +%s)" ] && [ "$now" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
+          pip install -q "pyarrow>=20"
+          open=$(gh issue list --state open --limit 100 --json number,title --jq '[.[] | select(.title == "Slow recorder problem")] | .[0].number // empty')
+          if python updown_rec/alert.py "$GH_REPO" btcslow > out.txt 2>&1; then
+            cat out.txt
+            if [ -n "$open" ]; then gh issue close "$open" --comment "Recording is healthy again."; fi
+            exit 0
+          fi
+          cat out.txt
+          if [ -z "$open" ]; then gh issue create --title "Slow recorder problem" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file out.txt; fi
+          exit 1
