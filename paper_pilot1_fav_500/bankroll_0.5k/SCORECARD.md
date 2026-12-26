@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 140 (120.3 h of data).
-- **Reward:** $289.53 (pessimistic $120.48, optimistic $411.74).
-- **Fill PnL** (marked to mid): $-314.23 on 654 fills, $13,748 traded.
-- **Net:** $-24.70, pessimistic $-193.75. That is about $-5 per day (pessimistic $-39).
-- **Hours with a positive net:** 81 of 140.
+- **Hours replayed:** 141 (121.3 h of data).
+- **Reward:** $290.37 (pessimistic $120.80, optimistic $413.10).
+- **Fill PnL** (marked to mid): $-315.81 on 654 fills, $13,748 traded.
+- **Net:** $-25.44, pessimistic $-195.01. That is about $-5 per day (pessimistic $-39).
+- **Hours with a positive net:** 81 of 141.
 
-- **Open inventory now:** $171.38 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-28.82, pessimistic $-197.87. Inventory at liquidation $167.26 against $171.38 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -4.94% (pessimistic -38.75%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,300 of bids.
+- **Open inventory now:** $95.02 across 9 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-26.28, pessimistic $-195.85. Inventory at liquidation $94.18 against $95.02 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = -5.09% (pessimistic -39.00%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $51.37 (pessimistic $19.85, optimistic $73.92).
-- **Fill PnL** (marked to mid): $-42.08 on 149 fills, $3,160 traded.
-- **Net:** $9.29, pessimistic $-22.23. That is about $11 per day (pessimistic $-26).
-- **Hours with a positive net:** 16 of 24.
+- **Reward:** $50.22 (pessimistic $19.38, optimistic $72.20).
+- **Fill PnL** (marked to mid): $-51.50 on 147 fills, $2,994 traded.
+- **Net:** $-1.28, pessimistic $-32.12. That is about $-1 per day (pessimistic $-37).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261224/14 | 8 | 3 | 3.18 | 1.16 | 4.33 | 2.45 | -0.33 | 205 |
 | 20261224/15 | 9 | 9 | 3.18 | -26.24 | -23.06 | -24.97 | -10.12 | 277 |
 | 20261224/16 | 10 | 2 | 2.26 | 3.87 | 6.13 | 4.69 | +0.19 | 272 |
 | 20261224/16 | 10 | 0 | 1.40 | -0.15 | 1.25 | 0.37 | +nan | 272 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/08 | 12 | 4 | 2.09 | -7.93 | -5.84 | -7.09 | -3.27 | 237 |
 | 20261226/09 | 9 | 8 | 1.45 | -0.92 | 0.53 | -0.41 | -0.35 | 174 |
 | 20261226/09 | 10 | 1 | 0.38 | 0.75 | 1.12 | 0.90 | +1.50 | 171 |
+| 20261226/10 | 9 | 0 | 0.84 | -1.58 | -0.74 | -1.26 | +nan | 95 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 12.92 | -1.83 | 11.09 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.04 | 7.81 | 12.85 |
 | O/U 7.5 Rounds | 19.22 | -3.00 | 16.22 |
-| US strike on Cuba by December 31? | 6.18 | 12.46 | 18.65 |
+| US strike on Cuba by December 31? | 6.51 | 12.46 | 18.98 |
 | Will Jake Paul win by decision? | 6.05 | 18.37 | 24.42 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 19.11 | 28.46 | 47.58 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 19.17 | 28.84 | 48.01 |
