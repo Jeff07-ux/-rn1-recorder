@@ -32,8 +32,12 @@ jobs:
         run: |
           [ "$(date -u +%s)" -lt "$(date -u -d "$UNTIL" +%s)" ] || exit 0
           pip install -q "pyarrow>=20"
-          if python updown_rec/alert.py "$GH_REPO" eth > out.txt; then cat out.txt; exit 0; fi
+          open=$(gh issue list --state open --limit 100 --json number,title --jq '[.[] | select(.title == "Recorder problem")] | .[0].number // empty')
+          if python updown_rec/alert.py "$GH_REPO" eth > out.txt 2>&1; then
+            cat out.txt
+            if [ -n "$open" ]; then gh issue close "$open" --comment "Recording is healthy again."; fi
+            exit 0
+          fi
           cat out.txt
-          open=$(gh issue list --state open --search "in:title Recorder problem" --json number --jq length)
-          if [ "$open" -eq 0 ]; then gh issue create --title "Recorder problem" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file out.txt; fi
+          if [ -z "$open" ]; then gh issue create --title "Recorder problem" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file out.txt; fi
           exit 1
