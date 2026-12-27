@@ -1819,3 +1819,30 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-27T20:47:24Z,B,160,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",20,0.4004,0.37827,,2811,1798477200
 2026-12-27T20:56:43Z,B,159,buy,"Yes Will the price of Ethereum be above $1,600 on December 28?",20,0.42244,0.43172,,3378,1798477200
 2026-12-27T20:56:43Z,B,159,buy,"No Will the price of Ethereum be above $1,700 on December 28?",20,0.95642,0.96261,,3378,1798477200
+2026-12-27T21:15:33Z,B,159,buy,"No Will the price of Ethereum be between $1,600 and $1,700 on December 28?",15,0.61238,0.58962,,4508,1798477200
+2026-12-27T21:15:36Z,B,159,buy,"No Will the price of Ethereum be between $1,600 and $1,700 on December 28?",5,0.61238,0.58931,,4511,1798477200
+2026-12-27T21:23:48Z,A,161,buy,"Yes Will the price of Bitcoin be above $48,000 on December 28?",20,0.84134,0.84604,,2,1798477200
+2026-12-27T21:23:48Z,D,146,buy,"Yes Will the price of Bitcoin be above $48,000 on December 28?",20,0.84134,0.84604,,2,1798477200
+2026-12-27T21:24:23Z,B,161,buy,"Yes Will the price of Bitcoin be above $48,000 on December 28?",20,0.83141,0.84105,,37,1798477200
+2026-12-27T21:24:23Z,B,161,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.63233,0.61945,,37,1798477200
+2026-12-27T21:24:23Z,C,240,buy,"Yes Will the price of Bitcoin be above $48,000 on December 28?",20,0.83141,0.84105,,74,1798477200
+2026-12-27T21:24:23Z,C,241,buy,"Yes Will the price of Bitcoin be above $48,000 on December 28?",20,0.83141,0.84105,,50,1798477200
+2026-12-27T21:24:23Z,C,241,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.63233,0.61945,,50,1798477200
+2026-12-27T21:24:25Z,C,240,buy,"No Will the price of Bitcoin be above $46,000 on December 28?",20,0.02726,0.00936,,76,1798477200
+2026-12-27T21:24:37Z,A,161,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 28?",20,0.54248,0.53589,,51,1798477200
+2026-12-27T21:24:37Z,D,146,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 28?",20,0.54248,0.53589,,51,1798477200
+2026-12-27T21:24:47Z,B,161,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.63233,0.62107,,61,1798477200
+2026-12-27T21:24:47Z,C,241,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.63233,0.62107,,74,1798477200
+2026-12-27T21:26:11Z,B,161,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.63233,0.62018,,145,1798477200
+2026-12-27T21:26:11Z,C,241,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.63233,0.62018,,158,1798477200
+2026-12-27T21:26:13Z,B,161,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.63233,0.61588,,147,1798477200
+2026-12-27T21:26:13Z,C,241,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.63233,0.61588,,160,1798477200
+2026-12-27T21:27:12Z,A,161,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.61238,0.60032,,206,1798477200
+2026-12-27T21:27:12Z,D,146,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.61238,0.60032,,206,1798477200
+2026-12-27T21:27:23Z,A,161,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",10,0.61238,0.60164,,217,1798477200
+2026-12-27T21:27:23Z,D,146,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",10,0.61238,0.60164,,217,1798477200
+2026-12-27T21:28:02Z,A,161,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.61238,0.59944,,256,1798477200
+2026-12-27T21:28:02Z,D,146,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",5,0.61238,0.59944,,256,1798477200
+2026-12-27T21:29:08Z,C,240,buy,"Yes Will the price of Bitcoin be between $46,000 and $48,000 on December 28?",20,0.13113,0.13212,,359,1798477200
+2026-12-27T21:37:32Z,B,161,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 28?",20,0.53249,0.54388,,826,1798477200
+2026-12-27T21:37:32Z,C,241,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 28?",20,0.53249,0.54388,,839,1798477200
