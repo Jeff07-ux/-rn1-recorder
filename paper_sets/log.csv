@@ -1429,3 +1429,68 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-27T10:35:55Z,B,115,buy,"No Will the price of Ethereum be above $1,700 on December 27?",20,0.98911,1.0,,1795,1798390800
 2026-12-27T10:35:57Z,B,115,buy,"No Will the price of Ethereum be between $1,600 and $1,700 on December 27?",20,0.66224,0.63817,,1797,1798390800
 2026-12-27T10:45:39Z,B,115,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",20,0.34224,0.3249,,2379,1798390800
+2026-12-27T11:48:20Z,D,101,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.54049,0.53447,,10,1798390800
+2026-12-27T11:48:20Z,D,101,buy,"Yes Will the price of Bitcoin be above $52,000 on December 27?",20,0.00606,0.0,,10,1798390800
+2026-12-27T11:48:25Z,D,101,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,0.42845,0.43468,,15,1798390800
+2026-12-27T11:48:28Z,D,102,buy,"No Will the price of Bitcoin be above $48,000 on December 27?",20,0.00707,0.0,,2,1798390800
+2026-12-27T11:48:28Z,D,102,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",20,0.43571,0.40904,,2,1798390800
+2026-12-27T11:49:09Z,C,208,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.57145,0.58156,,5597,1798390800
+2026-12-27T11:49:11Z,C,208,buy,"Yes Will the price of Bitcoin be above $48,000 on December 27?",20,0.99703,1.0,,5599,1798390800
+2026-12-27T11:49:19Z,D,102,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.54732,0.54166,,53,1798390800
+2026-12-27T11:49:25Z,D,,merge,"Yes + No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:49:25Z,D,,merge,"Yes + No Will the price of Bitcoin be above $52,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:49:25Z,D,88,done,,20,,,-0.12082,25774,1798390800
+2026-12-27T11:49:35Z,D,103,buy,"No Will the price of Bitcoin be above $52,000 on December 27?",20,0.99505,1.0,,2,1798390800
+2026-12-27T11:49:37Z,D,103,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",20,0.43245,0.42807,,4,1798390800
+2026-12-27T11:50:19Z,D,,merge,"Yes + No Will the price of Bitcoin be above $48,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:50:19Z,D,,merge,"Yes + No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:50:19Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:50:19Z,D,102,done,,20,,,2.3309,113,1798390800
+2026-12-27T11:50:20Z,D,103,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,0.56859,0.54908,,47,1798390800
+2026-12-27T11:51:20Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:51:20Z,D,99,done,,5,,,-0.67886,8431,1798390800
+2026-12-27T11:54:07Z,B,116,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.41192,0.50001,,357,1798390800
+2026-12-27T11:54:07Z,B,116,buy,"Yes Will the price of Bitcoin be above $52,000 on December 27?",20,0.00606,0.0,,357,1798390800
+2026-12-27T11:54:08Z,B,117,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",13,0.38467,0.50001,,342,1798390800
+2026-12-27T11:54:08Z,B,117,buy,"No Will the price of Bitcoin be above $48,000 on December 27?",13,0.00808,0.0,,342,1798390800
+2026-12-27T11:54:12Z,B,117,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",13,0.59733,0.61893,,346,1798390800
+2026-12-27T11:54:13Z,D,104,buy,"No Will the price of Ethereum be above $1,500 on December 27?",20,0.00707,0.0,,2,1798390800
+2026-12-27T11:54:13Z,D,104,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",20,0.46248,0.45817,,2,1798390800
+2026-12-27T11:54:14Z,B,116,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",5,0.57545,0.58419,,364,1798390800
+2026-12-27T11:54:29Z,D,104,buy,"Yes Will the price of Ethereum be between $1,500 and $1,600 on December 27?",20,0.5225,0.51102,,18,1798390800
+2026-12-27T11:54:51Z,B,116,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",15,0.55947,0.58246,,401,1798390800
+2026-12-27T11:54:52Z,C,210,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",20,0.56546,0.58247,,8,1798390800
+2026-12-27T11:54:52Z,C,210,buy,"No Will the price of Bitcoin be above $52,000 on December 27?",20,0.99109,1.0,,8,1798390800
+2026-12-27T11:55:04Z,C,210,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,0.43363,0.39857,,20,1798390800
+2026-12-27T11:55:04Z,D,105,buy,"No Will the price of Ethereum be above $1,600 on December 27?",20,0.4925,0.47008,,2,1798390800
+2026-12-27T11:55:04Z,D,105,buy,"Yes Will the price of Ethereum be above $1,700 on December 27?",20,0.00707,0.0,,2,1798390800
+2026-12-27T11:56:41Z,D,105,buy,"Yes Will the price of Ethereum be between $1,600 and $1,700 on December 27?",15,0.4925,0.48102,,99,1798390800
+2026-12-27T11:56:46Z,D,105,buy,"Yes Will the price of Ethereum be between $1,600 and $1,700 on December 27?",5,0.4925,0.47381,,104,1798390800
+2026-12-27T11:57:46Z,D,,merge,"Yes + No Will the price of Ethereum be above $1,600 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:57:46Z,D,,merge,"Yes + No Will the price of Ethereum be between $1,600 and $1,700 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:57:46Z,D,,merge,"Yes + No Will the price of Ethereum be above $1,700 on December 27?",20,1.0,,,,1798390800
+2026-12-27T11:57:46Z,D,92,done,,20,,,0.16168,15650,1798390800
+2026-12-27T11:57:46Z,D,105,done,,20,,,0.16168,164,1798390800
+2026-12-27T12:02:06Z,C,211,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,0.4935,0.50251,,63,1798390800
+2026-12-27T12:02:06Z,C,211,buy,"Yes Will the price of Bitcoin be above $52,000 on December 27?",20,0.0101,0.0,,63,1798390800
+2026-12-27T12:03:28Z,C,209,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",20,0.45248,0.47327,,559,1798390800
+2026-12-27T12:03:30Z,C,209,buy,"No Will the price of Ethereum be above $1,500 on December 27?",20,0.00707,0.0,,561,1798390800
+2026-12-27T12:03:30Z,D,106,buy,"No Will the price of Bitcoin be above $52,000 on December 27?",5,0.99406,1.0,,2,1798390800
+2026-12-27T12:03:32Z,D,106,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",5,0.45848,0.44838,,4,1798390800
+2026-12-27T12:05:36Z,D,107,buy,"No Will the price of Bitcoin be above $48,000 on December 27?",20,0.0101,0.0,,2,1798390800
+2026-12-27T12:05:36Z,D,107,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",20,0.42718,0.41535,,2,1798390800
+2026-12-27T12:06:34Z,D,107,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",5,0.55248,0.54959,,60,1798390800
+2026-12-27T12:06:44Z,D,107,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",15,0.55248,0.54607,,70,1798390800
+2026-12-27T12:07:44Z,D,,merge,"Yes + No Will the price of Bitcoin be above $48,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T12:07:44Z,D,,merge,"Yes + No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T12:07:44Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 27?",17,1.0,,,,1798390800
+2026-12-27T12:07:44Z,D,89,done,,20,,,0.93424,17709,1798390800
+2026-12-27T12:07:44Z,D,101,done,,20,,,-0.73533,1174,1798390800
+2026-12-27T12:07:54Z,C,212,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",20,0.42043,0.42896,,154,1798390800
+2026-12-27T12:07:54Z,C,213,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",20,0.42043,0.42896,,144,1798390800
+2026-12-27T12:07:54Z,C,213,buy,"No Will the price of Bitcoin be above $52,000 on December 27?",20,0.99406,1.0,,144,1798390800
+2026-12-27T12:07:56Z,C,212,buy,"No Will the price of Bitcoin be above $48,000 on December 27?",20,0.00829,0.0,,156,1798390800
+2026-12-27T12:08:05Z,C,213,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,0.57844,0.5609,,155,1798390800
+2026-12-27T12:08:08Z,C,212,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.56246,0.54866,,168,1798390800
+2026-12-27T12:08:35Z,D,106,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",5,0.54148,0.52006,,307,1798390800
+2026-12-27T12:12:36Z,C,209,buy,"Yes Will the price of Ethereum be between $1,500 and $1,600 on December 27?",20,0.5225,0.49926,,1107,1798390800
