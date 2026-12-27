@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 192 (165.4 h of data).
-- **Reward:** $1,223.46 (pessimistic $495.70, optimistic $1,839.75).
-- **Fill PnL** (marked to mid): $-832.28 on 2,719 fills, $62,482 traded.
-- **Net:** $391.18, pessimistic $-336.57. That is about $57 per day (pessimistic $-49).
-- **Hours with a positive net:** 112 of 192.
+- **Hours replayed:** 194 (166.4 h of data).
+- **Reward:** $1,226.07 (pessimistic $496.69, optimistic $1,844.28).
+- **Fill PnL** (marked to mid): $-835.51 on 2,730 fills, $62,597 traded.
+- **Net:** $390.56, pessimistic $-338.82. That is about $56 per day (pessimistic $-49).
+- **Hours with a positive net:** 113 of 194.
 
-- **Open inventory now:** $4,042.08 across 123 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $247.69, pessimistic $-480.06. Inventory at liquidation $3,898.59 against $4,042.08 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +7.82% (pessimistic -6.73%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 50 markets with about $5,900 of bids.
+- **Open inventory now:** $3,982.84 across 123 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $240.47, pessimistic $-488.91. Inventory at liquidation $3,832.75 against $3,982.84 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +7.81% (pessimistic -6.78%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 47 markets with about $5,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.4 h of data).
-- **Reward:** $99.88 (pessimistic $38.95, optimistic $149.29).
-- **Fill PnL** (marked to mid): $15.58 on 392 fills, $9,011 traded.
-- **Net:** $115.46, pessimistic $54.53. That is about $130 per day (pessimistic $61).
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $89.23 (pessimistic $34.43, optimistic $133.51).
+- **Fill PnL** (marked to mid): $12.26 on 361 fills, $8,306 traded.
+- **Net:** $101.48, pessimistic $46.69. That is about $117 per day (pessimistic $54).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/04 | 46 | 13 | 6.34 | -12.37 | -6.02 | -9.73 | -5.39 | 3,434 |
-| 20261225/05 | 46 | 7 | 3.66 | 2.04 | 5.70 | 3.50 | +0.25 | 3,472 |
 | 20261225/06 | 47 | 8 | 5.89 | -7.56 | -1.67 | -5.18 | -1.77 | 3,388 |
 | 20261225/07 | 48 | 4 | 5.33 | -0.37 | 4.96 | 2.01 | -1.87 | 3,438 |
 | 20261225/08 | 45 | 2 | 2.53 | -0.09 | 2.44 | 0.79 | +0.84 | 3,463 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/01 | 48 | 6 | 4.14 | 0.64 | 4.78 | 1.52 | -0.12 | 4,204 |
 | 20261227/02 | 48 | 14 | 4.20 | 31.90 | 36.09 | 33.63 | -0.12 | 3,948 |
 | 20261227/03 | 50 | 10 | 3.43 | -25.45 | -22.02 | -24.03 | -0.33 | 4,042 |
+| 20261227/04 | 49 | 11 | 1.66 | -9.69 | -8.04 | -9.08 | -1.03 | 3,976 |
+| 20261227/04 | 47 | 0 | 0.95 | 6.46 | 7.42 | 6.83 | +nan | 3,983 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Anthropic's valuation hit (HIGH) $2.25T by December 31? | 3.45 | -42.40 | -38.95 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 14.40 | -46.68 | -32.28 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 10.79 | -42.70 | -31.91 |
-| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 28.00 | 11.90 | 39.89 |
 | O/U 7.5 Rounds | 26.07 | 14.96 | 41.02 |
+| Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 28.00 | 15.61 | 43.61 |
 | Will Jake Paul win by decision? | 7.42 | 36.63 | 44.05 |
 | Will Paul vs. Doumbe go the distance? | 4.13 | 41.45 | 45.59 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 12.57 | 34.12 | 46.70 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 26.23 | 52.50 | 78.73 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 26.35 | 54.36 | 80.71 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 18.90 | 63.29 | 82.19 |
