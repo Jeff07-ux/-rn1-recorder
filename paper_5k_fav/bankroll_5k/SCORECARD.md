@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 172 (148.1 h of data).
-- **Reward:** $1,482.52 (pessimistic $656.39, optimistic $1,990.59).
-- **Fill PnL** (marked to mid): $-740.25 on 3,401 fills, $53,553 traded.
-- **Net:** $742.27, pessimistic $-83.85. That is about $120 per day (pessimistic $-14).
-- **Hours with a positive net:** 107 of 172.
+- **Hours replayed:** 173 (149.1 h of data).
+- **Reward:** $1,492.76 (pessimistic $661.03, optimistic $2,003.08).
+- **Fill PnL** (marked to mid): $-758.00 on 3,429 fills, $54,110 traded.
+- **Net:** $734.75, pessimistic $-96.97. That is about $118 per day (pessimistic $-16).
+- **Hours with a positive net:** 107 of 173.
 
-- **Open inventory now:** $4,247.13 across 169 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $441.99, pessimistic $-384.13. Inventory at liquidation $3,946.85 against $4,247.13 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +14.85% (pessimistic -1.68%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 26 markets with about $2,700 of bids.
+- **Open inventory now:** $4,156.23 across 169 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $444.47, pessimistic $-387.25. Inventory at liquidation $3,865.95 against $4,156.23 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +14.70% (pessimistic -1.94%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 28 markets with about $3,000 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $128.41 (pessimistic $54.77, optimistic $156.83).
-- **Fill PnL** (marked to mid): $-0.06 on 379 fills, $6,597 traded.
-- **Net:** $128.35, pessimistic $54.72. That is about $149 per day (pessimistic $63).
-- **Hours with a positive net:** 19 of 24.
+- **Reward:** $132.11 (pessimistic $56.77, optimistic $160.84).
+- **Fill PnL** (marked to mid): $-30.66 on 398 fills, $6,806 traded.
+- **Net:** $101.45, pessimistic $26.11. That is about $118 per day (pessimistic $30).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/21 | 17 | 5 | 3.95 | -11.35 | -7.40 | -9.71 | -4.57 | 4,182 |
 | 20261225/22 | 21 | 12 | 5.93 | 1.73 | 7.66 | 4.64 | -3.00 | 4,308 |
 | 20261225/22 | 16 | 0 | 0.51 | 1.82 | 2.33 | 2.04 | +nan | 4,310 |
 | 20261225/23 | 22 | 13 | 4.41 | 20.17 | 24.58 | 22.00 | -0.38 | 4,219 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/14 | 25 | 32 | 7.34 | 8.74 | 16.08 | 11.72 | +0.05 | 4,205 |
 | 20261227/15 | 23 | 17 | 6.38 | 5.44 | 11.82 | 8.31 | +0.05 | 4,172 |
 | 20261227/15 | 26 | 26 | 7.78 | -42.09 | -34.30 | -38.89 | -0.38 | 4,247 |
+| 20261227/16 | 28 | 28 | 10.24 | -17.75 | -7.52 | -13.12 | -0.06 | 4,156 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the highest temperature in London be 9°C on December 21? | 7.06 | 46.83 | 53.89 |
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 3.96 | 71.33 | 75.29 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 21.20 | 54.93 | 76.12 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 21.30 | 56.19 | 77.49 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will Doumbe win by KO/TKO/DQ? | 13.94 | 86.54 | 100.47 |
