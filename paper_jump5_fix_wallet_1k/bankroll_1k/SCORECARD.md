@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 156 (134.0 h of data).
-- **Reward:** $592.24 (pessimistic $249.66, optimistic $849.36).
-- **Fill PnL** (marked to mid): $-416.01 on 1,337 fills, $26,802 traded.
-- **Net:** $176.23, pessimistic $-166.35. That is about $32 per day (pessimistic $-30).
-- **Hours with a positive net:** 89 of 156.
+- **Hours replayed:** 157 (135.0 h of data).
+- **Reward:** $594.70 (pessimistic $250.44, optimistic $852.07).
+- **Fill PnL** (marked to mid): $-426.90 on 1,348 fills, $27,005 traded.
+- **Net:** $167.80, pessimistic $-176.46. That is about $30 per day (pessimistic $-31).
+- **Hours with a positive net:** 89 of 157.
 
-- **Open inventory now:** $551.61 across 21 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $164.31, pessimistic $-178.27. Inventory at liquidation $539.69 against $551.61 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +17.62% (pessimistic -16.64%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,500 of bids.
+- **Open inventory now:** $277.39 across 19 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $162.49, pessimistic $-181.77. Inventory at liquidation $272.08 against $277.39 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +16.78% (pessimistic -17.65%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 24 markets with about $2,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $79.86 (pessimistic $33.26, optimistic $119.94).
-- **Fill PnL** (marked to mid): $-41.77 on 336 fills, $5,897 traded.
-- **Net:** $38.08, pessimistic $-8.52. That is about $44 per day (pessimistic $-10).
-- **Hours with a positive net:** 15 of 24.
+- **Reward:** $76.54 (pessimistic $30.79, optimistic $115.35).
+- **Fill PnL** (marked to mid): $-50.79 on 319 fills, $5,797 traded.
+- **Net:** $25.75, pessimistic $-20.01. That is about $30 per day (pessimistic $-23).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/01 | 13 | 4 | 2.76 | 0.98 | 3.75 | 2.07 | -0.45 | 388 |
 | 20261225/02 | 15 | 6 | 2.80 | -2.90 | -0.10 | -1.81 | -0.10 | 411 |
 | 20261225/03 | 13 | 0 | 1.54 | -0.44 | 1.09 | 0.17 | +nan | 395 |
 | 20261225/03 | 13 | 0 | 2.32 | -1.15 | 1.17 | -0.25 | +nan | 360 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/19 | 23 | 18 | 2.30 | 7.13 | 9.43 | 8.07 | +0.15 | 499 |
 | 20261226/20 | 22 | 2 | 1.16 | -1.32 | -0.16 | -0.84 | +0.23 | 533 |
 | 20261226/23 | 23 | 18 | 1.51 | -7.63 | -6.12 | -7.10 | -0.20 | 552 |
+| 20261227/00 | 24 | 11 | 2.46 | -10.89 | -8.43 | -10.11 | -0.57 | 277 |
 
 ## Worst and best markets since start
 
@@ -89,8 +89,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Paul vs. Doumbe go the distance? | 7.65 | 13.76 | 21.41 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 10.12 | 13.97 | 24.09 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 39.28 | -14.63 | 24.65 |
-| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 48.66 | -4.49 | 44.17 |
+| Will the average Ornn H200 rental price in December 2026 be above $5.50? | 48.91 | -4.49 | 44.43 |
 | O/U 7.5 Rounds | 28.06 | 17.40 | 45.47 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 33.11 | 15.33 | 48.44 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 33.14 | 16.00 | 49.15 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.53 | 54.63 | 67.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 18.89 | 57.36 | 76.24 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 18.89 | 57.60 | 76.49 |
