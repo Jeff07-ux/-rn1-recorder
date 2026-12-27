@@ -4,30 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 174 (150.2 h of data).
-- **Reward:** $666.86 (pessimistic $287.12, optimistic $947.14).
-- **Fill PnL** (marked to mid): $-514.61 on 1,400 fills, $28,021 traded.
-- **Net:** $152.25, pessimistic $-227.49. That is about $24 per day (pessimistic $-36).
-- **Hours with a positive net:** 99 of 174.
+- **Hours replayed:** 177 (152.2 h of data).
+- **Reward:** $670.78 (pessimistic $288.79, optimistic $952.33).
+- **Fill PnL** (marked to mid): $-513.81 on 1,405 fills, $28,104 traded.
+- **Net:** $156.96, pessimistic $-225.03. That is about $25 per day (pessimistic $-35).
+- **Hours with a positive net:** 101 of 177.
 
-- **Open inventory now:** $321.46 across 17 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $146.18, pessimistic $-233.56. Inventory at liquidation $315.39 against $321.46 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.23% (pessimistic -22.75%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,500 of bids.
+- **Open inventory now:** $340.80 across 16 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $149.14, pessimistic $-232.85. Inventory at liquidation $332.98 against $340.80 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.70% (pessimistic -22.50%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 0 markets with about $0 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $59.42 (pessimistic $22.97, optimistic $82.31).
-- **Fill PnL** (marked to mid): $-15.29 on 180 fills, $3,662 traded.
-- **Net:** $44.13, pessimistic $7.68. That is about $51 per day (pessimistic $9).
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $57.53 (pessimistic $22.42, optimistic $78.39).
+- **Fill PnL** (marked to mid): $-11.39 on 169 fills, $3,293 traded.
+- **Net:** $46.14, pessimistic $11.03. That is about $53 per day (pessimistic $13).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/09 | 12 | 13 | 2.55 | -12.86 | -10.31 | -11.78 | -1.55 | 531 |
-| 20261225/10 | 14 | 12 | 4.92 | -5.09 | -0.17 | -3.03 | -0.89 | 495 |
-| 20261225/11 | 13 | 14 | 5.37 | -1.13 | 4.24 | 1.78 | -1.25 | 445 |
 | 20261225/12 | 14 | 10 | 4.61 | -1.32 | 3.29 | 0.59 | -3.97 | 482 |
 | 20261225/13 | 14 | 0 | 2.41 | 3.62 | 6.04 | 4.54 | +nan | 486 |
 | 20261225/17 | 15 | 0 | 1.48 | -0.93 | 0.55 | -0.44 | +nan | 485 |
@@ -73,6 +70,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/06 | 22 | 4 | 1.70 | 2.81 | 4.51 | 3.28 | -1.43 | 274 |
 | 20261227/07 | 23 | 4 | 2.87 | -1.92 | 0.95 | -0.65 | +0.16 | 362 |
 | 20261227/08 | 22 | 4 | 3.95 | -9.28 | -5.33 | -7.58 | -2.40 | 321 |
+| 20261227/09 | 21 | 5 | 3.79 | 0.83 | 4.61 | 2.44 | -0.56 | 341 |
+| 20261227/09 | 20 | 0 | 0.13 | -0.03 | 0.10 | 0.02 | +nan | 341 |
+| 20261227/10 | 0 | 0 | 0.00 | -0.00 | -0.00 | -0.00 | +nan | 341 |
 
 ## Worst and best markets since start
 
@@ -85,12 +85,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Trump veto the chip export bill? | 11.25 | -30.74 | -19.49 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 9.22 | -28.65 | -19.43 |
 | Will Spider-Man die in Avengers: Doomsday? | 14.76 | -32.27 | -17.52 |
-| Anthropic announces its own chip before 2028? | 8.32 | -25.06 | -16.74 |
+| Anthropic announces its own chip before 2028? | 8.33 | -25.06 | -16.73 |
 | Will the Starship for SpaceX Starship Flight Test 16 achieve a successful splash | 3.23 | 14.26 | 17.49 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 45.11 | -20.02 | 25.08 |
-| US strike on Cuba by December 31? | 21.91 | 4.87 | 26.78 |
+| US strike on Cuba by December 31? | 22.69 | 4.24 | 26.93 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 11.00 | 17.10 | 28.10 |
 | Will Jake Paul win by decision? | 6.91 | 44.96 | 51.86 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 31.55 | 20.64 | 52.18 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 31.58 | 20.64 | 52.22 |
 | O/U 7.5 Rounds | 27.01 | 26.71 | 53.72 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 20.65 | 34.77 | 55.42 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 20.76 | 34.73 | 55.49 |
