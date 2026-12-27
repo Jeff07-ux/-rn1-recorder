@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 198 (170.4 h of data).
-- **Reward:** $344.45 (pessimistic $150.54, optimistic $494.20).
-- **Fill PnL** (marked to mid): $-260.88 on 718 fills, $12,698 traded.
-- **Net:** $83.57, pessimistic $-110.34. That is about $12 per day (pessimistic $-16).
-- **Hours with a positive net:** 112 of 198.
+- **Hours replayed:** 199 (171.4 h of data).
+- **Reward:** $346.54 (pessimistic $151.22, optimistic $496.28).
+- **Fill PnL** (marked to mid): $-260.54 on 719 fills, $12,728 traded.
+- **Net:** $85.99, pessimistic $-109.32. That is about $12 per day (pessimistic $-15).
+- **Hours with a positive net:** 113 of 199.
 
-- **Open inventory now:** $811.97 across 37 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $58.46, pessimistic $-135.45. Inventory at liquidation $786.86 against $811.97 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +8.36% (pessimistic -11.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,100 of bids.
+- **Open inventory now:** $840.80 across 37 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $59.62, pessimistic $-135.69. Inventory at liquidation $814.43 against $840.80 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +8.60% (pessimistic -10.93%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $20.32 (pessimistic $7.24, optimistic $27.39).
-- **Fill PnL** (marked to mid): $11.77 on 90 fills, $1,532 traded.
-- **Net:** $32.10, pessimistic $19.02. That is about $37 per day (pessimistic $22).
-- **Hours with a positive net:** 15 of 24.
+- **Hours replayed:** 24 (21.0 h of data).
+- **Reward:** $21.83 (pessimistic $7.74, optimistic $28.70).
+- **Fill PnL** (marked to mid): $13.50 on 88 fills, $1,520 traded.
+- **Net:** $35.33, pessimistic $21.24. That is about $40 per day (pessimistic $24).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/08 | 5 | 2 | 0.72 | 1.02 | 1.74 | 1.28 | +1.00 | 743 |
 | 20261225/09 | 6 | 7 | 1.33 | -6.89 | -5.56 | -6.36 | -2.64 | 799 |
 | 20261225/10 | 10 | 3 | 1.58 | 1.86 | 3.44 | 2.44 | -1.50 | 816 |
 | 20261225/11 | 9 | 0 | 0.91 | -2.47 | -1.56 | -2.12 | +nan | 814 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/05 | 10 | 5 | 1.40 | -0.54 | 0.86 | -0.06 | -0.20 | 821 |
 | 20261227/06 | 11 | 3 | 1.52 | -1.43 | 0.10 | -0.88 | +1.42 | 816 |
 | 20261227/07 | 11 | 1 | 0.94 | -0.60 | 0.34 | -0.28 | -0.00 | 812 |
+| 20261227/08 | 11 | 1 | 2.08 | 0.34 | 2.42 | 1.02 | -7.50 | 841 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 5.71 | 23.82 | 29.53 |
 | O/U 7.5 Rounds | 12.56 | 17.10 | 29.65 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.84 | 7.44 | 34.28 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.85 | 7.44 | 34.29 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 12.24 | 28.92 | 41.16 |
