@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 130 (130.8 h of data).
-- **Reward:** $112.93 (pessimistic $34.88, optimistic $123.00).
-- **Fill PnL** (marked to mid): $-24.92 on 233 fills, $4,795 traded.
-- **Net:** $88.01, pessimistic $9.96. That is about $16 per day (pessimistic $2).
-- **Hours with a positive net:** 98 of 130.
+- **Hours replayed:** 131 (131.8 h of data).
+- **Reward:** $113.65 (pessimistic $34.95, optimistic $123.23).
+- **Fill PnL** (marked to mid): $-25.42 on 233 fills, $4,795 traded.
+- **Net:** $88.23, pessimistic $9.54. That is about $16 per day (pessimistic $2).
+- **Hours with a positive net:** 99 of 131.
 
-- **Open inventory now:** $315.11 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $86.20, pessimistic $8.15. Inventory at liquidation $313.30 against $315.11 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +17.60% (pessimistic +1.99%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $314.61 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $86.17, pessimistic $7.48. Inventory at liquidation $312.55 against $314.61 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +17.65% (pessimistic +1.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.2 h of data).
-- **Reward:** $13.06 (pessimistic $3.03, optimistic $9.92).
-- **Fill PnL** (marked to mid): $4.82 on 43 fills, $889 traded.
-- **Net:** $17.88, pessimistic $7.85. That is about $18 per day (pessimistic $8).
+- **Reward:** $13.56 (pessimistic $3.02, optimistic $9.66).
+- **Fill PnL** (marked to mid): $2.63 on 42 fills, $884 traded.
+- **Net:** $16.20, pessimistic $5.65. That is about $16 per day (pessimistic $6).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/19 | 4 | 0 | 0.58 | 0.15 | 0.74 | 0.30 | +nan | 208 |
 | 20261225/20 | 3 | 2 | 0.09 | 0.27 | 0.36 | 0.31 | +0.60 | 278 |
 | 20261225/21 | 4 | 0 | 0.58 | 0.51 | 1.09 | 0.68 | +nan | 278 |
 | 20261225/22 | 4 | 8 | 0.79 | -18.80 | -18.01 | -18.58 | -0.78 | 207 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/18 | 8 | 5 | 1.46 | -2.39 | -0.94 | -2.03 | -0.19 | 251 |
 | 20261227/19 | 8 | 0 | 0.07 | -1.69 | -1.62 | -1.67 | +nan | 249 |
 | 20261227/20 | 7 | 17 | 0.04 | -0.96 | -0.92 | -0.96 | -2.26 | 315 |
+| 20261227/21 | 7 | 0 | 0.72 | -0.50 | 0.22 | -0.42 | +nan | 315 |
 
 ## Worst and best markets since start
 
@@ -93,4 +93,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.38 | 0.49 | 5.87 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
-| Will the U.S. invade Cuba in 2026? | 0.70 | 20.32 | 21.02 |
+| Will the U.S. invade Cuba in 2026? | 0.70 | 19.87 | 20.57 |
