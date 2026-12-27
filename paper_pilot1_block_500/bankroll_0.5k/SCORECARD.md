@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 160 (138.0 h of data).
-- **Reward:** $325.04 (pessimistic $137.19, optimistic $464.26).
-- **Fill PnL** (marked to mid): $-193.23 on 759 fills, $16,471 traded.
-- **Net:** $131.82, pessimistic $-56.04. That is about $23 per day (pessimistic $-10).
-- **Hours with a positive net:** 100 of 160.
+- **Hours replayed:** 161 (139.0 h of data).
+- **Reward:** $325.98 (pessimistic $137.54, optimistic $465.93).
+- **Fill PnL** (marked to mid): $-195.90 on 762 fills, $16,488 traded.
+- **Net:** $130.08, pessimistic $-58.37. That is about $22 per day (pessimistic $-10).
+- **Hours with a positive net:** 100 of 161.
 
-- **Open inventory now:** $180.30 across 10 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $127.63, pessimistic $-60.23. Inventory at liquidation $176.11 against $180.30 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +26.36% (pessimistic -11.21%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,400 of bids.
+- **Open inventory now:** $142.41 across 11 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $126.76, pessimistic $-61.69. Inventory at liquidation $139.09 against $142.41 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +26.02% (pessimistic -11.67%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $43.95 (pessimistic $17.74, optimistic $65.10).
-- **Fill PnL** (marked to mid): $9.45 on 148 fills, $2,955 traded.
-- **Net:** $53.40, pessimistic $27.19. That is about $62 per day (pessimistic $31).
-- **Hours with a positive net:** 21 of 24.
+- **Hours replayed:** 24 (21.4 h of data).
+- **Reward:** $43.77 (pessimistic $17.74, optimistic $65.58).
+- **Fill PnL** (marked to mid): $6.38 on 147 fills, $2,903 traded.
+- **Net:** $50.15, pessimistic $24.13. That is about $56 per day (pessimistic $27).
+- **Hours with a positive net:** 20 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/03 | 7 | 1 | 1.33 | -5.48 | -4.15 | -4.97 | -4.50 | 254 |
 | 20261225/04 | 8 | 5 | 1.63 | 4.67 | 6.30 | 5.28 | -2.54 | 150 |
 | 20261225/05 | 7 | 9 | 2.73 | -0.07 | 2.66 | 1.03 | +0.05 | 251 |
 | 20261225/06 | 7 | 5 | 1.81 | -7.05 | -5.24 | -6.33 | -1.58 | 172 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/00 | 11 | 2 | 1.19 | -2.47 | -1.28 | -2.04 | +1.27 | 119 |
 | 20261227/01 | 11 | 1 | 0.92 | 0.51 | 1.43 | 0.83 | +0.50 | 124 |
 | 20261227/02 | 11 | 2 | 0.95 | 2.87 | 3.82 | 3.23 | +0.78 | 180 |
+| 20261227/03 | 11 | 3 | 0.94 | -2.68 | -1.74 | -2.33 | +0.52 | 142 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 2.39 | 3.34 | 5.73 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 19.59 | -0.53 | 19.06 |
 | O/U 7.5 Rounds | 19.92 | 3.38 | 23.29 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 18.46 | 7.28 | 25.74 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 18.48 | 6.25 | 24.73 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 14.11 | 17.37 | 31.48 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.80 | 45.94 | 58.74 |
