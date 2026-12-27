@@ -1,17 +1,17 @@
 # Range sets, four paper accounts of $500
 
-No real orders. Last update 2026-12-27T12:42 UTC. Running since 2026-12-24T02:56, 2 full days finished. Hours with all prices: 74.3, without: 7.4.
+No real orders. Last update 2026-12-27T13:12 UTC. Running since 2026-12-24T02:56, 2 full days finished. Hours with all prices: 74.8, without: 7.4.
 
 A: set looks cheap. B: the same + first side 1c under the Binance fair price. C: random start + Binance rule. D: A + merging (Yes + No of the same market held in complete sets become $1 at once), added on 2026-12-24. Rules: sets_account.py, fixed on 2026-12-24.
 
 | Account | Finished profit $ | Average full day $ (95% range) | Same days in the backtest $ | Sets started | Bought something | Full sets | Single sides (cost $) | Offer gone | Cash $ | Open sets |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A | **-3.27** | -2.19 | +8.00 (19 test days: +6.53) | 124 | 70 | 66 | 4 (-10.37) | 49 | 1.03 | 16 |
-| B | **-3.74** | -0.55 | +7.29 (19 test days: +11.80) | 124 | 78 | 71 | 7 (-9.85) | 92 | 0.84 | 17 |
-| C | **-14.26** | -2.93 | +8.90 (19 test days: +9.73) | 215 | 84 | 68 | 15 (-19.65) | 114 | 16.18 | 18 |
-| D | **-30.03** | -7.31 | +8.00 (19 test days: +9.85) | 109 | 109 | 95 | 13 (-21.09) | 52 | 208.70 | 13 |
+| A | **-3.27** | -2.19 | +8.00 (19 test days: +6.53) | 125 | 70 | 66 | 4 (-10.37) | 49 | 1.03 | 16 |
+| B | **-3.74** | -0.55 | +7.29 (19 test days: +11.80) | 125 | 78 | 71 | 7 (-9.85) | 92 | 0.84 | 17 |
+| C | **-14.26** | -2.93 | +8.90 (19 test days: +9.73) | 216 | 84 | 68 | 15 (-19.65) | 114 | 16.18 | 18 |
+| D | **-26.86** | -7.31 | +8.00 (19 test days: +9.85) | 110 | 110 | 97 | 13 (-21.09) | 52 | 284.30 | 9 |
 
-D merged $1595 in 94 merges. The test counts a merge as free; each cent of real cost would take $0.94 from D.
+D merged $1703 in 100 merges. The test counts a merge as free; each cent of real cost would take $1.00 from D.
 
 Decisions, fixed in advance: after 14 full days stop an account with zero or negative profit; after 45 full days an account passes when its whole 95% range is above zero. Now: 2 full days.
 

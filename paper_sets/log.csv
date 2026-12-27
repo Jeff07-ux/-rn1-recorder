@@ -1502,3 +1502,18 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-27T12:30:22Z,D,109,buy,"No Will the price of Bitcoin be above $52,000 on December 27?",20,0.99703,1.0,,51,1798390800
 2026-12-27T12:31:41Z,D,109,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",10,0.25188,0.25368,,130,1798390800
 2026-12-27T12:31:46Z,D,109,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",10,0.22976,0.22983,,135,1798390800
+2026-12-27T12:49:39Z,D,110,buy,"Yes Will the price of Bitcoin be above $52,000 on December 27?",20,0.00303,0.0,,2,1798390800
+2026-12-27T12:49:41Z,D,110,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,0.31816,0.31895,,4,1798390800
+2026-12-27T12:51:47Z,D,110,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.66025,0.63187,,130,1798390800
+2026-12-27T12:51:51Z,D,108,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.63881,0.61995,,1627,1798390800
+2026-12-27T12:52:47Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T12:52:47Z,D,,merge,"Yes + No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T12:52:47Z,D,,merge,"Yes + No Will the price of Bitcoin be above $52,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T12:52:47Z,D,97,done,,20,,,-1.16571,16042,1798390800
+2026-12-27T12:52:47Z,D,107,done,,20,,,2.2978,2833,1798390800
+2026-12-27T12:52:47Z,D,110,done,,20,,,1.2045,190,1798390800
+2026-12-27T12:52:51Z,D,,merge,"Yes + No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T12:52:51Z,D,,merge,"Yes + No Will the price of Bitcoin be above $52,000 on December 27?",20,1.0,,,,1798390800
+2026-12-27T12:52:51Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 27?",8,1.0,,,,1798390800
+2026-12-27T12:52:51Z,D,103,done,,20,,,0.81379,3798,1798390800
+2026-12-27T12:52:51Z,D,106,done,,5,,,0.01735,2963,1798390800
