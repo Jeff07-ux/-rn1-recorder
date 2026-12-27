@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 118 (118.7 h of data).
-- **Reward:** $106.32 (pessimistic $33.22, optimistic $117.17).
-- **Fill PnL** (marked to mid): $-21.02 on 207 fills, $4,454 traded.
-- **Net:** $85.30, pessimistic $12.19. That is about $17 per day (pessimistic $2).
-- **Hours with a positive net:** 91 of 118.
+- **Hours replayed:** 119 (119.7 h of data).
+- **Reward:** $107.26 (pessimistic $33.34, optimistic $117.57).
+- **Fill PnL** (marked to mid): $-21.70 on 207 fills, $4,454 traded.
+- **Net:** $85.56, pessimistic $11.64. That is about $17 per day (pessimistic $2).
+- **Hours with a positive net:** 92 of 119.
 
-- **Open inventory now:** $151.06 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $84.46, pessimistic $11.35. Inventory at liquidation $150.22 against $151.06 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +17.06% (pessimistic +2.44%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $150.38 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $84.93, pessimistic $11.01. Inventory at liquidation $149.75 against $150.38 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +17.11% (pessimistic +2.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.2 h of data).
-- **Reward:** $14.53 (pessimistic $4.29, optimistic $15.47).
-- **Fill PnL** (marked to mid): $25.46 on 59 fills, $1,560 traded.
-- **Net:** $39.99, pessimistic $29.75. That is about $40 per day (pessimistic $30).
+- **Reward:** $14.94 (pessimistic $4.21, optimistic $15.27).
+- **Fill PnL** (marked to mid): $22.38 on 58 fills, $1,466 traded.
+- **Net:** $37.32, pessimistic $26.60. That is about $37 per day (pessimistic $26).
 - **Hours with a positive net:** 21 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/04 | 4 | 0 | 1.30 | 0.18 | 1.48 | 0.27 | +nan | 218 |
 | 20261225/05 | 4 | 0 | 0.24 | 0.11 | 0.35 | 0.17 | +nan | 218 |
 | 20261225/06 | 3 | 1 | 0.19 | -0.00 | 0.19 | 0.07 | +0.20 | 208 |
 | 20261225/07 | 4 | 0 | 0.28 | -0.17 | 0.11 | -0.05 | +nan | 208 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/06 | 7 | 0 | 0.57 | 0.79 | 1.36 | 0.85 | +nan | 245 |
 | 20261227/07 | 7 | 3 | 0.48 | 0.77 | 1.25 | 0.83 | +0.62 | 245 |
 | 20261227/08 | 7 | 4 | 1.55 | 0.49 | 2.04 | 1.17 | +0.12 | 151 |
+| 20261227/09 | 8 | 0 | 0.94 | -0.68 | 0.26 | -0.56 | +nan | 150 |
 
 ## Worst and best markets since start
 
@@ -82,7 +82,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Artemis III launch by June 30, 2027? | 0.22 | -6.00 | -5.78 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.75? | 3.84 | -9.44 | -5.59 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.76 | -3.00 | -2.24 |
-| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.44 | -2.36 | -0.91 |
+| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.44 | -2.51 | -1.07 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.02 | -0.08 | -0.06 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will Gwynne Shotwell be TIME's CEO of the Year for 2026? | 0.02 | 0.00 | 0.02 |
@@ -93,4 +93,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.38 | 0.49 | 5.87 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
-| Will the U.S. invade Cuba in 2026? | 0.58 | 19.82 | 20.41 |
+| Will the U.S. invade Cuba in 2026? | 0.59 | 19.82 | 20.41 |
