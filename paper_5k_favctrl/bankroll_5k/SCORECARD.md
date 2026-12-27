@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 168 (145.0 h of data).
-- **Reward:** $1,551.66 (pessimistic $695.62, optimistic $2,092.05).
-- **Fill PnL** (marked to mid): $-702.72 on 3,336 fills, $52,460 traded.
-- **Net:** $848.94, pessimistic $-7.09. That is about $140 per day (pessimistic $-1).
-- **Hours with a positive net:** 101 of 168.
+- **Hours replayed:** 169 (146.0 h of data).
+- **Reward:** $1,558.10 (pessimistic $698.07, optimistic $2,101.02).
+- **Fill PnL** (marked to mid): $-682.06 on 3,366 fills, $53,044 traded.
+- **Net:** $876.04, pessimistic $16.02. That is about $144 per day (pessimistic $3).
+- **Hours with a positive net:** 102 of 169.
 
-- **Open inventory now:** $4,416.53 across 171 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $516.66, pessimistic $-339.37. Inventory at liquidation $4,084.25 against $4,416.53 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +16.98% (pessimistic -0.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,600 of bids.
+- **Open inventory now:** $4,558.63 across 173 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $540.77, pessimistic $-319.25. Inventory at liquidation $4,223.36 against $4,558.63 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +17.52% (pessimistic +0.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 26 markets with about $2,700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $105.79 (pessimistic $47.14, optimistic $138.42).
-- **Fill PnL** (marked to mid): $1.89 on 301 fills, $5,027 traded.
-- **Net:** $107.69, pessimistic $49.04. That is about $125 per day (pessimistic $57).
+- **Reward:** $106.77 (pessimistic $47.19, optimistic $140.29).
+- **Fill PnL** (marked to mid): $23.14 on 307 fills, $5,280 traded.
+- **Net:** $129.90, pessimistic $70.32. That is about $151 per day (pessimistic $82).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/17 | 15 | 0 | 2.40 | 23.57 | 25.97 | 24.51 | +nan | 4,542 |
 | 20261225/18 | 18 | 9 | 5.03 | -4.07 | 0.96 | -1.87 | -3.69 | 4,594 |
 | 20261225/19 | 19 | 1 | 2.88 | 10.72 | 13.60 | 11.89 | -1.50 | 4,621 |
 | 20261225/20 | 21 | 10 | 3.36 | -7.07 | -3.71 | -5.79 | -0.15 | 4,470 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/10 | 27 | 37 | 5.91 | 31.62 | 37.53 | 34.50 | -1.45 | 4,485 |
 | 20261227/11 | 24 | 37 | 6.48 | -6.40 | 0.08 | -3.62 | -1.08 | 4,521 |
 | 20261227/12 | 25 | 32 | 11.41 | 41.45 | 52.86 | 46.45 | +0.83 | 4,417 |
+| 20261227/13 | 26 | 30 | 6.43 | 20.66 | 27.09 | 23.11 | +0.46 | 4,559 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will "Avengers: Doomsday" gross at least $130M on its 2nd weekend? | 32.36 | 35.40 | 67.75 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.99 | 68.16 | 70.16 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 19.20 | 61.79 | 80.99 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 19.23 | 61.79 | 81.03 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.41 | 107.39 | 111.80 |
 | Will Doumbe win by KO/TKO/DQ? | 16.17 | 151.61 | 167.78 |
