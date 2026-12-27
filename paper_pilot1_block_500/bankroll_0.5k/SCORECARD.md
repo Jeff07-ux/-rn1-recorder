@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 184 (158.3 h of data).
-- **Reward:** $364.04 (pessimistic $153.46, optimistic $515.44).
-- **Fill PnL** (marked to mid): $-182.13 on 964 fills, $19,871 traded.
-- **Net:** $181.91, pessimistic $-28.67. That is about $28 per day (pessimistic $-4).
-- **Hours with a positive net:** 115 of 184.
+- **Hours replayed:** 185 (159.3 h of data).
+- **Reward:** $365.13 (pessimistic $153.70, optimistic $516.44).
+- **Fill PnL** (marked to mid): $-187.58 on 968 fills, $19,947 traded.
+- **Net:** $177.55, pessimistic $-33.88. That is about $27 per day (pessimistic $-5).
+- **Hours with a positive net:** 115 of 185.
 
-- **Open inventory now:** $155.46 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $177.09, pessimistic $-33.49. Inventory at liquidation $150.64 against $155.46 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +36.38% (pessimistic -5.73%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,600 of bids.
+- **Open inventory now:** $120.22 across 11 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $173.10, pessimistic $-38.33. Inventory at liquidation $115.77 against $120.22 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +35.51% (pessimistic -6.78%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $39.00 (pessimistic $16.28, optimistic $51.18).
-- **Fill PnL** (marked to mid): $11.09 on 205 fills, $3,399 traded.
-- **Net:** $50.09, pessimistic $27.37. That is about $59 per day (pessimistic $32).
+- **Reward:** $39.14 (pessimistic $16.17, optimistic $50.52).
+- **Fill PnL** (marked to mid): $8.32 on 206 fills, $3,460 traded.
+- **Net:** $47.47, pessimistic $24.49. That is about $56 per day (pessimistic $29).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/04 | 9 | 4 | 1.12 | 0.39 | 1.51 | 0.74 | -5.01 | 198 |
 | 20261226/04 | 10 | 6 | 1.84 | -17.47 | -15.63 | -16.73 | -3.83 | 210 |
 | 20261226/05 | 9 | 13 | 3.93 | 3.48 | 7.41 | 5.11 | +0.27 | 173 |
 | 20261226/06 | 10 | 11 | 4.15 | 3.08 | 7.23 | 4.73 | +0.18 | 221 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/20 | 13 | 5 | 1.16 | 3.38 | 4.54 | 3.78 | -2.40 | 154 |
 | 20261227/20 | 12 | 2 | 0.53 | 1.78 | 2.30 | 1.99 | +0.79 | 151 |
 | 20261227/21 | 13 | 4 | 0.58 | 4.94 | 5.53 | 5.14 | +1.19 | 155 |
+| 20261227/22 | 13 | 4 | 1.09 | -5.45 | -4.36 | -5.21 | -1.89 | 120 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 6.72 | 12.56 | 19.27 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 20.91 | -0.53 | 20.39 |
 | O/U 7.5 Rounds | 19.92 | 3.38 | 23.29 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 19.38 | 6.80 | 26.18 |
-| Will Sheikh Hasina return to Bangladesh by December 31? | 17.82 | 19.98 | 37.80 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 19.39 | 6.80 | 26.19 |
+| Will Sheikh Hasina return to Bangladesh by December 31? | 18.01 | 17.32 | 35.33 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.80 | 45.94 | 58.74 |
