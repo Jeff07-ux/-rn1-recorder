@@ -1292,3 +1292,30 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-27T07:12:37Z,D,89,buy,"Yes Will the price of Bitcoin be above $48,000 on December 27?",20,0.9802,0.99474,,2,1798390800
 2026-12-27T07:12:37Z,D,89,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.79214,0.76642,,2,1798390800
 2026-12-27T07:12:38Z,C,199,buy,"Yes Will the price of Bitcoin be above $48,000 on December 27?",20,0.9802,0.99491,,706,1798390800
+2026-12-27T07:17:14Z,A,104,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.22172,0.21043,,279,1798390800
+2026-12-27T07:17:14Z,B,104,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.22172,0.21043,,279,1798390800
+2026-12-27T07:17:14Z,D,89,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.22172,0.21043,,279,1798390800
+2026-12-27T07:21:06Z,C,199,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.21166,0.20146,,1214,1798390800
+2026-12-27T07:24:32Z,A,105,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.24182,0.2307,,79,1798390800
+2026-12-27T07:24:32Z,A,105,buy,"Yes Will the price of Bitcoin be above $48,000 on December 27?",20,0.98416,0.99582,,79,1798390800
+2026-12-27T07:24:32Z,D,90,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.24182,0.2307,,79,1798390800
+2026-12-27T07:24:32Z,D,90,buy,"Yes Will the price of Bitcoin be above $48,000 on December 27?",20,0.98416,0.99582,,79,1798390800
+2026-12-27T07:24:50Z,B,105,buy,"Yes Will the price of Bitcoin be above $48,000 on December 27?",20,0.98218,0.99551,,97,1798390800
+2026-12-27T07:24:52Z,B,105,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.24182,0.22332,,99,1798390800
+2026-12-27T07:30:56Z,C,197,buy,"Yes Will the price of Bitcoin be above $50,000 on December 27?",20,0.19431,0.18314,,9000,1798390800
+2026-12-27T07:33:14Z,C,203,buy,"Yes Will the price of Bitcoin be above $48,000 on December 27?",6,0.97822,0.99437,,1061,1798390800
+2026-12-27T07:33:16Z,C,203,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",6,0.21166,0.19782,,1063,1798390800
+2026-12-27T07:33:53Z,C,203,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",6,0.80756,0.80046,,1100,1798390800
+2026-12-27T07:35:29Z,A,105,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.77078,0.76392,,736,1798390800
+2026-12-27T07:35:29Z,B,105,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.77078,0.76392,,736,1798390800
+2026-12-27T07:35:29Z,D,90,buy,"No Will the price of Bitcoin be above $50,000 on December 27?",20,0.77078,0.76392,,736,1798390800
+2026-12-27T07:36:58Z,A,106,buy,"No Will the price of Ethereum be above $1,500 on December 27?",20,0.00858,0.0,,2,1798390800
+2026-12-27T07:36:58Z,A,106,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",20,0.37734,0.38157,,2,1798390800
+2026-12-27T07:36:58Z,A,107,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",20,0.38236,0.38157,,2,1798390800
+2026-12-27T07:36:58Z,A,107,buy,"No Will the price of Ethereum be above $1,700 on December 27?",20,0.99703,1.0,,2,1798390800
+2026-12-27T07:36:58Z,D,91,buy,"No Will the price of Ethereum be above $1,500 on December 27?",20,0.00858,0.0,,2,1798390800
+2026-12-27T07:36:58Z,D,91,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",20,0.37734,0.38157,,2,1798390800
+2026-12-27T07:36:58Z,D,92,buy,"Yes Will the price of Ethereum be above $1,600 on December 27?",20,0.38236,0.38157,,2,1798390800
+2026-12-27T07:36:58Z,D,92,buy,"No Will the price of Ethereum be above $1,700 on December 27?",20,0.99703,1.0,,2,1798390800
+2026-12-27T07:41:27Z,C,202,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 27?",20,0.73197,0.7405,,1703,1798390800
+2026-12-27T07:41:27Z,C,202,buy,"No Will the price of Bitcoin be above $48,000 on December 27?",20,0.02726,0.00279,,1703,1798390800
