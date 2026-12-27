@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 185 (159.3 h of data).
-- **Reward:** $98.41 (pessimistic $37.60, optimistic $156.25).
-- **Fill PnL** (marked to mid): $-83.60 on 269 fills, $5,836 traded.
-- **Net:** $14.81, pessimistic $-46.00. That is about $2 per day (pessimistic $-7).
-- **Hours with a positive net:** 124 of 185.
+- **Hours replayed:** 186 (160.3 h of data).
+- **Reward:** $98.43 (pessimistic $37.61, optimistic $156.29).
+- **Fill PnL** (marked to mid): $-84.27 on 269 fills, $5,836 traded.
+- **Net:** $14.16, pessimistic $-46.66. That is about $2 per day (pessimistic $-7).
+- **Hours with a positive net:** 124 of 186.
 
-- **Open inventory now:** $470.92 across 14 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $5.13, pessimistic $-55.68. Inventory at liquidation $461.24 against $470.92 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +2.96% (pessimistic -9.20%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
+- **Open inventory now:** $470.26 across 14 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $4.74, pessimistic $-56.08. Inventory at liquidation $460.84 against $470.26 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +2.83% (pessimistic -9.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $8.68 (pessimistic $3.26, optimistic $12.70).
-- **Fill PnL** (marked to mid): $24.49 on 59 fills, $915 traded.
-- **Net:** $33.17, pessimistic $27.75. That is about $38 per day (pessimistic $32).
-- **Hours with a positive net:** 20 of 24.
+- **Reward:** $8.56 (pessimistic $3.22, optimistic $12.56).
+- **Fill PnL** (marked to mid): $20.36 on 58 fills, $909 traded.
+- **Net:** $28.92, pessimistic $23.58. That is about $33 per day (pessimistic $27).
+- **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/03 | 3 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 450 |
 | 20261225/03 | 3 | 0 | 0.08 | -1.06 | -0.99 | -1.04 | +nan | 449 |
 | 20261225/04 | 3 | 0 | 0.08 | 1.06 | 1.14 | 1.09 | +nan | 450 |
 | 20261225/05 | 3 | 0 | 0.10 | -1.06 | -0.97 | -1.03 | +nan | 449 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261226/23 | 5 | 0 | 0.03 | 4.64 | 4.66 | 4.65 | +nan | 469 |
 | 20261227/00 | 4 | 0 | 0.02 | 1.44 | 1.47 | 1.45 | +nan | 471 |
 | 20261227/01 | 4 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 471 |
+| 20261227/02 | 4 | 0 | 0.02 | -0.67 | -0.65 | -0.66 | +nan | 470 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 1.91 | 3.86 | 5.77 |
 | Will Trump veto the chip export bill? | 4.44 | 6.42 | 10.86 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 6.04 | 5.72 | 11.75 |
-| Will Sheikh Hasina return to Bangladesh by December 31? | 5.28 | 8.59 | 13.87 |
+| Will Sheikh Hasina return to Bangladesh by December 31? | 5.28 | 7.92 | 13.20 |
 | Will Jake Paul win by decision? | 1.85 | 36.63 | 38.48 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 13.44 | 54.84 | 68.28 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 13.45 | 54.84 | 68.30 |
