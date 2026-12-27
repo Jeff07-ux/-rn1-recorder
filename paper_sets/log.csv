@@ -1250,3 +1250,17 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-27T01:28:37Z,C,192,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",10,0.8324,0.7972,,9486,1798390800
 2026-12-27T01:28:39Z,C,192,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",10,0.83042,0.7972,,9488,1798390800
 2026-12-27T01:28:39Z,C,193,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 27?",20,0.83141,0.7972,,3070,1798390800
+2026-12-27T02:01:11Z,A,102,buy,"No Will the price of Ethereum be above $1,600 on December 27?",20,0.74192,0.74,,3,1798390800
+2026-12-27T02:01:11Z,D,87,buy,"No Will the price of Ethereum be above $1,600 on December 27?",20,0.74192,0.74,,3,1798390800
+2026-12-27T02:01:13Z,A,102,buy,"Yes Will the price of Ethereum be above $1,500 on December 27?",20,0.98515,0.99939,,5,1798390800
+2026-12-27T02:01:13Z,D,87,buy,"Yes Will the price of Ethereum be above $1,500 on December 27?",20,0.98515,0.99939,,5,1798390800
+2026-12-27T02:08:10Z,B,102,buy,"Yes Will the price of Ethereum be above $1,500 on December 27?",20,0.98317,0.9993,,422,1798390800
+2026-12-27T02:08:33Z,B,102,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 27?",7,0.27197,0.24927,,445,1798390800
+2026-12-27T02:09:18Z,B,102,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 27?",13,0.26811,0.23717,,490,1798390800
+2026-12-27T02:09:19Z,A,102,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 27?",5,0.26192,0.23428,,491,1798390800
+2026-12-27T02:09:19Z,D,87,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 27?",5,0.26192,0.23428,,491,1798390800
+2026-12-27T02:09:25Z,A,102,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 27?",7,0.26192,0.23427,,497,1798390800
+2026-12-27T02:09:25Z,D,87,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 27?",7,0.26192,0.23427,,497,1798390800
+2026-12-27T02:09:32Z,A,102,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 27?",8,0.26192,0.22649,,504,1798390800
+2026-12-27T02:09:32Z,D,87,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on December 27?",8,0.26192,0.22649,,504,1798390800
+2026-12-27T02:10:32Z,D,,merge,"Yes + No Will the price of Ethereum be above $1,600 on December 27?",20,1.0,,,,1798390800
