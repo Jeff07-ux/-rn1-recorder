@@ -1,6 +1,6 @@
 # Low bids on both sides, Bitcoin 5-minute windows: paper test
 
-Updated 27 Dec 2026 19:26 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
+Updated 27 Dec 2026 19:56 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
 Both bids are kept only if at most 100 shares wait ahead on each side when our order arrives.
 
 **Queue rule holds so far (91% of windows). Money: wait for 14 settled days, now 2.**
@@ -9,28 +9,28 @@ Both bids are kept only if at most 100 shares wait ahead on each side when our o
 
 | Our order arrives | Windows | Worse side, middle value | Both sides at most 100 | Both sides at most 1,000 |
 |---|---|---|---|---|
-| **as measured (round trip + 0.05 s)** | 799 | 0 | 91% | 97% |
-| 0.0 s after sending | 799 | 0 | 95% | 97% |
-| 0.1 s after sending | 799 | 0 | 91% | 97% |
-| 0.25 s after sending | 799 | 0 | 91% | 97% |
-| 0.5 s after sending | 799 | 0 | 89% | 96% |
-| 1.0 s after sending | 799 | 0 | 84% | 94% |
-| 2.0 s after sending | 799 | 1,057 | 43% | 49% |
-| 4.0 s after sending | 799 | 102,221 | 3% | 3% |
+| **as measured (round trip + 0.05 s)** | 805 | 0 | 91% | 97% |
+| 0.0 s after sending | 805 | 0 | 95% | 97% |
+| 0.1 s after sending | 805 | 0 | 91% | 97% |
+| 0.25 s after sending | 805 | 0 | 91% | 97% |
+| 0.5 s after sending | 805 | 0 | 89% | 96% |
+| 1.0 s after sending | 805 | 0 | 84% | 94% |
+| 2.0 s after sending | 805 | 1,068 | 43% | 49% |
+| 4.0 s after sending | 805 | 102,221 | 3% | 3% |
 
 Middle values: round trip 117 ms, order sent 19.8 s after the 5-minute mark, our clock is 7 ms behind the exchange (corrected).
-Queue read from the live book in 665 windows, from a later HTTP look in 134.
+Queue read from the live book in 670 windows, from a later HTTP look in 135.
 
-Windows: cancelled 71, kept 728.
+Windows: cancelled 71, kept 734.
 
 ## Money (settled windows)
 
 | Account | Windows | Pairs | Single fills (won) | Spent | Profit | Return | 95% range |
 |---|---|---|---|---|---|---|---|
-| **Main: kept windows, 50 shares** | 475 | 10 | 464 (0) | $241.30 | $+218.72 | +90.6% | after 5 days |
-| Main with 5 shares | 475 | 10 | 464 (0) | $24.20 | $+25.80 | +106.6% | after 5 days |
-| Every window, real place in the queue | 506 | 11 | 491 (0) | $255.80 | $+254.22 | +99.4% | after 5 days |
-| Every window, always first (ideal, not reachable) | 506 | 11 | 494 (0) | $257.30 | $+252.72 | +98.2% | after 5 days |
+| **Main: kept windows, 50 shares** | 479 | 10 | 468 (0) | $243.30 | $+216.72 | +89.1% | after 5 days |
+| Main with 5 shares | 479 | 10 | 468 (0) | $24.40 | $+25.60 | +104.9% | after 5 days |
+| Every window, real place in the queue | 512 | 11 | 497 (0) | $258.80 | $+251.22 | +97.1% | after 5 days |
+| Every window, always first (ideal, not reachable) | 512 | 11 | 500 (0) | $260.30 | $+249.72 | +95.9% | after 5 days |
 
 Backtest for comparison, 1c always first: September +29% (117 pairs in 30 days), 1-24 December +26% (88 pairs in 24 days).
 A paper test cannot prove the place in the queue. Orders ahead of us that get cancelled are not counted in our favour.
