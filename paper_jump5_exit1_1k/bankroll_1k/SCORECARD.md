@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 195 (167.4 h of data).
-- **Reward:** $625.58 (pessimistic $275.72, optimistic $864.93).
-- **Fill PnL** (marked to mid): $-427.36 on 1,307 fills, $22,427 traded.
-- **Net:** $198.22, pessimistic $-151.63. That is about $28 per day (pessimistic $-22).
-- **Hours with a positive net:** 113 of 195.
+- **Hours replayed:** 196 (168.4 h of data).
+- **Reward:** $626.34 (pessimistic $275.99, optimistic $866.04).
+- **Fill PnL** (marked to mid): $-426.93 on 1,311 fills, $22,500 traded.
+- **Net:** $199.41, pessimistic $-150.94. That is about $28 per day (pessimistic $-22).
+- **Hours with a positive net:** 114 of 196.
 
-- **Open inventory now:** $755.12 across 46 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $138.11, pessimistic $-211.74. Inventory at liquidation $695.01 against $755.12 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +19.82% (pessimistic -15.16%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,500 of bids.
+- **Open inventory now:** $703.77 across 46 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $140.01, pessimistic $-210.34. Inventory at liquidation $644.37 against $703.77 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +19.94% (pessimistic -15.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 16 markets with about $1,800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $38.81 (pessimistic $14.66, optimistic $49.78).
-- **Fill PnL** (marked to mid): $-11.79 on 169 fills, $2,117 traded.
-- **Net:** $27.02, pessimistic $2.87. That is about $31 per day (pessimistic $3).
+- **Reward:** $37.60 (pessimistic $14.16, optimistic $47.98).
+- **Fill PnL** (marked to mid): $-13.19 on 162 fills, $2,062 traded.
+- **Net:** $24.41, pessimistic $0.96. That is about $28 per day (pessimistic $1).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/07 | 12 | 10 | 6.79 | -3.14 | 3.65 | -0.19 | -1.49 | 764 |
 | 20261225/08 | 9 | 9 | 1.08 | -0.44 | 0.65 | -0.03 | +0.59 | 771 |
 | 20261225/08 | 8 | 0 | 1.01 | -0.96 | 0.05 | -0.59 | +nan | 770 |
 | 20261225/09 | 11 | 8 | 3.10 | -11.92 | -8.82 | -10.70 | -0.93 | 831 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/04 | 15 | 5 | 0.87 | -1.09 | -0.22 | -0.74 | -0.15 | 729 |
 | 20261227/04 | 13 | 0 | 0.45 | 0.59 | 1.04 | 0.75 | +nan | 730 |
 | 20261227/05 | 13 | 10 | 0.53 | -1.70 | -1.17 | -1.52 | +0.38 | 755 |
+| 20261227/06 | 16 | 4 | 0.76 | 0.43 | 1.19 | 0.70 | -2.40 | 704 |
 
 ## Worst and best markets since start
 
@@ -88,7 +88,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 4.44 | -20.95 | -16.51 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 3.13 | 9.14 | 12.27 |
 | Will the median home value in the US be less than $403,000 on December 31? | 15.10 | 1.46 | 16.56 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 20.78 | -3.58 | 17.21 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 20.82 | -3.58 | 17.24 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 20.84 | -2.49 | 18.35 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 13.68 | 29.03 | 42.72 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 36.69 | 14.45 | 51.14 |

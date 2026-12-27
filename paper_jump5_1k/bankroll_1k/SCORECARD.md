@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 196 (168.4 h of data).
-- **Reward:** $341.99 (pessimistic $149.67, optimistic $490.63).
-- **Fill PnL** (marked to mid): $-258.85 on 714 fills, $12,682 traded.
-- **Net:** $83.14, pessimistic $-109.18. That is about $12 per day (pessimistic $-16).
-- **Hours with a positive net:** 110 of 196.
+- **Hours replayed:** 197 (169.4 h of data).
+- **Reward:** $343.52 (pessimistic $150.22, optimistic $492.87).
+- **Fill PnL** (marked to mid): $-260.28 on 717 fills, $12,696 traded.
+- **Net:** $83.23, pessimistic $-110.06. That is about $12 per day (pessimistic $-16).
+- **Hours with a positive net:** 111 of 197.
 
-- **Open inventory now:** $821.09 across 37 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $57.34, pessimistic $-134.98. Inventory at liquidation $795.29 against $821.09 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +8.31% (pessimistic -10.92%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
+- **Open inventory now:** $815.83 across 37 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $56.62, pessimistic $-136.67. Inventory at liquidation $789.22 against $815.83 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +8.32% (pessimistic -11.01%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $21.22 (pessimistic $7.62, optimistic $28.73).
-- **Fill PnL** (marked to mid): $7.93 on 105 fills, $1,791 traded.
-- **Net:** $29.16, pessimistic $15.55. That is about $34 per day (pessimistic $18).
+- **Reward:** $20.48 (pessimistic $7.33, optimistic $27.73).
+- **Fill PnL** (marked to mid): $7.19 on 92 fills, $1,612 traded.
+- **Net:** $27.67, pessimistic $14.52. That is about $32 per day (pessimistic $17).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/07 | 8 | 1 | 2.22 | 1.70 | 3.92 | 2.76 | -3.00 | 784 |
 | 20261225/08 | 5 | 1 | 1.10 | 6.11 | 7.21 | 6.55 | +1.00 | 766 |
 | 20261225/08 | 5 | 2 | 0.72 | 1.02 | 1.74 | 1.28 | +1.00 | 743 |
 | 20261225/09 | 6 | 7 | 1.33 | -6.89 | -5.56 | -6.36 | -2.64 | 799 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/04 | 11 | 1 | 0.34 | -1.40 | -1.06 | -1.27 | -0.00 | 808 |
 | 20261227/04 | 10 | 1 | 0.15 | 0.87 | 1.02 | 0.92 | +0.50 | 805 |
 | 20261227/05 | 10 | 5 | 1.40 | -0.54 | 0.86 | -0.06 | -0.20 | 821 |
+| 20261227/06 | 11 | 3 | 1.52 | -1.43 | 0.10 | -0.88 | +1.42 | 816 |
 
 ## Worst and best markets since start
 
@@ -85,12 +85,12 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.97 | -21.21 | -16.24 |
 | Will PPI YoY be 5.2% or less in December? | 9.75 | -24.06 | -14.31 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 6.12 | -17.29 | -11.18 |
-| Will Sheikh Hasina return to Bangladesh by March 31, 2027? | 1.60 | -12.11 | -10.50 |
+| Teyonah Parris as Monica Rambeau? | 2.26 | -12.56 | -10.29 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.98 | 9.00 | 9.98 |
 | Democratic 2028 presidential odds up or down this week? | 10.19 | 0.00 | 10.19 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |
-| Will Sheikh Hasina return to Bangladesh by December 31? | 5.56 | 23.82 | 29.38 |
+| Will Sheikh Hasina return to Bangladesh by December 31? | 5.71 | 23.82 | 29.53 |
 | O/U 7.5 Rounds | 12.56 | 17.10 | 29.65 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.83 | 7.44 | 34.27 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 12.24 | 28.92 | 41.16 |
