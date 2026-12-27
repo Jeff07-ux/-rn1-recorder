@@ -1871,3 +1871,16 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-27T22:44:21Z,C,242,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",20,0.33221,0.34282,,2,1798477200
 2026-12-27T22:44:21Z,C,242,buy,"No Will the price of Bitcoin be above $52,000 on December 28?",20,0.94056,0.95625,,2,1798477200
 2026-12-27T22:45:54Z,C,242,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",20,0.72251,0.69036,,95,1798477200
+2026-12-27T23:09:45Z,A,163,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",20,0.75585,0.71927,,45,1798477200
+2026-12-27T23:09:45Z,A,163,buy,"No Will the price of Bitcoin be above $52,000 on December 28?",20,0.95444,0.96984,,45,1798477200
+2026-12-27T23:09:45Z,D,148,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",20,0.75585,0.71927,,45,1798477200
+2026-12-27T23:09:45Z,D,148,buy,"No Will the price of Bitcoin be above $52,000 on December 28?",20,0.95444,0.96984,,45,1798477200
+2026-12-27T23:10:59Z,A,163,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",15,0.28202,0.3023,,119,1798477200
+2026-12-27T23:10:59Z,B,163,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",15,0.28202,0.3023,,119,1798477200
+2026-12-27T23:10:59Z,B,163,buy,"No Will the price of Bitcoin be above $52,000 on December 28?",15,0.95543,0.97153,,119,1798477200
+2026-12-27T23:10:59Z,C,243,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",15,0.28202,0.3023,,107,1798477200
+2026-12-27T23:10:59Z,C,243,buy,"No Will the price of Bitcoin be above $52,000 on December 28?",15,0.95543,0.97153,,107,1798477200
+2026-12-27T23:10:59Z,D,148,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",15,0.28202,0.3023,,119,1798477200
+2026-12-27T23:11:08Z,A,163,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",5,0.28202,0.29898,,128,1798477200
+2026-12-27T23:11:08Z,D,148,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",5,0.28202,0.29898,,128,1798477200
+2026-12-27T23:12:08Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 28?",20,1.0,,,,1798477200
