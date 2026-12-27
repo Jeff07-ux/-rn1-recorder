@@ -1803,3 +1803,11 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-27T20:00:35Z,D,145,buy,"Yes Will the price of Bitcoin be above $52,000 on December 28?",20,0.12458,0.12226,,2,1798477200
 2026-12-27T20:00:37Z,A,160,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",20,0.41868,0.40108,,4,1798477200
 2026-12-27T20:00:37Z,D,145,buy,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",20,0.41868,0.40108,,4,1798477200
+2026-12-27T20:28:18Z,B,158,buy,"No Will the price of Ethereum be above $1,600 on December 28?",5,0.44246,0.45038,,8942,1798477200
+2026-12-27T20:28:18Z,B,158,buy,"Yes Will the price of Ethereum be above $1,700 on December 28?",5,0.07469,0.06284,,8942,1798477200
+2026-12-27T20:28:24Z,A,160,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",20,0.45247,0.44351,,1671,1798477200
+2026-12-27T20:28:24Z,D,145,buy,"No Will the price of Bitcoin be above $50,000 on December 28?",20,0.45247,0.44351,,1671,1798477200
+2026-12-27T20:29:19Z,C,239,buy,"Yes Will the price of Ethereum be between $1,500 and $1,600 on December 28?",10,0.4024,0.41141,,1732,1798477200
+2026-12-27T20:29:19Z,C,239,buy,"No Will the price of Ethereum be above $1,500 on December 28?",10,0.03332,0.02761,,1732,1798477200
+2026-12-27T20:30:44Z,A,159,buy,"No Will the price of Ethereum be between $1,600 and $1,700 on December 28?",10,0.5125,0.50096,,1819,1798477200
+2026-12-27T20:30:44Z,D,144,buy,"No Will the price of Ethereum be between $1,600 and $1,700 on December 28?",10,0.5125,0.50096,,1819,1798477200
