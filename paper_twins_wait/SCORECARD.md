@@ -1,21 +1,21 @@
 # Twin markets: does waiting 1 second help? Three paper accounts of $500
 
-No real orders. Hours 2026122512 to 2026122712 UTC, new hours only. Rules fixed on 2026-12-25 (paper_twins_wait.py). L is the comparison: the live rules, started at the same time.
+No real orders. Hours 2026122512 to 2026122717 UTC, new hours only. Rules fixed on 2026-12-25 (paper_twins_wait.py). L is the comparison: the live rules, started at the same time.
 
 | | L: live rules | A: gap at least 1 s old | B: 1 s old, one side first |
 |---|---|---|---|
-| Hours | 48.8 | 48.8 | 48.8 |
-| Attempts / missed | 10 / 1 | 6 / 0 | 6 / 0 |
-| Pairs bought / sold | 3 / 5 | 3 / 4 | 2 / 4 |
-| Only one side filled (cost $) | 6 (-1.09) | 1 (+0.00) | 1 (-0.16) |
-| Closed profit $ | +1.20 | +2.30 | +2.24 |
-| **Profit if all is sold now $** | **+1.20** | **+2.30** | **+2.24** |
-| Profit if open pairs wait for their $1 | +1.20 | +2.30 | +2.24 |
+| Hours | 53.8 | 53.8 | 53.8 |
+| Attempts / missed | 19 / 3 | 6 / 0 | 6 / 0 |
+| Pairs bought / sold | 7 / 7 | 3 / 4 | 2 / 4 |
+| Only one side filled (cost $) | 11 (-1.94) | 1 (+0.00) | 1 (-0.16) |
+| Closed profit $ | +0.81 | +2.30 | +2.24 |
+| **Profit if all is sold now $** | **+0.81** | **+2.30** | **+2.24** |
+| Profit if open pairs wait for their $1 | +0.81 | +2.30 | +2.24 |
 | Open pairs, cost $ | 0, 0 | 0, 0 | 0, 0 |
 | Worst drop (sold now) $ | 2.19 | 2.19 | 2.35 |
 
 | Rule, judged only at the end of the twins (31 December 2026) | A | B (for information) |
 |---|---|---|
-| Ahead of L, sold now $ | +1.10 | +1.04 |
-| The same without the best three hours $ | +0.01 | -0.08 |
-| One-sided fills per attempt, against L | 17% against 60% | 17% against 60% |
+| Ahead of L, sold now $ | +1.49 | +1.43 |
+| The same without the best three hours $ | -0.28 | -0.34 |
+| One-sided fills per attempt, against L | 17% against 58% | 17% against 58% |
