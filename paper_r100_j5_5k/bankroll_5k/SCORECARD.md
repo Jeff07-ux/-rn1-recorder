@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 204 (175.5 h of data).
-- **Reward:** $1,265.46 (pessimistic $511.25, optimistic $1,898.57).
-- **Fill PnL** (marked to mid): $-794.17 on 2,861 fills, $65,829 traded.
-- **Net:** $471.28, pessimistic $-282.93. That is about $64 per day (pessimistic $-39).
-- **Hours with a positive net:** 121 of 204.
+- **Hours replayed:** 205 (176.5 h of data).
+- **Reward:** $1,276.18 (pessimistic $515.43, optimistic $1,912.48).
+- **Fill PnL** (marked to mid): $-779.57 on 2,893 fills, $66,403 traded.
+- **Net:** $496.61, pessimistic $-264.14. That is about $68 per day (pessimistic $-36).
+- **Hours with a positive net:** 122 of 205.
 
-- **Open inventory now:** $4,015.05 across 130 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $323.63, pessimistic $-430.58. Inventory at liquidation $3,867.40 against $4,015.05 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +9.43% (pessimistic -5.66%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 56 markets with about $6,400 of bids.
+- **Open inventory now:** $4,056.40 across 130 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $324.49, pessimistic $-436.26. Inventory at liquidation $3,884.28 against $4,056.40 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +9.93% (pessimistic -5.28%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 56 markets with about $6,400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $79.61 (pessimistic $30.08, optimistic $112.91).
-- **Fill PnL** (marked to mid): $61.27 on 249 fills, $6,059 traded.
-- **Net:** $140.89, pessimistic $91.35. That is about $163 per day (pessimistic $106).
+- **Hours replayed:** 24 (21.5 h of data).
+- **Reward:** $89.77 (pessimistic $34.06, optimistic $125.95).
+- **Fill PnL** (marked to mid): $71.72 on 281 fills, $6,634 traded.
+- **Net:** $161.49, pessimistic $105.79. That is about $180 per day (pessimistic $118).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/18 | 51 | 4 | 8.17 | -8.44 | -0.27 | -4.96 | -8.73 | 3,803 |
 | 20261225/19 | 48 | 2 | 5.38 | -12.47 | -7.09 | -10.38 | -1.50 | 3,882 |
 | 20261225/20 | 46 | 10 | 3.84 | 14.81 | 18.66 | 16.36 | +0.25 | 3,815 |
 | 20261225/21 | 48 | 12 | 6.44 | -32.51 | -26.07 | -29.87 | -3.35 | 3,895 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/11 | 53 | 19 | 4.76 | -7.10 | -2.34 | -5.28 | -0.39 | 3,884 |
 | 20261227/12 | 55 | 38 | 12.70 | 16.60 | 29.31 | 21.47 | +0.34 | 3,949 |
 | 20261227/13 | 56 | 27 | 7.49 | 21.21 | 28.69 | 23.92 | +0.46 | 4,015 |
+| 20261227/14 | 56 | 32 | 10.72 | 14.61 | 25.33 | 18.79 | -0.10 | 4,056 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Paul vs. Doumbe go the distance? | 4.13 | 41.45 | 45.59 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 12.57 | 34.12 | 46.70 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
-| Will Sheikh Hasina return to Bangladesh by December 31? | 16.84 | 40.21 | 57.05 |
+| Will Sheikh Hasina return to Bangladesh by December 31? | 17.11 | 39.43 | 56.54 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 18.90 | 63.29 | 82.19 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 26.98 | 63.23 | 90.22 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 27.03 | 61.51 | 88.54 |
