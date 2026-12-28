@@ -2,7 +2,7 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-28T19:30Z. Minutes without a good read: 285 of 6758. Signals: 122.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-28T19:30Z. Minutes without a good read: 286 of 6765. Signals: 122.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
