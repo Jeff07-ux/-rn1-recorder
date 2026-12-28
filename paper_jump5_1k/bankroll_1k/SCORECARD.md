@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 225 (193.7 h of data).
-- **Reward:** $390.58 (pessimistic $163.58, optimistic $537.93).
-- **Fill PnL** (marked to mid): $-268.64 on 957 fills, $16,741 traded.
-- **Net:** $121.94, pessimistic $-105.05. That is about $15 per day (pessimistic $-13).
-- **Hours with a positive net:** 128 of 225.
+- **Hours replayed:** 227 (194.8 h of data).
+- **Reward:** $390.77 (pessimistic $163.66, optimistic $538.32).
+- **Fill PnL** (marked to mid): $-266.02 on 957 fills, $16,741 traded.
+- **Net:** $124.75, pessimistic $-102.36. That is about $15 per day (pessimistic $-13).
+- **Hours with a positive net:** 130 of 227.
 
-- **Open inventory now:** $953.95 across 39 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $98.85, pessimistic $-128.14. Inventory at liquidation $930.86 against $953.95 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +12.19% (pessimistic -10.51%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $900 of bids.
+- **Open inventory now:** $956.57 across 39 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $101.07, pessimistic $-126.04. Inventory at liquidation $932.89 against $956.57 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +12.47% (pessimistic -10.24%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $42.24 (pessimistic $11.51, optimistic $39.22).
-- **Fill PnL** (marked to mid): $-6.56 on 234 fills, $3,999 traded.
-- **Net:** $35.68, pessimistic $4.95. That is about $40 per day (pessimistic $6).
-- **Hours with a positive net:** 13 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $39.85 (pessimistic $10.56, optimistic $36.61).
+- **Fill PnL** (marked to mid): $-1.14 on 194 fills, $3,311 traded.
+- **Net:** $38.71, pessimistic $9.43. That is about $46 per day (pessimistic $11).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/11 | 10 | 2 | 0.95 | -2.85 | -1.90 | -2.54 | +1.11 | 782 |
-| 20261226/12 | 10 | 0 | 0.82 | 1.25 | 2.07 | 1.60 | +nan | 783 |
 | 20261226/13 | 10 | 4 | 1.33 | 5.85 | 7.18 | 6.36 | +1.14 | 766 |
 | 20261226/14 | 9 | 9 | 1.45 | 1.35 | 2.79 | 1.89 | +0.29 | 796 |
 | 20261226/15 | 8 | 0 | 0.08 | -0.36 | -0.28 | -0.33 | +nan | 796 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/10 | 11 | 4 | 0.18 | 0.37 | 0.55 | 0.43 | -0.24 | 844 |
 | 20261228/11 | 10 | 6 | 0.28 | -1.78 | -1.49 | -1.69 | -0.24 | 884 |
 | 20261228/12 | 8 | 3 | 0.35 | 0.35 | 0.70 | 0.48 | -0.42 | 954 |
+| 20261228/13 | 8 | 0 | 0.16 | 2.17 | 2.33 | 2.23 | +nan | 956 |
+| 20261228/13 | 9 | 0 | 0.03 | 0.45 | 0.48 | 0.46 | +nan | 957 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 24.73 | -2.05 | 22.69 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |
 | O/U 7.5 Rounds | 12.56 | 17.10 | 29.65 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.94 | 8.16 | 35.10 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.96 | 8.16 | 35.12 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 12.24 | 28.92 | 41.16 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 8.69 | 39.80 | 48.49 |
