@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 128 (110.3 h of data).
-- **Reward:** $344.70 (pessimistic $140.71, optimistic $452.10).
-- **Fill PnL** (marked to mid): $-17.52 on 890 fills, $17,503 traded.
-- **Net:** $327.18, pessimistic $123.19. That is about $71 per day (pessimistic $27).
-- **Hours with a positive net:** 81 of 128.
+- **Hours replayed:** 129 (111.3 h of data).
+- **Reward:** $348.21 (pessimistic $142.26, optimistic $457.95).
+- **Fill PnL** (marked to mid): $-19.40 on 895 fills, $17,535 traded.
+- **Net:** $328.81, pessimistic $122.86. That is about $71 per day (pessimistic $27).
+- **Hours with a positive net:** 82 of 129.
 
-- **Open inventory now:** $148.43 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $323.54, pessimistic $119.55. Inventory at liquidation $144.79 against $148.43 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +65.44% (pessimistic +24.64%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,400 of bids.
+- **Open inventory now:** $143.93 across 13 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $324.40, pessimistic $118.45. Inventory at liquidation $139.52 against $143.93 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +65.76% (pessimistic +24.57%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 14 markets with about $1,500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $78.29 (pessimistic $23.49, optimistic $89.91).
-- **Fill PnL** (marked to mid): $34.48 on 233 fills, $4,736 traded.
-- **Net:** $112.77, pessimistic $57.97. That is about $133 per day (pessimistic $69).
+- **Reward:** $57.45 (pessimistic $20.70, optimistic $81.55).
+- **Fill PnL** (marked to mid): $33.48 on 228 fills, $4,595 traded.
+- **Net:** $90.93, pessimistic $54.17. That is about $107 per day (pessimistic $64).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/20 | 8 | 1 | 0.65 | -4.09 | -3.44 | -3.83 | +1.00 | 222 |
 | 20261226/23 | 9 | 4 | 1.03 | -5.19 | -4.16 | -4.85 | -0.01 | 271 |
 | 20261227/00 | 10 | 2 | 1.64 | 2.30 | 3.94 | 2.91 | -2.50 | 155 |
 | 20261227/01 | 10 | 1 | 1.17 | -1.62 | -0.46 | -1.21 | -0.45 | 186 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/19 | 13 | 0 | 0.25 | -1.07 | -0.82 | -0.99 | +nan | 227 |
 | 20261228/19 | 13 | 21 | 4.42 | -3.15 | 1.27 | -1.38 | -1.09 | 179 |
 | 20261228/20 | 13 | 7 | 5.14 | 11.51 | 16.65 | 13.70 | +1.19 | 148 |
+| 20261228/21 | 14 | 5 | 3.51 | -1.88 | 1.63 | -0.33 | +0.67 | 144 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 28.99 | -6.06 | 22.94 |
 | Will Trump veto the chip export bill? | 21.87 | 3.07 | 24.94 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 17.22 | 8.81 | 26.03 |
-| Miguel Díaz-Canel out as leader of Cuba by December 31? | 13.79 | 14.45 | 28.23 |
+| Miguel Díaz-Canel out as leader of Cuba by December 31? | 13.81 | 14.55 | 28.35 |
 | US strike on Cuba by December 31? | 27.26 | 15.84 | 43.10 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 15.92 | 38.48 | 54.40 |
 | O/U 7.5 Rounds | 8.30 | 83.21 | 91.50 |

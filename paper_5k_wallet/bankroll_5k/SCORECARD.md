@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 202 (173.5 h of data).
-- **Reward:** $1,724.02 (pessimistic $764.13, optimistic $2,323.07).
-- **Fill PnL** (marked to mid): $-722.08 on 3,800 fills, $61,086 traded.
-- **Net:** $1,001.94, pessimistic $42.05. That is about $139 per day (pessimistic $6).
-- **Hours with a positive net:** 128 of 202.
+- **Hours replayed:** 203 (174.5 h of data).
+- **Reward:** $1,730.74 (pessimistic $766.75, optimistic $2,331.99).
+- **Fill PnL** (marked to mid): $-768.20 on 3,809 fills, $61,188 traded.
+- **Net:** $962.54, pessimistic $-1.45. That is about $132 per day (pessimistic $-0).
+- **Hours with a positive net:** 128 of 203.
 
-- **Open inventory now:** $4,438.04 across 181 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $682.60, pessimistic $-277.29. Inventory at liquidation $4,118.70 against $4,438.04 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +20.04% (pessimistic +0.84%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 26 markets with about $2,800 of bids.
+- **Open inventory now:** $4,363.90 across 182 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $629.06, pessimistic $-334.93. Inventory at liquidation $4,030.42 against $4,363.90 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.25% (pessimistic -0.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $110.58 (pessimistic $43.39, optimistic $150.12).
-- **Fill PnL** (marked to mid): $-26.26 on 352 fills, $6,330 traded.
-- **Net:** $84.32, pessimistic $17.13. That is about $100 per day (pessimistic $20).
+- **Reward:** $113.66 (pessimistic $44.44, optimistic $153.56).
+- **Fill PnL** (marked to mid): $-59.34 on 310 fills, $5,420 traded.
+- **Net:** $54.31, pessimistic $-14.90. That is about $64 per day (pessimistic $-18).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/20 | 20 | 4 | 2.70 | -4.12 | -1.42 | -2.97 | +0.17 | 4,361 |
 | 20261226/23 | 22 | 8 | 2.28 | 11.15 | 13.43 | 11.98 | -2.44 | 4,366 |
 | 20261227/00 | 21 | 5 | 5.20 | -4.38 | 0.82 | -2.65 | -2.88 | 4,372 |
 | 20261227/01 | 19 | 0 | 6.44 | 3.87 | 10.31 | 6.03 | +nan | 4,376 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/19 | 26 | 0 | 1.10 | -2.83 | -1.73 | -2.36 | +nan | 4,264 |
 | 20261228/19 | 27 | 13 | 7.95 | 6.37 | 14.32 | 9.91 | -0.89 | 4,351 |
 | 20261228/20 | 26 | 15 | 8.64 | 4.19 | 12.84 | 7.75 | -0.78 | 4,438 |
+| 20261228/21 | 23 | 9 | 6.72 | -46.12 | -39.40 | -43.50 | -10.69 | 4,364 |
 
 ## Worst and best markets since start
 
@@ -87,7 +87,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 3.38 | -49.54 | -46.16 |
 | Will "Avengers: Doomsday" gross at least $140M on its 2nd weekend? | 15.23 | -60.34 | -45.11 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.95 | 68.16 | 70.12 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 21.00 | 57.06 | 78.06 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 21.07 | 57.06 | 78.13 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 21.59 | 63.73 | 85.32 |
