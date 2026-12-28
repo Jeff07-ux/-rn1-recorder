@@ -189,6 +189,7 @@ def scorecard(s: dict, log: list, rep: dict, now: float) -> str:
     L = ["# Range sets, four paper accounts of $500", "", f"No real orders. Last update {utc(now)[:16]} UTC. Running since {utc(meta['began'])[:16]}, {len(full)} full days finished. "
          f"Hours with all prices: {meta['good'] / 3600:.1f}, without: {meta['bad'] / 3600:.1f}.", "",
          "A: set looks cheap. B: the same + first side 1c under the Binance fair price. C: random start + Binance rule. D: A + merging (Yes + No of the same market held in complete sets become $1 at once), added on 2026-12-24. Rules: sets_account.py, fixed on 2026-12-24.", "",
+         "**C and D were stopped on 2026-12-28 at the owner's request.** They start no new sets; sets already bought run to their payout. Do not use their daily averages, or comparisons with them, after 2026-12-28.", "",
          "| Account | Finished profit $ | Average full day $ (95% range) | Same days in the backtest $ | Sets started | Bought something | Full sets | Single sides (cost $) | Offer gone | Cash $ | Open sets |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for n, a in acc.items():
         c, v = a["n"], [live[d][n] for d in own[n]]

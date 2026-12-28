@@ -8,6 +8,14 @@ import sets_account as A
 import sets_rule as R
 from test_sets_rule import DAY, day_markets
 
+LIVE_STOPPED = frozenset(A.STOPPED)
+
+
+@pytest.fixture(autouse=True)
+def all_accounts_run(monkeypatch):                          # the rules of C and D are still tested
+    monkeypatch.setattr(A, "STOPPED", set())
+
+
 END = 1_000_000.
 KEYS = ("r", "a", "b")                                       # between 40 and 42, above 40, above 42
 
@@ -406,3 +414,31 @@ def test_money_adds_up_on_a_wild_book(monkeypatch):
     for n in "ABC":
         a = e.acc[n]
         assert not a["sets"] and a["cash"] == pytest.approx(500 + a["done"]) and a["done"] == pytest.approx(sum(x["profit"] for x in e.log if x["what"] == "done" and x["account"] == n))
+
+
+def test_a_stopped_account_starts_nothing_but_finishes_what_it_holds(monkeypatch):
+    monkeypatch.setattr(A, "STOPPED", {"D"})
+    e = engine(only="AD")
+    offer(e, "r", 0, .30, 50), offer(e, "a", 1, .28, 50), offer(e, "b", 0, .40, 50)
+    cheap_trades(e, T)
+    run(e, T + 2, T + 3)
+    assert len(e.acc["A"]["sets"]) == 1 and not e.acc["D"]["sets"] and e.acc["D"]["cash"] == 500
+    monkeypatch.setattr(A, "STOPPED", set())                 # D buys two of three sides, then it is stopped
+    e = engine(only="D")
+    offer(e, "r", 0, .30, 50), offer(e, "a", 1, .28, 50)
+    cheap_trades(e, T)
+    run(e, T + 2, T + 3)
+    monkeypatch.setattr(A, "STOPPED", {"D"})
+    offer(e, "b", 0, .40, 50)
+    run(e, T + 4, T + 6)
+    assert e.acc["D"]["n"]["full"] == 1
+    monkeypatch.setattr(A, "STOPPED", set())                 # a start without any purchase is dropped
+    e = engine(only="D")
+    cheap_trades(e, T)
+    assert e.acc["D"]["sets"]
+    monkeypatch.setattr(A, "STOPPED", {"D"})
+    run(e, T + 2, T + 3)
+    assert not e.acc["D"]["sets"]
+
+
+def test_c_and_d_are_stopped(): assert LIVE_STOPPED == {"C", "D"}

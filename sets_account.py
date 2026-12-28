@@ -20,6 +20,7 @@ MOST, LEAST = 20, 5
 DELAY, SPOT_AGE = 1, 15
 MERGE_WAIT = 60                                             # seconds between a complete set and its merge
 RULES = {"A": dict(random=False, cheap=False), "B": dict(random=False, cheap=True), "C": dict(random=True, cheap=True), "D": dict(random=False, cheap=False, merge=True)}
+STOPPED = {"C", "D"}                                        # stopped on 2026-12-28 at the owner's request: no new sets, sets already bought run to their payout
 E = 1e-9
 
 
@@ -160,6 +161,8 @@ class Engine:
         P = [p for _, p in P]
         cost, pay = sum(p + fee(p, r) for p, r in zip(P, s["rates"])), s["pay"]
         for n, a in self.acc.items():
+            if n in STOPPED:
+                continue
             rnd = RULES[n]["random"]
             if not (pay < cost <= pay + .02 if rnd else cost <= pay - START_GAP + E) or t < a["starts"].get(s["key"], -1e9) + COOL:
                 continue
@@ -215,6 +218,9 @@ class Engine:
 
     def move(self, t: int, n: str, a: dict, x: dict) -> None:
         s = self.S[x["key"]]
+        if n in STOPPED and not x["size"]:                  # begun, but nothing bought
+            a["sets"].remove(x)
+            return
         if x["state"] == "wait":
             if t >= x["until"]:
                 if not x["size"]:

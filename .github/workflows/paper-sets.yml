@@ -1,6 +1,7 @@
 name: paper-sets
 
 # Four $500 paper accounts that buy complete range sets on the daily Bitcoin and Ethereum markets (2026-12-24, approved by the user).
+# Accounts C and D were stopped on 2026-12-28 at the owner's request (STOPPED in sets_account.py); A and B go on.
 # See paper_sets.py. Reads public prices, places no orders, uses no secrets. Results: paper_sets/SCORECARD.md.
 # Each run starts the next one until UNTIL; the watchdog restarts a broken chain.
 
