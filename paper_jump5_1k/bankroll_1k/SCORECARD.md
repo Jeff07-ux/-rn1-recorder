@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 222 (190.7 h of data).
-- **Reward:** $389.77 (pessimistic $163.29, optimistic $536.58).
-- **Fill PnL** (marked to mid): $-267.58 on 944 fills, $16,517 traded.
-- **Net:** $122.19, pessimistic $-104.29. That is about $15 per day (pessimistic $-13).
-- **Hours with a positive net:** 126 of 222.
+- **Hours replayed:** 223 (191.7 h of data).
+- **Reward:** $389.95 (pessimistic $163.35, optimistic $536.86).
+- **Fill PnL** (marked to mid): $-267.21 on 948 fills, $16,547 traded.
+- **Net:** $122.74, pessimistic $-103.85. That is about $15 per day (pessimistic $-13).
+- **Hours with a positive net:** 127 of 223.
 
-- **Open inventory now:** $844.41 across 39 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $99.58, pessimistic $-126.90. Inventory at liquidation $821.80 against $844.41 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +12.22% (pessimistic -10.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,200 of bids.
+- **Open inventory now:** $844.36 across 39 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $100.89, pessimistic $-125.70. Inventory at liquidation $822.51 against $844.36 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +12.27% (pessimistic -10.39%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $45.31 (pessimistic $12.76, optimistic $42.38).
-- **Fill PnL** (marked to mid): $-6.70 on 226 fills, $3,819 traded.
-- **Net:** $38.61, pessimistic $6.05. That is about $46 per day (pessimistic $7).
+- **Reward:** $43.41 (pessimistic $12.13, optimistic $40.58).
+- **Fill PnL** (marked to mid): $-6.67 on 229 fills, $3,819 traded.
+- **Net:** $36.75, pessimistic $5.47. That is about $43 per day (pessimistic $6).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/09 | 9 | 3 | 0.58 | -1.39 | -0.82 | -1.20 | -0.37 | 756 |
 | 20261226/09 | 9 | 0 | 0.21 | -0.55 | -0.33 | -0.47 | +nan | 755 |
 | 20261226/10 | 11 | 3 | 1.21 | -2.76 | -1.55 | -2.20 | -4.70 | 753 |
 | 20261226/11 | 10 | 2 | 0.95 | -2.85 | -1.90 | -2.54 | +1.11 | 782 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/02 | 13 | 2 | 0.17 | -0.90 | -0.72 | -0.84 | -0.50 | 878 |
 | 20261228/08 | 11 | 19 | 1.07 | -0.88 | 0.19 | -0.50 | -0.20 | 879 |
 | 20261228/09 | 11 | 4 | 0.24 | -2.06 | -1.82 | -1.98 | -0.52 | 844 |
+| 20261228/10 | 11 | 4 | 0.18 | 0.37 | 0.55 | 0.43 | -0.24 | 844 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 24.73 | -2.05 | 22.69 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |
 | O/U 7.5 Rounds | 12.56 | 17.10 | 29.65 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.92 | 8.16 | 35.08 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 26.93 | 8.16 | 35.10 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 12.24 | 28.92 | 41.16 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 8.69 | 39.80 | 48.49 |

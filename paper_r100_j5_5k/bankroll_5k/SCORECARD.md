@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 221 (189.7 h of data).
-- **Reward:** $1,376.90 (pessimistic $556.15, optimistic $2,041.71).
-- **Fill PnL** (marked to mid): $-757.80 on 3,271 fills, $74,568 traded.
-- **Net:** $619.11, pessimistic $-201.64. That is about $78 per day (pessimistic $-26).
-- **Hours with a positive net:** 135 of 221.
+- **Hours replayed:** 222 (190.7 h of data).
+- **Reward:** $1,386.24 (pessimistic $559.43, optimistic $2,054.13).
+- **Fill PnL** (marked to mid): $-758.14 on 3,308 fills, $75,487 traded.
+- **Net:** $628.10, pessimistic $-198.71. That is about $79 per day (pessimistic $-25).
+- **Hours with a positive net:** 136 of 222.
 
-- **Open inventory now:** $3,323.48 across 135 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $486.16, pessimistic $-334.59. Inventory at liquidation $3,190.53 against $3,323.48 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +12.38% (pessimistic -4.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 52 markets with about $6,200 of bids.
+- **Open inventory now:** $3,807.08 across 139 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $478.73, pessimistic $-348.08. Inventory at liquidation $3,657.71 against $3,807.08 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +12.56% (pessimistic -3.97%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 54 markets with about $6,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $143.59 (pessimistic $56.71, optimistic $185.15).
-- **Fill PnL** (marked to mid): $64.34 on 519 fills, $11,313 traded.
-- **Net:** $207.92, pessimistic $121.04. That is about $246 per day (pessimistic $143).
+- **Reward:** $150.32 (pessimistic $59.25, optimistic $194.41).
+- **Fill PnL** (marked to mid): $56.91 on 548 fills, $12,112 traded.
+- **Net:** $207.23, pessimistic $116.16. That is about $245 per day (pessimistic $137).
 - **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/09 | 45 | 45 | 4.55 | 26.02 | 30.56 | 27.73 | +0.00 | 3,769 |
 | 20261226/09 | 46 | 12 | 1.52 | 5.43 | 6.95 | 5.98 | +0.35 | 3,902 |
 | 20261226/10 | 44 | 20 | 3.44 | -13.61 | -10.17 | -12.34 | -0.39 | 3,767 |
 | 20261226/11 | 48 | 10 | 3.47 | 12.78 | 16.25 | 14.17 | -0.12 | 3,889 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/02 | 51 | 4 | 0.74 | 4.83 | 5.57 | 5.12 | -0.69 | 3,571 |
 | 20261228/08 | 52 | 39 | 8.97 | 31.72 | 40.69 | 34.89 | -0.38 | 3,337 |
 | 20261228/09 | 52 | 24 | 8.77 | 5.18 | 13.94 | 8.16 | -0.01 | 3,323 |
+| 20261228/10 | 54 | 37 | 9.33 | -0.34 | 8.99 | 2.94 | +0.11 | 3,807 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 27.62 | 48.91 | 76.53 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 18.90 | 63.29 | 82.19 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 27.74 | 55.53 | 83.26 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 27.83 | 57.44 | 85.26 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 38.18 | 59.54 | 97.73 |
