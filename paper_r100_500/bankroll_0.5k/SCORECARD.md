@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 204 (175.9 h of data).
-- **Reward:** $118.86 (pessimistic $52.34, optimistic $163.42).
-- **Fill PnL** (marked to mid): $-76.89 on 351 fills, $6,385 traded.
-- **Net:** $41.97, pessimistic $-24.55. That is about $6 per day (pessimistic $-3).
-- **Hours with a positive net:** 125 of 204.
+- **Hours replayed:** 205 (176.9 h of data).
+- **Reward:** $119.68 (pessimistic $52.69, optimistic $165.28).
+- **Fill PnL** (marked to mid): $-79.39 on 358 fills, $6,496 traded.
+- **Net:** $40.29, pessimistic $-26.69. That is about $5 per day (pessimistic $-4).
+- **Hours with a positive net:** 125 of 205.
 
-- **Open inventory now:** $387.04 across 14 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $35.27, pessimistic $-31.25. Inventory at liquidation $380.34 against $387.04 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +8.39% (pessimistic -4.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
+- **Open inventory now:** $395.64 across 15 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $33.22, pessimistic $-33.76. Inventory at liquidation $388.57 against $395.64 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +8.06% (pessimistic -5.34%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $12.00 (pessimistic $4.77, optimistic $15.70).
-- **Fill PnL** (marked to mid): $21.72 on 99 fills, $1,983 traded.
-- **Net:** $33.72, pessimistic $26.49. That is about $40 per day (pessimistic $31).
-- **Hours with a positive net:** 17 of 24.
+- **Reward:** $12.57 (pessimistic $5.04, optimistic $17.16).
+- **Fill PnL** (marked to mid): $18.15 on 106 fills, $2,094 traded.
+- **Net:** $30.72, pessimistic $23.18. That is about $36 per day (pessimistic $27).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/08 | 3 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 459 |
 | 20261226/09 | 3 | 1 | 0.04 | 7.46 | 7.50 | 7.47 | -2.00 | 415 |
 | 20261226/09 | 3 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 415 |
 | 20261226/10 | 4 | 0 | 0.15 | 0.13 | 0.28 | 0.18 | +nan | 415 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/01 | 7 | 5 | 0.80 | 10.37 | 11.17 | 10.68 | +1.50 | 395 |
 | 20261228/02 | 7 | 0 | 0.01 | 0.66 | 0.67 | 0.66 | +nan | 396 |
 | 20261228/08 | 7 | 2 | 0.68 | -0.00 | 0.67 | 0.30 | -2.50 | 387 |
+| 20261228/09 | 7 | 7 | 0.82 | -2.50 | -1.68 | -2.14 | +0.69 | 396 |
 
 ## Worst and best markets since start
 
@@ -89,7 +89,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 1.97 | 0.00 | 1.97 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
-| Will no Fed rate cuts happen in 2027? | 3.31 | 5.18 | 8.49 |
+| Will no Fed rate cuts happen in 2027? | 3.33 | 5.18 | 8.51 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.68 | 25.73 | 35.41 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 11.66 | 26.45 | 38.11 |
