@@ -1884,3 +1884,16 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-27T23:11:08Z,A,163,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",5,0.28202,0.29898,,128,1798477200
 2026-12-27T23:11:08Z,D,148,buy,"Yes Will the price of Bitcoin be above $50,000 on December 28?",5,0.28202,0.29898,,128,1798477200
 2026-12-27T23:12:08Z,D,,merge,"Yes + No Will the price of Bitcoin be above $50,000 on December 28?",20,1.0,,,,1798477200
+2026-12-27T23:49:07Z,B,163,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",15,0.75983,0.73441,,2407,1798477200
+2026-12-27T23:49:07Z,C,243,buy,"No Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",15,0.75983,0.73441,,2395,1798477200
+2026-12-28T00:00:26Z,A,159,sell,"Yes Will the price of Ethereum be above $1,600 on December 28?",10,0.2979,,-2.44584,14401,1798477200
+2026-12-28T00:00:26Z,A,159,sell,"No Will the price of Ethereum be above $1,700 on December 28?",10,0.97173,,0.35129,14401,1798477200
+2026-12-28T00:00:26Z,D,144,sell,"Yes Will the price of Ethereum be above $1,600 on December 28?",10,0.2979,,-2.44584,14401,1798477200
+2026-12-28T00:00:26Z,D,144,sell,"No Will the price of Ethereum be above $1,700 on December 28?",10,0.97173,,0.35129,14401,1798477200
+2026-12-28T00:00:34Z,B,160,sell,"Yes Will the price of Bitcoin be between $50,000 and $52,000 on December 28?",20,0.23718,,-3.26429,14401,1798477200
+2026-12-28T00:00:34Z,B,160,sell,"Yes Will the price of Bitcoin be above $52,000 on December 28?",20,0.0307,,-1.34353,14401,1798477200
+2026-12-28T00:00:34Z,B,160,done,,20,,,-4.60782,14401,1798477200
+2026-12-28T00:01:26Z,D,,merge,"Yes + No Will the price of Ethereum be between $1,600 and $1,700 on December 28?",10,1.0,,,,1798477200
+2026-12-28T00:01:26Z,D,,merge,"Yes + No Will the price of Ethereum be above $1,700 on December 28?",10,1.0,,,,1798477200
+2026-12-28T00:01:26Z,D,,merge,"Yes + No Will the price of Ethereum be above $1,600 on December 28?",10,1.0,,,,1798477200
+2026-12-28T00:01:26Z,D,144,done,,20,,,-1.83816,14461,1798477200
