@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 213 (183.9 h of data).
-- **Reward:** $128.45 (pessimistic $55.90, optimistic $179.87).
-- **Fill PnL** (marked to mid): $-70.31 on 376 fills, $6,865 traded.
-- **Net:** $58.15, pessimistic $-14.40. That is about $8 per day (pessimistic $-2).
-- **Hours with a positive net:** 131 of 213.
+- **Hours replayed:** 214 (184.9 h of data).
+- **Reward:** $128.80 (pessimistic $56.02, optimistic $180.33).
+- **Fill PnL** (marked to mid): $-72.35 on 379 fills, $6,922 traded.
+- **Net:** $56.44, pessimistic $-16.33. That is about $7 per day (pessimistic $-2).
+- **Hours with a positive net:** 131 of 214.
 
-- **Open inventory now:** $397.51 across 16 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $50.95, pessimistic $-21.60. Inventory at liquidation $390.31 against $397.51 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +11.63% (pessimistic -2.88%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
+- **Open inventory now:** $412.77 across 16 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $48.71, pessimistic $-24.06. Inventory at liquidation $405.04 against $412.77 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +11.29% (pessimistic -3.27%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $900 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $17.14 (pessimistic $6.54, optimistic $26.71).
-- **Fill PnL** (marked to mid): $8.33 on 92 fills, $1,713 traded.
-- **Net:** $25.47, pessimistic $14.87. That is about $30 per day (pessimistic $18).
-- **Hours with a positive net:** 15 of 24.
+- **Hours replayed:** 24 (20.8 h of data).
+- **Reward:** $17.31 (pessimistic $6.59, optimistic $26.86).
+- **Fill PnL** (marked to mid): $5.91 on 86 fills, $1,652 traded.
+- **Net:** $23.22, pessimistic $12.50. That is about $27 per day (pessimistic $14).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/15 | 4 | 0 | 0.06 | -0.99 | -0.94 | -0.97 | +nan | 434 |
 | 20261226/16 | 3 | 0 | 0.07 | 2.98 | 3.06 | 3.02 | +nan | 437 |
 | 20261226/17 | 3 | 2 | 0.07 | 4.98 | 5.04 | 5.00 | -0.50 | 336 |
 | 20261226/18 | 4 | 4 | 0.31 | -1.95 | -1.64 | -1.84 | +1.34 | 364 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/14 | 7 | 0 | 0.29 | 0.16 | 0.45 | 0.27 | +nan | 405 |
 | 20261228/15 | 7 | 0 | 0.15 | -1.06 | -0.91 | -1.01 | +nan | 404 |
 | 20261228/16 | 7 | 1 | 0.25 | 0.08 | 0.33 | 0.19 | +1.50 | 398 |
+| 20261228/17 | 8 | 3 | 0.34 | -2.05 | -1.71 | -1.93 | -0.27 | 413 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.89 | -7.60 | -3.70 |
 | Will the Bank of Israel make no change to the Bank of Israel Interest Rate at th | 1.00 | -3.49 | -2.49 |
-| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 2.81 | -0.80 | 2.00 |
+| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 2.85 | 0.00 | 2.85 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
-| Will no Fed rate cuts happen in 2027? | 3.37 | 5.18 | 8.55 |
+| Will no Fed rate cuts happen in 2027? | 3.38 | 5.18 | 8.56 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
-| Miguel Díaz-Canel out as leader of Cuba by December 31? | 6.52 | 7.39 | 13.90 |
+| Miguel Díaz-Canel out as leader of Cuba by December 31? | 6.56 | 4.53 | 11.09 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.68 | 25.73 | 35.41 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 11.66 | 26.45 | 38.11 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 11.25 | 28.48 | 39.72 |
