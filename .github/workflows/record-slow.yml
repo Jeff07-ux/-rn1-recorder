@@ -25,7 +25,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       MINUTES: ${{ inputs.minutes || '330' }}
-      UNTIL: "2027-01-10T00:00:00Z"      # keep the same value in record-slow-check.yml
+      UNTIL: "2027-01-14T00:00:00Z"      # keep the same value in record-slow-check.yml
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
