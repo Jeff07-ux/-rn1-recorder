@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 131 (131.8 h of data).
-- **Reward:** $113.65 (pessimistic $34.95, optimistic $123.23).
-- **Fill PnL** (marked to mid): $-25.42 on 233 fills, $4,795 traded.
-- **Net:** $88.23, pessimistic $9.54. That is about $16 per day (pessimistic $2).
-- **Hours with a positive net:** 99 of 131.
+- **Hours replayed:** 133 (133.8 h of data).
+- **Reward:** $116.36 (pessimistic $35.64, optimistic $125.47).
+- **Fill PnL** (marked to mid): $-25.35 on 233 fills, $4,795 traded.
+- **Net:** $91.00, pessimistic $10.29. That is about $16 per day (pessimistic $2).
+- **Hours with a positive net:** 101 of 133.
 
-- **Open inventory now:** $314.61 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $86.17, pessimistic $7.48. Inventory at liquidation $312.55 against $314.61 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +17.65% (pessimistic +1.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $250.34 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $90.12, pessimistic $9.41. Inventory at liquidation $249.46 against $250.34 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +18.20% (pessimistic +2.06%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.2 h of data).
-- **Reward:** $13.56 (pessimistic $3.02, optimistic $9.66).
-- **Fill PnL** (marked to mid): $2.63 on 42 fills, $884 traded.
-- **Net:** $16.20, pessimistic $5.65. That is about $16 per day (pessimistic $6).
+- **Reward:** $15.77 (pessimistic $3.55, optimistic $11.20).
+- **Fill PnL** (marked to mid): $-1.02 on 38 fills, $637 traded.
+- **Net:** $14.75, pessimistic $2.53. That is about $15 per day (pessimistic $3).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261225/20 | 3 | 2 | 0.09 | 0.27 | 0.36 | 0.31 | +0.60 | 278 |
-| 20261225/21 | 4 | 0 | 0.58 | 0.51 | 1.09 | 0.68 | +nan | 278 |
 | 20261225/22 | 4 | 8 | 0.79 | -18.80 | -18.01 | -18.58 | -0.78 | 207 |
 | 20261225/23 | 4 | 2 | 0.16 | 0.92 | 1.07 | 0.95 | +0.85 | 184 |
 | 20261226/00 | 4 | 6 | 2.35 | -8.47 | -6.12 | -7.74 | -1.86 | 353 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/19 | 8 | 0 | 0.07 | -1.69 | -1.62 | -1.67 | +nan | 249 |
 | 20261227/20 | 7 | 17 | 0.04 | -0.96 | -0.92 | -0.96 | -2.26 | 315 |
 | 20261227/21 | 7 | 0 | 0.72 | -0.50 | 0.22 | -0.42 | +nan | 315 |
+| 20261227/22 | 7 | 0 | 1.24 | -1.08 | 0.15 | -0.67 | +nan | 249 |
+| 20261227/23 | 8 | 0 | 1.47 | 1.15 | 2.62 | 1.42 | +nan | 250 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 0.04 | -1.66 | -1.62 |
 | Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.44 | -2.51 | -1.07 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 0.02 | -0.08 | -0.06 |
-| Will Trump veto the chip export bill? | 0.29 | 3.79 | 4.08 |
+| Will the median home value in the US be less than $403,000 on December 31? | 4.21 | 0.00 | 4.21 |
 | Will Take-Two report between 30 million and 33 million GTA VI units sold before  | 4.48 | 0.00 | 4.48 |
 | Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 5.06 | 0.00 | 5.06 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 4.76 | 0.70 | 5.46 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.38 | 0.49 | 5.87 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
-| Will the U.S. invade Cuba in 2026? | 0.70 | 19.87 | 20.57 |
+| Will the U.S. invade Cuba in 2026? | 0.70 | 21.22 | 21.92 |
