@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 195 (168.3 h of data).
-- **Reward:** $723.33 (pessimistic $309.99, optimistic $1,002.87).
-- **Fill PnL** (marked to mid): $-313.46 on 2,031 fills, $36,261 traded.
-- **Net:** $409.87, pessimistic $-3.48. That is about $58 per day (pessimistic $-0).
-- **Hours with a positive net:** 123 of 195.
+- **Hours replayed:** 197 (169.5 h of data).
+- **Reward:** $731.20 (pessimistic $313.44, optimistic $1,013.60).
+- **Fill PnL** (marked to mid): $-317.95 on 2,040 fills, $36,460 traded.
+- **Net:** $413.24, pessimistic $-4.51. That is about $59 per day (pessimistic $-1).
+- **Hours with a positive net:** 124 of 197.
 
-- **Open inventory now:** $429.71 across 26 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $391.20, pessimistic $-22.15. Inventory at liquidation $411.04 against $429.71 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +40.99% (pessimistic -0.35%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 27 markets with about $2,800 of bids.
+- **Open inventory now:** $421.02 across 26 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $337.52, pessimistic $-80.23. Inventory at liquidation $345.30 against $421.02 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +41.32% (pessimistic -0.45%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 27 markets with about $2,800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.8 h of data).
-- **Reward:** $117.84 (pessimistic $49.68, optimistic $151.99).
-- **Fill PnL** (marked to mid): $-43.97 on 472 fills, $8,089 traded.
-- **Net:** $73.87, pessimistic $5.71. That is about $85 per day (pessimistic $7).
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $102.43 (pessimistic $40.71, optimistic $135.67).
+- **Fill PnL** (marked to mid): $-41.18 on 424 fills, $7,588 traded.
+- **Net:** $61.26, pessimistic $-0.47. That is about $72 per day (pessimistic $-1).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/17 | 22 | 26 | 3.99 | 8.23 | 12.22 | 10.01 | -0.37 | 541 |
-| 20261226/18 | 21 | 20 | 2.21 | -6.00 | -3.78 | -5.02 | +0.04 | 581 |
 | 20261226/19 | 21 | 27 | 2.97 | 5.08 | 8.05 | 6.36 | -0.33 | 339 |
 | 20261226/20 | 22 | 2 | 1.12 | 0.69 | 1.82 | 1.15 | +0.25 | 383 |
 | 20261226/23 | 24 | 2 | 0.87 | 4.95 | 5.83 | 5.29 | +0.00 | 464 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/15 | 25 | 20 | 2.21 | 19.05 | 21.26 | 19.89 | -1.73 | 440 |
 | 20261228/16 | 27 | 34 | 3.41 | -20.33 | -16.93 | -19.00 | -1.69 | 468 |
 | 20261228/17 | 27 | 17 | 5.89 | -8.81 | -2.92 | -6.53 | -2.81 | 430 |
+| 20261228/18 | 29 | 8 | 7.18 | -8.85 | -1.66 | -5.66 | -1.95 | 436 |
+| 20261228/19 | 27 | 1 | 0.68 | 4.36 | 5.04 | 4.62 | -2.50 | 421 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 40.25 | -8.86 | 31.39 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 18.23 | 25.90 | 44.13 |
 | O/U 7.5 Rounds | 27.52 | 17.40 | 44.92 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 21.81 | 25.24 | 47.06 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 21.83 | 25.24 | 47.07 |
 | Will Trump veto the chip export bill? | 32.18 | 32.96 | 65.14 |
-| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 30.90 | 35.24 | 66.14 |
+| Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 30.92 | 35.24 | 66.16 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.25 | 64.31 | 69.56 |
