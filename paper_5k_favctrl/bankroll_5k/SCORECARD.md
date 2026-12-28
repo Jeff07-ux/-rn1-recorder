@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 193 (166.3 h of data).
-- **Reward:** $1,695.85 (pessimistic $753.00, optimistic $2,283.49).
-- **Fill PnL** (marked to mid): $-710.73 on 3,898 fills, $62,316 traded.
-- **Net:** $985.12, pessimistic $42.27. That is about $142 per day (pessimistic $6).
-- **Hours with a positive net:** 119 of 193.
+- **Hours replayed:** 194 (167.3 h of data).
+- **Reward:** $1,697.95 (pessimistic $753.86, optimistic $2,286.70).
+- **Fill PnL** (marked to mid): $-703.32 on 3,907 fills, $62,483 traded.
+- **Net:** $994.63, pessimistic $50.54. That is about $143 per day (pessimistic $7).
+- **Hours with a positive net:** 120 of 194.
 
-- **Open inventory now:** $4,439.67 across 183 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $604.52, pessimistic $-338.33. Inventory at liquidation $4,059.07 against $4,439.67 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.70% (pessimistic +0.85%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,500 of bids.
+- **Open inventory now:** $4,449.47 across 183 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $612.41, pessimistic $-331.68. Inventory at liquidation $4,067.25 against $4,449.47 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.89% (pessimistic +1.01%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 20 markets with about $2,200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $137.75 (pessimistic $54.92, optimistic $182.47).
-- **Fill PnL** (marked to mid): $-28.67 on 532 fills, $9,272 traded.
-- **Net:** $109.08, pessimistic $26.25. That is about $129 per day (pessimistic $31).
+- **Reward:** $133.10 (pessimistic $52.99, optimistic $176.79).
+- **Fill PnL** (marked to mid): $-28.46 on 510 fills, $8,936 traded.
+- **Net:** $104.64, pessimistic $24.52. That is about $124 per day (pessimistic $29).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/15 | 18 | 3 | 0.84 | -19.77 | -18.93 | -19.45 | -2.89 | 4,376 |
 | 20261226/15 | 23 | 12 | 5.26 | 10.03 | 15.29 | 12.21 | -0.59 | 4,387 |
 | 20261226/16 | 22 | 12 | 4.52 | -13.44 | -8.92 | -11.62 | -1.62 | 4,446 |
 | 20261226/17 | 22 | 11 | 6.42 | 12.60 | 19.02 | 15.41 | -0.32 | 4,395 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/13 | 20 | 2 | 0.85 | -0.47 | 0.38 | -0.10 | +1.00 | 4,287 |
 | 20261228/14 | 23 | 10 | 2.65 | 2.94 | 5.58 | 4.09 | +0.21 | 4,432 |
 | 20261228/15 | 23 | 15 | 2.66 | 29.08 | 31.74 | 30.20 | -2.08 | 4,440 |
+| 20261228/16 | 20 | 9 | 2.10 | 7.42 | 9.52 | 8.28 | +3.04 | 4,449 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Sheikh Hasina return to Bangladesh by December 31? | 24.82 | 46.97 | 71.79 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 20.49 | 64.03 | 84.52 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 20.65 | 63.90 | 84.56 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.41 | 107.39 | 111.80 |
 | Will Doumbe win by KO/TKO/DQ? | 16.17 | 151.61 | 167.78 |

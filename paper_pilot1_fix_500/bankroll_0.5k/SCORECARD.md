@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 204 (175.5 h of data).
-- **Reward:** $406.33 (pessimistic $162.45, optimistic $562.44).
-- **Fill PnL** (marked to mid): $-147.56 on 1,231 fills, $22,938 traded.
-- **Net:** $258.78, pessimistic $14.90. That is about $35 per day (pessimistic $2).
-- **Hours with a positive net:** 124 of 204.
+- **Hours replayed:** 205 (176.5 h of data).
+- **Reward:** $407.75 (pessimistic $163.06, optimistic $564.55).
+- **Fill PnL** (marked to mid): $-151.42 on 1,239 fills, $23,018 traded.
+- **Net:** $256.33, pessimistic $11.64. That is about $35 per day (pessimistic $2).
+- **Hours with a positive net:** 124 of 205.
 
-- **Open inventory now:** $118.51 across 10 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $255.05, pessimistic $11.17. Inventory at liquidation $114.78 against $118.51 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +51.76% (pessimistic +2.98%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,400 of bids.
+- **Open inventory now:** $161.44 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $249.37, pessimistic $4.68. Inventory at liquidation $154.48 against $161.44 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +51.27% (pessimistic +2.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $85.68 (pessimistic $29.34, optimistic $96.19).
-- **Fill PnL** (marked to mid): $-2.12 on 276 fills, $4,975 traded.
-- **Net:** $83.55, pessimistic $27.21. That is about $99 per day (pessimistic $32).
+- **Reward:** $84.14 (pessimistic $28.75, optimistic $94.47).
+- **Fill PnL** (marked to mid): $-1.65 on 269 fills, $4,876 traded.
+- **Net:** $82.49, pessimistic $27.10. That is about $98 per day (pessimistic $32).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/15 | 11 | 8 | 1.52 | 0.53 | 2.05 | 1.17 | -1.31 | 207 |
 | 20261226/16 | 13 | 9 | 1.63 | 14.11 | 15.74 | 14.70 | -2.12 | 185 |
 | 20261226/17 | 14 | 4 | 2.38 | 0.51 | 2.89 | 1.45 | -1.78 | 225 |
 | 20261226/18 | 12 | 23 | 1.75 | -7.89 | -6.14 | -7.21 | -0.79 | 225 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/13 | 13 | 1 | 0.32 | 0.91 | 1.23 | 1.03 | +0.50 | 148 |
 | 20261228/14 | 13 | 0 | 1.07 | -2.76 | -1.68 | -2.33 | +nan | 115 |
 | 20261228/15 | 13 | 5 | 1.12 | -5.24 | -4.12 | -4.81 | +0.05 | 119 |
+| 20261228/16 | 13 | 8 | 1.42 | -3.87 | -2.45 | -3.26 | -2.51 | 161 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the US national average gas price be between $3.3400 and $3.3499 on Decembe | 2.19 | -10.18 | -7.99 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 9.01 | -15.24 | -6.23 |
 | Trump tries to fire Warsh by December 31, 2027? | 0.55 | -4.00 | -3.45 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 14.68 | 5.33 | 20.01 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 14.84 | 5.14 | 19.98 |
 | O/U 7.5 Rounds | 18.13 | 3.38 | 21.51 |
 | US strike on Cuba by December 31? | 16.80 | 8.20 | 24.99 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 18.42 | 6.84 | 25.26 |
