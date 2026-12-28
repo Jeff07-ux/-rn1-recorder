@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 232 (198.9 h of data).
-- **Reward:** $1,472.54 (pessimistic $594.12, optimistic $2,175.64).
-- **Fill PnL** (marked to mid): $-683.28 on 3,525 fills, $80,436 traded.
-- **Net:** $789.26, pessimistic $-89.16. That is about $95 per day (pessimistic $-11).
-- **Hours with a positive net:** 144 of 232.
+- **Hours replayed:** 233 (199.9 h of data).
+- **Reward:** $1,490.97 (pessimistic $601.95, optimistic $2,200.81).
+- **Fill PnL** (marked to mid): $-679.57 on 3,563 fills, $81,031 traded.
+- **Net:** $811.40, pessimistic $-77.62. That is about $97 per day (pessimistic $-9).
+- **Hours with a positive net:** 145 of 233.
 
-- **Open inventory now:** $3,582.23 across 147 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $578.35, pessimistic $-300.07. Inventory at liquidation $3,371.32 against $3,582.23 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +15.79% (pessimistic -1.78%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 66 markets with about $7,400 of bids.
+- **Open inventory now:** $3,699.30 across 150 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $665.42, pessimistic $-223.60. Inventory at liquidation $3,553.32 against $3,699.30 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +16.23% (pessimistic -1.55%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 67 markets with about $7,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $164.73 (pessimistic $64.43, optimistic $226.66).
-- **Fill PnL** (marked to mid): $82.89 on 537 fills, $12,108 traded.
-- **Net:** $247.62, pessimistic $147.32. That is about $292 per day (pessimistic $174).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $174.99 (pessimistic $68.48, optimistic $241.96).
+- **Fill PnL** (marked to mid): $90.43 on 555 fills, $12,311 traded.
+- **Net:** $265.42, pessimistic $158.90. That is about $314 per day (pessimistic $188).
 - **Hours with a positive net:** 20 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/18 | 47 | 15 | 3.78 | -14.31 | -10.53 | -12.87 | -0.91 | 4,038 |
 | 20261226/19 | 48 | 23 | 2.91 | -0.53 | 2.38 | 0.79 | -0.47 | 4,242 |
 | 20261226/20 | 48 | 4 | 1.63 | 1.40 | 3.03 | 2.00 | +0.15 | 4,293 |
 | 20261226/23 | 51 | 8 | 1.71 | 12.42 | 14.12 | 13.07 | +0.49 | 4,356 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/17 | 62 | 18 | 15.14 | -8.85 | 6.29 | -2.63 | -2.65 | 3,751 |
 | 20261228/18 | 68 | 27 | 17.90 | -0.55 | 17.34 | 7.43 | -1.82 | 3,583 |
 | 20261228/19 | 66 | 1 | 2.67 | 6.51 | 9.17 | 7.65 | -2.50 | 3,582 |
+| 20261228/19 | 67 | 38 | 18.43 | 3.71 | 22.14 | 11.54 | -0.32 | 3,699 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 27.62 | 48.91 | 76.53 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 18.90 | 63.29 | 82.19 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 28.46 | 57.58 | 86.03 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 28.46 | 57.73 | 86.18 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 38.18 | 59.54 | 97.73 |

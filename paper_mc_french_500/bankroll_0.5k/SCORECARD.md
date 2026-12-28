@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 126 (108.3 h of data).
-- **Reward:** $181.47 (pessimistic $72.86, optimistic $211.72).
+- **Hours replayed:** 127 (109.3 h of data).
+- **Reward:** $183.82 (pessimistic $74.51, optimistic $214.44).
 - **Fill PnL** (marked to mid): $-66.78 on 41 fills, $370 traded.
-- **Net:** $114.69, pessimistic $6.08. That is about $25 per day (pessimistic $1).
-- **Hours with a positive net:** 116 of 126.
+- **Net:** $117.04, pessimistic $7.74. That is about $26 per day (pessimistic $2).
+- **Hours with a positive net:** 117 of 127.
 
 - **Open inventory now:** $0.00 across 0 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $114.69, pessimistic $6.08. Inventory at liquidation $0.00 against $0.00 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +22.94% (pessimistic +1.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $117.04, pessimistic $7.74. Inventory at liquidation $0.00 against $0.00 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +23.41% (pessimistic +1.55%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $33.64 (pessimistic $9.32, optimistic $28.68).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $33.03 (pessimistic $10.38, optimistic $29.84).
 - **Fill PnL** (marked to mid): $0.00 on 0 fills, $0 traded.
-- **Net:** $33.64, pessimistic $9.32. That is about $40 per day (pessimistic $11).
+- **Net:** $33.03, pessimistic $10.38. That is about $39 per day (pessimistic $12).
 - **Hours with a positive net:** 24 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/18 | 5 | 0 | 2.24 | 0.00 | 2.24 | 1.19 | +nan | 0 |
 | 20261226/19 | 5 | 0 | 1.82 | 0.00 | 1.82 | 0.87 | +nan | 0 |
 | 20261226/20 | 5 | 0 | 1.80 | 0.00 | 1.80 | 1.09 | +nan | 0 |
 | 20261226/23 | 5 | 0 | 1.92 | 0.00 | 1.92 | 0.60 | +nan | 0 |
@@ -73,15 +72,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/17 | 5 | 0 | 1.05 | 0.00 | 1.05 | 0.40 | +nan | 0 |
 | 20261228/18 | 5 | 0 | 1.57 | 0.00 | 1.57 | 0.69 | +nan | 0 |
 | 20261228/19 | 5 | 0 | 0.09 | 0.00 | 0.09 | 0.04 | +nan | 0 |
+| 20261228/19 | 5 | 0 | 2.35 | 0.00 | 2.35 | 1.65 | +nan | 0 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.28 | -8.40 | -5.12 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 3.40 | -8.40 | -5.00 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 3.65 | -7.85 | -4.20 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.94 | -5.62 | -3.68 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 1.15 | -4.50 | -3.35 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 2.35 | -5.62 | -3.27 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 4.22 | -6.91 | -2.69 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.03 | 0.00 | 0.03 |
