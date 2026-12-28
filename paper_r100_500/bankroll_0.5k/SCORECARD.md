@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 199 (171.8 h of data).
-- **Reward:** $116.62 (pessimistic $51.46, optimistic $159.96).
-- **Fill PnL** (marked to mid): $-80.74 on 338 fills, $5,979 traded.
-- **Net:** $35.87, pessimistic $-29.28. That is about $5 per day (pessimistic $-4).
-- **Hours with a positive net:** 122 of 199.
+- **Hours replayed:** 200 (172.8 h of data).
+- **Reward:** $116.96 (pessimistic $51.59, optimistic $160.51).
+- **Fill PnL** (marked to mid): $-83.02 on 341 fills, $6,080 traded.
+- **Net:** $33.93, pessimistic $-31.43. That is about $5 per day (pessimistic $-4).
+- **Hours with a positive net:** 122 of 200.
 
-- **Open inventory now:** $441.05 across 14 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $27.12, pessimistic $-38.03. Inventory at liquidation $432.30 against $441.05 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +7.17% (pessimistic -5.86%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
+- **Open inventory now:** $439.77 across 14 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $25.27, pessimistic $-40.09. Inventory at liquidation $431.11 against $439.77 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.79% (pessimistic -6.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $11.72 (pessimistic $4.64, optimistic $15.28).
-- **Fill PnL** (marked to mid): $10.42 on 97 fills, $1,840 traded.
-- **Net:** $22.14, pessimistic $15.06. That is about $26 per day (pessimistic $18).
+- **Reward:** $11.37 (pessimistic $4.47, optimistic $14.60).
+- **Fill PnL** (marked to mid): $10.59 on 97 fills, $1,871 traded.
+- **Net:** $21.96, pessimistic $15.06. That is about $26 per day (pessimistic $18).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/04 | 5 | 0 | 0.09 | -0.58 | -0.49 | -0.54 | +nan | 458 |
 | 20261226/04 | 4 | 0 | 0.31 | 0.06 | 0.38 | 0.20 | +nan | 459 |
 | 20261226/05 | 5 | 0 | 0.29 | 0.15 | 0.44 | 0.28 | +nan | 459 |
 | 20261226/06 | 4 | 0 | 0.33 | -0.13 | 0.20 | -0.00 | +nan | 459 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261227/20 | 6 | 1 | 0.02 | -0.80 | -0.78 | -0.80 | +3.00 | 435 |
 | 20261227/21 | 6 | 4 | 0.06 | 1.51 | 1.57 | 1.53 | +1.19 | 462 |
 | 20261227/22 | 6 | 3 | 0.41 | -2.98 | -2.57 | -2.83 | -3.37 | 441 |
+| 20261227/23 | 6 | 3 | 0.34 | -2.28 | -1.94 | -2.15 | -2.25 | 440 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
 | Will no Fed rate cuts happen in 2027? | 3.30 | 5.18 | 8.48 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
-| Will Sheikh Hasina return to Bangladesh by December 31? | 10.06 | 24.23 | 34.29 |
+| Will Sheikh Hasina return to Bangladesh by December 31? | 10.35 | 22.34 | 32.69 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.68 | 25.73 | 35.41 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 11.66 | 26.45 | 38.11 |
