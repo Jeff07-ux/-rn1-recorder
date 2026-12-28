@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 203 (175.1 h of data).
-- **Reward:** $118.18 (pessimistic $52.04, optimistic $162.38).
-- **Fill PnL** (marked to mid): $-76.88 on 349 fills, $6,371 traded.
-- **Net:** $41.30, pessimistic $-24.85. That is about $6 per day (pessimistic $-3).
-- **Hours with a positive net:** 124 of 203.
+- **Hours replayed:** 204 (175.9 h of data).
+- **Reward:** $118.86 (pessimistic $52.34, optimistic $163.42).
+- **Fill PnL** (marked to mid): $-76.89 on 351 fills, $6,385 traded.
+- **Net:** $41.97, pessimistic $-24.55. That is about $6 per day (pessimistic $-3).
+- **Hours with a positive net:** 125 of 204.
 
-- **Open inventory now:** $395.70 across 14 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $34.38, pessimistic $-31.77. Inventory at liquidation $388.78 against $395.70 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +8.26% (pessimistic -4.97%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
+- **Open inventory now:** $387.04 across 14 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $35.27, pessimistic $-31.25. Inventory at liquidation $380.34 against $387.04 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +8.39% (pessimistic -4.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.5 h of data).
-- **Reward:** $11.88 (pessimistic $4.67, optimistic $15.46).
-- **Fill PnL** (marked to mid): $21.27 on 102 fills, $2,062 traded.
-- **Net:** $33.14, pessimistic $25.94. That is about $39 per day (pessimistic $30).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $12.00 (pessimistic $4.77, optimistic $15.70).
+- **Fill PnL** (marked to mid): $21.72 on 99 fills, $1,983 traded.
+- **Net:** $33.72, pessimistic $26.49. That is about $40 per day (pessimistic $31).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/07 | 3 | 0 | 0.01 | -0.00 | 0.01 | 0.00 | +nan | 459 |
 | 20261226/08 | 3 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 459 |
 | 20261226/09 | 3 | 1 | 0.04 | 7.46 | 7.50 | 7.47 | -2.00 | 415 |
 | 20261226/09 | 3 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 415 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/00 | 6 | 3 | 0.42 | -4.89 | -4.47 | -4.75 | +2.89 | 430 |
 | 20261228/01 | 7 | 5 | 0.80 | 10.37 | 11.17 | 10.68 | +1.50 | 395 |
 | 20261228/02 | 7 | 0 | 0.01 | 0.66 | 0.67 | 0.66 | +nan | 396 |
+| 20261228/08 | 7 | 2 | 0.68 | -0.00 | 0.67 | 0.30 | -2.50 | 387 |
 
 ## Worst and best markets since start
 
@@ -84,7 +84,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Trump veto the chip export bill? | 9.00 | -21.07 | -12.06 |
 | Will Spider-Man die in Avengers: Doomsday? | 22.86 | -32.00 | -9.15 |
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
-| Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.22 | -7.60 | -4.38 |
+| Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.89 | -7.60 | -3.70 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >20-40% on D | 2.38 | -5.07 | -2.69 |
 | Will the Ornn H100 Index be between $2.25 and $2.50 on December 31, 2026? | 1.17 | 0.00 | 1.17 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 1.97 | 0.00 | 1.97 |
