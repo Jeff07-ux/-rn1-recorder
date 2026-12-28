@@ -20,7 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       DATA_FROM: "2026-12-27T02:00:00Z"  # before this time the first files may not be there yet
-      UNTIL: "2027-01-14T00:00:00Z"
+      UNTIL: "2027-02-28T00:00:00Z"
     steps:
       - uses: actions/checkout@v4
       - name: Restart a stopped recorder

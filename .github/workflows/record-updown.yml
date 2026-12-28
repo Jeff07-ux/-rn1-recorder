@@ -25,7 +25,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       MINUTES: ${{ inputs.minutes || '330' }}
-      UNTIL: "2027-01-31T00:00:00Z"      # keep the same value in record-updown-check.yml
+      UNTIL: "2027-02-28T00:00:00Z"      # keep the same value in record-updown-check.yml
       BTC_FROM: "2027-01-06T17:00:00Z"
     steps:
       - uses: actions/checkout@v4
