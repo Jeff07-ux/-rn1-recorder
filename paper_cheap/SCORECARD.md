@@ -2,20 +2,20 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-28T23:00Z. Minutes without a good read: 286 of 6976. Signals: 133.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-28T23:30Z. Minutes without a good read: 286 of 7006. Signals: 134.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
-| Control | $903.27 | $898.85 | -12% | 62 | 44 | -4.5 | too few days | -3.2 | too few days |
-| Main | $859.33 | $851.25 | -17% | 62 | 23 | -4.3 | too few days | -1.1 | too few days |
-| Strong | $760.25 | $746.56 | -28% | 62 | 23 | -4.3 | too few days | -1.2 | too few days |
-| Experiment | $881.4 | $873.26 | -13% | 76 | 37 | +1.9 | too few days | +3.2 | too few days |
+| Control | $904.76 | $901.18 | -12% | 62 | 44 | -4.5 | too few days | -3.2 | too few days |
+| Main | $860.36 | $854.46 | -17% | 62 | 23 | -4.3 | too few days | -1.3 | too few days |
+| Strong | $762.2 | $752.4 | -28% | 62 | 23 | -4.3 | too few days | -1.3 | too few days |
+| Experiment | $882.63 | $876.67 | -13% | 76 | 37 | +1.9 | too few days | +3.1 | too few days |
 
 ## Questions
 
 - Smart exit against 24 hours, same buys (23): -1.6 cents a share, 95% range too few days.
 - Extra signal alone against random buys (17): +9.4 cents a share, 95% range too few days.
-- Random buys finished: 614 pairs; 24 hours -0.9, smart exit -0.8 cents a share.
+- Random buys finished: 616 pairs; 24 hours -0.9, smart exit -0.8 cents a share.
 
 ## Prices we got
 
