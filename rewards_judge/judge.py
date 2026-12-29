@@ -11,7 +11,7 @@ def settings(a):
 def publish(n):
     if not PUSH: return
     with lock:
-        shutil.copy(H / "results" / f"{n}.txt", PUSH); g = lambda *a, c=True: subprocess.run(("git", "-C", PUSH) + a, check=c).returncode; g("add", "-A"); g("commit", "-q", "-m", f"result: {n}")
+        o = Path(PUSH) / "cautious"; o.mkdir(exist_ok=True); [shutil.copy(f, o) for f in (H / "results").glob(f"{n}*")]; g = lambda *a, c=True: subprocess.run(("git", "-C", PUSH) + a, check=c).returncode; g("add", "-A"); g("commit", "-q", "-m", f"result: {n}")
         for _ in range(8):
             if not g("pull", "-q", "--rebase", "origin", "rewards-judge-results", c=False) and not g("push", "-q", "origin", "HEAD:rewards-judge-results", c=False): return
             time.sleep(5)

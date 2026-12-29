@@ -1,17 +1,17 @@
-name: rewards-judge
+name: rewards-judge-cautious
 
 # One-off recalculation of the liquidity-reward paper accounts with Polymarket's own published competition number.
 # Reads finished recordings only. No orders, no keys. Results go to the branch rewards-judge-results, one file per account.
-# Three jobs at most: the recorders on main need the other slots.
+# One job: the recorders on main need the other slots.
 on:
   push:
-    branches: [rewards-judge]
+    branches: [rewards-judge-cautious]
 
 permissions:
   contents: write
 
 concurrency:
-  group: rewards-judge
+  group: rewards-judge-cautious
   cancel-in-progress: true
 
 env:
@@ -31,15 +31,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - part: a
+          - part: top
             kind: rwd
-            what: 4 paper_mc_nogpu_500 paper_mc_ctrl_500 paper_mc_french_500 paper_mc_noban_500 paper_pilot1_block_500 paper_pilot1_favctrl_500 paper_pilot1_bigctrl_500 paper_quiet_500 paper_jump5_fix_1k paper_jump5_fix_ctrl_1k paper_jump5_favctrl_1k paper_jump5_bigctrl_1k paper_jump5_1k paper_5k_favctrl paper_5k_bigctrl paper_r100_j5_5k
-          - part: b
-            kind: rwd
-            what: 4 paper_pilot1_fix_500 paper_5k_ctrl paper_pilot1_fav_500 paper_pilot1_big_500 paper_r100_500 paper_r100_d3s2_500 paper_jump5_fix_wallet_1k paper_jump5_fav_1k paper_jump5_favbig_1k paper_jump5_exit1_1k paper_jump5_d3s2_1k paper_5k_wallet paper_5k_fav paper_5k_big paper_safe paper
-          - part: edge
-            kind: edge
-            what: edge
+            what: 4 paper_mc_nogpu_500 paper_pilot1_fix_500 paper_mc_ctrl_500 paper_5k_ctrl paper_mc_french_500
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
