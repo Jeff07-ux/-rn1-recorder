@@ -1,0 +1,25 @@
+paper bankroll_5k
+REPRODUCED hours 85 of 85, hours that differ from the official account 0 | reward 229.96 official 229.96 | fills 23.16 official 23.16
+73 hours of data, 20261225/17 to 20261229/01 | markets 34 | minutes with a published number 98% | others' score, published / ours 1.07
+  middle estimate              reward    229.96  fills     23.16  sale of the rest   -73.64  net    179.48  a day    59.02  of the bankroll   3.6%
+  pessimistic                  reward    101.36  fills     23.16  sale of the rest   -73.64  net     50.88  a day    16.73  of the bankroll   1.0%
+  Polymarket's number, strict  reward    248.59  fills     23.16  sale of the rest   -73.64  net    198.11  a day    65.15  of the bankroll   4.0%
+  Polymarket's number, soft    reward    261.25  fills     23.16  sale of the rest   -73.64  net    210.76  a day    69.31  of the bankroll   4.2%
+  by day, before the sale of the rest: 25 Dec -3.37 26 Dec +142.02 27 Dec +154.09 28 Dec -25.73 29 Dec +4.74
+  halves +166.73 / +31.38 | without the best market +67.79 | range over markets -78.41 to +547.40 | exits outside the recording +0.00
+  best: Will Sheikh Hasina return to Bangladesh by December 31? +130.32; Will "Avengers: Doomsday" gross at least $130M on its 2 +79.71; US x Cuba military clash in 2026? +39.85
+  worst: Will PPI YoY be 5.2% or less in December? -36.67; Will the average Ornn B300 rental price in December 202 -25.65; Will Sheikh Hasina return to Bangladesh by March 31, 20 -9.28
+  MARKS a net True, b both halves True, c without the best market True, d range False  -> positive, not proven
+
+paper (no money limit) paper
+REPRODUCED hours 85 of 85, hours that differ from the official account 0 | reward 5057.14 official 5057.14 | fills -6612.74 official -6612.74
+73 hours of data, 20261225/17 to 20261229/01 | markets 1387 | minutes with a published number 97% | others' score, published / ours 1.10
+  middle estimate              reward   5057.14  fills  -6612.74  sale of the rest -1377.19  net  -2932.79  a day  -964.50  of the bankroll   nan%
+  pessimistic                  reward   2295.98  fills  -6612.74  sale of the rest -1377.19  net  -5693.95  a day -1872.55  of the bankroll   nan%
+  Polymarket's number, strict  reward   4773.63  fills  -6612.74  sale of the rest -1377.19  net  -3216.30  a day -1057.73  of the bankroll   nan%
+  Polymarket's number, soft    reward   5593.92  fills  -6612.74  sale of the rest -1377.19  net  -2396.00  a day  -787.96  of the bankroll   nan%
+  by day, before the sale of the rest: 25 Dec +975.59 26 Dec -2191.83 27 Dec -1731.45 28 Dec +834.01 29 Dec +274.58
+  halves -2252.29 / -964.00 | without the best market -3938.80 | range over markets -8910.36 to +2329.10 | exits outside the recording -0.00
+  best: Bills vs. Broncos +722.50; Chargers vs. Dolphins +682.83; Spread: Seahawks (-3.5) +602.24
+  worst: Will Aston Villa FC win on 2026-12-26? -602.25; Spread: Chelsea FC (-1.5) -570.21; Commanders vs. Vikings -565.40
+  MARKS a net False, b both halves False, c without the best market False, d range False  -> FAIL
