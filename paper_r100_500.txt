@@ -1,0 +1,12 @@
+paper_r100_500
+REPRODUCED hours 85 of 85, hours that differ from the official account 0 | reward 35.03 official 35.03 | fills 31.06 official 31.06
+73 hours of data, 20261225/17 to 20261229/01 | markets 13 | minutes with a published number 100% | others' score, published / ours 1.09
+  middle estimate              reward     35.03  fills     31.06  sale of the rest    -5.05  net     61.04  a day    20.07  of the bankroll  12.2%
+  pessimistic                  reward     14.27  fills     31.06  sale of the rest    -5.05  net     40.28  a day    13.25  of the bankroll   8.1%
+  Polymarket's number, strict  reward     45.58  fills     31.06  sale of the rest    -5.05  net     71.59  a day    23.54  of the bankroll  14.3%
+  Polymarket's number, soft    reward     46.40  fills     31.06  sale of the rest    -5.05  net     72.41  a day    23.81  of the bankroll  14.5%
+  by day, before the sale of the rest: 25 Dec +2.86 26 Dec +13.60 27 Dec +30.41 28 Dec +33.37 29 Dec -3.60
+  halves +20.32 / +51.27 | without the best market +28.46 | range over markets -0.22 to +174.83 | exits outside the recording -0.00
+  best: Will Sheikh Hasina return to Bangladesh by December 31? +43.13; Miguel Díaz-Canel out as leader of Cuba by December 31? +19.28; Will no Fed rate cuts happen in 2027? +9.44
+  worst: Will the US Section 232 tariff rate on Canadian primary -7.12; Will the Houthis successfully target shipping by Decemb -0.00; Will the average Ornn H200 rental price in December 202 -0.00
+  MARKS a net True, b both halves True, c without the best market True, d range False  -> positive, not proven
