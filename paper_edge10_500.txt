@@ -1,0 +1,12 @@
+paper_edge10_500
+REPRODUCED hours 67 of 72, hours that differ from the official account 71 | reward 61.63 official 64.00 | fills -9.29 official 9.85
+67 hours of data, 20261226/00 to 20261229/01 | markets 60 | minutes with a published number 94% | others' score, published / ours 0.60
+  middle estimate              reward     61.63  fills     -9.29  sale of the rest    -1.57  net     50.77  a day    18.08  of the bankroll  10.2%
+  pessimistic                  reward     20.35  fills     -9.29  sale of the rest    -1.57  net      9.49  a day     3.38  of the bankroll   1.9%
+  Polymarket's number, strict  reward     80.84  fills     -9.29  sale of the rest    -1.57  net     69.99  a day    24.92  of the bankroll  14.0%
+  Polymarket's number, soft    reward     91.73  fills     -9.29  sale of the rest    -1.57  net     80.87  a day    28.80  of the bankroll  16.2%
+  by day, before the sale of the rest: 26 Dec +37.75 27 Dec -6.92 28 Dec +38.99 29 Dec +1.74
+  halves +49.29 / +20.70 | without the best market +42.94 | range over markets +5.68 to +153.06 | exits outside the recording -7.15
+  best: Will the U.S. invade Cuba in 2026? +27.05; Cuba leader Miguel Diaz-Canel in US custody by December +21.98; Will the median home value in the US be less than $403, +6.63
+  worst: Will Trump veto the chip export bill? -7.64; Will Donald Trump attend a US x Cuba diplomatic meeting -6.93; Will the average Ornn H200 rental price in December 202 -3.46
+  MARKS a net True, b both halves True, c without the best market True, d range True  -> PASS
