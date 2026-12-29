@@ -1,9 +1,9 @@
 # Bitcoin / Ethereum price levels, three paper accounts of $500
 
-No real orders. Hours 2026122205 to 2026122919 UTC. Rules fixed on 2026-12-22 before any result (see paper_levels.py). Judge after a week, first by the gain 10 minutes after a fill, then by profit.
+No real orders. Hours 2026122205 to 2026122920 UTC. Rules fixed on 2026-12-22 before any result (see paper_levels.py). Judge after a week, first by the gain 10 minutes after a fill, then by profit.
 
 | Account | Hours | Fills | Bought $ | Profit $ | Worst drop $ | Edge at fill c | 10 min later c | Days up |
 |---|---|---|---|---|---|---|---|---|
-| level_2c | 180.7 | 11 | 276 | +22.29 | 5.10 | +1.79 | +0.02 | 7/8 |
-| level_3c | 180.7 | 10 | 124 | +23.85 | 3.14 | +3.03 | +0.97 | 7/8 |
-| level_2c_twin | 180.7 | 11 | 241 | +14.02 | 5.10 | +1.74 | -0.14 | 7/8 |
+| level_2c | 181.7 | 11 | 276 | +22.37 | 5.10 | +1.79 | +0.02 | 7/8 |
+| level_3c | 181.7 | 10 | 124 | +23.90 | 3.14 | +3.03 | +0.97 | 7/8 |
+| level_2c_twin | 181.7 | 11 | 241 | +14.11 | 5.10 | +1.74 | -0.14 | 7/8 |
