@@ -2171,3 +2171,6 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-29T08:09:14Z,A,192,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 29?",20,0.42244,0.41142,,22,1798563600
 2026-12-29T08:09:14Z,B,192,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 29?",20,0.42244,0.41142,,22,1798563600
 2026-12-29T08:13:14Z,B,191,buy,"Yes Will the price of Bitcoin be between $46,000 and $48,000 on December 29?",10,0.27197,0.28119,,2336,1798563600
+2026-12-29T08:42:31Z,A,191,buy,"Yes Will the price of Bitcoin be between $46,000 and $48,000 on December 29?",5,0.18148,0.19246,,4093,1798563600
+2026-12-29T08:42:33Z,A,191,buy,"Yes Will the price of Bitcoin be between $46,000 and $48,000 on December 29?",5,0.18148,0.19245,,4095,1798563600
+2026-12-29T08:42:47Z,A,191,buy,"Yes Will the price of Bitcoin be between $46,000 and $48,000 on December 29?",10,0.18148,0.18968,,4109,1798563600
