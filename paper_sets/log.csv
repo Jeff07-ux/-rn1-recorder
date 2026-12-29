@@ -2224,3 +2224,15 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-29T13:40:15Z,A,198,buy,"Yes Will the price of Bitcoin be above $48,000 on December 29?",20,0.62236,0.61077,,457,1798563600
 2026-12-29T14:14:59Z,B,200,buy,"No Will the price of Bitcoin be above $48,000 on December 29?",20,0.31214,0.32081,,2499,1798563600
 2026-12-29T14:14:59Z,B,200,buy,"Yes Will the price of Bitcoin be above $50,000 on December 29?",20,0.01818,0.00337,,2499,1798563600
+2026-12-29T14:19:18Z,B,200,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 29?",20,0.66224,0.64065,,2758,1798563600
+2026-12-29T14:37:20Z,A,201,buy,"No Will the price of Bitcoin be above $46,000 on December 29?",10,0.00404,0.0,,2,1798563600
+2026-12-29T14:37:20Z,A,201,buy,"Yes Will the price of Bitcoin be above $48,000 on December 29?",10,0.79166,0.77768,,2,1798563600
+2026-12-29T14:38:08Z,A,202,buy,"No Will the price of Bitcoin be above $50,000 on December 29?",15,0.98416,0.99917,,2,1798563600
+2026-12-29T14:38:08Z,B,202,buy,"No Will the price of Bitcoin be above $50,000 on December 29?",20,0.98416,0.99917,,2,1798563600
+2026-12-29T14:38:10Z,A,202,buy,"Yes Will the price of Bitcoin be above $48,000 on December 29?",15,0.67221,0.64882,,4,1798563600
+2026-12-29T14:38:10Z,B,202,buy,"Yes Will the price of Bitcoin be above $48,000 on December 29?",20,0.67221,0.64882,,4,1798563600
+2026-12-29T14:38:34Z,A,202,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 29?",15,0.33221,0.33891,,28,1798563600
+2026-12-29T14:38:34Z,B,202,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 29?",20,0.33221,0.33891,,28,1798563600
+2026-12-29T14:39:05Z,B,203,buy,"No Will the price of Bitcoin be above $48,000 on December 29?",20,0.31214,0.3231,,15,1798563600
+2026-12-29T14:39:05Z,B,203,buy,"Yes Will the price of Bitcoin be above $50,000 on December 29?",20,0.00909,0.00094,,15,1798563600
+2026-12-29T14:42:15Z,B,203,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on December 29?",20,0.66224,0.64892,,205,1798563600
