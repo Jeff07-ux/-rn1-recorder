@@ -1,0 +1,12 @@
+paper_mc_ctrl_500
+REPRODUCED hours 86 of 86, hours that differ from the official account 0 | reward 175.39 official 175.39 | fills -11.73 official -11.73
+74 hours of data, 20261225/17 to 20261229/01 | markets 69 | minutes with a published number 99% | others' score, published / ours 1.01
+  middle estimate              reward    175.39  fills    -11.73  sale of the rest     0.82  net    164.48  a day    53.36  of the bankroll  32.9%
+  pessimistic                  reward     64.33  fills    -11.73  sale of the rest     0.82  net     53.42  a day    17.33  of the bankroll  10.7%
+  Polymarket's number, strict  reward    252.18  fills    -11.73  sale of the rest     0.82  net    241.27  a day    78.27  of the bankroll  48.3%
+  Polymarket's number, soft    reward    257.51  fills    -11.73  sale of the rest     0.82  net    246.60  a day    80.00  of the bankroll  49.3%
+  by day, before the sale of the rest: 25 Dec +16.27 26 Dec +42.11 27 Dec +90.56 28 Dec +80.10 29 Dec +11.40
+  halves +55.01 / +186.26 | without the best market +195.64 | range over markets +113.62 to +400.54 | exits outside the recording -10.29
+  best: Miguel Díaz-Canel out as leader of Cuba by December 31? +45.63; Will Sheikh Hasina return to Bangladesh by December 31? +36.92; Will voter turnout in the first round of the 2026 Serbi +36.14
+  worst: Will the average Ornn H200 rental price in January 2027 -5.32; Will South Korea’s 2026 Annual Inflation be between 2.7 -3.73; Will the US Section 232 tariff rate on Canadian primary -1.41
+  MARKS a net True, b both halves True, c without the best market True, d range True  -> PASS
