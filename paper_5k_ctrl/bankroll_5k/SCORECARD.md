@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 222 (191.0 h of data).
-- **Reward:** $1,851.82 (pessimistic $811.19, optimistic $2,469.76).
-- **Fill PnL** (marked to mid): $-559.88 on 4,070 fills, $66,130 traded.
-- **Net:** $1,291.94, pessimistic $251.30. That is about $162 per day (pessimistic $32).
-- **Hours with a positive net:** 149 of 222.
+- **Hours replayed:** 223 (192.0 h of data).
+- **Reward:** $1,853.50 (pessimistic $811.87, optimistic $2,472.69).
+- **Fill PnL** (marked to mid): $-561.62 on 4,072 fills, $66,135 traded.
+- **Net:** $1,291.87, pessimistic $250.24. That is about $161 per day (pessimistic $31).
+- **Hours with a positive net:** 149 of 223.
 
-- **Open inventory now:** $4,744.12 across 188 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $962.75, pessimistic $-77.89. Inventory at liquidation $4,414.93 against $4,744.12 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +25.84% (pessimistic +5.03%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,200 of bids.
+- **Open inventory now:** $4,727.05 across 188 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $964.83, pessimistic $-76.80. Inventory at liquidation $4,400.01 against $4,727.05 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +25.84% (pessimistic +5.00%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.6 h of data).
-- **Reward:** $94.52 (pessimistic $36.86, optimistic $135.35).
-- **Fill PnL** (marked to mid): $-20.68 on 101 fills, $1,992 traded.
-- **Net:** $73.84, pessimistic $16.19. That is about $86 per day (pessimistic $19).
-- **Hours with a positive net:** 18 of 24.
+- **Reward:** $92.88 (pessimistic $36.42, optimistic $134.21).
+- **Fill PnL** (marked to mid): $-22.88 on 99 fills, $1,950 traded.
+- **Net:** $69.99, pessimistic $13.54. That is about $82 per day (pessimistic $16).
+- **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/15 | 23 | 27 | 10.69 | -35.52 | -24.83 | -30.58 | +0.62 | 4,396 |
 | 20261227/16 | 26 | 26 | 10.10 | 1.68 | 11.79 | 5.76 | -0.08 | 4,285 |
 | 20261227/17 | 25 | 23 | 8.47 | 3.60 | 12.07 | 6.81 | -0.48 | 4,270 |
 | 20261227/18 | 26 | 52 | 12.90 | -25.20 | -12.30 | -19.86 | -0.21 | 4,271 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/18 | 9 | 7 | 2.02 | -11.02 | -9.00 | -10.10 | +0.35 | 4,629 |
 | 20261229/19 | 9 | 3 | 1.28 | -8.90 | -7.63 | -8.45 | -1.31 | 4,728 |
 | 20261229/20 | 11 | 11 | 2.05 | 0.08 | 2.13 | 0.81 | -5.08 | 4,744 |
+| 20261229/21 | 12 | 2 | 1.67 | -1.74 | -0.06 | -1.06 | +1.40 | 4,727 |
 
 ## Worst and best markets since start
 
@@ -87,7 +87,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will "Avengers: Doomsday" gross at least $140M on its 2nd weekend? | 17.08 | -65.12 | -48.05 |
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 3.39 | -49.54 | -46.14 |
 | Will the highest temperature in London be 9°C on December 21? | 7.90 | 59.35 | 67.26 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 25.47 | 43.04 | 68.51 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 25.58 | 43.84 | 69.42 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.99 | 68.16 | 70.15 |
 | Will "Ultimate Christmas - Bing Crosby" be the Billboard 200 #1 album for the we | 11.37 | 58.79 | 70.16 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
