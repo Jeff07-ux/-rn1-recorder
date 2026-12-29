@@ -4,30 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 155 (155.9 h of data).
-- **Reward:** $142.43 (pessimistic $44.88, optimistic $160.29).
-- **Fill PnL** (marked to mid): $-16.32 on 322 fills, $6,494 traded.
-- **Net:** $126.11, pessimistic $28.56. That is about $19 per day (pessimistic $4).
-- **Hours with a positive net:** 119 of 155.
+- **Hours replayed:** 158 (158.9 h of data).
+- **Reward:** $158.17 (pessimistic $50.22, optimistic $180.14).
+- **Fill PnL** (marked to mid): $-12.30 on 349 fills, $7,123 traded.
+- **Net:** $145.87, pessimistic $37.92. That is about $22 per day (pessimistic $6).
+- **Hours with a positive net:** 122 of 158.
 
-- **Open inventory now:** $163.17 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $122.89, pessimistic $25.34. Inventory at liquidation $159.95 against $163.17 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +25.22% (pessimistic +5.71%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
+- **Open inventory now:** $88.67 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $143.42, pessimistic $35.47. Inventory at liquidation $86.22 against $88.67 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +29.17% (pessimistic +7.58%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.1 h of data).
-- **Reward:** $28.78 (pessimistic $9.93, optimistic $37.06).
-- **Fill PnL** (marked to mid): $9.10 on 89 fills, $1,699 traded.
-- **Net:** $37.88, pessimistic $19.03. That is about $38 per day (pessimistic $19).
-- **Hours with a positive net:** 20 of 24.
+- **Reward:** $40.40 (pessimistic $14.36, optimistic $54.03).
+- **Fill PnL** (marked to mid): $16.22 on 113 fills, $2,318 traded.
+- **Net:** $56.61, pessimistic $30.58. That is about $56 per day (pessimistic $31).
+- **Hours with a positive net:** 21 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261226/20 | 8 | 4 | 0.25 | 2.52 | 2.76 | 2.61 | +0.17 | 259 |
-| 20261226/23 | 7 | 0 | 0.26 | 1.20 | 1.46 | 1.27 | +nan | 260 |
-| 20261227/00 | 8 | 1 | 0.14 | 0.19 | 0.33 | 0.24 | +0.00 | 253 |
 | 20261227/01 | 7 | 3 | 2.79 | 0.70 | 3.49 | 0.91 | -0.84 | 151 |
 | 20261227/02 | 8 | 0 | 0.07 | -0.17 | -0.10 | -0.15 | +nan | 151 |
 | 20261227/03 | 7 | 1 | 0.04 | 0.04 | 0.08 | 0.06 | -0.05 | 244 |
@@ -73,6 +70,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/00 | 10 | 0 | 1.21 | 0.38 | 1.60 | 0.92 | +nan | 69 |
 | 20261229/01 | 10 | 1 | 1.53 | -1.59 | -0.05 | -1.12 | +0.00 | 73 |
 | 20261229/02 | 10 | 2 | 1.43 | 0.66 | 2.09 | 1.06 | -0.00 | 163 |
+| 20261229/03 | 9 | 8 | 9.77 | 2.63 | 12.40 | 5.69 | -1.00 | 191 |
+| 20261229/04 | 11 | 19 | 5.58 | 1.75 | 7.33 | 3.90 | -0.66 | 89 |
+| 20261229/05 | 8 | 0 | 0.40 | -0.37 | 0.03 | -0.24 | +nan | 89 |
 
 ## Worst and best markets since start
 
@@ -81,16 +81,16 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 4.22 | -21.27 | -17.04 |
 | Will Artemis III launch by June 30, 2027? | 0.22 | -6.00 | -5.78 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.75? | 3.84 | -9.44 | -5.59 |
+| US x Cuba effective ceasefire continues through December 30, 2026? | 7.49 | -12.60 | -5.11 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 0.90 | -3.40 | -2.50 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.76 | -3.00 | -2.24 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 0.04 | -1.66 | -1.62 |
 | Will Trump not sign the chip export bill by January 8? | 1.87 | -2.36 | -0.49 |
-| Will the average Ornn H200 rental price in January 2027 be above $6.50? | 1.59 | -1.78 | -0.19 |
-| Will the US national average gas price be between $3.3700 and $3.3799 on Decembe | 5.06 | 0.00 | 5.06 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 4.76 | 0.70 | 5.46 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.38 | 0.49 | 5.87 |
-| Miguel Díaz-Canel out as President of Cuba by December 31? | 4.24 | 4.02 | 8.27 |
+| Miguel Díaz-Canel out as President of Cuba by December 31? | 4.35 | 4.17 | 8.52 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
-| Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.02 | 8.25 | 12.27 |
-| Will the U.S. invade Cuba in 2026? | 1.96 | 25.70 | 27.66 |
+| Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.21 | 10.59 | 14.80 |
+| US x Cuba effective ceasefire continues through December 29, 2026? | 8.86 | 17.15 | 26.01 |
+| Will the U.S. invade Cuba in 2026? | 2.16 | 25.20 | 27.36 |
