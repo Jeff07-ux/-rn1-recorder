@@ -1,0 +1,20 @@
+name: danger setup
+description: Python, the replay code of one fixed commit, account states and the results branch
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: {python-version: "3.14"}
+    - uses: actions/checkout@v4
+      with: {ref: rewards-judge-results, path: results}
+    - shell: bash
+      run: |
+        pip install -q requests pyarrow pandas numpy pytest
+        git init -q repo
+        git -C results config user.name "paper-bot"
+        git -C results config user.email "paper-bot@users.noreply.github.com"
+        for x in "$MAIN_SHA main" "$START_SHA start"; do
+          set -- $x; mkdir -p "$JUDGE_HOME/$2"
+          git -C repo fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$1"
+          git -C repo archive "$1" | tar -x -C "$JUDGE_HOME/$2"
+        done

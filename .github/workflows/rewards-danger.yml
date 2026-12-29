@@ -1,0 +1,143 @@
+name: rewards-danger
+
+# One-off backtest of a danger score that cancels resting reward orders before bad fills (29 December 2026). Rules: rewards_judge/danger.py.
+# Reads finished recordings only. No orders, no keys. Results go to the branch rewards-judge-results, folder danger.
+# Never more than three jobs at once: the recorders on main need the other slots.
+on:
+  push:
+    branches: [rewards-danger]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rewards-danger
+  cancel-in-progress: true
+
+env:
+  MAIN_SHA: 70a796dd6340836ca436815ec5a74087b2e9ec97    # replay code, settings and market ranking
+  START_SHA: a502f8d87dcb5fb092a41ba81b34ac246de2bf06   # account states of 25 December 15:01 UTC
+  JUDGE_HOME: /home/runner/work/judge
+  RN1_ROOT: /home/runner/work/judge/main
+  PYTHONPATH: /home/runner/work/judge/main
+  RESULTS_DIR: ${{ github.workspace }}/results
+  GITHUB_TOKEN: ${{ github.token }}
+  PYTHONUTF8: "1"
+  PYTHONWARNINGS: ignore
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      matrix:
+        include:
+          - {from: "20261217_00", to: "20261219_11"}
+          - {from: "20261219_12", to: "20261221_17"}
+          - {from: "20261221_18", to: "20261223_23"}
+    env: {JUDGE_FROM: "${{ matrix.from }}", JUDGE_TO: "${{ matrix.to }}", DANGER_FROM: "${{ matrix.from }}", DANGER_TO: "${{ matrix.to }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/danger
+      - run: python -m pytest -q rewards_judge/test_danger.py
+      - run: python rewards_judge/danger.py fetch
+      - run: python rewards_judge/danger.py hours learn
+      - uses: actions/upload-artifact@v4
+        with: {name: "learn-${{ matrix.from }}", path: /home/runner/work/judge/out/learn, retention-days: 5}
+
+  fit:
+    needs: learn
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/danger
+      - uses: actions/download-artifact@v4
+        with: {pattern: learn-*, merge-multiple: true, path: /home/runner/work/judge/out/learn}
+      - run: python rewards_judge/danger.py fit
+      - uses: actions/upload-artifact@v4
+        with: {name: model-fit, path: /home/runner/work/judge/model, retention-days: 5}
+      - run: bash rewards_judge/push.sh "danger score: learned"
+
+  choose:
+    needs: fit
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      matrix:
+        include:
+          - {from: "20261224_00", to: "20261224_13"}
+          - {from: "20261224_14", to: "20261225_07"}
+          - {from: "20261225_08", to: "20261225_23"}
+    env: {JUDGE_FROM: "${{ matrix.from }}", JUDGE_TO: "${{ matrix.to }}", DANGER_FROM: "${{ matrix.from }}", DANGER_TO: "${{ matrix.to }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/danger
+      - uses: actions/download-artifact@v4
+        with: {name: model-fit, path: /home/runner/work/judge/model}
+      - run: python rewards_judge/danger.py fetch
+      - run: python rewards_judge/danger.py hours choose
+      - uses: actions/upload-artifact@v4
+        with: {name: "choose-${{ matrix.from }}", path: /home/runner/work/judge/out/choose, retention-days: 5}
+
+  pick:
+    needs: choose
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/danger
+      - uses: actions/download-artifact@v4
+        with: {name: model-fit, path: /home/runner/work/judge/model}
+      - uses: actions/download-artifact@v4
+        with: {pattern: choose-*, merge-multiple: true, path: /home/runner/work/judge/out/choose}
+      - run: python rewards_judge/danger.py pick
+      - uses: actions/upload-artifact@v4
+        with: {name: model-final, path: /home/runner/work/judge/model, retention-days: 5}
+      - run: bash rewards_judge/push.sh "danger score: limit chosen"
+
+  score:
+    needs: pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 3
+      matrix:
+        include:
+          - {part: a, from: "20261226_00", to: "20261227_02"}
+          - {part: b, from: "20261227_03", to: "20261228_05"}
+          - {part: c, from: "20261228_06", to: "20261229_10"}
+          - {part: account, from: "20261225_14", to: "20261229_01"}
+    env: {JUDGE_FROM: "${{ matrix.from }}", JUDGE_TO: "${{ matrix.to }}", DANGER_FROM: "${{ matrix.from }}", DANGER_TO: "${{ matrix.to }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/danger
+      - uses: actions/download-artifact@v4
+        with: {name: model-final, path: /home/runner/work/judge/model}
+      - run: python rewards_judge/danger.py fetch
+      - if: matrix.part != 'account'
+        run: python rewards_judge/danger.py hours score
+      - if: matrix.part == 'account'
+        run: python rewards_judge/danger.py account base & python rewards_judge/danger.py account danger && wait $!
+      - if: matrix.part != 'account'
+        uses: actions/upload-artifact@v4
+        with: {name: "score-${{ matrix.part }}", path: /home/runner/work/judge/out/score, retention-days: 5}
+      - if: matrix.part == 'account'
+        uses: actions/upload-artifact@v4
+        with: {name: account, path: /home/runner/work/judge/account, retention-days: 5}
+
+  report:
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/danger
+      - uses: actions/download-artifact@v4
+        with: {name: model-final, path: /home/runner/work/judge/model}
+      - uses: actions/download-artifact@v4
+        with: {pattern: score-*, merge-multiple: true, path: /home/runner/work/judge/out/score}
+      - uses: actions/download-artifact@v4
+        with: {name: account, path: /home/runner/work/judge/account}
+      - run: python rewards_judge/danger.py report
+      - run: bash rewards_judge/push.sh "danger score: result"
