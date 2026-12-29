@@ -1,0 +1,12 @@
+paper_jump5_favctrl_1k
+REPRODUCED hours 86 of 86, hours that differ from the official account 0 | reward 369.14 official 369.14 | fills -70.51 official -70.51
+74 hours of data, 20261225/17 to 20261229/01 | markets 148 | minutes with a published number 98% | others' score, published / ours 1.02
+  middle estimate              reward    369.14  fills    -70.51  sale of the rest    -8.84  net    289.79  a day    94.01  of the bankroll  29.0%
+  pessimistic                  reward    158.72  fills    -70.51  sale of the rest    -8.84  net     79.37  a day    25.75  of the bankroll   7.9%
+  Polymarket's number, strict  reward    451.99  fills    -70.51  sale of the rest    -8.84  net    372.64  a day   120.89  of the bankroll  37.3%
+  Polymarket's number, soft    reward    472.59  fills    -70.51  sale of the rest    -8.84  net    393.24  a day   127.57  of the bankroll  39.3%
+  by day, before the sale of the rest: 25 Dec -27.52 26 Dec +76.21 27 Dec +156.07 28 Dec +180.06 29 Dec -3.35
+  halves +58.58 / +314.06 | without the best market +323.48 | range over markets +160.58 to +592.58 | exits outside the recording -30.68
+  best: Will Sheikh Hasina return to Bangladesh by December 31? +49.15; Will Magnus Carlsen win the 2026 FIDE World Rapid Open  +47.38; Will voter turnout in the first round of the 2026 Serbi +35.82
+  worst: McEntee's Republican nomination odds hit 12% by March 3 -28.20; Will the US Section 232 tariff rate on Canadian primary -18.27; Will the average Ornn H200 rental price in December 202 -13.12
+  MARKS a net True, b both halves True, c without the best market True, d range True  -> PASS
