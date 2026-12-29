@@ -5,11 +5,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pandas as pd
 H = Path(os.environ["JUDGE_HOME"]); MAIN, START, REPO = os.environ["MAIN_SHA"], os.environ["START_SHA"], "Jeff07-ux/-rn1-recorder"
+FROM, TO = os.getenv("JUDGE_FROM", "20261225_14"), os.getenv("JUDGE_TO", "20261229_02")
 def sh(*a): subprocess.run(a, check=True, cwd=H)
 def releases(p):
     h = {"User-Agent": "judge", **({"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]} if os.getenv("GITHUB_TOKEN") else {})}; A = []
-    for d in range(25, 30): A += json.load(u.urlopen(u.Request(f"https://api.github.com/repos/{REPO}/releases/tags/{p}-202612{d}", headers=h), timeout=60))["assets"]
-    return sorted((a for a in A if a["name"].endswith(".tar") and "20261225_14" <= a["name"].split("_", 1)[1][:11] <= "20261229_02"), key=lambda a: a["name"])
+    for d in (range(int(FROM[6:8]), int(TO[6:8]) + 1) if p == "rwd" else range(25, 30)): A += json.load(u.urlopen(u.Request(f"https://api.github.com/repos/{REPO}/releases/tags/{p}-202612{d}", headers=h), timeout=60))["assets"]
+    return sorted((a for a in A if a["name"].endswith(".tar") and (p != "rwd" or FROM <= a["name"].split("_", 1)[1][:11] <= TO)), key=lambda a: a["name"])
 def grab(a, d):
     f = d / a["name"]
     for _ in range(4):

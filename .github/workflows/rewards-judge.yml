@@ -1,17 +1,17 @@
-name: rewards-judge-cautious
+name: rewards-related
 
 # One-off recalculation of the liquidity-reward paper accounts with Polymarket's own published competition number.
 # Reads finished recordings only. No orders, no keys. Results go to the branch rewards-judge-results, one file per account.
-# One job: the recorders on main need the other slots.
+# Two jobs: the recorders on main need the other slots.
 on:
   push:
-    branches: [rewards-judge-cautious]
+    branches: [rewards-related]
 
 permissions:
   contents: write
 
 concurrency:
-  group: rewards-judge-cautious
+  group: rewards-related
   cancel-in-progress: true
 
 env:
@@ -31,9 +31,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - part: top
-            kind: rwd
-            what: 4 paper_mc_nogpu_500 paper_pilot1_fix_500 paper_mc_ctrl_500 paper_5k_ctrl paper_mc_french_500
+          - part: choose
+            from: "20261220_14"
+            to: "20261225_14"
+          - part: score
+            from: "20261225_14"
+            to: "20261229_01"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -52,5 +55,15 @@ jobs:
           git -C results config user.name "paper-bot"
           git -C results config user.email "paper-bot@users.noreply.github.com"
           mkdir -p "$JUDGE_HOME"
-      - run: python rewards_judge/setup.py ${{ matrix.kind }}
-      - run: python rewards_judge/judge.py ${{ matrix.what }}
+      - run: python rewards_judge/setup.py rwd
+        env:
+          JUDGE_FROM: ${{ matrix.from }}
+          JUDGE_TO: ${{ matrix.to }}
+      - run: python rewards_judge/related.py all ${{ matrix.part }} 4
+      - name: Save the result
+        if: always()
+        run: |
+          cd results && git add -A && git diff --cached --quiet && exit 0
+          git commit -q -m "related markets test: ${{ matrix.part }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin rewards-judge-results && git push -q origin HEAD:rewards-judge-results && exit 0; sleep 5; done
+          exit 1
