@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 246 (211.0 h of data).
-- **Reward:** $396.58 (pessimistic $165.91, optimistic $545.83).
-- **Fill PnL** (marked to mid): $-268.37 on 965 fills, $16,995 traded.
-- **Net:** $128.21, pessimistic $-102.46. That is about $15 per day (pessimistic $-12).
-- **Hours with a positive net:** 141 of 246.
+- **Hours replayed:** 247 (212.0 h of data).
+- **Reward:** $396.65 (pessimistic $165.94, optimistic $545.94).
+- **Fill PnL** (marked to mid): $-271.14 on 965 fills, $16,995 traded.
+- **Net:** $125.51, pessimistic $-105.20. That is about $14 per day (pessimistic $-12).
+- **Hours with a positive net:** 141 of 247.
 
-- **Open inventory now:** $1,001.25 across 39 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $101.69, pessimistic $-128.98. Inventory at liquidation $974.73 against $1,001.25 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +12.82% (pessimistic -10.25%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
+- **Open inventory now:** $998.48 across 39 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $98.02, pessimistic $-132.69. Inventory at liquidation $970.99 against $998.48 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +12.55% (pessimistic -10.52%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $6.82 (pessimistic $2.62, optimistic $9.26).
-- **Fill PnL** (marked to mid): $-0.79 on 21 fills, $479 traded.
-- **Net:** $6.03, pessimistic $1.83. That is about $7 per day (pessimistic $2).
-- **Hours with a positive net:** 15 of 24.
+- **Reward:** $6.70 (pessimistic $2.58, optimistic $9.08).
+- **Fill PnL** (marked to mid): $-3.93 on 17 fills, $448 traded.
+- **Net:** $2.77, pessimistic $-1.35. That is about $3 per day (pessimistic $-2).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/08 | 11 | 1 | 2.08 | 0.34 | 2.42 | 1.02 | -7.50 | 841 |
 | 20261227/09 | 10 | 4 | 1.79 | -1.53 | 0.26 | -0.69 | -1.80 | 823 |
 | 20261227/09 | 9 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 823 |
 | 20261227/10 | 13 | 16 | 1.47 | -13.00 | -11.52 | -12.34 | -2.18 | 873 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/04 | 7 | 4 | 2.61 | 6.94 | 9.55 | 8.17 | +0.57 | 1,011 |
 | 20261229/05 | 6 | 0 | 0.09 | -9.64 | -9.55 | -9.61 | +nan | 1,001 |
 | 20261229/05 | 6 | 0 | 0.00 | 0.11 | 0.12 | 0.11 | +nan | 1,001 |
+| 20261229/06 | 6 | 0 | 0.06 | -2.77 | -2.71 | -2.74 | +nan | 998 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.97 | -21.21 | -16.24 |
 | Will PPI YoY be 5.2% or less in December? | 9.75 | -24.05 | -14.31 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 6.33 | -16.91 | -10.58 |
-| Miguel Díaz-Canel out as President of Cuba by December 31? | 3.09 | 10.09 | 13.18 |
+| Miguel Díaz-Canel out as President of Cuba by December 31? | 3.09 | 10.04 | 13.13 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 24.73 | -2.05 | 22.69 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |

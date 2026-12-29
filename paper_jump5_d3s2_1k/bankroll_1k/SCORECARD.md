@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 240 (205.9 h of data).
-- **Reward:** $338.86 (pessimistic $126.14, optimistic $508.71).
-- **Fill PnL** (marked to mid): $-438.70 on 1,021 fills, $22,559 traded.
-- **Net:** $-99.84, pessimistic $-312.57. That is about $-12 per day (pessimistic $-36).
-- **Hours with a positive net:** 143 of 240.
+- **Hours replayed:** 241 (206.9 h of data).
+- **Reward:** $339.58 (pessimistic $126.38, optimistic $509.85).
+- **Fill PnL** (marked to mid): $-437.80 on 1,023 fills, $22,591 traded.
+- **Net:** $-98.22, pessimistic $-311.41. That is about $-11 per day (pessimistic $-36).
+- **Hours with a positive net:** 144 of 241.
 
-- **Open inventory now:** $814.47 across 45 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-168.36, pessimistic $-381.09. Inventory at liquidation $745.95 against $814.47 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -9.98% (pessimistic -31.26%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,600 of bids.
+- **Open inventory now:** $813.26 across 45 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-168.84, pessimistic $-382.03. Inventory at liquidation $742.64 against $813.26 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = -9.82% (pessimistic -31.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $34.05 (pessimistic $11.63, optimistic $50.24).
-- **Fill PnL** (marked to mid): $21.64 on 95 fills, $2,516 traded.
-- **Net:** $55.69, pessimistic $33.27. That is about $66 per day (pessimistic $39).
+- **Reward:** $31.66 (pessimistic $10.83, optimistic $46.76).
+- **Fill PnL** (marked to mid): $13.75 on 87 fills, $2,218 traded.
+- **Net:** $45.41, pessimistic $24.58. That is about $54 per day (pessimistic $29).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/08 | 18 | 1 | 0.57 | 12.77 | 13.33 | 12.96 | +0.50 | 559 |
 | 20261227/09 | 17 | 2 | 0.82 | -6.93 | -6.12 | -6.64 | -0.60 | 529 |
 | 20261227/09 | 16 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 529 |
 | 20261227/10 | 18 | 6 | 0.71 | 11.27 | 11.98 | 11.53 | -4.78 | 419 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/04 | 16 | 14 | 3.71 | 5.64 | 9.35 | 6.91 | +0.22 | 731 |
 | 20261229/05 | 15 | 5 | 4.72 | -5.36 | -0.64 | -3.58 | -0.17 | 814 |
 | 20261229/05 | 15 | 0 | 0.14 | 0.13 | 0.27 | 0.19 | +nan | 814 |
+| 20261229/06 | 15 | 2 | 0.71 | 0.91 | 1.62 | 1.15 | +0.35 | 813 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 4.08 | 18.09 | 22.17 |
 | Israel x Iran ceasefire continues through January 31, 2027? | 1.31 | 20.93 | 22.24 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 16.59 | 18.91 | 35.49 |
-| Miguel Díaz-Canel out as leader of Cuba by December 31? | 15.78 | 24.08 | 39.85 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 21.60 | 55.96 | 77.56 |
+| Miguel Díaz-Canel out as leader of Cuba by December 31? | 15.78 | 25.55 | 41.33 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 21.66 | 56.96 | 78.62 |
