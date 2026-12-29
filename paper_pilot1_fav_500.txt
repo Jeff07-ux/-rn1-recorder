@@ -1,0 +1,12 @@
+paper_pilot1_fav_500
+REPRODUCED hours 86 of 86, hours that differ from the official account 0 | reward 146.41 official 146.41 | fills -120.81 official -120.81
+74 hours of data, 20261225/17 to 20261229/01 | markets 77 | minutes with a published number 99% | others' score, published / ours 1.03
+  middle estimate              reward    146.41  fills   -120.81  sale of the rest     2.04  net     27.64  a day     8.97  of the bankroll   5.5%
+  pessimistic                  reward     59.73  fills   -120.81  sale of the rest     2.04  net    -59.04  a day   -19.15  of the bankroll -11.8%
+  Polymarket's number, strict  reward    194.25  fills   -120.81  sale of the rest     2.04  net     75.48  a day    24.49  of the bankroll  15.1%
+  Polymarket's number, soft    reward    198.28  fills   -120.81  sale of the rest     2.04  net     79.51  a day    25.79  of the bankroll  15.9%
+  by day, before the sale of the rest: 25 Dec -32.01 26 Dec +28.17 27 Dec +3.82 28 Dec +73.14 29 Dec +0.33
+  halves -12.41 / +87.89 | without the best market +45.36 | range over markets -45.54 to +198.37 | exits outside the recording -10.68
+  best: Miguel Díaz-Canel out as leader of Cuba by December 31? +30.12; Will Sheikh Hasina return to Bangladesh by December 31? +28.08; Will Frank Ocean release a new song in 2026? +19.76
+  worst: Will the average Ornn H100 rental price in December 202 -32.10; Israel x Iran ceasefire continues through January 31, 2 -12.06; McEntee's Republican nomination odds hit 12% by March 3 -11.24
+  MARKS a net True, b both halves False, c without the best market True, d range False  -> positive, not proven
