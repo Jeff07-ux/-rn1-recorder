@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 206 (177.5 h of data).
-- **Reward:** $1,673.86 (pessimistic $729.46, optimistic $2,232.91).
-- **Fill PnL** (marked to mid): $-868.62 on 3,884 fills, $62,257 traded.
-- **Net:** $805.24, pessimistic $-139.16. That is about $109 per day (pessimistic $-19).
-- **Hours with a positive net:** 131 of 206.
+- **Hours replayed:** 207 (178.5 h of data).
+- **Reward:** $1,676.59 (pessimistic $730.47, optimistic $2,236.36).
+- **Fill PnL** (marked to mid): $-870.70 on 3,884 fills, $62,257 traded.
+- **Net:** $805.89, pessimistic $-140.23. That is about $108 per day (pessimistic $-19).
+- **Hours with a positive net:** 132 of 207.
 
-- **Open inventory now:** $4,429.54 across 187 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $480.53, pessimistic $-463.87. Inventory at liquidation $4,104.83 against $4,429.54 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +16.10% (pessimistic -2.78%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 14 markets with about $1,500 of bids.
+- **Open inventory now:** $4,427.47 across 187 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $487.78, pessimistic $-458.34. Inventory at liquidation $4,109.36 against $4,427.47 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +16.12% (pessimistic -2.80%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 16 markets with about $1,700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $106.18 (pessimistic $43.00, optimistic $153.07).
-- **Fill PnL** (marked to mid): $-61.81 on 209 fills, $3,818 traded.
-- **Net:** $44.37, pessimistic $-18.81. That is about $52 per day (pessimistic $-22).
-- **Hours with a positive net:** 16 of 24.
+- **Reward:** $104.09 (pessimistic $42.21, optimistic $150.25).
+- **Fill PnL** (marked to mid): $-48.82 on 194 fills, $3,593 traded.
+- **Net:** $55.27, pessimistic $-6.62. That is about $65 per day (pessimistic $-8).
+- **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/04 | 16 | 0 | 1.65 | 6.80 | 8.45 | 7.44 | +nan | 4,225 |
 | 20261227/05 | 19 | 20 | 4.53 | 21.55 | 26.08 | 23.19 | +0.92 | 4,177 |
 | 20261227/06 | 21 | 9 | 3.32 | 0.20 | 3.52 | 1.43 | -1.30 | 4,121 |
 | 20261227/07 | 22 | 2 | 5.77 | -4.43 | 1.34 | -1.67 | -0.00 | 4,191 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/00 | 16 | 0 | 2.26 | -5.20 | -2.94 | -4.26 | +nan | 4,441 |
 | 20261229/01 | 15 | 2 | 2.30 | 5.85 | 8.15 | 6.63 | -4.61 | 4,430 |
 | 20261229/02 | 14 | 0 | 2.09 | -0.65 | 1.43 | 0.24 | +nan | 4,430 |
+| 20261229/03 | 16 | 0 | 2.72 | -2.07 | 0.65 | -1.06 | +nan | 4,427 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the highest temperature in Singapore be 32°C on December 21? | 2.69 | 54.71 | 57.39 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 3.96 | 71.33 | 75.29 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 23.20 | 61.70 | 84.90 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 23.30 | 61.70 | 85.00 |
 | Will Doumbe win by KO/TKO/DQ? | 13.94 | 86.54 | 100.47 |
