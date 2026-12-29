@@ -1,0 +1,12 @@
+paper_jump5_fix_1k
+REPRODUCED hours 86 of 86, hours that differ from the official account 0 | reward 376.23 official 376.23 | fills -50.80 official -50.80
+74 hours of data, 20261225/17 to 20261229/01 | markets 158 | minutes with a published number 98% | others' score, published / ours 1.00
+  middle estimate              reward    376.23  fills    -50.80  sale of the rest   -11.02  net    314.41  a day   102.00  of the bankroll  31.4%
+  pessimistic                  reward    149.88  fills    -50.80  sale of the rest   -11.02  net     88.07  a day    28.57  of the bankroll   8.8%
+  Polymarket's number, strict  reward    467.88  fills    -50.80  sale of the rest   -11.02  net    406.06  a day   131.73  of the bankroll  40.6%
+  Polymarket's number, soft    reward    487.61  fills    -50.80  sale of the rest   -11.02  net    425.80  a day   138.14  of the bankroll  42.6%
+  by day, before the sale of the rest: 25 Dec +18.81 26 Dec +97.57 27 Dec +121.68 28 Dec +175.32 29 Dec +3.70
+  halves +119.61 / +286.46 | without the best market +315.99 | range over markets +169.19 to +695.52 | exits outside the recording -31.00
+  best: Will voter turnout in the first round of the 2026 Serbi +90.07; US strike on Cuba by December 31? +64.29; Will Sheikh Hasina return to Bangladesh by December 31? +45.01
+  worst: Will the US Section 232 tariff rate on Canadian primary -13.94; Will Bogoljub Karić win the second-most votes in the fi -11.46; Will the US Section 232 tariff rate on Canadian primary -7.07
+  MARKS a net True, b both halves True, c without the best market True, d range True  -> PASS
