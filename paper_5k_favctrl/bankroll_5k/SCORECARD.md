@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 215 (185.6 h of data).
-- **Reward:** $1,819.45 (pessimistic $801.74, optimistic $2,460.05).
-- **Fill PnL** (marked to mid): $-577.55 on 4,077 fills, $65,970 traded.
-- **Net:** $1,241.90, pessimistic $224.19. That is about $161 per day (pessimistic $29).
-- **Hours with a positive net:** 133 of 215.
+- **Hours replayed:** 216 (186.0 h of data).
+- **Reward:** $1,820.51 (pessimistic $802.03, optimistic $2,461.19).
+- **Fill PnL** (marked to mid): $-580.03 on 4,079 fills, $66,006 traded.
+- **Net:** $1,240.48, pessimistic $221.99. That is about $160 per day (pessimistic $29).
+- **Hours with a positive net:** 133 of 216.
 
-- **Open inventory now:** $4,522.11 across 196 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $903.31, pessimistic $-114.40. Inventory at liquidation $4,183.52 against $4,522.11 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +24.84% (pessimistic +4.48%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 21 markets with about $2,200 of bids.
+- **Open inventory now:** $4,526.62 across 196 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $900.27, pessimistic $-118.22. Inventory at liquidation $4,186.41 against $4,526.62 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +24.81% (pessimistic +4.44%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 19 markets with about $2,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $128.91 (pessimistic $51.02, optimistic $183.97).
-- **Fill PnL** (marked to mid): $165.19 on 204 fills, $3,969 traded.
-- **Net:** $294.10, pessimistic $216.21. That is about $333 per day (pessimistic $245).
-- **Hours with a positive net:** 16 of 24.
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $127.32 (pessimistic $50.16, optimistic $181.42).
+- **Fill PnL** (marked to mid): $159.77 on 196 fills, $3,760 traded.
+- **Net:** $287.10, pessimistic $209.93. That is about $334 per day (pessimistic $244).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/12 | 25 | 32 | 11.41 | 41.45 | 52.86 | 46.45 | +0.83 | 4,417 |
 | 20261227/13 | 26 | 30 | 6.43 | 20.66 | 27.09 | 23.11 | +0.46 | 4,559 |
 | 20261227/14 | 26 | 31 | 6.75 | 7.20 | 13.96 | 10.00 | -0.24 | 4,372 |
 | 20261227/15 | 25 | 19 | 7.50 | 18.24 | 25.74 | 21.69 | +0.40 | 4,392 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/08 | 19 | 1 | 3.25 | 2.78 | 6.03 | 3.98 | -2.00 | 4,572 |
 | 20261229/09 | 20 | 2 | 2.73 | -6.14 | -3.41 | -5.21 | +1.09 | 4,513 |
 | 20261229/10 | 21 | 1 | 3.21 | -4.37 | -1.16 | -3.41 | +6.50 | 4,522 |
+| 20261229/11 | 19 | 2 | 1.06 | -2.48 | -1.42 | -2.20 | -0.65 | 4,527 |
 
 ## Worst and best markets since start
 
@@ -89,8 +89,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.99 | 68.16 | 70.16 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 24.82 | 46.97 | 71.79 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 22.05 | 61.39 | 83.44 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 22.15 | 62.00 | 84.15 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.41 | 107.39 | 111.80 |
-| Will Frank Ocean release a new song in 2026? | 2.59 | 158.33 | 160.91 |
+| Will Frank Ocean release a new song in 2026? | 2.59 | 158.51 | 161.10 |
 | Will Doumbe win by KO/TKO/DQ? | 16.17 | 151.61 | 167.78 |

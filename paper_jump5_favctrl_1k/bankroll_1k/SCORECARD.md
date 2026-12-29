@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 216 (186.6 h of data).
-- **Reward:** $958.09 (pessimistic $404.67, optimistic $1,325.08).
-- **Fill PnL** (marked to mid): $-572.91 on 2,387 fills, $43,734 traded.
-- **Net:** $385.19, pessimistic $-168.24. That is about $50 per day (pessimistic $-22).
-- **Hours with a positive net:** 132 of 216.
+- **Hours replayed:** 217 (187.0 h of data).
+- **Reward:** $959.16 (pessimistic $405.06, optimistic $1,326.84).
+- **Fill PnL** (marked to mid): $-580.20 on 2,389 fills, $43,779 traded.
+- **Net:** $378.96, pessimistic $-175.15. That is about $49 per day (pessimistic $-22).
+- **Hours with a positive net:** 132 of 217.
 
-- **Open inventory now:** $345.10 across 23 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $378.92, pessimistic $-174.51. Inventory at liquidation $338.83 against $345.10 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +38.52% (pessimistic -16.82%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 27 markets with about $2,800 of bids.
+- **Open inventory now:** $320.45 across 23 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $369.87, pessimistic $-184.24. Inventory at liquidation $311.36 against $320.45 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +37.90% (pessimistic -17.51%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 27 markets with about $2,800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $123.97 (pessimistic $48.68, optimistic $176.40).
-- **Fill PnL** (marked to mid): $-26.50 on 241 fills, $4,091 traded.
-- **Net:** $97.47, pessimistic $22.18. That is about $110 per day (pessimistic $25).
-- **Hours with a positive net:** 19 of 24.
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $122.52 (pessimistic $47.98, optimistic $174.70).
+- **Fill PnL** (marked to mid): $-46.76 on 213 fills, $3,650 traded.
+- **Net:** $75.76, pessimistic $1.22. That is about $88 per day (pessimistic $1).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/12 | 24 | 28 | 13.03 | 7.59 | 20.62 | 14.27 | +0.03 | 371 |
 | 20261227/13 | 27 | 39 | 8.42 | -1.56 | 6.85 | 1.32 | +0.67 | 352 |
 | 20261227/14 | 26 | 74 | 16.22 | 23.81 | 40.03 | 32.35 | -0.23 | 367 |
 | 20261227/15 | 26 | 44 | 4.76 | 4.88 | 9.64 | 7.13 | +0.07 | 438 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/08 | 24 | 3 | 5.63 | -4.23 | 1.40 | -1.99 | -0.41 | 334 |
 | 20261229/09 | 26 | 5 | 2.00 | -5.28 | -3.27 | -4.58 | +0.08 | 350 |
 | 20261229/10 | 27 | 0 | 3.60 | -4.52 | -0.93 | -3.19 | +nan | 345 |
+| 20261229/11 | 27 | 2 | 1.06 | -7.30 | -6.23 | -6.91 | -0.25 | 320 |
 
 ## Worst and best markets since start
 
@@ -87,7 +87,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Trump veto the chip export bill? | 13.63 | -27.03 | -13.40 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 7.43 | -20.35 | -12.92 |
 | Will there be no next Grok model (4.8+) release by December 31, 2026? | 2.60 | 26.59 | 29.19 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 15.20 | 15.94 | 31.13 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 15.21 | 16.94 | 32.15 |
 | US x Cuba military clash in 2026? | 9.58 | 24.42 | 34.00 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 34.93 | -0.31 | 34.62 |
 | O/U 7.5 Rounds | 25.72 | 17.75 | 43.47 |
