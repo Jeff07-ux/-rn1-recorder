@@ -1,0 +1,12 @@
+paper_safe
+REPRODUCED hours 85 of 85, hours that differ from the official account 0 | reward 287.47 official 287.47 | fills -51.22 official -51.22
+73 hours of data, 20261225/17 to 20261229/01 | markets 156 | minutes with a published number 98% | others' score, published / ours 1.05
+  middle estimate              reward    287.47  fills    -51.22  sale of the rest  -141.39  net     94.86  a day    31.20  of the bankroll   1.9%
+  pessimistic                  reward    113.96  fills    -51.22  sale of the rest  -141.39  net    -78.66  a day   -25.87  of the bankroll  -1.6%
+  Polymarket's number, strict  reward    352.77  fills    -51.22  sale of the rest  -141.39  net    160.16  a day    52.67  of the bankroll   3.2%
+  Polymarket's number, soft    reward    367.16  fills    -51.22  sale of the rest  -141.39  net    174.55  a day    57.40  of the bankroll   3.5%
+  by day, before the sale of the rest: 25 Dec +7.53 26 Dec +82.56 27 Dec +127.10 28 Dec +72.95 29 Dec +11.42
+  halves +62.13 / +98.03 | without the best market +106.70 | range over markets -0.48 to +345.28 | exits outside the recording +0.00
+  best: Will Sheikh Hasina return to Bangladesh by December 31? +53.46; US strike on Cuba by December 31? +38.34; Miguel Díaz-Canel out as leader of Cuba by December 31? +24.97
+  worst: Will the median home value in the US be less than $403, -18.58; Will Magnus Carlsen win the 2026 FIDE World Rapid Open  -15.33; Will the average Ornn H200 rental price in December 202 -11.20
+  MARKS a net True, b both halves True, c without the best market True, d range False  -> positive, not proven
