@@ -1,0 +1,12 @@
+paper_edge10_wide_2k
+REPRODUCED hours 67 of 73, hours that differ from the official account 74 | reward 168.04 official 217.80 | fills -40.23 official -116.36
+67 hours of data, 20261226/00 to 20261229/01 | markets 215 | minutes with a published number 94% | others' score, published / ours 0.80
+  middle estimate              reward    168.04  fills    -40.23  sale of the rest    -5.15  net    122.65  a day    43.68  of the bankroll   6.1%
+  pessimistic                  reward     54.89  fills    -40.23  sale of the rest    -5.15  net      9.51  a day     3.39  of the bankroll   0.5%
+  Polymarket's number, strict  reward    189.10  fills    -40.23  sale of the rest    -5.15  net    143.71  a day    51.18  of the bankroll   7.2%
+  Polymarket's number, soft    reward    220.93  fills    -40.23  sale of the rest    -5.15  net    175.55  a day    62.51  of the bankroll   8.8%
+  by day, before the sale of the rest: 26 Dec +73.63 27 Dec +31.18 28 Dec +52.26 29 Dec -8.21
+  halves +94.95 / +48.76 | without the best market +118.34 | range over markets +21.96 to +274.00 | exits outside the recording -22.71
+  best: Will the U.S. invade Cuba in 2026? +25.38; Cuba leader Miguel Diaz-Canel in US custody by December +23.07; US strike on Cuba by December 31? +22.91
+  worst: Will the average Ornn B300 rental price in December 202 -17.94; Will the average Ornn H100 rental price in December 202 -17.05; Miguel Díaz-Canel out as leader of Cuba by December 31? -10.34
+  MARKS a net True, b both halves True, c without the best market True, d range True  -> PASS
