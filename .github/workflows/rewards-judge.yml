@@ -1,0 +1,62 @@
+name: rewards-judge
+
+# One-off recalculation of the liquidity-reward paper accounts with Polymarket's own published competition number.
+# Reads finished recordings only. No orders, no keys. Results go to the branch rewards-judge-results, one file per account.
+# Three jobs at most: the recorders on main need the other slots.
+on:
+  push:
+    branches: [rewards-judge]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rewards-judge
+  cancel-in-progress: true
+
+env:
+  MAIN_SHA: 70a796dd6340836ca436815ec5a74087b2e9ec97    # replay code, settings and official results
+  START_SHA: a502f8d87dcb5fb092a41ba81b34ac246de2bf06   # account states of 25 December 15:01 UTC
+  JUDGE_HOME: /home/runner/work/judge
+  REPO_DIR: ${{ github.workspace }}/repo
+  RESULTS_DIR: ${{ github.workspace }}/results
+  GITHUB_TOKEN: ${{ github.token }}
+  PYTHONUTF8: "1"
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: a
+            kind: rwd
+            what: 4 paper_mc_nogpu_500 paper_mc_ctrl_500 paper_mc_french_500 paper_mc_noban_500 paper_pilot1_block_500 paper_pilot1_favctrl_500 paper_pilot1_bigctrl_500 paper_quiet_500 paper_jump5_fix_1k paper_jump5_fix_ctrl_1k paper_jump5_favctrl_1k paper_jump5_bigctrl_1k paper_jump5_1k paper_5k_favctrl paper_5k_bigctrl paper_r100_j5_5k
+          - part: b
+            kind: rwd
+            what: 4 paper_pilot1_fix_500 paper_5k_ctrl paper_pilot1_fav_500 paper_pilot1_big_500 paper_r100_500 paper_r100_d3s2_500 paper_jump5_fix_wallet_1k paper_jump5_fav_1k paper_jump5_favbig_1k paper_jump5_exit1_1k paper_jump5_d3s2_1k paper_5k_wallet paper_5k_fav paper_5k_big paper_safe paper
+          - part: edge
+            kind: edge
+            what: edge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: rewards-judge-results
+          path: results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -q requests pyarrow pandas numpy
+      - name: Get the two fixed commits
+        run: |
+          git init -q "$REPO_DIR"
+          git -C "$REPO_DIR" fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$MAIN_SHA"
+          git -C "$REPO_DIR" fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$START_SHA"
+          git -C results config user.name "paper-bot"
+          git -C results config user.email "paper-bot@users.noreply.github.com"
+          mkdir -p "$JUDGE_HOME"
+      - run: python rewards_judge/setup.py ${{ matrix.kind }}
+      - run: python rewards_judge/judge.py ${{ matrix.what }}
