@@ -57,7 +57,7 @@ jobs:
       - run: python rewards_judge/danger.py fit
       - uses: actions/upload-artifact@v4
         with: {name: model-fit, path: /home/runner/work/judge/model, retention-days: 5}
-      - run: bash rewards_judge/push.sh "danger score: learned"
+      - run: bash rewards_judge/push.sh "danger score, learned"
 
   choose:
     needs: fit
@@ -94,7 +94,7 @@ jobs:
       - run: python rewards_judge/danger.py pick
       - uses: actions/upload-artifact@v4
         with: {name: model-final, path: /home/runner/work/judge/model, retention-days: 5}
-      - run: bash rewards_judge/push.sh "danger score: limit chosen"
+      - run: bash rewards_judge/push.sh "danger score, limit chosen"
 
   score:
     needs: pick
@@ -140,4 +140,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: account, path: /home/runner/work/judge/account}
       - run: python rewards_judge/danger.py report
-      - run: bash rewards_judge/push.sh "danger score: result"
+      - run: bash rewards_judge/push.sh "danger score, result"
