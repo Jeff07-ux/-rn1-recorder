@@ -4,30 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 158 (158.9 h of data).
-- **Reward:** $158.17 (pessimistic $50.22, optimistic $180.14).
-- **Fill PnL** (marked to mid): $-12.30 on 349 fills, $7,123 traded.
-- **Net:** $145.87, pessimistic $37.92. That is about $22 per day (pessimistic $6).
-- **Hours with a positive net:** 122 of 158.
+- **Hours replayed:** 161 (161.9 h of data).
+- **Reward:** $164.01 (pessimistic $52.14, optimistic $189.34).
+- **Fill PnL** (marked to mid): $-13.46 on 353 fills, $7,252 traded.
+- **Net:** $150.55, pessimistic $38.68. That is about $22 per day (pessimistic $6).
+- **Hours with a positive net:** 125 of 161.
 
-- **Open inventory now:** $88.67 across 7 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $143.42, pessimistic $35.47. Inventory at liquidation $86.22 against $88.67 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +29.17% (pessimistic +7.58%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
+- **Open inventory now:** $207.03 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $150.16, pessimistic $38.29. Inventory at liquidation $206.64 against $207.03 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +30.11% (pessimistic +7.74%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (24.1 h of data).
-- **Reward:** $40.40 (pessimistic $14.36, optimistic $54.03).
-- **Fill PnL** (marked to mid): $16.22 on 113 fills, $2,318 traded.
-- **Net:** $56.61, pessimistic $30.58. That is about $56 per day (pessimistic $31).
-- **Hours with a positive net:** 21 of 24.
+- **Reward:** $42.17 (pessimistic $14.66, optimistic $57.98).
+- **Fill PnL** (marked to mid): $16.83 on 93 fills, $1,990 traded.
+- **Net:** $59.00, pessimistic $31.49. That is about $59 per day (pessimistic $31).
+- **Hours with a positive net:** 22 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/01 | 7 | 3 | 2.79 | 0.70 | 3.49 | 0.91 | -0.84 | 151 |
-| 20261227/02 | 8 | 0 | 0.07 | -0.17 | -0.10 | -0.15 | +nan | 151 |
-| 20261227/03 | 7 | 1 | 0.04 | 0.04 | 0.08 | 0.06 | -0.05 | 244 |
 | 20261227/04 | 7 | 0 | 0.03 | 0.76 | 0.80 | 0.77 | +nan | 245 |
 | 20261227/05 | 7 | 0 | 0.05 | -0.26 | -0.20 | -0.24 | +nan | 245 |
 | 20261227/06 | 7 | 0 | 0.57 | 0.79 | 1.36 | 0.85 | +nan | 245 |
@@ -73,6 +70,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/03 | 9 | 8 | 9.77 | 2.63 | 12.40 | 5.69 | -1.00 | 191 |
 | 20261229/04 | 11 | 19 | 5.58 | 1.75 | 7.33 | 3.90 | -0.66 | 89 |
 | 20261229/05 | 8 | 0 | 0.40 | -0.37 | 0.03 | -0.24 | +nan | 89 |
+| 20261229/06 | 8 | 2 | 2.83 | -1.93 | 0.90 | -1.24 | +0.35 | 110 |
+| 20261229/07 | 9 | 2 | 1.50 | 0.24 | 1.75 | 0.89 | +0.85 | 206 |
+| 20261229/08 | 8 | 0 | 1.51 | 0.52 | 2.04 | 1.11 | +nan | 207 |
 
 ## Worst and best markets since start
 
@@ -88,9 +88,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Trump not sign the chip export bill by January 8? | 1.87 | -2.36 | -0.49 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 4.76 | 0.70 | 5.46 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.38 | 0.49 | 5.87 |
-| Miguel Díaz-Canel out as President of Cuba by December 31? | 4.35 | 4.17 | 8.52 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
+| Miguel Díaz-Canel out as President of Cuba by December 31? | 4.40 | 4.35 | 8.75 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
-| Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.21 | 10.59 | 14.80 |
-| US x Cuba effective ceasefire continues through December 29, 2026? | 8.86 | 17.15 | 26.01 |
-| Will the U.S. invade Cuba in 2026? | 2.16 | 25.20 | 27.36 |
+| Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.36 | 11.24 | 15.60 |
+| Will the U.S. invade Cuba in 2026? | 2.42 | 25.40 | 27.82 |
+| US x Cuba effective ceasefire continues through December 29, 2026? | 13.51 | 17.11 | 30.62 |
