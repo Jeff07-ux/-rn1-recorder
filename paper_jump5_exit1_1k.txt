@@ -1,0 +1,12 @@
+paper_jump5_exit1_1k
+REPRODUCED hours 85 of 85, hours that differ from the official account 0 | reward 151.00 official 151.00 | fills -165.11 official -165.11
+73 hours of data, 20261225/17 to 20261229/01 | markets 48 | minutes with a published number 98% | others' score, published / ours 1.08
+  middle estimate              reward    151.00  fills   -165.11  sale of the rest    -8.17  net    -22.27  a day    -7.33  of the bankroll  -2.2%
+  pessimistic                  reward     60.75  fills   -165.11  sale of the rest    -8.17  net   -112.53  a day   -37.01  of the bankroll -11.3%
+  Polymarket's number, strict  reward    169.83  fills   -165.11  sale of the rest    -8.17  net     -3.45  a day    -1.13  of the bankroll  -0.3%
+  Polymarket's number, soft    reward    182.45  fills   -165.11  sale of the rest    -8.17  net      9.17  a day     3.02  of the bankroll   0.9%
+  by day, before the sale of the rest: 25 Dec -9.95 26 Dec +31.11 27 Dec -20.72 28 Dec +4.55 29 Dec -0.27
+  halves +30.07 / -33.52 | without the best market -22.38 | range over markets -101.24 to +85.63 | exits outside the recording -0.00
+  best: Miguel Díaz-Canel out as leader of Cuba by December 31? +18.93; Will David Lisnard win the most votes in the first roun +9.17; Will Sheikh Hasina return to Bangladesh by March 31, 20 +9.10
+  worst: Will voter turnout in the first round of the 2026 Serbi -27.73; Will voter turnout in the first round of the 2026 Serbi -17.58; Will the average Ornn H100 rental price in December 202 -14.64
+  MARKS a net False, b both halves False, c without the best market False, d range False  -> FAIL
