@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 237 (203.9 h of data).
-- **Reward:** $704.51 (pessimistic $308.44, optimistic $964.35).
-- **Fill PnL** (marked to mid): $-542.02 on 2,082 fills, $34,259 traded.
-- **Net:** $162.49, pessimistic $-233.59. That is about $19 per day (pessimistic $-27).
-- **Hours with a positive net:** 138 of 237.
+- **Hours replayed:** 239 (204.9 h of data).
+- **Reward:** $704.81 (pessimistic $308.53, optimistic $964.74).
+- **Fill PnL** (marked to mid): $-542.01 on 2,083 fills, $34,339 traded.
+- **Net:** $162.80, pessimistic $-233.48. That is about $19 per day (pessimistic $-27).
+- **Hours with a positive net:** 139 of 239.
 
-- **Open inventory now:** $896.11 across 51 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $97.47, pessimistic $-298.61. Inventory at liquidation $831.09 against $896.11 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +16.25% (pessimistic -23.36%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,200 of bids.
+- **Open inventory now:** $967.20 across 51 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $97.27, pessimistic $-299.01. Inventory at liquidation $901.67 against $967.20 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +16.28% (pessimistic -23.35%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $28.25 (pessimistic $10.75, optimistic $40.98).
-- **Fill PnL** (marked to mid): $-28.20 on 176 fills, $3,421 traded.
-- **Net:** $0.05, pessimistic $-17.45. That is about $0 per day (pessimistic $-20).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $25.23 (pessimistic $9.92, optimistic $38.38).
+- **Fill PnL** (marked to mid): $-28.45 on 158 fills, $3,147 traded.
+- **Net:** $-3.22, pessimistic $-18.53. That is about $-4 per day (pessimistic $-22).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/01 | 13 | 0 | 3.59 | -0.10 | 3.48 | 0.52 | +nan | 720 |
-| 20261227/02 | 13 | 1 | 0.79 | -0.89 | -0.10 | -0.55 | +1.50 | 702 |
 | 20261227/03 | 16 | 4 | 2.49 | -1.19 | 1.30 | -0.23 | -2.35 | 751 |
 | 20261227/04 | 15 | 5 | 0.87 | -1.09 | -0.22 | -0.74 | -0.15 | 729 |
 | 20261227/04 | 13 | 0 | 0.45 | 0.59 | 1.04 | 0.75 | +nan | 730 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/21 | 9 | 1 | 0.14 | 1.02 | 1.15 | 1.06 | +0.50 | 879 |
 | 20261228/22 | 10 | 4 | 1.31 | -0.93 | 0.37 | -0.34 | -0.28 | 878 |
 | 20261228/23 | 11 | 1 | 1.03 | -0.09 | 0.94 | 0.31 | +0.50 | 896 |
+| 20261229/00 | 8 | 1 | 0.19 | -3.13 | -2.94 | -3.07 | -1.00 | 964 |
+| 20261229/00 | 7 | 0 | 0.10 | 3.14 | 3.25 | 3.18 | +nan | 967 |
 
 ## Worst and best markets since start
 
@@ -87,10 +87,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 17.11 | -37.85 | -20.74 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 1.78 | -21.16 | -19.38 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 15.52 | -3.08 | 12.44 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 22.67 | -10.07 | 12.60 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 22.79 | -10.07 | 12.72 |
 | Will the median home value in the US be less than $403,000 on December 31? | 16.34 | 1.47 | 17.81 |
 | Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%? | 20.84 | -2.49 | 18.35 |
-| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 37.49 | -3.15 | 34.33 |
+| Will the average Ornn H100 rental price in December 2026 be above $2.80? | 37.49 | -0.95 | 36.53 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 13.68 | 29.07 | 42.75 |
 | Will Japan’s November 2026 unemployment rate be 2.4%? | 24.50 | 30.03 | 54.53 |
 | O/U 7.5 Rounds | 25.64 | 34.73 | 60.37 |
