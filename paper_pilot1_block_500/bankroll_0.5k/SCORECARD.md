@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 209 (179.6 h of data).
-- **Reward:** $407.04 (pessimistic $170.20, optimistic $581.04).
-- **Fill PnL** (marked to mid): $-165.66 on 1,126 fills, $23,284 traded.
-- **Net:** $241.38, pessimistic $4.54. That is about $32 per day (pessimistic $1).
-- **Hours with a positive net:** 131 of 209.
+- **Hours replayed:** 210 (180.6 h of data).
+- **Reward:** $408.89 (pessimistic $170.91, optimistic $584.04).
+- **Fill PnL** (marked to mid): $-164.48 on 1,130 fills, $23,398 traded.
+- **Net:** $244.41, pessimistic $6.43. That is about $32 per day (pessimistic $1).
+- **Hours with a positive net:** 132 of 210.
 
-- **Open inventory now:** $244.16 across 13 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $234.23, pessimistic $-2.61. Inventory at liquidation $237.01 against $244.16 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +48.28% (pessimistic +0.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,400 of bids.
+- **Open inventory now:** $168.90 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $237.56, pessimistic $-0.42. Inventory at liquidation $162.05 against $168.90 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +48.88% (pessimistic +1.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $41.91 (pessimistic $16.50, optimistic $64.60).
-- **Fill PnL** (marked to mid): $21.92 on 158 fills, $3,337 traded.
-- **Net:** $63.83, pessimistic $38.42. That is about $76 per day (pessimistic $45).
+- **Reward:** $42.92 (pessimistic $16.95, optimistic $66.51).
+- **Fill PnL** (marked to mid): $14.27 on 152 fills, $3,122 traded.
+- **Net:** $57.19, pessimistic $31.22. That is about $68 per day (pessimistic $37).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/04 | 12 | 3 | 0.47 | -6.52 | -6.05 | -6.36 | -0.28 | 151 |
 | 20261227/04 | 13 | 1 | 0.44 | 0.08 | 0.52 | 0.24 | +0.50 | 147 |
 | 20261227/05 | 11 | 1 | 0.69 | 2.74 | 3.43 | 3.01 | +1.00 | 169 |
 | 20261227/06 | 12 | 0 | 0.81 | -5.45 | -4.63 | -5.12 | +nan | 164 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261228/23 | 12 | 20 | 3.24 | 19.01 | 22.25 | 20.29 | -1.08 | 263 |
 | 20261229/00 | 12 | 5 | 1.72 | 0.27 | 1.98 | 0.91 | -0.50 | 270 |
 | 20261229/00 | 12 | 2 | 0.56 | 0.53 | 1.09 | 0.74 | -1.11 | 244 |
+| 20261229/01 | 11 | 4 | 1.85 | 1.18 | 3.04 | 1.90 | -0.83 | 169 |
 
 ## Worst and best markets since start
 
@@ -82,15 +82,15 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the Houthis successfully target shipping by December 31, 2026? | 4.55 | -23.00 | -18.45 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 13.73 | -27.38 | -13.65 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 1.86 | -13.00 | -11.14 |
-| Cuban regime falls by June 30, 2027? | 4.16 | -14.64 | -10.48 |
+| Cuban regime falls by June 30, 2027? | 4.20 | -13.75 | -9.55 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 14.66 | -22.87 | -8.21 |
 | Will PPI YoY be 5.2% or less in December? | 1.65 | -9.50 | -7.85 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 6.42 | -13.49 | -7.08 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 14.13 | 5.06 | 19.19 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 6.72 | 12.56 | 19.27 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 11.62 | 11.11 | 22.73 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 20.39 | 2.44 | 22.83 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 11.74 | 11.11 | 22.86 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 20.43 | 2.76 | 23.19 |
 | O/U 7.5 Rounds | 19.92 | 3.38 | 23.29 |
-| Will Frank Ocean release a new song in 2026? | 1.06 | 31.62 | 32.68 |
+| Will Frank Ocean release a new song in 2026? | 1.29 | 33.46 | 34.76 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 19.55 | 28.69 | 48.25 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.80 | 45.94 | 58.74 |
