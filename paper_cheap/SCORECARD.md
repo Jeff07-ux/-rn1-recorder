@@ -2,20 +2,20 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-29T10:30Z. Minutes without a good read: 287 of 7658. Signals: 147.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-29T11:00Z. Minutes without a good read: 287 of 7688. Signals: 147.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
-| Control | $883.8 | $880.88 | -15% | 68 | 52 | -5.1 | -9.7 to -1.7 | -3.2 | -6.4 to -0.6 |
-| Main | $828.6 | $822.55 | -20% | 68 | 33 | -8.3 | -15.7 to -1.7 | -3.2 | -8.9 to +1.6 |
-| Strong | $708.0 | $697.84 | -34% | 68 | 33 | -8.3 | -15.7 to -1.7 | -3.2 | -8.9 to +1.5 |
-| Experiment | $851.36 | $845.64 | -17% | 82 | 48 | -2.2 | -10.1 to +3.4 | +0.9 | -4.6 to +5.5 |
+| Control | $896.64 | $893.78 | -15% | 68 | 53 | -5.0 | -9.5 to -1.7 | -3.1 | -6.2 to -0.6 |
+| Main | $844.12 | $838.13 | -20% | 68 | 34 | -8.1 | -15.4 to -1.7 | -2.9 | -8.4 to +1.6 |
+| Strong | $733.51 | $723.55 | -34% | 68 | 34 | -8.2 | -15.4 to -1.7 | -2.9 | -8.4 to +1.6 |
+| Experiment | $868.24 | $862.58 | -17% | 82 | 49 | -2.2 | -9.7 to +3.4 | +1.0 | -4.1 to +5.5 |
 
 ## Questions
 
-- Smart exit against 24 hours, same buys (33): -2.3 cents a share, 95% range -4.4 to +0.5.
+- Smart exit against 24 hours, same buys (34): -2.2 cents a share, 95% range -4.4 to +0.4.
 - Extra signal alone against random buys (18): +9.0 cents a share, 95% range too few days.
-- Random buys finished: 719 pairs; 24 hours -0.9, smart exit -1.1 cents a share.
+- Random buys finished: 722 pairs; 24 hours -0.9, smart exit -1.1 cents a share.
 
 ## Prices we got
 
@@ -24,7 +24,7 @@ Cents a share, plus means worse for us. A real trade counts when it is on the sa
 | | Trades | Worse than middle price | With a real trade | Worse than that trade | Middle price one minute later, minus before |
 |---|---|---|---|---|---|
 | buy | 88 | +0.6 | 34 | +0.6 | +0.1 |
-| sell | 158 | +0.5 | 9 | +0.2 | +0.1 |
+| sell | 162 | +0.5 | 9 | +0.2 | +0.1 |
 
 Seconds from reading the books to the paper buy: 0.2 (middle value).
 
