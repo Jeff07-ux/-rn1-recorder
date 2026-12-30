@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 171 (147.1 h of data).
-- **Reward:** $424.81 (pessimistic $170.84, optimistic $568.93).
-- **Fill PnL** (marked to mid): $-29.56 on 1,048 fills, $21,479 traded.
-- **Net:** $395.25, pessimistic $141.28. That is about $65 per day (pessimistic $23).
-- **Hours with a positive net:** 113 of 171.
+- **Hours replayed:** 172 (148.1 h of data).
+- **Reward:** $425.04 (pessimistic $170.93, optimistic $569.37).
+- **Fill PnL** (marked to mid): $-29.38 on 1,050 fills, $21,637 traded.
+- **Net:** $395.66, pessimistic $141.55. That is about $64 per day (pessimistic $23).
+- **Hours with a positive net:** 114 of 172.
 
-- **Open inventory now:** $157.32 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $390.86, pessimistic $136.89. Inventory at liquidation $152.93 against $157.32 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +79.05% (pessimistic +28.26%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
+- **Open inventory now:** $161.40 across 9 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $394.53, pessimistic $140.42. Inventory at liquidation $160.27 against $161.40 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +79.13% (pessimistic +28.31%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $29.29 (pessimistic $10.49, optimistic $43.80).
-- **Fill PnL** (marked to mid): $-20.18 on 52 fills, $1,193 traded.
-- **Net:** $9.12, pessimistic $-9.68. That is about $11 per day (pessimistic $-11).
-- **Hours with a positive net:** 16 of 24.
+- **Reward:** $28.73 (pessimistic $10.27, optimistic $42.75).
+- **Fill PnL** (marked to mid): $-17.72 on 54 fills, $1,352 traded.
+- **Net:** $11.01, pessimistic $-7.45. That is about $13 per day (pessimistic $-9).
+- **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/17 | 14 | 19 | 2.88 | -8.46 | -5.59 | -7.41 | -0.68 | 201 |
 | 20261228/18 | 15 | 3 | 1.71 | 7.28 | 8.98 | 7.91 | -0.47 | 228 |
 | 20261228/19 | 13 | 0 | 0.25 | -1.07 | -0.82 | -0.99 | +nan | 227 |
 | 20261228/19 | 13 | 21 | 4.42 | -3.15 | 1.27 | -1.38 | -1.09 | 179 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/14 | 11 | 2 | 1.21 | 6.53 | 7.74 | 6.90 | -0.50 | 122 |
 | 20261230/15 | 11 | 4 | 0.57 | -0.32 | 0.25 | -0.07 | -0.27 | 162 |
 | 20261230/15 | 12 | 0 | 0.10 | -4.48 | -4.38 | -4.44 | +nan | 157 |
+| 20261230/16 | 12 | 2 | 0.23 | 0.18 | 0.41 | 0.27 | -0.07 | 161 |
 
 ## Worst and best markets since start
 
@@ -80,7 +80,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Will the Houthis successfully target shipping by December 31, 2026? | 5.19 | -45.11 | -39.93 |
 | McEntee's Republican nomination odds dip to 5% by March 31? | 14.69 | -28.58 | -13.89 |
-| Cuban regime falls by June 30, 2027? | 7.11 | -19.11 | -12.01 |
+| Cuban regime falls by June 30, 2027? | 7.12 | -19.11 | -11.99 |
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
 | Will PPI YoY be 5.2% or less in December? | 2.74 | -12.00 | -9.26 |
 | McEntee's Republican nomination odds hit 12% by March 31? | 5.29 | -11.40 | -6.11 |
@@ -89,7 +89,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Trump veto the chip export bill? | 21.87 | 3.07 | 24.94 |
 | Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 15.69 | 9.25 | 24.94 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 17.22 | 8.81 | 26.03 |
-| Miguel Díaz-Canel out as leader of Cuba by December 31? | 14.17 | 17.79 | 31.96 |
+| Miguel Díaz-Canel out as leader of Cuba by December 31? | 14.17 | 18.14 | 32.31 |
 | Will Frank Ocean release a new song in 2026? | 2.44 | 33.77 | 36.21 |
 | US strike on Cuba by December 31? | 27.26 | 15.84 | 43.10 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 15.92 | 38.48 | 54.40 |
