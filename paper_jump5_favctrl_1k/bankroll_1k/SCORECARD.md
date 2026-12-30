@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 232 (200.1 h of data).
-- **Reward:** $997.84 (pessimistic $419.63, optimistic $1,384.96).
-- **Fill PnL** (marked to mid): $-607.02 on 2,477 fills, $46,304 traded.
-- **Net:** $390.82, pessimistic $-187.39. That is about $47 per day (pessimistic $-22).
-- **Hours with a positive net:** 142 of 232.
+- **Hours replayed:** 233 (201.1 h of data).
+- **Reward:** $999.29 (pessimistic $420.16, optimistic $1,387.07).
+- **Fill PnL** (marked to mid): $-593.31 on 2,484 fills, $46,446 traded.
+- **Net:** $405.98, pessimistic $-173.15. That is about $48 per day (pessimistic $-21).
+- **Hours with a positive net:** 143 of 233.
 
-- **Open inventory now:** $480.70 across 19 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $379.31, pessimistic $-198.90. Inventory at liquidation $469.19 against $480.70 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +39.08% (pessimistic -18.74%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 24 markets with about $2,400 of bids.
+- **Open inventory now:** $382.96 across 19 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $397.32, pessimistic $-181.81. Inventory at liquidation $374.30 against $382.96 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +40.60% (pessimistic -17.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.6 h of data).
-- **Reward:** $96.87 (pessimistic $36.36, optimistic $140.55).
-- **Fill PnL** (marked to mid): $-52.41 on 169 fills, $4,024 traded.
-- **Net:** $44.46, pessimistic $-16.05. That is about $52 per day (pessimistic $-19).
+- **Reward:** $76.40 (pessimistic $28.41, optimistic $113.28).
+- **Fill PnL** (marked to mid): $-37.38 on 131 fills, $3,458 traded.
+- **Net:** $39.02, pessimistic $-8.97. That is about $46 per day (pessimistic $-10).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/02 | 25 | 2 | 0.73 | 0.68 | 1.41 | 0.99 | -1.25 | 352 |
 | 20261228/08 | 21 | 32 | 6.22 | 1.87 | 8.09 | 4.05 | -0.43 | 397 |
 | 20261228/09 | 23 | 37 | 4.44 | -13.13 | -8.69 | -10.84 | -2.42 | 316 |
 | 20261228/10 | 23 | 29 | 5.38 | 17.41 | 22.78 | 19.21 | +0.06 | 403 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/04 | 23 | 0 | 0.14 | 0.00 | 0.14 | 0.06 | +nan | 388 |
 | 20261230/05 | 23 | 6 | 3.37 | -4.40 | -1.04 | -3.20 | -1.67 | 396 |
 | 20261230/06 | 24 | 2 | 2.11 | -0.86 | 1.25 | -0.10 | +0.81 | 481 |
+| 20261230/07 | 23 | 7 | 1.45 | 13.71 | 15.16 | 14.23 | -1.70 | 383 |
 
 ## Worst and best markets since start
 
@@ -89,8 +89,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will there be no next Grok model (4.8+) release by December 31, 2026? | 2.60 | 26.59 | 29.19 |
 | US x Cuba military clash in 2026? | 9.58 | 24.42 | 34.00 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 34.93 | -0.31 | 34.62 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 17.75 | 23.39 | 41.14 |
 | O/U 7.5 Rounds | 25.72 | 17.75 | 43.47 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 24.20 | 19.38 | 43.59 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 24.22 | 19.38 | 43.61 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 18.11 | 25.91 | 44.02 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 21.30 | 25.45 | 46.75 |
 | Will Magnus Carlsen win the 2026 FIDE World Rapid Open Championship? | 7.57 | 40.83 | 48.40 |
