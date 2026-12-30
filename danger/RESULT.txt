@@ -1,0 +1,45 @@
+SCORE, 26-29 December, limit k = 4
+version           reward  fills fill result 30 min c a share       net pessimistic  net 60 s   net 2 h  net sold  pauses   hours
+base_100         1637.24   4502           -1028.89     -0.54    608.35     -346.08    476.64    620.44   -676.29       0     0.0
+base_1000        1636.99   4502           -1110.89     -0.59    526.10     -428.83    399.56    617.15   -748.99       0     0.0
+base_300         1637.42   4388           -1025.27     -0.55    612.16     -343.36    438.60    698.23   -652.42       0     0.0
+base_50          1637.16   4560           -1090.58     -0.56    546.59     -408.09    449.26    519.86   -750.78       0     0.0
+big_300          1615.71   4285           -1025.96     -0.57    589.75     -351.90    406.54    653.69   -668.99       0     0.0
+danger_100       1423.13   2711            -546.16     -0.48    876.97       49.54    653.88    718.68   -394.84   26621  4738.6
+danger_1000      1425.20   2811            -705.85     -0.61    719.35     -108.78    562.07    749.44   -538.28   24809  4726.9
+danger_300       1423.10   2710            -605.37     -0.54    817.74       -9.69    624.43    748.62   -411.46   25993  4733.0
+danger_50        1420.91   2706            -600.69     -0.53    820.22       -6.34    613.52    644.91   -455.71   26897  4744.5
+placebo_100      1440.88   3367            -962.95     -0.71    477.93     -362.88    419.07    451.21   -698.11   24436  4347.0
+placebo_1000     1442.06   3375            -995.43     -0.73    446.63     -395.80    376.43    571.98   -737.25   23809  4335.7
+placebo_300      1441.78   3265            -952.63     -0.71    489.15     -353.11    406.83    624.61   -690.80   24201  4341.5
+placebo_50       1439.72   3395           -1021.23     -0.74    418.49     -421.84    385.33    336.71   -800.95   24554  4352.3
+
+danger, 300 ms, net     : gain  +205.58 (95% +54.12 to +361.93), placebo  -123.00 -> PASS   <- the verdict
+danger, 300 ms, net_pes : gain  +333.67 (95% +172.76 to +500.24), placebo    -9.75 -> PASS
+danger, 300 ms, net_2h  : gain   +50.39 (95% -353.34 to +428.83), placebo   -73.62 -> FAIL
+danger, 300 ms, net_sold: gain  +240.97 (95% +62.25 to +435.34), placebo   -38.38 -> PASS
+danger, 50 ms, net     : gain  +273.63 (95% +93.43 to +451.18), placebo  -128.09 -> PASS
+danger, 50 ms, net_pes : gain  +401.76 (95% +209.98 to +591.09), placebo   -13.74 -> PASS
+danger, 50 ms, net_2h  : gain  +125.05 (95% -212.11 to +467.08), placebo  -183.15 -> FAIL
+danger, 50 ms, net_sold: gain  +295.06 (95% +53.82 to +551.70), placebo   -50.18 -> PASS
+danger, 100 ms, net     : gain  +268.62 (95% +96.34 to +441.26), placebo  -130.42 -> PASS
+danger, 100 ms, net_pes : gain  +395.62 (95% +213.53 to +578.90), placebo   -16.81 -> PASS
+danger, 100 ms, net_2h  : gain   +98.24 (95% -244.70 to +418.64), placebo  -169.23 -> FAIL
+danger, 100 ms, net_sold: gain  +281.45 (95% +82.48 to +486.27), placebo   -21.82 -> PASS
+danger, 1000 ms, net     : gain  +193.25 (95% +21.28 to +359.97), placebo   -79.47 -> PASS
+danger, 1000 ms, net_pes : gain  +320.05 (95% +141.91 to +498.34), placebo   +33.03 -> PASS
+danger, 1000 ms, net_2h  : gain  +132.28 (95% -183.36 to +445.25), placebo   -45.18 -> FAIL
+danger, 1000 ms, net_sold: gain  +210.70 (95% +41.63 to +401.24), placebo   +11.74 -> PASS
+big-trade pull, 300 ms, net: gain -22.41 (95% -37.41 to -4.58)
+
+states 1837321, filled 0.1451% | fill chance, 0.5 = no knowledge: 0.934 | loss after a fill, correlation +0.080, mean loss +0.55 c, 4378 fills | orders under alarm at a random moment 30.80%
+     50 ms before the fill: alarm in 25.9% of 2156 losing fills and 22.0% of 2224 other fills; loss with alarm +0.77 c, without +0.36 c
+    100 ms before the fill: alarm in 25.4% of 2156 losing fills and 21.5% of 2224 other fills; loss with alarm +0.73 c, without +0.37 c
+    300 ms before the fill: alarm in 24.9% of 2154 losing fills and 20.9% of 2224 other fills; loss with alarm +0.74 c, without +0.37 c
+   1000 ms before the fill: alarm in 23.7% of 2145 losing fills and 21.0% of 2224 other fills; loss with alarm +0.62 c, without +0.41 c
+   5000 ms before the fill: alarm in 22.9% of 2142 losing fills and 21.8% of 2223 other fills; loss with alarm +0.50 c, without +0.43 c
+
+Account paper_mc_nogpu_500, $500 with cash limit, from 26 December
+  base    hours 77 reward 206.32 fills 766 fill result 67.68 net if sold 271.97
+  danger  hours 77 reward 94.15 fills 391 fill result -102.99 net if sold -4.68
+  gain -276.65 (95% -463.91 to -106.91)
