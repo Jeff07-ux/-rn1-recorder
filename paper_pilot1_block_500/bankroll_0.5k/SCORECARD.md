@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 226 (195.0 h of data).
-- **Reward:** $447.24 (pessimistic $185.43, optimistic $643.49).
-- **Fill PnL** (marked to mid): $-180.06 on 1,191 fills, $25,128 traded.
-- **Net:** $267.18, pessimistic $5.37. That is about $33 per day (pessimistic $1).
-- **Hours with a positive net:** 143 of 226.
+- **Hours replayed:** 227 (195.6 h of data).
+- **Reward:** $448.66 (pessimistic $186.06, optimistic $645.87).
+- **Fill PnL** (marked to mid): $-182.18 on 1,192 fills, $25,144 traded.
+- **Net:** $266.48, pessimistic $3.88. That is about $33 per day (pessimistic $0).
+- **Hours with a positive net:** 143 of 227.
 
-- **Open inventory now:** $117.69 across 10 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $264.32, pessimistic $2.51. Inventory at liquidation $114.83 against $117.69 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +53.44% (pessimistic +1.07%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,500 of bids.
+- **Open inventory now:** $131.49 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $264.16, pessimistic $1.56. Inventory at liquidation $129.17 against $131.49 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +53.30% (pessimistic +0.78%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.4 h of data).
-- **Reward:** $58.94 (pessimistic $23.07, optimistic $91.99).
-- **Fill PnL** (marked to mid): $7.60 on 115 fills, $2,656 traded.
-- **Net:** $66.54, pessimistic $30.67. That is about $75 per day (pessimistic $34).
-- **Hours with a positive net:** 19 of 24.
+- **Hours replayed:** 24 (21.1 h of data).
+- **Reward:** $56.26 (pessimistic $21.95, optimistic $88.37).
+- **Fill PnL** (marked to mid): $2.73 on 109 fills, $2,564 traded.
+- **Net:** $58.99, pessimistic $24.68. That is about $67 per day (pessimistic $28).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/17 | 13 | 19 | 5.85 | 9.00 | 14.85 | 12.20 | -0.59 | 130 |
 | 20261227/18 | 12 | 19 | 1.75 | -3.53 | -1.79 | -2.94 | -0.17 | 140 |
 | 20261227/19 | 11 | 10 | 1.22 | 2.29 | 3.51 | 2.76 | -0.69 | 150 |
 | 20261227/20 | 13 | 5 | 1.16 | 3.38 | 4.54 | 3.78 | -2.40 | 154 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/20 | 13 | 5 | 1.90 | 6.04 | 7.94 | 6.76 | -0.90 | 119 |
 | 20261229/21 | 13 | 2 | 0.90 | -0.04 | 0.86 | 0.30 | +0.14 | 117 |
 | 20261229/22 | 13 | 0 | 1.78 | 0.69 | 2.47 | 1.40 | +nan | 118 |
+| 20261229/23 | 13 | 1 | 1.42 | -2.12 | -0.69 | -1.49 | +0.00 | 131 |
 
 ## Worst and best markets since start
 
@@ -89,8 +89,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 14.13 | 5.06 | 19.19 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 6.72 | 12.56 | 19.27 |
 | O/U 7.5 Rounds | 19.92 | 3.38 | 23.29 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 22.04 | 6.71 | 28.75 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 13.59 | 16.88 | 30.46 |
-| Will Frank Ocean release a new song in 2026? | 2.27 | 33.69 | 35.96 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 22.10 | 5.68 | 27.79 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 13.88 | 17.68 | 31.56 |
+| Will Frank Ocean release a new song in 2026? | 2.27 | 33.79 | 36.06 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 19.55 | 28.69 | 48.25 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.80 | 45.94 | 58.74 |
