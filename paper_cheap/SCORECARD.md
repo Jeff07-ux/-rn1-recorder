@@ -2,7 +2,7 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-30T09:30Z. Minutes without a good read: 288 of 9023. Signals: 156.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-30T09:30Z. Minutes without a good read: 288 of 9041. Signals: 156.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Started 24 December 2026 03:12 UTC. Last read: 2026-12-30T09:30Z. Minutes withou
 
 - Smart exit against 24 hours, same buys (56): -4.4 cents a share, 95% range -6.0 to -1.3.
 - Extra signal alone against random buys (20): +11.1 cents a share, 95% range +7.4 to +18.6.
-- Random buys finished: 921 pairs; 24 hours -1.0, smart exit -1.8 cents a share.
+- Random buys finished: 922 pairs; 24 hours -1.0, smart exit -1.8 cents a share.
 
 ## Prices we got
 
