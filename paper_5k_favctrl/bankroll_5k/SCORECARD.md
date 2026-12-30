@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 245 (211.2 h of data).
-- **Reward:** $1,858.43 (pessimistic $816.43, optimistic $2,514.08).
-- **Fill PnL** (marked to mid): $-605.47 on 4,186 fills, $69,188 traded.
-- **Net:** $1,252.96, pessimistic $210.96. That is about $142 per day (pessimistic $24).
-- **Hours with a positive net:** 151 of 245.
+- **Hours replayed:** 246 (212.2 h of data).
+- **Reward:** $1,859.29 (pessimistic $816.75, optimistic $2,515.35).
+- **Fill PnL** (marked to mid): $-592.94 on 4,188 fills, $69,203 traded.
+- **Net:** $1,266.35, pessimistic $223.80. That is about $143 per day (pessimistic $25).
+- **Hours with a positive net:** 152 of 246.
 
-- **Open inventory now:** $4,757.86 across 202 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $905.37, pessimistic $-136.63. Inventory at liquidation $4,410.27 against $4,757.86 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +25.06% (pessimistic +4.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
+- **Open inventory now:** $4,749.14 across 202 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $905.10, pessimistic $-137.45. Inventory at liquidation $4,387.89 against $4,749.14 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +25.33% (pessimistic +4.48%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,200 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $29.02 (pessimistic $11.01, optimistic $39.17).
-- **Fill PnL** (marked to mid): $-10.62 on 78 fills, $2,470 traded.
-- **Net:** $18.40, pessimistic $0.38. That is about $22 per day (pessimistic $0).
-- **Hours with a positive net:** 15 of 24.
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $28.93 (pessimistic $10.92, optimistic $38.90).
+- **Fill PnL** (marked to mid): $12.44 on 75 fills, $2,331 traded.
+- **Net:** $41.37, pessimistic $23.36. That is about $48 per day (pessimistic $27).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/19 | 23 | 16 | 8.25 | 53.70 | 61.96 | 57.49 | +0.10 | 4,554 |
 | 20261228/20 | 21 | 4 | 7.67 | -8.24 | -0.57 | -5.08 | +0.08 | 4,418 |
 | 20261228/21 | 19 | 10 | 8.21 | -13.62 | -5.42 | -10.09 | -9.25 | 4,378 |
 | 20261228/22 | 16 | 11 | 7.25 | 6.29 | 13.53 | 9.56 | +0.34 | 4,409 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/16 | 15 | 3 | 1.79 | -7.61 | -5.82 | -6.98 | -0.12 | 4,692 |
 | 20261230/17 | 11 | 8 | 1.06 | -5.46 | -4.40 | -5.08 | +0.08 | 4,807 |
 | 20261230/18 | 10 | 4 | 0.77 | 2.16 | 2.93 | 2.44 | -0.27 | 4,758 |
+| 20261230/19 | 12 | 2 | 0.86 | 12.53 | 13.39 | 12.84 | +2.00 | 4,749 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Sheikh Hasina return to Bangladesh by December 31? | 24.82 | 46.97 | 71.79 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 24.03 | 61.27 | 85.30 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 24.05 | 60.94 | 84.99 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.41 | 107.39 | 111.80 |
 | Will Frank Ocean release a new song in 2026? | 3.33 | 155.39 | 158.73 |
 | Will Doumbe win by KO/TKO/DQ? | 16.17 | 151.61 | 167.78 |

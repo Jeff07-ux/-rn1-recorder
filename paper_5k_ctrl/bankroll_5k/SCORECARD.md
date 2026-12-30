@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 248 (213.3 h of data).
-- **Reward:** $1,881.25 (pessimistic $821.98, optimistic $2,508.55).
-- **Fill PnL** (marked to mid): $-536.93 on 4,132 fills, $68,241 traded.
-- **Net:** $1,344.32, pessimistic $285.04. That is about $151 per day (pessimistic $32).
-- **Hours with a positive net:** 167 of 248.
+- **Hours replayed:** 249 (214.3 h of data).
+- **Reward:** $1,881.81 (pessimistic $822.20, optimistic $2,509.38).
+- **Fill PnL** (marked to mid): $-524.43 on 4,132 fills, $68,241 traded.
+- **Net:** $1,357.38, pessimistic $297.77. That is about $152 per day (pessimistic $33).
+- **Hours with a positive net:** 168 of 249.
 
-- **Open inventory now:** $4,773.85 across 190 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,017.31, pessimistic $-41.97. Inventory at liquidation $4,446.84 against $4,773.85 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +26.89% (pessimistic +5.70%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
+- **Open inventory now:** $4,786.35 across 190 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,015.77, pessimistic $-43.84. Inventory at liquidation $4,444.74 against $4,786.35 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +27.15% (pessimistic +5.96%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $26.73 (pessimistic $9.74, optimistic $34.23).
-- **Fill PnL** (marked to mid): $22.78 on 60 fills, $2,105 traded.
-- **Net:** $49.51, pessimistic $32.52. That is about $59 per day (pessimistic $38).
-- **Hours with a positive net:** 17 of 24.
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $26.62 (pessimistic $9.76, optimistic $34.24).
+- **Fill PnL** (marked to mid): $43.00 on 57 fills, $2,017 traded.
+- **Net:** $69.61, pessimistic $52.76. That is about $81 per day (pessimistic $61).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/19 | 20 | 6 | 4.19 | -4.45 | -0.26 | -2.81 | -1.49 | 4,674 |
 | 20261228/20 | 21 | 4 | 4.57 | 6.47 | 11.04 | 8.39 | +0.33 | 4,605 |
 | 20261228/21 | 18 | 5 | 3.52 | 9.62 | 13.14 | 11.12 | -0.31 | 4,533 |
 | 20261228/22 | 15 | 5 | 6.60 | 3.91 | 10.51 | 6.84 | -0.46 | 4,484 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/16 | 12 | 2 | 2.44 | -6.02 | -3.58 | -5.08 | -0.07 | 4,711 |
 | 20261230/17 | 8 | 3 | 0.63 | -0.58 | 0.05 | -0.37 | +0.29 | 4,820 |
 | 20261230/18 | 8 | 4 | 0.43 | 0.31 | 0.74 | 0.46 | -0.24 | 4,774 |
+| 20261230/19 | 10 | 0 | 0.56 | 12.50 | 13.06 | 12.73 | +nan | 4,786 |
 
 ## Worst and best markets since start
 
@@ -89,7 +89,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the highest temperature in London be 9°C on December 21? | 7.90 | 59.35 | 67.26 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.99 | 68.16 | 70.15 |
 | Will "Ultimate Christmas - Bing Crosby" be the Billboard 200 #1 album for the we | 11.37 | 58.79 | 70.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 26.70 | 45.19 | 71.89 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 26.73 | 45.21 | 71.93 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.43 | 107.39 | 111.82 |
 | Will Paul vs. Doumbe go the distance? | 8.97 | 103.48 | 112.45 |
