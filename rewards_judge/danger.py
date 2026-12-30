@@ -192,7 +192,9 @@ def hours(per):
         for m in p.map(work, [(per, t, model) for t in T]): print(m, flush=True)
 
 
-def read(per, kind): return pd.concat([pd.read_parquet(f) for f in sorted((H / "out" / per).glob(f"{kind}_*.parquet"))], ignore_index=True)
+def read(per, kind):
+    """all hours of one kind; hours without rows are left out, because an empty table turns the columns into another type and the fit stops"""
+    A = [pd.read_parquet(f) for f in sorted((H / "out" / per).glob(f"{kind}_*.parquet"))]; return pd.concat([a for a in A if len(a)] or A[:1], ignore_index=True)
 
 
 def fit_model(R, P):

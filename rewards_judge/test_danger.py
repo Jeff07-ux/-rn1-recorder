@@ -135,3 +135,10 @@ def test_fit_stays_stable_with_very_few_fills():
     g = np.random.default_rng(3); X = g.standard_t(2, size=(2500, 18)); y = np.zeros(2500); y[np.argsort(-X[:, 0] - X[:, 1])[:13]] = 1
     b = D.logistic(X, y, np.ones(2500), 10.); p = 1 / (1 + np.exp(-np.clip(b[0] + X @ b[1:], -30, 30)))
     assert abs(p.sum() - 13) < .5 and D.auc(y, p) > .95
+
+
+def test_an_hour_without_fills_does_not_stop_the_losses(tmp_path, monkeypatch):
+    monkeypatch.setattr(D, "H", tmp_path); o = tmp_path / "out/learn"; o.mkdir(parents=True); c = ["token", "t", "side", "cost"]
+    D.pd.DataFrame([("a", 1000, "yes", .5)], columns=c).to_parquet(o / "pre_1.parquet"); D.pd.DataFrame([], columns=c).to_parquet(o / "pre_2.parquet")
+    D.pd.DataFrame([("a", 500, .5), ("a", 1_500_000, .4)], columns=["token", "t", "mid"]).to_parquet(o / "mids_1.parquet")
+    assert abs(D.losses(D.read("learn", "pre"), D.read("learn", "mids"), 1800)[0] - 10) < 1e-9
