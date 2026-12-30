@@ -1,6 +1,6 @@
 # Range sets, four paper accounts of $500
 
-No real orders. Last update 2026-12-30T17:58 UTC. Running since 2026-12-24T02:56, 5 full days finished. Hours with all prices: 145.1, without: 13.9.
+No real orders. Last update 2026-12-30T18:28 UTC. Running since 2026-12-24T02:56, 6 full days finished. Hours with all prices: 145.1, without: 14.4.
 
 A: set looks cheap. B: the same + first side 1c under the Binance fair price. C: random start + Binance rule. D: A + merging (Yes + No of the same market held in complete sets become $1 at once), added on 2026-12-24. Rules: sets_account.py, fixed on 2026-12-24.
 
@@ -8,21 +8,22 @@ A: set looks cheap. B: the same + first side 1c under the Binance fair price. C:
 
 | Account | Finished profit $ | Average full day $ (95% range) | Same days in the backtest $ | Sets started | Bought something | Full sets | Single sides (cost $) | Offer gone | Cash $ | Open sets |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A | **-2.55** | +0.01 (-3.42 to +2.12) | +11.53 (19 test days: +6.53) | 242 | 127 | 117 | 9 (-17.55) | 67 | 475.15 | 1 |
-| B | **-9.34** | -1.71 (-4.74 to +0.83) | +14.15 (19 test days: +11.80) | 242 | 134 | 123 | 11 (-24.47) | 135 | 490.66 | 0 |
-| C | **-20.31** | -3.99 (-6.97 to -1.01) | +12.62 (19 test days: +9.73) | 280 | 107 | 86 | 21 (-30.79) | 131 | 479.69 | 0 |
-| D | **-26.11** | -1.84 (-5.85 to +2.18) | +11.23 (19 test days: +9.85) | 161 | 161 | 146 | 15 (-32.67) | 76 | 473.89 | 0 |
+| A | **-2.55** | -0.85 (-3.80 to +1.90) | +11.25 (19 test days: +6.53) | 242 | 127 | 117 | 9 (-17.55) | 67 | 475.15 | 1 |
+| B | **-9.34** | -1.97 (-4.36 to +0.29) | +14.07 (19 test days: +11.80) | 242 | 134 | 123 | 11 (-24.47) | 135 | 490.66 | 0 |
+| C | **-20.31** | -3.32 (-6.39 to -0.82) | +11.35 (19 test days: +9.73) | 280 | 107 | 86 | 21 (-30.79) | 131 | 479.69 | 0 |
+| D | **-26.11** | -1.53 (-5.06 to +1.70) | +11.00 (19 test days: +9.85) | 161 | 161 | 146 | 15 (-32.67) | 76 | 473.89 | 0 |
 
 D merged $2915 in 171 merges. The test counts a merge as free; each cent of real cost would take $1.71 from D.
 
-- Does the Binance filter help? B minus A: -1.72 a day (-5.75 to +2.17), 5 days
-- Does the gap matter? B minus C: +2.28 a day (+0.20 to +4.42), 5 days
-- Does merging help? D minus A: -1.85 a day (-6.31 to +1.39), 5 days
+- Does the Binance filter help? B minus A: -1.11 a day (-4.65 to +2.21), 6 days
+- Does the gap matter? B minus C: +1.36 a day (-1.01 to +3.51), 6 days
+- Does merging help? D minus A: -0.68 a day (-5.20 to +2.70), 6 days
 
-Decisions, fixed in advance: after 14 full days stop an account with zero or negative profit; after 45 full days an account passes when its whole 95% range is above zero. Now: 5 full days.
+Decisions, fixed in advance: after 14 full days stop an account with zero or negative profit; after 45 full days an account passes when its whole 95% range is above zero. Now: 6 full days.
 
 | Noon | A live | A backtest | B live | B backtest | C live | C backtest | D live | D backtest |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-30 | -5.17 | +9.86 | -3.23 | +13.66 | +0.00 | +5.02 | +0.00 | +9.86 |
 | 2026-12-29 | +2.29 | +7.47 | +2.16 | +13.08 | +0.00 | +14.17 | +0.00 | +7.47 |
 | 2026-12-28 | +1.31 | +4.30 | -7.12 | +6.35 | -9.27 | +14.68 | +2.04 | +4.30 |
 | 2026-12-27 | +0.84 | +29.86 | -2.51 | +36.75 | -4.81 | +16.44 | +3.41 | +28.36 |
