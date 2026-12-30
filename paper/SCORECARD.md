@@ -4,29 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 328 (283.1 h of data).
-- **Reward:** $19,793.59 (pessimistic $8,974.72, optimistic $26,596.48).
-- **Fill PnL** (marked to mid): $-15,542.50 on 31,952 fills, $666,883 traded.
-- **Net:** $4,251.09, pessimistic $-6,567.79. That is about $360 per day (pessimistic $-557).
-- **Hours with a positive net:** 195 of 328.
+- **Hours replayed:** 330 (284.2 h of data).
+- **Reward:** $19,886.05 (pessimistic $9,014.99, optimistic $26,720.45).
+- **Fill PnL** (marked to mid): $-15,492.10 on 32,106 fills, $669,998 traded.
+- **Net:** $4,393.95, pessimistic $-6,477.11. That is about $371 per day (pessimistic $-547).
+- **Hours with a positive net:** 197 of 330.
 
-- **Open inventory now:** $128,405.15 across 2266 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-1,541.07, pessimistic $-12,359.95. Inventory at liquidation $122,612.99 against $128,405.15 at mid.
-- **Resting bids:** about $78,800 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $129,667.03 across 2280 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-1,574.71, pessimistic $-12,445.77. Inventory at liquidation $123,698.37 against $129,667.03 at mid.
+- **Resting bids:** about $69,000 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $1,361.87 (pessimistic $583.84, optimistic $1,841.27).
-- **Fill PnL** (marked to mid): $-1,173.08 on 2,308 fills, $42,433 traded.
-- **Net:** $188.79, pessimistic $-589.24. That is about $214 per day (pessimistic $-669).
-- **Hours with a positive net:** 15 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $1,237.01 (pessimistic $528.86, optimistic $1,652.21).
+- **Fill PnL** (marked to mid): $-759.79 on 2,271 fills, $38,694 traded.
+- **Net:** $477.22, pessimistic $-230.94. That is about $564 per day (pessimistic $-273).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/15 | 373 | 148 | 43.94 | 94.00 | 137.94 | 112.91 | -1.07 | 110,909 |
-| 20261228/16 | 366 | 146 | 70.25 | 75.63 | 145.88 | 107.56 | -0.98 | 111,303 |
 | 20261228/17 | 349 | 101 | 104.09 | -21.41 | 82.68 | 28.73 | -1.77 | 111,779 |
 | 20261228/18 | 335 | 134 | 96.52 | 31.99 | 128.51 | 76.67 | -2.81 | 111,985 |
 | 20261228/19 | 300 | 14 | 13.47 | 0.17 | 13.65 | 6.90 | -2.14 | 112,073 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/12 | 348 | 104 | 44.29 | -9.01 | 35.28 | 10.37 | -1.05 | 126,749 |
 | 20261230/13 | 360 | 123 | 43.49 | -112.69 | -69.21 | -96.16 | -0.97 | 128,118 |
 | 20261230/14 | 386 | 91 | 82.30 | -67.52 | 14.78 | -29.50 | -2.70 | 128,405 |
+| 20261230/15 | 338 | 122 | 75.26 | 36.23 | 111.49 | 68.78 | -2.11 | 129,499 |
+| 20261230/15 | 313 | 32 | 17.21 | 14.18 | 31.38 | 21.90 | -1.01 | 129,667 |
 
 ## Worst and best markets since start
 
@@ -80,7 +80,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Falcons vs. Commanders | 20.53 | -920.34 | -899.81 |
 | Will Aston Villa FC win on 2026-12-26? | 0.92 | -602.75 | -601.83 |
-| Spread: Chelsea FC (-1.5) | 13.10 | -599.72 | -586.62 |
+| Spread: Chelsea FC (-1.5) | 13.17 | -599.72 | -586.54 |
 | Commanders vs. Vikings | 4.78 | -580.35 | -575.57 |
 | Ipswich Town FC vs. Brentford FC: O/U 2.5 | 7.58 | -534.91 | -527.33 |
 | Spread: Raiders (-2.5) | 3.97 | -515.00 | -511.03 |
