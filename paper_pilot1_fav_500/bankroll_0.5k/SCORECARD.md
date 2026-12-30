@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 233 (201.1 h of data).
-- **Reward:** $433.45 (pessimistic $178.42, optimistic $623.03).
-- **Fill PnL** (marked to mid): $-380.98 on 1,304 fills, $26,175 traded.
-- **Net:** $52.47, pessimistic $-202.56. That is about $6 per day (pessimistic $-24).
-- **Hours with a positive net:** 141 of 233.
+- **Hours replayed:** 234 (202.1 h of data).
+- **Reward:** $434.04 (pessimistic $178.64, optimistic $624.07).
+- **Fill PnL** (marked to mid): $-380.99 on 1,311 fills, $26,406 traded.
+- **Net:** $53.05, pessimistic $-202.35. That is about $6 per day (pessimistic $-24).
+- **Hours with a positive net:** 142 of 234.
 
-- **Open inventory now:** $237.76 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $48.65, pessimistic $-206.38. Inventory at liquidation $233.94 against $237.76 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.49% (pessimistic -40.51%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
+- **Open inventory now:** $263.86 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $49.19, pessimistic $-206.21. Inventory at liquidation $260.00 against $263.86 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +10.61% (pessimistic -40.47%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.6 h of data).
-- **Reward:** $28.47 (pessimistic $10.29, optimistic $45.05).
-- **Fill PnL** (marked to mid): $-5.41 on 79 fills, $1,983 traded.
-- **Net:** $23.06, pessimistic $4.88. That is about $27 per day (pessimistic $6).
+- **Reward:** $23.77 (pessimistic $8.56, optimistic $37.35).
+- **Fill PnL** (marked to mid): $-3.64 on 77 fills, $2,023 traded.
+- **Net:** $20.13, pessimistic $4.92. That is about $23 per day (pessimistic $6).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/08 | 10 | 1 | 0.33 | 1.36 | 1.69 | 1.46 | +0.50 | 207 |
 | 20261228/09 | 9 | 8 | 2.41 | -6.77 | -4.36 | -5.82 | +0.25 | 138 |
 | 20261228/10 | 11 | 9 | 2.29 | 13.35 | 15.64 | 14.18 | +0.79 | 143 |
 | 20261228/11 | 12 | 9 | 8.21 | -1.44 | 6.76 | 1.74 | -0.44 | 213 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/05 | 10 | 3 | 1.81 | -2.67 | -0.86 | -2.04 | +0.18 | 245 |
 | 20261230/06 | 10 | 0 | 0.53 | 0.06 | 0.59 | 0.28 | +nan | 245 |
 | 20261230/07 | 10 | 1 | 0.73 | 1.19 | 1.92 | 1.49 | +1.00 | 238 |
+| 20261230/08 | 10 | 7 | 0.59 | -0.01 | 0.58 | 0.21 | -0.08 | 264 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Spider-Man die in Avengers: Doomsday? | 5.04 | 7.81 | 12.85 |
 | O/U 7.5 Rounds | 19.22 | -3.00 | 16.22 |
 | Will Frank Ocean release a new song in 2026? | 1.93 | 21.92 | 23.85 |
-| Miguel Díaz-Canel out as leader of Cuba by December 31? | 13.14 | 11.22 | 24.36 |
 | Will Jake Paul win by decision? | 6.05 | 18.37 | 24.42 |
+| Miguel Díaz-Canel out as leader of Cuba by December 31? | 13.18 | 11.63 | 24.81 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 15.34 | 10.03 | 25.36 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 23.94 | 26.49 | 50.43 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 23.98 | 26.49 | 50.47 |
