@@ -1,0 +1,26 @@
+LEARNING, 17-23 December (same hours, so too good)
+states 3273257, filled 0.0600% | fill chance, 0.5 = no knowledge: 0.925 | loss after a fill, correlation +0.215, mean loss +0.86 c, 4231 fills | orders under alarm at a random moment 66.37%
+     50 ms before the fill: alarm in 48.9% of 2222 losing fills and 48.5% of 2011 other fills; loss with alarm +1.02 c, without +0.75 c
+    100 ms before the fill: alarm in 48.4% of 2222 losing fills and 48.1% of 2011 other fills; loss with alarm +1.00 c, without +0.77 c
+    300 ms before the fill: alarm in 47.6% of 2220 losing fills and 46.7% of 2011 other fills; loss with alarm +1.00 c, without +0.78 c
+   1000 ms before the fill: alarm in 46.8% of 2220 losing fills and 46.0% of 2011 other fills; loss with alarm +0.99 c, without +0.79 c
+   5000 ms before the fill: alarm in 46.7% of 2218 losing fills and 46.9% of 2011 other fills; loss with alarm +0.98 c, without +0.79 c
+effect of one standard deviation: log odds of a fill, loss after it in cents
+  queue ahead              -0.828 +0.568
+  size at best             -0.315 -0.292
+  size against             -0.116 +0.154
+  imbalance                -0.051 -0.303
+  ticks behind best        -0.069 +0.056
+  spread                   -0.086 -0.069
+  queue change 5 s         -0.018 +0.034
+  queue change 60 s        +0.012 +0.021
+  trades against 5 s       +0.034 -0.047
+  trades against 60 s      +0.111 +0.266
+  trades with 60 s         +0.080 -0.156
+  mid move against 5 s     +0.035 +0.101
+  mid move against 60 s    -0.025 +0.055
+  events 10 s              +0.100 -0.560
+  p(1-p)                   +0.289 +0.246
+  hours to end             -0.213 +0.123
+  pairs off                +0.355 +0.055
+  adds                     +0.267 -0.269
