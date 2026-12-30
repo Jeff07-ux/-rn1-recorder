@@ -1,0 +1,15 @@
+CHOOSING, 24-25 December
+version           reward  fills fill result 30 min c a share       net pessimistic  net 60 s   net 2 h  net sold  pauses   hours
+base_300          546.08   1426            -826.23     -1.30   -280.15     -596.01   -107.08   -171.37   -866.91       0     0.0
+big_300           542.06   1345            -564.12     -0.94    -22.05     -335.34    -96.64    110.72   -588.21       0     0.0
+danger0.5_300     174.93    271            -365.95     -3.14   -191.02     -292.00    102.94   -234.04   -388.71   29307  5007.4
+danger1_300       285.37    473            -271.73     -1.43     13.64     -150.02     68.00   -339.19   -393.97   25082  4427.1
+danger2_300       386.11    636            -273.02     -1.04    113.09     -108.41     57.05   -158.17   -367.94   19047  3636.1
+danger4_300       449.29    795            -323.03     -0.97    126.25     -133.20     63.88   -158.73   -374.51   12281  2611.7
+gain by limit k: {'0.5': 89.13, '1.0': 293.78, '2.0': 393.24, '4.0': 406.4} -> k = 4
+states 934352, filled 0.0860% | fill chance, 0.5 = no knowledge: 0.949 | loss after a fill, correlation -0.015, mean loss +1.29 c, 1422 fills | orders under alarm at a random moment 30.84%
+     50 ms before the fill: alarm in 28.9% of 727 losing fills and 33.7% of 695 other fills; loss with alarm +0.84 c, without +0.63 c
+    100 ms before the fill: alarm in 28.1% of 727 losing fills and 33.2% of 695 other fills; loss with alarm +0.72 c, without +0.68 c
+    300 ms before the fill: alarm in 27.4% of 727 losing fills and 31.2% of 695 other fills; loss with alarm +1.17 c, without +0.49 c
+   1000 ms before the fill: alarm in 27.2% of 727 losing fills and 29.3% of 694 other fills; loss with alarm +1.65 c, without +0.32 c
+   5000 ms before the fill: alarm in 24.6% of 727 losing fills and 29.0% of 694 other fills; loss with alarm +1.08 c, without +0.56 c
