@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 151 (130.3 h of data).
-- **Reward:** $400.22 (pessimistic $162.11, optimistic $532.45).
-- **Fill PnL** (marked to mid): $-18.10 on 1,001 fills, $20,468 traded.
-- **Net:** $382.12, pessimistic $144.01. That is about $70 per day (pessimistic $27).
-- **Hours with a positive net:** 98 of 151.
+- **Hours replayed:** 152 (130.8 h of data).
+- **Reward:** $400.90 (pessimistic $162.38, optimistic $533.69).
+- **Fill PnL** (marked to mid): $-16.76 on 1,004 fills, $20,567 traded.
+- **Net:** $384.14, pessimistic $145.61. That is about $70 per day (pessimistic $27).
+- **Hours with a positive net:** 99 of 152.
 
-- **Open inventory now:** $246.37 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $371.18, pessimistic $133.07. Inventory at liquidation $235.43 against $246.37 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +76.42% (pessimistic +28.80%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,400 of bids.
+- **Open inventory now:** $171.36 across 11 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $373.67, pessimistic $135.14. Inventory at liquidation $160.89 against $171.36 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +76.83% (pessimistic +29.12%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.1 h of data).
-- **Reward:** $60.66 (pessimistic $23.59, optimistic $88.01).
-- **Fill PnL** (marked to mid): $10.93 on 118 fills, $3,223 traded.
-- **Net:** $71.59, pessimistic $34.52. That is about $82 per day (pessimistic $39).
+- **Hours replayed:** 24 (20.6 h of data).
+- **Reward:** $56.20 (pessimistic $21.67, optimistic $81.59).
+- **Fill PnL** (marked to mid): $0.76 on 114 fills, $3,064 traded.
+- **Net:** $56.96, pessimistic $22.43. That is about $66 per day (pessimistic $26).
 - **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/18 | 11 | 23 | 2.86 | -8.82 | -5.96 | -7.74 | -0.52 | 188 |
 | 20261227/19 | 10 | 10 | 24.34 | -0.88 | 23.47 | 3.46 | -1.20 | 185 |
 | 20261227/20 | 12 | 10 | 0.63 | 10.13 | 10.76 | 10.32 | -2.25 | 221 |
 | 20261227/20 | 10 | 1 | 0.40 | 1.17 | 1.57 | 1.33 | +0.50 | 222 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/21 | 13 | 3 | 1.37 | -3.28 | -1.90 | -2.78 | -2.00 | 177 |
 | 20261229/22 | 13 | 0 | 1.90 | 0.78 | 2.68 | 1.49 | +nan | 178 |
 | 20261229/23 | 13 | 2 | 0.64 | -3.94 | -3.30 | -3.70 | +0.00 | 246 |
+| 20261229/23 | 12 | 3 | 0.68 | 1.34 | 2.02 | 1.61 | +0.15 | 171 |
 
 ## Worst and best markets since start
 
@@ -80,17 +80,17 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Will the Houthis successfully target shipping by December 31, 2026? | 5.19 | -45.11 | -39.93 |
 | McEntee's Republican nomination odds dip to 5% by March 31? | 14.69 | -28.58 | -13.89 |
-| Cuban regime falls by June 30, 2027? | 6.92 | -19.06 | -12.14 |
+| Cuban regime falls by June 30, 2027? | 6.93 | -19.06 | -12.13 |
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
 | Will PPI YoY be 5.2% or less in December? | 2.74 | -12.00 | -9.26 |
 | McEntee's Republican nomination odds hit 12% by March 31? | 5.29 | -11.40 | -6.11 |
-| Will the US Section 232 tariff rate on Canadian primary aluminum be >20-40% on D | 4.98 | -7.88 | -2.90 |
+| Will the US Section 232 tariff rate on Canadian primary aluminum be >20-40% on D | 5.00 | -8.15 | -3.15 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 28.99 | -6.06 | 22.94 |
 | Will Trump veto the chip export bill? | 21.87 | 3.07 | 24.94 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 17.22 | 8.81 | 26.03 |
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 14.08 | 17.10 | 31.17 |
-| Will Frank Ocean release a new song in 2026? | 2.43 | 33.77 | 36.20 |
+| Will Frank Ocean release a new song in 2026? | 2.44 | 33.77 | 36.21 |
 | US strike on Cuba by December 31? | 27.26 | 15.84 | 43.10 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 15.92 | 38.48 | 54.40 |
 | O/U 7.5 Rounds | 8.30 | 83.21 | 91.50 |
