@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 152 (130.8 h of data).
-- **Reward:** $400.90 (pessimistic $162.38, optimistic $533.69).
-- **Fill PnL** (marked to mid): $-16.76 on 1,004 fills, $20,567 traded.
-- **Net:** $384.14, pessimistic $145.61. That is about $70 per day (pessimistic $27).
-- **Hours with a positive net:** 99 of 152.
+- **Hours replayed:** 153 (131.8 h of data).
+- **Reward:** $402.34 (pessimistic $163.05, optimistic $536.74).
+- **Fill PnL** (marked to mid): $-26.41 on 1,004 fills, $20,567 traded.
+- **Net:** $375.93, pessimistic $136.64. That is about $68 per day (pessimistic $25).
+- **Hours with a positive net:** 99 of 153.
 
-- **Open inventory now:** $171.36 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $373.67, pessimistic $135.14. Inventory at liquidation $160.89 against $171.36 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +76.83% (pessimistic +29.12%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
+- **Open inventory now:** $149.36 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $374.65, pessimistic $135.36. Inventory at liquidation $148.08 against $149.36 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +75.19% (pessimistic +27.33%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.6 h of data).
-- **Reward:** $56.20 (pessimistic $21.67, optimistic $81.59).
-- **Fill PnL** (marked to mid): $0.76 on 114 fills, $3,064 traded.
-- **Net:** $56.96, pessimistic $22.43. That is about $66 per day (pessimistic $26).
-- **Hours with a positive net:** 18 of 24.
+- **Reward:** $54.13 (pessimistic $20.79, optimistic $78.79).
+- **Fill PnL** (marked to mid): $-7.01 on 109 fills, $3,033 traded.
+- **Net:** $47.12, pessimistic $13.78. That is about $55 per day (pessimistic $16).
+- **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/19 | 10 | 10 | 24.34 | -0.88 | 23.47 | 3.46 | -1.20 | 185 |
 | 20261227/20 | 12 | 10 | 0.63 | 10.13 | 10.76 | 10.32 | -2.25 | 221 |
 | 20261227/20 | 10 | 1 | 0.40 | 1.17 | 1.57 | 1.33 | +0.50 | 222 |
 | 20261227/21 | 10 | 7 | 1.91 | 1.99 | 3.89 | 2.60 | +1.10 | 179 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261229/22 | 13 | 0 | 1.90 | 0.78 | 2.68 | 1.49 | +nan | 178 |
 | 20261229/23 | 13 | 2 | 0.64 | -3.94 | -3.30 | -3.70 | +0.00 | 246 |
 | 20261229/23 | 12 | 3 | 0.68 | 1.34 | 2.02 | 1.61 | +0.15 | 171 |
+| 20261230/00 | 12 | 0 | 1.44 | -9.65 | -8.21 | -8.98 | +nan | 149 |
 
 ## Worst and best markets since start
 
@@ -84,7 +84,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
 | Will PPI YoY be 5.2% or less in December? | 2.74 | -12.00 | -9.26 |
 | McEntee's Republican nomination odds hit 12% by March 31? | 5.29 | -11.40 | -6.11 |
-| Will the US Section 232 tariff rate on Canadian primary aluminum be >20-40% on D | 5.00 | -8.15 | -3.15 |
+| Will the US Section 232 tariff rate on Canadian primary aluminum be >20-40% on D | 5.04 | -8.15 | -3.11 |
 | Will India’s Unemployment Rate increase in December? | 2.76 | -5.50 | -2.74 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 28.99 | -6.06 | 22.94 |
 | Will Trump veto the chip export bill? | 21.87 | 3.07 | 24.94 |
