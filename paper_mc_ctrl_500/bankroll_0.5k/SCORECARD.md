@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 174 (150.1 h of data).
-- **Reward:** $382.35 (pessimistic $153.61, optimistic $510.86).
-- **Fill PnL** (marked to mid): $-129.32 on 943 fills, $18,517 traded.
-- **Net:** $253.04, pessimistic $24.29. That is about $40 per day (pessimistic $4).
-- **Hours with a positive net:** 106 of 174.
+- **Hours replayed:** 175 (151.1 h of data).
+- **Reward:** $384.98 (pessimistic $154.10, optimistic $512.65).
+- **Fill PnL** (marked to mid): $-129.21 on 949 fills, $18,715 traded.
+- **Net:** $255.78, pessimistic $24.90. That is about $41 per day (pessimistic $4).
+- **Hours with a positive net:** 107 of 175.
 
-- **Open inventory now:** $273.05 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $246.90, pessimistic $18.15. Inventory at liquidation $266.91 against $273.05 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +50.61% (pessimistic +4.86%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 14 markets with about $1,500 of bids.
+- **Open inventory now:** $253.39 across 12 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $252.17, pessimistic $21.29. Inventory at liquidation $249.78 against $253.39 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +51.16% (pessimistic +4.98%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $29.35 (pessimistic $10.89, optimistic $43.58).
-- **Fill PnL** (marked to mid): $-11.46 on 75 fills, $1,850 traded.
-- **Net:** $17.89, pessimistic $-0.57. That is about $21 per day (pessimistic $-1).
+- **Reward:** $30.23 (pessimistic $10.68, optimistic $42.52).
+- **Fill PnL** (marked to mid): $-11.40 on 81 fills, $2,048 traded.
+- **Net:** $18.83, pessimistic $-0.72. That is about $22 per day (pessimistic $-1).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/19 | 14 | 0 | 0.30 | -2.64 | -2.34 | -2.54 | +nan | 239 |
 | 20261228/19 | 14 | 9 | 3.76 | 2.93 | 6.69 | 4.45 | -0.19 | 336 |
 | 20261228/20 | 13 | 17 | 1.04 | 7.56 | 8.60 | 7.97 | +0.47 | 307 |
 | 20261228/21 | 14 | 2 | 0.98 | -1.99 | -1.01 | -1.54 | -1.20 | 312 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/15 | 15 | 1 | 0.11 | -8.36 | -8.25 | -8.33 | -0.50 | 220 |
 | 20261230/16 | 14 | 18 | 0.60 | 10.30 | 10.90 | 10.52 | +0.10 | 214 |
 | 20261230/17 | 14 | 4 | 1.45 | -10.24 | -8.80 | -9.65 | -1.33 | 273 |
+| 20261230/18 | 13 | 6 | 2.63 | 0.11 | 2.74 | 0.61 | -0.76 | 253 |
 
 ## Worst and best markets since start
 
@@ -87,10 +87,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Cuba effective ceasefire continues through December 31, 2026? | 2.30 | -6.21 | -3.91 |
 | Will South Korea’s 2026 Annual Inflation be between 2.7% and 2.9%? | 4.78 | -8.01 | -3.23 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 18.44 | -3.12 | 15.32 |
-| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 10.03 | 6.84 | 16.87 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 20.43 | -2.57 | 17.85 |
+| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 10.15 | 8.47 | 18.62 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 25.93 | -4.10 | 21.82 |
-| Israel x Iran ceasefire continues through January 31, 2027? | 2.41 | 28.15 | 30.56 |
+| Israel x Iran ceasefire continues through January 31, 2027? | 2.50 | 28.15 | 30.65 |
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 16.61 | 14.09 | 30.70 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 13.99 | 20.01 | 34.00 |
 | O/U 7.5 Rounds | 2.74 | 72.23 | 74.97 |
