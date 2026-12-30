@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 250 (215.3 h of data).
-- **Reward:** $1,053.96 (pessimistic $436.76, optimistic $1,460.14).
-- **Fill PnL** (marked to mid): $-599.23 on 2,414 fills, $47,065 traded.
-- **Net:** $454.73, pessimistic $-162.47. That is about $51 per day (pessimistic $-18).
-- **Hours with a positive net:** 149 of 250.
+- **Hours replayed:** 251 (216.3 h of data).
+- **Reward:** $1,056.09 (pessimistic $437.48, optimistic $1,463.04).
+- **Fill PnL** (marked to mid): $-612.00 on 2,419 fills, $47,252 traded.
+- **Net:** $444.09, pessimistic $-174.52. That is about $49 per day (pessimistic $-19).
+- **Hours with a positive net:** 149 of 251.
 
-- **Open inventory now:** $384.73 across 21 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $438.71, pessimistic $-178.49. Inventory at liquidation $368.71 against $384.73 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +45.47% (pessimistic -16.25%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,500 of bids.
+- **Open inventory now:** $463.94 across 22 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $426.48, pessimistic $-192.13. Inventory at liquidation $446.33 against $463.94 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +44.41% (pessimistic -17.45%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.6 h of data).
-- **Reward:** $72.06 (pessimistic $27.52, optimistic $103.05).
-- **Fill PnL** (marked to mid): $-66.19 on 124 fills, $2,904 traded.
-- **Net:** $5.87, pessimistic $-38.67. That is about $7 per day (pessimistic $-45).
+- **Reward:** $70.24 (pessimistic $26.67, optimistic $99.57).
+- **Fill PnL** (marked to mid): $-72.64 on 125 fills, $2,968 traded.
+- **Net:** $-2.41, pessimistic $-45.97. That is about $-3 per day (pessimistic $-54).
 - **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/13 | 22 | 3 | 0.36 | 0.88 | 1.24 | 1.01 | +0.04 | 485 |
 | 20261228/14 | 23 | 7 | 1.89 | 5.96 | 7.85 | 6.74 | +0.65 | 452 |
 | 20261228/15 | 24 | 23 | 1.83 | 19.61 | 21.44 | 20.26 | -0.38 | 394 |
 | 20261228/16 | 25 | 19 | 3.33 | -10.93 | -7.60 | -9.51 | -3.42 | 489 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/10 | 24 | 4 | 2.15 | -2.06 | 0.09 | -1.21 | +0.03 | 235 |
 | 20261230/11 | 25 | 12 | 3.70 | -7.56 | -3.86 | -6.10 | -3.34 | 308 |
 | 20261230/12 | 25 | 12 | 3.86 | -1.87 | 1.98 | -0.50 | +0.17 | 385 |
+| 20261230/13 | 23 | 5 | 2.13 | -12.77 | -10.63 | -12.04 | -2.86 | 464 |
 
 ## Worst and best markets since start
 
@@ -92,5 +92,5 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jake Paul win by decision? | 6.91 | 44.96 | 51.86 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 33.49 | 19.07 | 52.57 |
 | O/U 7.5 Rounds | 27.01 | 26.71 | 53.72 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 26.03 | 28.17 | 54.20 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 26.05 | 28.67 | 54.71 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 51.57 | 9.91 | 61.48 |
