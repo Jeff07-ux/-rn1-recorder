@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 334 (288.2 h of data).
-- **Reward:** $20,332.48 (pessimistic $9,210.21, optimistic $27,326.94).
-- **Fill PnL** (marked to mid): $-14,745.89 on 32,755 fills, $693,082 traded.
-- **Net:** $5,586.60, pessimistic $-5,535.68. That is about $465 per day (pessimistic $-461).
-- **Hours with a positive net:** 200 of 334.
+- **Hours replayed:** 335 (289.2 h of data).
+- **Reward:** $20,533.74 (pessimistic $9,291.85, optimistic $27,608.64).
+- **Fill PnL** (marked to mid): $-16,436.81 on 33,025 fills, $702,715 traded.
+- **Net:** $4,096.93, pessimistic $-7,144.97. That is about $340 per day (pessimistic $-593).
+- **Hours with a positive net:** 200 of 335.
 
-- **Open inventory now:** $138,951.22 across 2358 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-705.85, pessimistic $-11,828.13. Inventory at liquidation $132,658.77 against $138,951.22 at mid.
-- **Resting bids:** about $89,000 (100 shares on both sides of every pooled market).
+- **Open inventory now:** $140,111.91 across 2385 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $-2,135.43, pessimistic $-13,377.33. Inventory at liquidation $133,879.55 against $140,111.91 at mid.
+- **Resting bids:** about $91,400 (100 shares on both sides of every pooled market).
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $1,319.89 (pessimistic $561.92, optimistic $1,764.74).
-- **Fill PnL** (marked to mid): $223.45 on 2,334 fills, $48,924 traded.
-- **Net:** $1,543.34, pessimistic $785.37. That is about $1,788 per day (pessimistic $910).
-- **Hours with a positive net:** 17 of 24.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $1,494.51 (pessimistic $632.78, optimistic $2,009.40).
+- **Fill PnL** (marked to mid): $-1,450.68 on 2,569 fills, $58,089 traded.
+- **Net:** $43.83, pessimistic $-817.89. That is about $50 per day (pessimistic $-925).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/20 | 363 | 109 | 87.34 | -89.30 | -1.96 | -48.57 | -0.84 | 112,718 |
 | 20261228/21 | 398 | 76 | 89.59 | -178.53 | -88.94 | -136.23 | -2.38 | 112,685 |
 | 20261228/22 | 325 | 63 | 78.44 | -72.15 | 6.29 | -36.81 | -1.35 | 113,290 |
 | 20261228/23 | 331 | 108 | 104.43 | 50.07 | 154.50 | 98.64 | -1.15 | 113,388 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/17 | 344 | 146 | 104.33 | 90.94 | 195.27 | 137.63 | -2.38 | 131,085 |
 | 20261230/18 | 345 | 175 | 83.15 | 305.08 | 388.23 | 341.93 | -1.68 | 132,882 |
 | 20261230/19 | 343 | 156 | 153.95 | 471.60 | 625.55 | 535.89 | -2.73 | 138,951 |
+| 20261230/20 | 363 | 270 | 201.26 | -1,690.93 | -1,489.67 | -1,609.28 | -2.04 | 140,112 |
 
 ## Worst and best markets since start
 
@@ -80,17 +80,17 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Falcons vs. Commanders | 20.53 | -920.34 | -899.81 |
 | Will Aston Villa FC win on 2026-12-26? | 0.92 | -602.75 | -601.83 |
-| Spread: Chelsea FC (-1.5) | 13.48 | -599.72 | -586.24 |
+| Spread: Chelsea FC (-1.5) | 17.08 | -599.72 | -582.64 |
 | Commanders vs. Vikings | 4.78 | -580.35 | -575.57 |
 | Ipswich Town FC vs. Brentford FC: O/U 2.5 | 7.58 | -534.91 | -527.33 |
 | Spread: Raiders (-2.5) | 3.97 | -515.00 | -511.03 |
 | Cardinals vs. Saints: O/U 44.5 | 1.49 | -508.50 | -507.01 |
 | Hull City AFC vs. Leeds United FC: Both Teams to Score | 2.62 | -497.45 | -494.83 |
-| Spread: Oregon State (-1.5) | 8.06 | 499.50 | 507.56 |
 | Bills vs. Broncos: O/U 52.5 | 4.24 | 516.40 | 520.64 |
 | Spread: Washington (-9.5) | 5.63 | 519.43 | 525.06 |
 | Will Liverpool FC win on 2026-12-19? | 8.11 | 536.72 | 544.83 |
 | Spread: Seahawks (-3.5) | 5.45 | 598.24 | 603.69 |
+| Will Newcastle United FC win on 2026-12-30? | 2.82 | 612.99 | 615.81 |
 | Spread: Auburn (-14.5) | 7.00 | 639.41 | 646.41 |
 | Bills vs. Broncos | 4.13 | 650.43 | 654.56 |
 | Chargers vs. Dolphins | 13.84 | 672.20 | 686.03 |

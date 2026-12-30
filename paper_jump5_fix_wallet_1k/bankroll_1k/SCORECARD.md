@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 250 (215.3 h of data).
-- **Reward:** $965.43 (pessimistic $394.88, optimistic $1,370.48).
-- **Fill PnL** (marked to mid): $-537.01 on 2,311 fills, $44,979 traded.
-- **Net:** $428.42, pessimistic $-142.12. That is about $48 per day (pessimistic $-16).
-- **Hours with a positive net:** 152 of 250.
+- **Hours replayed:** 251 (216.3 h of data).
+- **Reward:** $969.07 (pessimistic $396.29, optimistic $1,375.98).
+- **Fill PnL** (marked to mid): $-560.50 on 2,323 fills, $45,274 traded.
+- **Net:** $408.58, pessimistic $-164.21. That is about $45 per day (pessimistic $-18).
+- **Hours with a positive net:** 152 of 251.
 
-- **Open inventory now:** $319.21 across 24 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $416.88, pessimistic $-153.66. Inventory at liquidation $307.67 against $319.21 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +42.84% (pessimistic -14.21%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,500 of bids.
+- **Open inventory now:** $365.58 across 26 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $388.73, pessimistic $-184.06. Inventory at liquidation $345.73 against $365.58 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +40.86% (pessimistic -16.42%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $75.95 (pessimistic $28.66, optimistic $107.96).
-- **Fill PnL** (marked to mid): $-53.04 on 139 fills, $3,168 traded.
-- **Net:** $22.91, pessimistic $-24.38. That is about $27 per day (pessimistic $-28).
-- **Hours with a positive net:** 16 of 24.
+- **Hours replayed:** 24 (21.2 h of data).
+- **Reward:** $78.14 (pessimistic $29.53, optimistic $111.15).
+- **Fill PnL** (marked to mid): $-77.07 on 150 fills, $3,450 traded.
+- **Net:** $1.07, pessimistic $-47.54. That is about $1 per day (pessimistic $-54).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/20 | 21 | 3 | 5.86 | -2.67 | 3.18 | -0.30 | +0.49 | 464 |
 | 20261228/21 | 24 | 9 | 5.94 | -4.54 | 1.40 | -2.12 | -1.84 | 356 |
 | 20261228/22 | 19 | 5 | 7.16 | -2.84 | 4.32 | 0.25 | -0.38 | 303 |
 | 20261228/23 | 19 | 5 | 6.11 | -0.20 | 5.91 | 2.29 | -3.50 | 314 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/17 | 25 | 17 | 5.31 | -0.01 | 5.29 | 2.26 | +0.33 | 339 |
 | 20261230/18 | 24 | 6 | 5.74 | -0.59 | 5.15 | 2.00 | +0.04 | 299 |
 | 20261230/19 | 25 | 6 | 3.63 | -2.13 | 1.50 | -0.65 | -1.15 | 319 |
+| 20261230/20 | 25 | 12 | 3.64 | -23.49 | -19.84 | -22.08 | -2.69 | 366 |
 
 ## Worst and best markets since start
 
@@ -86,11 +86,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.56 | -20.00 | -19.44 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 8.09 | -25.64 | -17.55 |
 | Will SpaceX have between 100-119 launches in 2027? | 0.83 | -16.50 | -15.67 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 22.47 | 5.29 | 27.76 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 16.60 | 16.79 | 33.39 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 22.64 | 5.29 | 27.93 |
+| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 16.65 | 16.79 | 33.44 |
 | O/U 7.5 Rounds | 28.06 | 17.40 | 45.47 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 13.26 | 34.07 | 47.34 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 35.16 | 13.36 | 48.52 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 19.53 | 36.83 | 56.36 |
 | Will Spider-Man die in Avengers: Doomsday? | 12.53 | 54.63 | 67.16 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 24.41 | 51.79 | 76.20 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 24.41 | 51.79 | 76.21 |
