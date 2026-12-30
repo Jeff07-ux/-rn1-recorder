@@ -4,33 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 177 (176.8 h of data).
-- **Reward:** $175.56 (pessimistic $54.56, optimistic $198.04).
-- **Fill PnL** (marked to mid): $-17.65 on 357 fills, $7,370 traded.
-- **Net:** $157.91, pessimistic $36.90. That is about $21 per day (pessimistic $5).
-- **Hours with a positive net:** 138 of 177.
+- **Hours replayed:** 183 (182.5 h of data).
+- **Reward:** $180.00 (pessimistic $56.05, optimistic $203.29).
+- **Fill PnL** (marked to mid): $-26.90 on 365 fills, $7,593 traded.
+- **Net:** $153.09, pessimistic $29.15. That is about $20 per day (pessimistic $4).
+- **Hours with a positive net:** 141 of 183.
 
-- **Open inventory now:** $232.57 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $156.03, pessimistic $35.02. Inventory at liquidation $230.69 against $232.57 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +31.58% (pessimistic +7.38%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
+- **Open inventory now:** $317.06 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $150.59, pessimistic $26.65. Inventory at liquidation $314.56 against $317.06 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +30.62% (pessimistic +5.83%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (23.0 h of data).
-- **Reward:** $36.10 (pessimistic $10.54, optimistic $41.68).
-- **Fill PnL** (marked to mid): $-2.26 on 38 fills, $971 traded.
-- **Net:** $33.83, pessimistic $8.28. That is about $35 per day (pessimistic $9).
-- **Hours with a positive net:** 20 of 24.
+- **Hours replayed:** 24 (22.6 h of data).
+- **Reward:** $19.00 (pessimistic $5.14, optimistic $19.74).
+- **Fill PnL** (marked to mid): $-12.67 on 14 fills, $438 traded.
+- **Net:** $6.33, pessimistic $-7.53. That is about $7 per day (pessimistic $-8).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/20 | 7 | 17 | 0.04 | -0.96 | -0.92 | -0.96 | -2.26 | 315 |
-| 20261227/21 | 7 | 0 | 0.72 | -0.50 | 0.22 | -0.42 | +nan | 315 |
-| 20261227/22 | 7 | 0 | 1.24 | -1.08 | 0.15 | -0.67 | +nan | 249 |
-| 20261227/23 | 8 | 0 | 1.47 | 1.15 | 2.62 | 1.42 | +nan | 250 |
-| 20261228/00 | 8 | 3 | 1.42 | -3.17 | -1.75 | -2.95 | -0.33 | 157 |
-| 20261228/01 | 9 | 2 | 1.40 | -0.44 | 0.96 | 0.17 | -0.05 | 250 |
 | 20261228/02 | 7 | 0 | 0.21 | -2.90 | -2.69 | -2.84 | +nan | 244 |
 | 20261228/08 | 8 | 22 | 2.45 | 1.56 | 4.02 | 2.53 | -1.06 | 248 |
 | 20261228/09 | 8 | 10 | 0.61 | 1.19 | 1.80 | 1.35 | +0.17 | 323 |
@@ -73,24 +67,30 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/04 | 7 | 0 | 2.13 | -2.29 | -0.16 | -2.14 | +nan | 203 |
 | 20261230/05 | 7 | 3 | 0.63 | -0.07 | 0.55 | 0.17 | -1.80 | 233 |
 | 20261230/06 | 6 | 0 | 0.25 | 0.00 | 0.25 | 0.07 | +nan | 233 |
+| 20261230/07 | 6 | 0 | 0.08 | -1.46 | -1.39 | -1.45 | +nan | 119 |
+| 20261230/08 | 7 | 1 | 2.57 | -0.48 | 2.09 | 0.58 | +0.65 | 210 |
+| 20261230/09 | 6 | 0 | 0.30 | -0.51 | -0.21 | -0.42 | +nan | 210 |
+| 20261230/10 | 7 | 0 | 0.20 | 0.25 | 0.45 | 0.28 | +nan | 210 |
+| 20261230/11 | 7 | 2 | 0.71 | -8.28 | -7.57 | -8.12 | -2.25 | 292 |
+| 20261230/12 | 7 | 5 | 0.58 | 1.24 | 1.81 | 1.38 | -0.47 | 317 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 4.22 | -21.27 | -17.04 |
+| Will the average Ornn H200 rental price in January 2027 be above $4.00? | 1.00 | -7.92 | -6.91 |
 | Will Artemis III launch by June 30, 2027? | 0.22 | -6.00 | -5.78 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.75? | 3.84 | -9.44 | -5.59 |
-| US x Cuba effective ceasefire continues through December 30, 2026? | 8.77 | -12.60 | -3.83 |
+| US x Cuba effective ceasefire continues through December 30, 2026? | 8.86 | -12.60 | -3.74 |
 | Pete Hegseth out as Secretary of Defense by January 31, 2027? | 0.62 | -3.50 | -2.88 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 0.90 | -3.40 | -2.50 |
 | US x Iran effective ceasefire continues through December 25, 2026? | 0.76 | -3.00 | -2.24 |
-| Will voter turnout in the first round of the 2026 Serbia presidential election b | 0.04 | -1.66 | -1.62 |
-| Will Dejan Šoškić be the next Prime Minister of Serbia? | 4.76 | 0.70 | 5.46 |
+| Will the median home value in Miami be between $851,000 and $870,000 on December | 5.76 | 0.00 | 5.76 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 5.38 | 0.49 | 5.87 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
-| Miguel Díaz-Canel out as President of Cuba by December 31? | 4.59 | 4.45 | 9.04 |
+| Miguel Díaz-Canel out as President of Cuba by December 31? | 4.65 | 4.49 | 9.14 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
-| Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.51 | 12.34 | 16.85 |
-| Will the U.S. invade Cuba in 2026? | 3.05 | 23.60 | 26.65 |
+| Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.52 | 12.14 | 16.66 |
+| Will the U.S. invade Cuba in 2026? | 3.15 | 23.70 | 26.85 |
 | US x Cuba effective ceasefire continues through December 29, 2026? | 14.77 | 17.87 | 32.65 |
