@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 157 (135.8 h of data).
-- **Reward:** $228.47 (pessimistic $90.98, optimistic $258.76).
-- **Fill PnL** (marked to mid): $-68.22 on 44 fills, $378 traded.
-- **Net:** $160.26, pessimistic $22.76. That is about $28 per day (pessimistic $4).
-- **Hours with a positive net:** 146 of 157.
+- **Hours replayed:** 159 (136.9 h of data).
+- **Reward:** $229.70 (pessimistic $91.49, optimistic $260.33).
+- **Fill PnL** (marked to mid): $-67.96 on 44 fills, $378 traded.
+- **Net:** $161.73, pessimistic $23.52. That is about $28 per day (pessimistic $4).
+- **Hours with a positive net:** 148 of 159.
 
-- **Open inventory now:** $2.52 across 1 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $160.06, pessimistic $22.56. Inventory at liquidation $2.32 against $2.52 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +32.05% (pessimistic +4.55%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $2.77 across 1 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $161.58, pessimistic $23.37. Inventory at liquidation $2.62 against $2.77 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +32.35% (pessimistic +4.70%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.5 h of data).
-- **Reward:** $38.38 (pessimistic $13.19, optimistic $35.67).
-- **Fill PnL** (marked to mid): $-1.44 on 3 fills, $9 traded.
-- **Net:** $36.94, pessimistic $11.75. That is about $41 per day (pessimistic $13).
+- **Hours replayed:** 24 (20.6 h of data).
+- **Reward:** $35.71 (pessimistic $12.86, optimistic $34.69).
+- **Fill PnL** (marked to mid): $-0.86 on 2 fills, $3 traded.
+- **Net:** $34.86, pessimistic $12.00. That is about $41 per day (pessimistic $14).
 - **Hours with a positive net:** 23 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/23 | 5 | 0 | 3.17 | 0.00 | 3.17 | 0.51 | +nan | 0 |
-| 20261228/00 | 5 | 0 | 1.65 | 0.00 | 1.65 | 0.38 | +nan | 0 |
 | 20261228/01 | 5 | 0 | 1.41 | 0.00 | 1.41 | 0.43 | +nan | 0 |
 | 20261228/02 | 5 | 0 | 0.03 | 0.00 | 0.03 | 0.01 | +nan | 0 |
 | 20261228/08 | 5 | 0 | 0.49 | 0.00 | 0.49 | 0.20 | +nan | 0 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/01 | 5 | 0 | 3.45 | 0.00 | 3.45 | 2.27 | +nan | 3 |
 | 20261230/02 | 4 | 0 | 0.36 | 0.00 | 0.36 | 0.12 | +nan | 3 |
 | 20261230/03 | 4 | 0 | 1.33 | 0.00 | 1.33 | 0.59 | +nan | 3 |
+| 20261230/04 | 5 | 0 | 1.21 | 0.25 | 1.46 | 0.75 | +nan | 3 |
+| 20261230/04 | 4 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 3 |
 
 ## Worst and best markets since start
 
@@ -93,4 +93,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 7.02 | 0.13 | 7.15 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 6.77 | 0.89 | 7.66 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 8.67 | 0.00 | 8.67 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 23.65 | 9.37 | 33.02 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 24.03 | 9.37 | 33.40 |

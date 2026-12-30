@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 263 (226.4 h of data).
-- **Reward:** $398.89 (pessimistic $166.79, optimistic $549.86).
-- **Fill PnL** (marked to mid): $-241.60 on 969 fills, $17,156 traded.
-- **Net:** $157.30, pessimistic $-74.81. That is about $17 per day (pessimistic $-8).
-- **Hours with a positive net:** 153 of 263.
+- **Hours replayed:** 265 (227.5 h of data).
+- **Reward:** $399.06 (pessimistic $166.85, optimistic $550.17).
+- **Fill PnL** (marked to mid): $-239.80 on 970 fills, $17,156 traded.
+- **Net:** $159.26, pessimistic $-72.94. That is about $17 per day (pessimistic $-8).
+- **Hours with a positive net:** 155 of 265.
 
-- **Open inventory now:** $983.29 across 39 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $133.70, pessimistic $-98.41. Inventory at liquidation $959.69 against $983.29 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.73% (pessimistic -7.48%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
+- **Open inventory now:** $985.05 across 39 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $135.72, pessimistic $-96.48. Inventory at liquidation $961.51 against $985.05 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.93% (pessimistic -7.29%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $5.33 (pessimistic $2.25, optimistic $7.73).
-- **Fill PnL** (marked to mid): $33.81 on 8 fills, $288 traded.
-- **Net:** $39.14, pessimistic $36.06. That is about $45 per day (pessimistic $41).
+- **Hours replayed:** 24 (20.6 h of data).
+- **Reward:** $5.33 (pessimistic $2.25, optimistic $7.79).
+- **Fill PnL** (marked to mid): $35.55 on 9 fills, $288 traded.
+- **Net:** $40.87, pessimistic $37.80. That is about $48 per day (pessimistic $44).
 - **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/22 | 13 | 3 | 0.85 | -0.58 | 0.27 | -0.27 | -2.55 | 838 |
-| 20261227/23 | 12 | 4 | 0.99 | -1.90 | -0.91 | -1.57 | -1.00 | 865 |
 | 20261228/00 | 12 | 3 | 0.72 | -0.36 | 0.36 | -0.12 | +2.87 | 882 |
 | 20261228/01 | 14 | 1 | 0.90 | -2.18 | -1.28 | -1.90 | +0.50 | 895 |
 | 20261228/02 | 13 | 2 | 0.17 | -0.90 | -0.72 | -0.84 | -0.50 | 878 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/01 | 5 | 2 | 0.19 | 4.53 | 4.73 | 4.61 | +0.59 | 980 |
 | 20261230/02 | 5 | 0 | 0.12 | 0.11 | 0.23 | 0.16 | +nan | 980 |
 | 20261230/03 | 6 | 0 | 0.15 | 3.38 | 3.53 | 3.44 | +nan | 983 |
+| 20261230/04 | 6 | 1 | 0.15 | 1.80 | 1.96 | 1.86 | +0.50 | 985 |
+| 20261230/04 | 6 | 0 | 0.01 | 0.00 | 0.01 | 0.00 | +nan | 985 |
 
 ## Worst and best markets since start
 
@@ -88,7 +88,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 6.33 | -16.91 | -10.58 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 24.73 | -2.05 | 22.69 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 10.87 | 12.67 | 23.54 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 11.03 | 14.42 | 25.44 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |
 | O/U 7.5 Rounds | 12.56 | 17.10 | 29.65 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 27.23 | 8.16 | 35.39 |

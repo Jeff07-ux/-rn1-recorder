@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 262 (225.4 h of data).
-- **Reward:** $711.12 (pessimistic $310.75, optimistic $973.92).
-- **Fill PnL** (marked to mid): $-565.52 on 2,146 fills, $35,538 traded.
-- **Net:** $145.60, pessimistic $-254.77. That is about $16 per day (pessimistic $-27).
-- **Hours with a positive net:** 147 of 262.
+- **Hours replayed:** 264 (226.5 h of data).
+- **Reward:** $711.29 (pessimistic $310.80, optimistic $974.11).
+- **Fill PnL** (marked to mid): $-564.45 on 2,147 fills, $35,590 traded.
+- **Net:** $146.84, pessimistic $-253.65. That is about $16 per day (pessimistic $-27).
+- **Hours with a positive net:** 149 of 264.
 
-- **Open inventory now:** $922.78 across 51 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $80.48, pessimistic $-319.89. Inventory at liquidation $857.66 against $922.78 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +14.56% (pessimistic -25.48%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
+- **Open inventory now:** $915.45 across 51 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $81.75, pessimistic $-318.74. Inventory at liquidation $850.36 against $915.45 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +14.68% (pessimistic -25.37%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.0 h of data).
-- **Reward:** $6.42 (pessimistic $2.25, optimistic $9.33).
-- **Fill PnL** (marked to mid): $-20.36 on 63 fills, $1,199 traded.
-- **Net:** $-13.94, pessimistic $-18.11. That is about $-16 per day (pessimistic $-21).
-- **Hours with a positive net:** 9 of 24.
+- **Hours replayed:** 24 (20.6 h of data).
+- **Reward:** $6.33 (pessimistic $2.21, optimistic $9.13).
+- **Fill PnL** (marked to mid): $-21.73 on 59 fills, $1,146 traded.
+- **Net:** $-15.40, pessimistic $-19.52. That is about $-18 per day (pessimistic $-23).
+- **Hours with a positive net:** 10 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261227/22 | 15 | 14 | 0.93 | -3.55 | -2.62 | -3.21 | -1.82 | 910 |
-| 20261227/23 | 13 | 16 | 0.98 | -3.27 | -2.28 | -2.90 | -1.98 | 876 |
 | 20261228/00 | 13 | 15 | 1.44 | -3.44 | -2.00 | -2.91 | -0.45 | 851 |
 | 20261228/01 | 15 | 12 | 1.01 | 0.87 | 1.88 | 1.22 | +0.53 | 883 |
 | 20261228/02 | 14 | 1 | 0.21 | -0.43 | -0.21 | -0.34 | +0.50 | 878 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/01 | 6 | 5 | 0.71 | 0.53 | 1.24 | 0.75 | -0.00 | 949 |
 | 20261230/02 | 5 | 2 | 0.32 | -1.65 | -1.33 | -1.55 | +1.00 | 946 |
 | 20261230/03 | 7 | 3 | 0.16 | -1.40 | -1.24 | -1.35 | -2.00 | 923 |
+| 20261230/04 | 7 | 1 | 0.16 | 1.06 | 1.23 | 1.11 | +1.00 | 915 |
+| 20261230/04 | 6 | 0 | 0.01 | 0.00 | 0.01 | 0.00 | +nan | 915 |
 
 ## Worst and best markets since start
 
@@ -82,7 +82,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 5.24 | -33.68 | -28.43 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 18.93 | -42.82 | -23.90 |
 | Will Spider-Man die in Avengers: Doomsday? | 24.51 | -47.93 | -23.42 |
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 17.29 | -40.15 | -22.86 |
+| Will David Lisnard win the most votes in the first round of the 2027 French pres | 17.29 | -40.70 | -23.41 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 9.79 | -30.93 | -21.14 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 2.92 | -24.00 | -21.08 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 1.78 | -21.16 | -19.38 |
