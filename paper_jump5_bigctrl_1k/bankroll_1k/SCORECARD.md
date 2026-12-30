@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 244 (210.2 h of data).
-- **Reward:** $1,050.50 (pessimistic $436.46, optimistic $1,464.52).
-- **Fill PnL** (marked to mid): $-661.74 on 2,527 fills, $49,365 traded.
-- **Net:** $388.77, pessimistic $-225.28. That is about $44 per day (pessimistic $-26).
-- **Hours with a positive net:** 143 of 244.
+- **Hours replayed:** 245 (211.2 h of data).
+- **Reward:** $1,053.80 (pessimistic $437.75, optimistic $1,469.01).
+- **Fill PnL** (marked to mid): $-656.92 on 2,533 fills, $49,557 traded.
+- **Net:** $396.88, pessimistic $-219.17. That is about $45 per day (pessimistic $-25).
+- **Hours with a positive net:** 144 of 245.
 
-- **Open inventory now:** $352.40 across 18 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $383.91, pessimistic $-230.14. Inventory at liquidation $347.54 against $352.40 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +38.88% (pessimistic -22.53%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,200 of bids.
+- **Open inventory now:** $362.92 across 18 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $389.69, pessimistic $-226.36. Inventory at liquidation $355.73 against $362.92 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +39.69% (pessimistic -21.92%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $72.89 (pessimistic $28.39, optimistic $106.49).
-- **Fill PnL** (marked to mid): $-34.48 on 134 fills, $3,241 traded.
-- **Net:** $38.40, pessimistic $-6.09. That is about $45 per day (pessimistic $-7).
-- **Hours with a positive net:** 14 of 24.
+- **Reward:** $72.82 (pessimistic $28.37, optimistic $105.52).
+- **Fill PnL** (marked to mid): $-25.43 on 138 fills, $3,410 traded.
+- **Net:** $47.39, pessimistic $2.93. That is about $56 per day (pessimistic $3).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/18 | 25 | 11 | 10.47 | -3.12 | 7.35 | 1.39 | -2.61 | 503 |
 | 20261228/19 | 23 | 0 | 1.38 | 2.55 | 3.93 | 3.11 | +nan | 506 |
 | 20261228/19 | 22 | 13 | 7.84 | 3.65 | 11.49 | 7.15 | -1.25 | 470 |
 | 20261228/20 | 21 | 10 | 5.20 | 1.74 | 6.93 | 3.85 | +0.42 | 531 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/15 | 24 | 8 | 1.29 | 10.26 | 11.55 | 10.72 | -0.66 | 442 |
 | 20261230/15 | 23 | 0 | 0.30 | -4.60 | -4.29 | -4.49 | +nan | 437 |
 | 20261230/16 | 22 | 2 | 3.64 | -7.08 | -3.45 | -5.59 | -0.07 | 352 |
+| 20261230/17 | 23 | 6 | 3.30 | 4.82 | 8.12 | 6.11 | +0.22 | 363 |
 
 ## Worst and best markets since start
 
@@ -88,7 +88,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 9.20 | -28.65 | -19.45 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 23.46 | 12.26 | 35.72 |
 | Will Spider-Man die in Avengers: Doomsday? | 5.58 | 30.25 | 35.83 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 16.17 | 21.41 | 37.58 |
+| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 16.23 | 21.41 | 37.64 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 33.07 | 9.32 | 42.39 |
 | O/U 7.5 Rounds | 28.67 | 17.40 | 46.07 |
 | Will Jake Paul win by decision? | 7.15 | 44.96 | 52.10 |
