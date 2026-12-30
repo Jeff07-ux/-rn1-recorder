@@ -2300,3 +2300,5 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-30T00:20:13Z,B,214,buy,"No Will the price of Bitcoin be above $50,000 on December 30?",20,0.95047,0.93314,,223,1798650000
 2026-12-30T00:33:56Z,B,214,buy,"Yes Will the price of Bitcoin be above $48,000 on December 30?",11,0.5225,0.51461,,1046,1798650000
 2026-12-30T00:34:01Z,B,214,buy,"Yes Will the price of Bitcoin be above $48,000 on December 30?",9,0.5225,0.51038,,1051,1798650000
+2026-12-30T03:33:52Z,A,215,buy,"Yes Will the price of Bitcoin be above $48,000 on December 30?",10,0.57245,0.55083,,2,1798650000
+2026-12-30T03:33:52Z,A,215,buy,"No Will the price of Bitcoin be above $50,000 on December 30?",10,0.96038,0.95748,,2,1798650000
