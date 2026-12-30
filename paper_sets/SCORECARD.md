@@ -1,6 +1,6 @@
 # Range sets, four paper accounts of $500
 
-No real orders. Last update 2026-12-30T23:24 UTC. Running since 2026-12-24T02:56, 6 full days finished. Hours with all prices: 149.7, without: 14.8.
+No real orders. Last update 2026-12-30T23:54 UTC. Running since 2026-12-24T02:56, 6 full days finished. Hours with all prices: 150.2, without: 14.8.
 
 A: set looks cheap. B: the same + first side 1c under the Binance fair price. C: random start + Binance rule. D: A + merging (Yes + No of the same market held in complete sets become $1 at once), added on 2026-12-24. Rules: sets_account.py, fixed on 2026-12-24.
 
@@ -8,8 +8,8 @@ A: set looks cheap. B: the same + first side 1c under the Binance fair price. C:
 
 | Account | Finished profit $ | Average full day $ (95% range) | Same days in the backtest $ | Sets started | Bought something | Full sets | Single sides (cost $) | Offer gone | Cash $ | Open sets |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A | **-2.55** | -0.85 (-3.80 to +1.90) | +11.25 (19 test days: +6.53) | 253 | 138 | 127 | 9 (-17.55) | 73 | 168.82 | 12 |
-| B | **-9.34** | -1.97 (-4.36 to +0.29) | +14.07 (19 test days: +11.80) | 253 | 146 | 134 | 11 (-24.47) | 144 | 182.79 | 12 |
+| A | **-2.55** | -0.85 (-3.80 to +1.90) | +11.25 (19 test days: +6.53) | 254 | 139 | 128 | 9 (-17.55) | 74 | 163.85 | 13 |
+| B | **-9.34** | -1.97 (-4.36 to +0.29) | +14.07 (19 test days: +11.80) | 254 | 147 | 135 | 11 (-24.47) | 145 | 177.85 | 13 |
 | C | **-20.31** | -3.32 (-6.39 to -0.82) | +11.35 (19 test days: +9.73) | 280 | 107 | 86 | 21 (-30.79) | 131 | 479.69 | 0 |
 | D | **-26.11** | -1.53 (-5.06 to +1.70) | +11.00 (19 test days: +9.85) | 161 | 161 | 146 | 15 (-32.67) | 76 | 473.89 | 0 |
 
