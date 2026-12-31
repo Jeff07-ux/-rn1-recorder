@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261217/17.
 
 ## Since start
-- **Hours replayed:** 357 (308.5 h of data).
-- **Reward:** $2,867.58 (pessimistic $1,345.20, optimistic $3,711.36).
-- **Fill PnL** (marked to mid): $-1,441.09 on 4,494 fills, $89,276 traded.
-- **Net:** $1,426.49, pessimistic $-95.89. That is about $111 per day (pessimistic $-7).
-- **Hours with a positive net:** 214 of 357.
+- **Hours replayed:** 358 (309.5 h of data).
+- **Reward:** $2,868.15 (pessimistic $1,345.41, optimistic $3,712.23).
+- **Fill PnL** (marked to mid): $-1,406.40 on 4,505 fills, $89,482 traded.
+- **Net:** $1,461.75, pessimistic $-60.99. That is about $113 per day (pessimistic $-5).
+- **Hours with a positive net:** 215 of 358.
 
-- **Open inventory now:** $5,161.22 across 136 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,035.77, pessimistic $-486.61. Inventory at liquidation $4,770.50 against $5,161.22 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +28.53% (pessimistic -1.92%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $1,000 of bids.
+- **Open inventory now:** $5,198.80 across 136 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,090.31, pessimistic $-432.43. Inventory at liquidation $4,827.36 against $5,198.80 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +29.23% (pessimistic -1.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.3 h of data).
-- **Reward:** $8.90 (pessimistic $3.21, optimistic $12.49).
-- **Fill PnL** (marked to mid): $-2.36 on 96 fills, $2,660 traded.
-- **Net:** $6.54, pessimistic $0.86. That is about $7 per day (pessimistic $1).
-- **Hours with a positive net:** 15 of 24.
+- **Reward:** $9.24 (pessimistic $3.35, optimistic $13.10).
+- **Fill PnL** (marked to mid): $32.80 on 107 fills, $2,866 traded.
+- **Net:** $42.04, pessimistic $36.15. That is about $47 per day (pessimistic $41).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/23 | 7 | 0 | 0.25 | -10.91 | -10.65 | -10.82 | +nan | 5,104 |
 | 20261229/23 | 6 | 0 | 0.10 | 8.51 | 8.61 | 8.55 | +nan | 5,113 |
 | 20261230/00 | 6 | 0 | 0.22 | -11.91 | -11.69 | -11.83 | +nan | 5,101 |
 | 20261230/01 | 9 | 11 | 1.71 | 5.62 | 7.32 | 6.40 | -1.21 | 5,038 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/16 | 7 | 1 | 0.19 | 8.84 | 9.02 | 8.90 | -1.50 | 5,143 |
 | 20261231/17 | 7 | 2 | 0.29 | -8.16 | -7.87 | -8.05 | +1.00 | 5,169 |
 | 20261231/18 | 7 | 10 | 0.41 | 21.80 | 22.21 | 21.94 | -0.65 | 5,161 |
+| 20261231/19 | 8 | 11 | 0.57 | 34.69 | 35.26 | 34.90 | +0.47 | 5,199 |
 
 ## Worst and best markets since start
 
@@ -87,7 +87,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Avengers: Doomsday have the best domestic opening week in 2026? | 24.93 | -89.50 | -64.57 |
 | Will "Zero A.D." gross at least $4M on its 2nd weekend? | 17.48 | -75.61 | -58.13 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m and 360m? | 173.61 | -74.74 | 98.87 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 46.22 | 60.60 | 106.81 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 46.54 | 66.48 | 113.02 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 21.34 | 92.49 | 113.83 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 37.38 | 84.97 | 122.35 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 6.00 | 123.29 | 129.30 |
