@@ -167,8 +167,6 @@ class ChainCollector:
             row = decode_ctf_leg(l, rt)
             if not row:
                 continue
-            if active_conditions and row["cond"] not in active_conditions:
-                continue
             if self._mark_seen((row["tx"], row["log_idx"])):
                 legs.append(row)
 
