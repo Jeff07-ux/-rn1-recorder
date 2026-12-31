@@ -2603,3 +2603,16 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-31T01:00:34Z,B,262,buy,"No Will the price of Bitcoin be above $52,000 on December 31?",15,0.61737,0.6317,,10,1798736400
 2026-12-31T01:00:34Z,B,262,buy,"Yes Will the price of Bitcoin be above $54,000 on December 31?",15,0.08477,0.05788,,10,1798736400
 2026-12-31T01:01:30Z,B,262,buy,"Yes Will the price of Bitcoin be between $52,000 and $54,000 on December 31?",15,0.28603,0.298,,66,1798736400
+2026-12-31T02:11:02Z,A,245,sell,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 31?",5,0.74813,,1.42821,14401,1798736400
+2026-12-31T02:11:02Z,A,245,sell,"No Will the price of Bitcoin be above $50,000 on December 31?",5,0.26803,,-2.02091,14401,1798736400
+2026-12-31T02:11:02Z,A,245,done,,5,,,-0.5927,14401,1798736400
+2026-12-31T02:11:02Z,A,246,sell,"No Will the price of Bitcoin be above $50,000 on December 31?",20,0.26654,,-7.3159,14401,1798736400
+2026-12-31T02:11:02Z,A,246,sell,"Yes Will the price of Bitcoin be above $52,000 on December 31?",20,0.23718,,3.40121,14401,1798736400
+2026-12-31T02:11:02Z,A,246,done,,20,,,-3.91469,14401,1798736400
+2026-12-31T02:11:02Z,A,262,buy,"Yes Will the price of Bitcoin be between $52,000 and $54,000 on December 31?",20,0.22229,0.21755,,4238,1798736400
+2026-12-31T02:11:02Z,A,262,buy,"Yes Will the price of Bitcoin be above $54,000 on December 31?",20,0.03635,0.02744,,4238,1798736400
+2026-12-31T02:11:02Z,A,263,buy,"Yes Will the price of Bitcoin be between $54,000 and $56,000 on December 31?",5,0.03433,0.02649,,4215,1798736400
+2026-12-31T02:11:02Z,A,263,buy,"Yes Will the price of Bitcoin be above $56,000 on December 31?",5,0.00707,0.00095,,4215,1798736400
+2026-12-31T02:11:02Z,B,245,sell,"No Will the price of Bitcoin be between $48,000 and $50,000 on December 31?",20,0.74813,,4.20276,14401,1798736400
+2026-12-31T02:11:02Z,B,245,sell,"No Will the price of Bitcoin be above $50,000 on December 31?",20,0.26803,,-6.4878,14401,1798736400
+2026-12-31T02:11:02Z,B,245,done,,20,,,-2.28504,14401,1798736400
