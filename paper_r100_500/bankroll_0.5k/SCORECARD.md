@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 287 (248.1 h of data).
-- **Reward:** $137.75 (pessimistic $59.12, optimistic $194.18).
+- **Hours replayed:** 288 (249.1 h of data).
+- **Reward:** $137.76 (pessimistic $59.13, optimistic $194.19).
 - **Fill PnL** (marked to mid): $-74.75 on 432 fills, $8,424 traded.
-- **Net:** $63.00, pessimistic $-15.63. That is about $6 per day (pessimistic $-2).
-- **Hours with a positive net:** 175 of 287.
+- **Net:** $63.01, pessimistic $-15.62. That is about $6 per day (pessimistic $-2).
+- **Hours with a positive net:** 176 of 288.
 
 - **Open inventory now:** $478.89 across 17 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $55.28, pessimistic $-23.35. Inventory at liquidation $471.17 against $478.89 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +12.60% (pessimistic -3.13%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $55.29, pessimistic $-23.34. Inventory at liquidation $471.17 against $478.89 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +12.60% (pessimistic -3.12%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.3 h of data).
-- **Reward:** $1.39 (pessimistic $0.45, optimistic $1.98).
-- **Fill PnL** (marked to mid): $-3.14 on 8 fills, $281 traded.
-- **Net:** $-1.75, pessimistic $-2.69. That is about $-2 per day (pessimistic $-3).
+- **Reward:** $1.32 (pessimistic $0.43, optimistic $1.88).
+- **Fill PnL** (marked to mid): $-3.39 on 8 fills, $281 traded.
+- **Net:** $-2.07, pessimistic $-2.96. That is about $-2 per day (pessimistic $-3).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/22 | 5 | 0 | 0.45 | -0.76 | -0.31 | -0.56 | +nan | 395 |
 | 20261229/23 | 5 | 2 | 0.19 | -0.52 | -0.34 | -0.47 | +0.00 | 457 |
 | 20261229/23 | 4 | 1 | 0.10 | 1.12 | 1.21 | 1.15 | +0.50 | 397 |
 | 20261230/00 | 5 | 2 | 0.45 | 2.51 | 2.96 | 2.71 | +0.83 | 403 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/16 | 4 | 0 | 0.01 | -0.00 | 0.01 | 0.00 | +nan | 479 |
 | 20261231/16 | 4 | 0 | 0.01 | -0.00 | 0.01 | 0.00 | +nan | 479 |
 | 20261231/17 | 4 | 0 | 0.01 | -0.00 | 0.01 | 0.00 | +nan | 479 |
+| 20261231/18 | 4 | 0 | 0.01 | 0.00 | 0.01 | 0.00 | +nan | 479 |
 
 ## Worst and best markets since start
 
@@ -87,8 +87,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >20-40% on D | 4.07 | -8.07 | -4.00 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.89 | -7.60 | -3.70 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
-| Will no Fed rate cuts happen in 2027? | 4.52 | 0.28 | 4.80 |
-| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 6.09 | 1.21 | 7.30 |
+| Will no Fed rate cuts happen in 2027? | 4.53 | 0.28 | 4.81 |
+| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 6.10 | 1.21 | 7.30 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 7.33 | 9.91 | 17.24 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.68 | 25.73 | 35.41 |
