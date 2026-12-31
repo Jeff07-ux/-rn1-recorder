@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 193 (167.3 h of data).
-- **Reward:** $475.00 (pessimistic $191.55, optimistic $640.19).
-- **Fill PnL** (marked to mid): $-77.87 on 1,167 fills, $24,463 traded.
-- **Net:** $397.13, pessimistic $113.68. That is about $57 per day (pessimistic $16).
-- **Hours with a positive net:** 124 of 193.
+- **Hours replayed:** 194 (168.3 h of data).
+- **Reward:** $476.43 (pessimistic $192.02, optimistic $642.22).
+- **Fill PnL** (marked to mid): $-78.25 on 1,167 fills, $24,463 traded.
+- **Net:** $398.18, pessimistic $113.77. That is about $57 per day (pessimistic $16).
+- **Hours with a positive net:** 125 of 194.
 
-- **Open inventory now:** $199.04 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $390.10, pessimistic $106.65. Inventory at liquidation $192.01 against $199.04 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +79.43% (pessimistic +22.74%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,400 of bids.
+- **Open inventory now:** $198.66 across 12 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $392.18, pessimistic $107.77. Inventory at liquidation $192.66 against $198.66 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +79.64% (pessimistic +22.75%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 14 markets with about $1,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.3 h of data).
-- **Reward:** $50.86 (pessimistic $21.00, optimistic $72.31).
-- **Fill PnL** (marked to mid): $-53.11 on 123 fills, $3,027 traded.
-- **Net:** $-2.26, pessimistic $-32.11. That is about $-3 per day (pessimistic $-36).
+- **Hours replayed:** 24 (21.4 h of data).
+- **Reward:** $51.72 (pessimistic $21.22, optimistic $73.48).
+- **Fill PnL** (marked to mid): $-53.17 on 119 fills, $2,984 traded.
+- **Net:** $-1.45, pessimistic $-31.95. That is about $-2 per day (pessimistic $-36).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/18 | 12 | 4 | 0.77 | -3.64 | -2.87 | -3.39 | +1.35 | 185 |
 | 20261229/19 | 14 | 3 | 1.34 | 0.05 | 1.39 | 0.55 | -0.33 | 172 |
 | 20261229/20 | 13 | 0 | 0.80 | -2.28 | -1.48 | -1.96 | +nan | 170 |
 | 20261229/21 | 13 | 3 | 1.37 | -3.28 | -1.90 | -2.78 | -2.00 | 177 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/12 | 14 | 8 | 2.17 | 6.96 | 9.13 | 7.76 | +0.66 | 109 |
 | 20261231/13 | 13 | 5 | 2.28 | 4.21 | 6.49 | 4.98 | -0.03 | 113 |
 | 20261231/14 | 13 | 3 | 1.10 | -5.84 | -4.74 | -5.48 | -1.49 | 199 |
+| 20261231/15 | 14 | 0 | 1.43 | -0.38 | 1.05 | 0.09 | +nan | 199 |
 
 ## Worst and best markets since start
 
@@ -85,9 +85,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Cuban regime falls by June 30, 2027? | 7.52 | -19.16 | -11.64 |
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
 | Will PPI YoY be 5.2% or less in December? | 2.74 | -12.00 | -9.26 |
-| McEntee's Republican nomination odds hit 12% by March 31? | 5.29 | -11.40 | -6.11 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 15.92 | 9.25 | 25.18 |
-| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 11.58 | 14.25 | 25.83 |
+| Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 7.68 | -13.80 | -6.12 |
+| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 15.94 | 9.25 | 25.19 |
+| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 11.59 | 14.25 | 25.84 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 17.22 | 8.81 | 26.03 |
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 14.17 | 19.17 | 33.35 |
 | Will Frank Ocean release a new song in 2026? | 2.44 | 33.77 | 36.21 |
