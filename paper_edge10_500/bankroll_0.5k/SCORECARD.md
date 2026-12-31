@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 209 (206.7 h of data).
-- **Reward:** $215.40 (pessimistic $63.94, optimistic $234.57).
-- **Fill PnL** (marked to mid): $-28.71 on 480 fills, $10,196 traded.
-- **Net:** $186.70, pessimistic $35.23. That is about $22 per day (pessimistic $4).
-- **Hours with a positive net:** 158 of 209.
+- **Hours replayed:** 210 (207.7 h of data).
+- **Reward:** $216.67 (pessimistic $64.37, optimistic $236.52).
+- **Fill PnL** (marked to mid): $-28.67 on 480 fills, $10,196 traded.
+- **Net:** $188.00, pessimistic $35.70. That is about $22 per day (pessimistic $4).
+- **Hours with a positive net:** 159 of 210.
 
-- **Open inventory now:** $5.20 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $186.34, pessimistic $34.87. Inventory at liquidation $4.84 against $5.20 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +37.34% (pessimistic +7.05%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
+- **Open inventory now:** $5.24 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $187.53, pessimistic $35.23. Inventory at liquidation $4.77 against $5.24 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +37.60% (pessimistic +7.14%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (22.2 h of data).
-- **Reward:** $34.31 (pessimistic $7.53, optimistic $29.76).
-- **Fill PnL** (marked to mid): $0.76 on 115 fills, $2,603 traded.
-- **Net:** $35.06, pessimistic $8.29. That is about $38 per day (pessimistic $9).
+- **Hours replayed:** 24 (22.4 h of data).
+- **Reward:** $34.17 (pessimistic $7.74, optimistic $31.02).
+- **Fill PnL** (marked to mid): $-2.74 on 111 fills, $2,539 traded.
+- **Net:** $31.43, pessimistic $5.00. That is about $34 per day (pessimistic $5).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/09 | 8 | 0 | 0.41 | 1.00 | 1.42 | 1.10 | +nan | 208 |
 | 20261229/10 | 9 | 0 | 1.43 | -0.44 | 0.99 | -0.21 | +nan | 208 |
 | 20261229/11 | 8 | 0 | 0.46 | -0.07 | 0.39 | -0.02 | +nan | 208 |
 | 20261229/18 | 7 | 0 | 0.24 | -0.53 | -0.29 | -0.46 | +nan | 207 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/14 | 5 | 1 | 0.97 | -0.80 | 0.17 | -0.60 | -0.10 | 94 |
 | 20261231/15 | 5 | 1 | 0.82 | 1.21 | 2.04 | 1.41 | +1.45 | 6 |
 | 20261231/16 | 5 | 0 | 0.95 | -0.53 | 0.42 | -0.34 | +nan | 5 |
+| 20261231/17 | 5 | 0 | 1.27 | 0.04 | 1.30 | 0.47 | +nan | 5 |
 
 ## Worst and best markets since start
 
@@ -81,7 +81,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 4.22 | -21.27 | -17.04 |
 | Will Artemis III launch by June 30, 2027? | 0.22 | -6.00 | -5.78 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.75? | 3.84 | -9.44 | -5.59 |
-| US x Cuba effective ceasefire continues through December 31, 2026? | 6.35 | -11.38 | -5.03 |
+| US x Cuba effective ceasefire continues through December 31, 2026? | 6.71 | -11.35 | -4.64 |
 | US x Cuba effective ceasefire continues through December 30, 2026? | 8.86 | -12.60 | -3.74 |
 | Will the average Ornn H200 rental price in January 2027 be above $4.00? | 1.25 | -4.72 | -3.47 |
 | Pete Hegseth out as Secretary of Defense by January 31, 2027? | 0.62 | -3.50 | -2.88 |
