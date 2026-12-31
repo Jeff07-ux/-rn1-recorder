@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 283 (242.9 h of data).
-- **Reward:** $1,736.46 (pessimistic $698.22, optimistic $2,564.95).
-- **Fill PnL** (marked to mid): $-642.74 on 4,054 fills, $92,026 traded.
-- **Net:** $1,093.72, pessimistic $55.48. That is about $108 per day (pessimistic $5).
-- **Hours with a positive net:** 178 of 283.
+- **Hours replayed:** 284 (243.8 h of data).
+- **Reward:** $1,738.24 (pessimistic $698.82, optimistic $2,567.37).
+- **Fill PnL** (marked to mid): $-645.35 on 4,061 fills, $92,117 traded.
+- **Net:** $1,092.89, pessimistic $53.47. That is about $108 per day (pessimistic $5).
+- **Hours with a positive net:** 178 of 284.
 
-- **Open inventory now:** $4,194.60 across 173 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $903.34, pessimistic $-134.90. Inventory at liquidation $4,004.22 against $4,194.60 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +21.87% (pessimistic +1.11%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 50 markets with about $5,600 of bids.
+- **Open inventory now:** $4,094.41 across 172 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $910.80, pessimistic $-128.62. Inventory at liquidation $3,912.32 against $4,094.41 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +21.86% (pessimistic +1.07%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 53 markets with about $6,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.5 h of data).
-- **Reward:** $78.71 (pessimistic $31.19, optimistic $120.00).
-- **Fill PnL** (marked to mid): $142.28 on 174 fills, $4,447 traded.
-- **Net:** $220.99, pessimistic $173.47. That is about $259 per day (pessimistic $203).
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $77.96 (pessimistic $30.86, optimistic $118.47).
+- **Fill PnL** (marked to mid): $164.94 on 170 fills, $4,205 traded.
+- **Net:** $242.90, pessimistic $195.80. That is about $286 per day (pessimistic $231).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/22 | 56 | 27 | 11.80 | 14.26 | 26.06 | 19.09 | +0.30 | 3,897 |
 | 20261228/23 | 55 | 43 | 10.29 | -9.98 | 0.31 | -5.68 | -1.78 | 3,788 |
 | 20261229/00 | 54 | 14 | 6.45 | 9.14 | 15.59 | 11.53 | -0.01 | 3,886 |
 | 20261229/00 | 51 | 5 | 3.44 | -5.21 | -1.77 | -3.85 | -1.47 | 3,887 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/19 | 52 | 11 | 4.61 | 10.20 | 14.81 | 12.17 | -0.56 | 4,135 |
 | 20261230/20 | 52 | 16 | 3.97 | -5.06 | -1.09 | -3.43 | -1.65 | 4,305 |
 | 20261230/21 | 50 | 2 | 1.16 | 9.25 | 10.41 | 9.75 | -0.50 | 4,195 |
+| 20261231/00 | 53 | 7 | 1.78 | -2.61 | -0.83 | -2.00 | +1.77 | 4,094 |
 
 ## Worst and best markets since start
 
@@ -87,8 +87,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Anthropic's valuation hit (HIGH) $2.25T by December 31? | 3.45 | -42.40 | -38.95 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 14.40 | -46.68 | -32.28 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 12.57 | 34.12 | 46.70 |
-| Israel x Iran ceasefire continues through January 31, 2027? | 3.68 | 43.53 | 47.20 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 22.80 | 25.17 | 47.96 |
+| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 22.81 | 25.17 | 47.97 |
+| Israel x Iran ceasefire continues through January 31, 2027? | 3.87 | 46.15 | 50.03 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 27.62 | 48.91 | 76.53 |
 | Will 4 Jensen Huang affairs be reported by December 31? | 31.00 | 50.22 | 81.22 |
