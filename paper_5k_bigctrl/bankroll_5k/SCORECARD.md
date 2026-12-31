@@ -4,29 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/01.
 
 ## Since start
-- **Hours replayed:** 252 (217.3 h of data).
-- **Reward:** $1,985.64 (pessimistic $864.68, optimistic $2,685.80).
-- **Fill PnL** (marked to mid): $-1,040.60 on 4,330 fills, $70,974 traded.
-- **Net:** $945.04, pessimistic $-175.92. That is about $104 per day (pessimistic $-19).
-- **Hours with a positive net:** 153 of 252.
+- **Hours replayed:** 254 (218.4 h of data).
+- **Reward:** $1,997.06 (pessimistic $869.21, optimistic $2,699.30).
+- **Fill PnL** (marked to mid): $-1,052.26 on 4,366 fills, $71,812 traded.
+- **Net:** $944.80, pessimistic $-183.05. That is about $104 per day (pessimistic $-20).
+- **Hours with a positive net:** 154 of 254.
 
-- **Open inventory now:** $4,719.94 across 198 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $542.43, pessimistic $-578.53. Inventory at liquidation $4,317.33 against $4,719.94 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +18.90% (pessimistic -3.52%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 18 markets with about $1,900 of bids.
+- **Open inventory now:** $4,754.43 across 200 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $541.41, pessimistic $-586.44. Inventory at liquidation $4,351.04 against $4,754.43 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +18.90% (pessimistic -3.66%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 17 markets with about $1,800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.3 h of data).
-- **Reward:** $37.95 (pessimistic $13.56, optimistic $48.71).
-- **Fill PnL** (marked to mid): $59.04 on 92 fills, $2,626 traded.
-- **Net:** $96.99, pessimistic $72.60. That is about $109 per day (pessimistic $82).
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $45.80 (pessimistic $16.82, optimistic $57.57).
+- **Fill PnL** (marked to mid): $36.94 on 113 fills, $3,039 traded.
+- **Net:** $82.74, pessimistic $53.76. That is about $98 per day (pessimistic $63).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/02 | 15 | 10 | 3.95 | -12.25 | -8.30 | -10.58 | -3.82 | 4,411 |
-| 20261229/03 | 18 | 7 | 5.47 | -1.87 | 3.61 | 0.31 | +1.29 | 4,388 |
 | 20261229/04 | 17 | 25 | 24.52 | -5.69 | 18.83 | 4.16 | -0.45 | 4,618 |
 | 20261229/05 | 15 | 8 | 11.66 | -16.42 | -4.76 | -12.19 | -0.00 | 4,643 |
 | 20261229/05 | 15 | 0 | 0.37 | 0.14 | 0.51 | 0.29 | +nan | 4,643 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/02 | 18 | 8 | 1.24 | -12.55 | -11.31 | -12.09 | +0.68 | 4,662 |
 | 20261231/03 | 16 | 9 | 3.97 | -17.03 | -13.06 | -16.51 | -2.21 | 4,671 |
 | 20261231/04 | 18 | 9 | 5.33 | 3.64 | 8.96 | 5.58 | +1.32 | 4,720 |
+| 20261231/05 | 16 | 24 | 4.66 | -5.18 | -0.52 | -3.37 | +0.49 | 4,672 |
+| 20261231/05 | 17 | 12 | 6.76 | -6.48 | 0.28 | -3.77 | -0.23 | 4,754 |
 
 ## Worst and best markets since start
 
@@ -89,8 +89,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 32.38 | 28.97 | 61.36 |
 | Will the highest temperature in London be 9°C on December 21? | 8.08 | 59.35 | 67.43 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.96 | 68.16 | 70.13 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 26.23 | 46.93 | 73.16 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 25.36 | 54.75 | 80.11 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 25.94 | 55.78 | 81.72 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.44 | 107.39 | 111.83 |

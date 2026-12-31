@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 289 (248.8 h of data).
-- **Reward:** $403.75 (pessimistic $168.35, optimistic $556.54).
-- **Fill PnL** (marked to mid): $-260.78 on 980 fills, $17,437 traded.
-- **Net:** $142.97, pessimistic $-92.43. That is about $14 per day (pessimistic $-9).
-- **Hours with a positive net:** 167 of 289.
+- **Hours replayed:** 291 (249.9 h of data).
+- **Reward:** $403.78 (pessimistic $168.36, optimistic $556.59).
+- **Fill PnL** (marked to mid): $-261.73 on 980 fills, $17,437 traded.
+- **Net:** $142.05, pessimistic $-93.37. That is about $14 per day (pessimistic $-9).
+- **Hours with a positive net:** 168 of 291.
 
-- **Open inventory now:** $914.92 across 39 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $119.63, pessimistic $-115.77. Inventory at liquidation $891.58 against $914.92 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +14.30% (pessimistic -9.24%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $600 of bids.
+- **Open inventory now:** $913.97 across 39 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $118.40, pessimistic $-117.02. Inventory at liquidation $890.32 against $913.97 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +14.21% (pessimistic -9.34%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.3 h of data).
-- **Reward:** $4.69 (pessimistic $1.50, optimistic $6.37).
-- **Fill PnL** (marked to mid): $-20.98 on 10 fills, $280 traded.
-- **Net:** $-16.29, pessimistic $-19.49. That is about $-18 per day (pessimistic $-22).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $4.23 (pessimistic $1.31, optimistic $5.48).
+- **Fill PnL** (marked to mid): $-28.81 on 10 fills, $280 traded.
+- **Net:** $-24.58, pessimistic $-27.50. That is about $-29 per day (pessimistic $-32).
+- **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/02 | 7 | 0 | 0.08 | 6.66 | 6.73 | 6.68 | +nan | 894 |
-| 20261229/03 | 7 | 0 | 0.07 | 2.91 | 2.98 | 2.93 | +nan | 897 |
 | 20261229/04 | 7 | 4 | 2.61 | 6.94 | 9.55 | 8.17 | +0.57 | 1,011 |
 | 20261229/05 | 6 | 0 | 0.09 | -9.64 | -9.55 | -9.61 | +nan | 1,001 |
 | 20261229/05 | 6 | 0 | 0.00 | 0.11 | 0.12 | 0.11 | +nan | 1,001 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/02 | 5 | 0 | 0.09 | -0.73 | -0.64 | -0.70 | +nan | 926 |
 | 20261231/03 | 5 | 0 | 0.12 | -0.84 | -0.72 | -0.81 | +nan | 926 |
 | 20261231/04 | 5 | 1 | 0.20 | 0.54 | 0.73 | 0.58 | +0.50 | 915 |
+| 20261231/05 | 4 | 0 | 0.00 | -1.51 | -1.51 | -1.51 | +nan | 913 |
+| 20261231/05 | 4 | 0 | 0.03 | 0.56 | 0.59 | 0.57 | +nan | 914 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.97 | -21.21 | -16.24 |
 | Will PPI YoY be 5.2% or less in December? | 9.75 | -24.05 | -14.31 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 6.33 | -16.91 | -10.58 |
-| Miguel Díaz-Canel out as President of Cuba by December 31? | 3.09 | 11.88 | 14.97 |
+| Miguel Díaz-Canel out as President of Cuba by December 31? | 3.09 | 10.93 | 14.02 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 24.73 | -2.05 | 22.69 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |

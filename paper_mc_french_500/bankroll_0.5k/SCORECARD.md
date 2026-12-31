@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 182 (158.0 h of data).
-- **Reward:** $251.02 (pessimistic $101.17, optimistic $289.03).
-- **Fill PnL** (marked to mid): $-121.99 on 62 fills, $640 traded.
-- **Net:** $129.03, pessimistic $-20.82. That is about $20 per day (pessimistic $-3).
-- **Hours with a positive net:** 167 of 182.
+- **Hours replayed:** 184 (159.0 h of data).
+- **Reward:** $252.55 (pessimistic $101.91, optimistic $291.11).
+- **Fill PnL** (marked to mid): $-123.26 on 65 fills, $667 traded.
+- **Net:** $129.28, pessimistic $-21.35. That is about $20 per day (pessimistic $-3).
+- **Hours with a positive net:** 168 of 184.
 
-- **Open inventory now:** $17.00 across 1 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $127.93, pessimistic $-21.92. Inventory at liquidation $15.90 against $17.00 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +25.81% (pessimistic -4.16%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $42.76 across 2 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $121.07, pessimistic $-29.56. Inventory at liquidation $34.55 against $42.76 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +25.86% (pessimistic -4.27%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 2 markets with about $200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.1 h of data).
-- **Reward:** $21.34 (pessimistic $9.69, optimistic $28.72).
-- **Fill PnL** (marked to mid): $-54.02 on 18 fills, $262 traded.
-- **Net:** $-32.68, pessimistic $-44.33. That is about $-37 per day (pessimistic $-50).
-- **Hours with a positive net:** 20 of 24.
+- **Reward:** $21.68 (pessimistic $9.90, optimistic $29.01).
+- **Fill PnL** (marked to mid): $-55.25 on 21 fills, $289 traded.
+- **Net:** $-33.57, pessimistic $-45.34. That is about $-38 per day (pessimistic $-51).
+- **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/02 | 4 | 0 | 1.64 | -0.25 | 1.39 | 0.09 | +nan | 6 |
-| 20261229/03 | 5 | 0 | 2.69 | 0.12 | 2.82 | 0.86 | +nan | 6 |
 | 20261229/04 | 5 | 0 | 1.38 | -0.08 | 1.30 | 0.50 | +nan | 6 |
 | 20261229/05 | 5 | 0 | 3.90 | -0.17 | 3.73 | 0.98 | +nan | 5 |
 | 20261229/05 | 4 | 0 | 0.01 | 0.00 | 0.01 | 0.00 | +nan | 5 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/02 | 3 | 0 | 0.94 | 0.00 | 0.94 | 0.50 | +nan | 0 |
 | 20261231/03 | 4 | 3 | 1.25 | 2.00 | 3.25 | 2.57 | +3.00 | 17 |
 | 20261231/04 | 4 | 0 | 1.29 | 0.00 | 1.29 | 0.66 | +nan | 17 |
+| 20261231/05 | 3 | 0 | 1.20 | 0.00 | 1.20 | 0.57 | +nan | 17 |
+| 20261231/05 | 2 | 3 | 0.33 | -1.27 | -0.95 | -1.11 | -1.50 | 43 |
 
 ## Worst and best markets since start
 
@@ -93,4 +93,4 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 6.67 | 0.00 | 6.67 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 7.02 | 0.13 | 7.15 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 8.67 | 0.00 | 8.67 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 27.06 | 9.37 | 36.43 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 27.67 | 9.37 | 37.04 |
