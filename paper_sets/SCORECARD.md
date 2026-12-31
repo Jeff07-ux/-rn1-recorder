@@ -1,6 +1,6 @@
 # Range sets, four paper accounts of $500
 
-No real orders. Last update 2026-12-31T00:14 UTC. Running since 2026-12-24T02:56, 6 full days finished. Hours with all prices: 150.5, without: 14.8.
+No real orders. Last update 2026-12-31T00:20 UTC. Running since 2026-12-24T02:56, 6 full days finished. Hours with all prices: 150.6, without: 14.8.
 
 A: set looks cheap. B: the same + first side 1c under the Binance fair price. C: random start + Binance rule. D: A + merging (Yes + No of the same market held in complete sets become $1 at once), added on 2026-12-24. Rules: sets_account.py, fixed on 2026-12-24.
 
