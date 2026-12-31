@@ -31,3 +31,4 @@ time,account,coin,side,level,market,bought,price,shares,fair,gain_10min
 2026-12-27T13:33:27Z,level_2c_twin,bitcoin,high,55000.0,year,yes,0.13,20.0,0.1289,0.0005
 2026-12-27T13:33:27Z,level_2c_twin,bitcoin,high,55000.0,year,yes,0.13,27.47,0.1289,0.0005
 2026-12-27T17:58:59Z,level_2c_twin,bitcoin,high,55000.0,month,no,0.83,6.0,0.84,0.015
+2026-12-31T01:04:47Z,level_2c_twin,bitcoin,high,55000.0,month,no,0.858,5.65,0.8752,0.0235
