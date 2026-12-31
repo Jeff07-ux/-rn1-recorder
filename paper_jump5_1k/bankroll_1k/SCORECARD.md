@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 309 (266.0 h of data).
-- **Reward:** $406.03 (pessimistic $169.17, optimistic $560.34).
+- **Hours replayed:** 310 (267.0 h of data).
+- **Reward:** $406.33 (pessimistic $169.30, optimistic $560.98).
 - **Fill PnL** (marked to mid): $-256.24 on 994 fills, $17,756 traded.
-- **Net:** $149.78, pessimistic $-87.07. That is about $14 per day (pessimistic $-8).
-- **Hours with a positive net:** 179 of 309.
+- **Net:** $150.09, pessimistic $-86.94. That is about $13 per day (pessimistic $-8).
+- **Hours with a positive net:** 180 of 310.
 
 - **Open inventory now:** $933.94 across 39 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $126.58, pessimistic $-110.27. Inventory at liquidation $910.74 against $933.94 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +14.98% (pessimistic -8.71%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $126.89, pessimistic $-110.14. Inventory at liquidation $910.74 against $933.94 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.01% (pessimistic -8.69%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $2.77 (pessimistic $0.95, optimistic $4.39).
-- **Fill PnL** (marked to mid): $3.39 on 15 fills, $338 traded.
-- **Net:** $6.16, pessimistic $4.34. That is about $7 per day (pessimistic $5).
-- **Hours with a positive net:** 13 of 24.
+- **Reward:** $2.99 (pessimistic $1.06, optimistic $4.93).
+- **Fill PnL** (marked to mid): $3.50 on 15 fills, $338 traded.
+- **Net:** $6.49, pessimistic $4.56. That is about $7 per day (pessimistic $5).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/02 | 5 | 0 | 0.12 | 0.11 | 0.23 | 0.16 | +nan | 980 |
 | 20261230/03 | 6 | 0 | 0.15 | 3.38 | 3.53 | 3.44 | +nan | 983 |
 | 20261230/04 | 6 | 1 | 0.15 | 1.80 | 1.96 | 1.86 | +0.50 | 985 |
 | 20261230/04 | 6 | 0 | 0.01 | 0.00 | 0.01 | 0.00 | +nan | 985 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/20 | 5 | 0 | 0.09 | -1.51 | -1.42 | -1.48 | +nan | 934 |
 | 20261231/21 | 4 | 0 | 0.18 | 0.27 | 0.45 | 0.34 | +nan | 934 |
 | 20261231/21 | 4 | 0 | 0.02 | -0.39 | -0.37 | -0.38 | +nan | 934 |
+| 20261231/22 | 4 | 0 | 0.31 | -0.00 | 0.31 | 0.14 | +nan | 934 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.97 | -21.21 | -16.24 |
 | Will PPI YoY be 5.2% or less in December? | 9.75 | -24.06 | -14.31 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 6.33 | -16.91 | -10.58 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 16.35 | 1.40 | 17.74 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 16.41 | 1.40 | 17.81 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 24.73 | -2.05 | 22.69 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |

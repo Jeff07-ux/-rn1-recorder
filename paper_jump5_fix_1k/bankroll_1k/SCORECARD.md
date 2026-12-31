@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 286 (246.8 h of data).
-- **Reward:** $1,291.75 (pessimistic $536.74, optimistic $1,780.37).
-- **Fill PnL** (marked to mid): $-785.40 on 3,040 fills, $60,559 traded.
-- **Net:** $506.36, pessimistic $-248.65. That is about $49 per day (pessimistic $-24).
-- **Hours with a positive net:** 170 of 286.
+- **Hours replayed:** 287 (247.8 h of data).
+- **Reward:** $1,304.94 (pessimistic $541.59, optimistic $1,799.57).
+- **Fill PnL** (marked to mid): $-783.85 on 3,070 fills, $61,329 traded.
+- **Net:** $521.09, pessimistic $-242.26. That is about $50 per day (pessimistic $-23).
+- **Hours with a positive net:** 171 of 287.
 
-- **Open inventory now:** $489.22 across 28 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $475.80, pessimistic $-279.21. Inventory at liquidation $458.66 against $489.22 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +50.64% (pessimistic -24.87%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,300 of bids.
+- **Open inventory now:** $411.14 across 23 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $511.16, pessimistic $-252.19. Inventory at liquidation $401.21 against $411.14 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +52.11% (pessimistic -24.23%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 24 markets with about $2,400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $200.41 (pessimistic $84.62, optimistic $268.74).
-- **Fill PnL** (marked to mid): $-110.20 on 490 fills, $11,037 traded.
-- **Net:** $90.21, pessimistic $-25.58. That is about $102 per day (pessimistic $-29).
+- **Reward:** $210.03 (pessimistic $88.11, optimistic $282.85).
+- **Fill PnL** (marked to mid): $-111.32 on 506 fills, $11,678 traded.
+- **Net:** $98.71, pessimistic $-23.21. That is about $112 per day (pessimistic $-26).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/03 | 21 | 9 | 4.63 | 0.79 | 5.43 | 2.58 | -0.39 | 346 |
 | 20261230/04 | 22 | 7 | 4.60 | 8.59 | 13.19 | 10.39 | -2.25 | 320 |
 | 20261230/04 | 22 | 0 | 0.17 | 0.00 | 0.17 | 0.07 | +nan | 320 |
 | 20261230/05 | 22 | 7 | 4.53 | -5.43 | -0.90 | -3.72 | -1.67 | 327 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/20 | 23 | 46 | 12.84 | -38.45 | -25.61 | -33.71 | -1.01 | 345 |
 | 20261231/21 | 24 | 34 | 16.00 | -6.66 | 9.34 | -0.27 | -0.30 | 508 |
 | 20261231/21 | 23 | 9 | 1.76 | -18.85 | -17.10 | -18.18 | -2.45 | 489 |
+| 20261231/22 | 24 | 30 | 13.19 | 1.55 | 14.74 | 6.39 | -0.05 | 411 |
 
 ## Worst and best markets since start
 
@@ -89,7 +89,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 17.48 | 16.80 | 34.29 |
 | US strike on Cuba by December 31? | 31.38 | 4.46 | 35.84 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 23.79 | 17.01 | 40.80 |
-| Israel x Iran ceasefire continues through January 31, 2027? | 9.47 | 33.54 | 43.01 |
+| Israel x Iran ceasefire continues through January 31, 2027? | 10.14 | 38.18 | 48.32 |
 | Will Jake Paul win by decision? | 6.91 | 44.96 | 51.86 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 33.49 | 19.07 | 52.57 |
 | O/U 7.5 Rounds | 27.01 | 26.71 | 53.72 |

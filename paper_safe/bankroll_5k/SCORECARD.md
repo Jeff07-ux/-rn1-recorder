@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 330 (284.3 h of data).
-- **Reward:** $1,825.37 (pessimistic $774.36, optimistic $2,676.34).
-- **Fill PnL** (marked to mid): $-744.91 on 2,939 fills, $53,200 traded.
-- **Net:** $1,080.45, pessimistic $29.45. That is about $91 per day (pessimistic $2).
-- **Hours with a positive net:** 194 of 330.
+- **Hours replayed:** 331 (285.3 h of data).
+- **Reward:** $1,830.47 (pessimistic $776.16, optimistic $2,683.84).
+- **Fill PnL** (marked to mid): $-742.25 on 2,943 fills, $53,297 traded.
+- **Net:** $1,088.21, pessimistic $33.91. That is about $92 per day (pessimistic $3).
+- **Hours with a positive net:** 195 of 331.
 
-- **Open inventory now:** $4,718.94 across 169 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $721.92, pessimistic $-329.08. Inventory at liquidation $4,360.41 against $4,718.94 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +21.61% (pessimistic +0.59%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 28 markets with about $3,100 of bids.
+- **Open inventory now:** $4,801.89 across 170 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $727.56, pessimistic $-326.74. Inventory at liquidation $4,441.24 against $4,801.89 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +21.76% (pessimistic +0.68%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 33 markets with about $3,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $65.56 (pessimistic $24.46, optimistic $91.50).
-- **Fill PnL** (marked to mid): $12.77 on 131 fills, $3,449 traded.
-- **Net:** $78.34, pessimistic $37.23. That is about $89 per day (pessimistic $42).
+- **Reward:** $67.42 (pessimistic $24.83, optimistic $94.68).
+- **Fill PnL** (marked to mid): $-24.04 on 128 fills, $3,416 traded.
+- **Net:** $43.38, pessimistic $0.79. That is about $49 per day (pessimistic $1).
 - **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/02 | 32 | 3 | 1.32 | 4.29 | 5.61 | 4.77 | -1.95 | 4,673 |
 | 20261230/03 | 39 | 0 | 2.75 | 0.67 | 3.41 | 1.77 | +nan | 4,673 |
 | 20261230/04 | 37 | 5 | 1.55 | -0.54 | 1.02 | 0.01 | -2.11 | 4,619 |
 | 20261230/04 | 33 | 0 | 0.08 | 0.00 | 0.08 | 0.03 | +nan | 4,619 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/20 | 37 | 6 | 4.03 | 61.56 | 65.59 | 62.99 | -0.51 | 4,761 |
 | 20261231/21 | 32 | 2 | 3.53 | -35.01 | -31.48 | -33.48 | +1.19 | 4,721 |
 | 20261231/21 | 28 | 0 | 0.13 | -1.90 | -1.77 | -1.85 | +nan | 4,719 |
+| 20261231/22 | 33 | 4 | 5.10 | 2.66 | 7.76 | 4.46 | +0.26 | 4,802 |
 
 ## Worst and best markets since start
 
@@ -81,7 +81,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the median home value in the US be less than $403,000 on December 31? | 15.09 | -77.90 | -62.81 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 9.95 | -47.63 | -37.67 |
 | Taylor Swift pregnant by June 30, 2027? | 7.48 | -37.30 | -29.82 |
-| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 5.02 | -33.14 | -28.11 |
+| Howard Lutnick out as Secretary of Commerce by February 28, 2027? | 5.03 | -33.14 | -28.11 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 4.42 | -26.00 | -21.58 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 5.99 | -26.80 | -20.81 |
 | Will "Big Walk" win Sit Back and Relax at the 2026 Steam Awards? | 19.31 | -39.06 | -19.75 |

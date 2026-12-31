@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 273 (235.6 h of data).
-- **Reward:** $1,916.66 (pessimistic $837.49, optimistic $2,594.08).
-- **Fill PnL** (marked to mid): $-658.09 on 4,316 fills, $72,029 traded.
-- **Net:** $1,258.57, pessimistic $179.40. That is about $128 per day (pessimistic $18).
-- **Hours with a positive net:** 163 of 273.
+- **Hours replayed:** 274 (236.6 h of data).
+- **Reward:** $1,921.94 (pessimistic $839.29, optimistic $2,601.82).
+- **Fill PnL** (marked to mid): $-649.87 on 4,326 fills, $72,211 traded.
+- **Net:** $1,272.07, pessimistic $189.42. That is about $129 per day (pessimistic $19).
+- **Hours with a positive net:** 164 of 274.
 
-- **Open inventory now:** $4,718.12 across 206 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $889.61, pessimistic $-189.56. Inventory at liquidation $4,349.16 against $4,718.12 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +25.17% (pessimistic +3.59%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 19 markets with about $2,000 of bids.
+- **Open inventory now:** $4,836.06 across 207 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $902.49, pessimistic $-180.16. Inventory at liquidation $4,466.48 against $4,836.06 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +25.44% (pessimistic +3.79%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 21 markets with about $2,200 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $55.52 (pessimistic $20.02, optimistic $75.72).
-- **Fill PnL** (marked to mid): $-52.48 on 118 fills, $2,482 traded.
-- **Net:** $3.04, pessimistic $-32.46. That is about $3 per day (pessimistic $-37).
+- **Reward:** $59.92 (pessimistic $21.49, optimistic $82.10).
+- **Fill PnL** (marked to mid): $-81.81 on 122 fills, $2,511 traded.
+- **Net:** $-21.89, pessimistic $-60.31. That is about $-25 per day (pessimistic $-68).
 - **Hours with a positive net:** 10 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/02 | 18 | 0 | 0.71 | 0.48 | 1.19 | 0.70 | +nan | 4,773 |
 | 20261230/03 | 20 | 1 | 1.74 | -0.09 | 1.65 | 0.65 | +1.00 | 4,697 |
 | 20261230/04 | 20 | 1 | 1.23 | -2.08 | -0.86 | -1.65 | -1.50 | 4,667 |
 | 20261230/04 | 19 | 0 | 0.03 | 0.00 | 0.03 | 0.01 | +nan | 4,667 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/20 | 21 | 12 | 5.32 | 31.74 | 37.05 | 33.60 | +1.66 | 4,719 |
 | 20261231/21 | 19 | 6 | 5.68 | -39.55 | -33.87 | -37.32 | +0.65 | 4,715 |
 | 20261231/21 | 19 | 2 | 1.07 | -1.06 | 0.01 | -0.67 | +0.37 | 4,718 |
+| 20261231/22 | 21 | 10 | 5.28 | 8.21 | 13.49 | 10.02 | +0.84 | 4,836 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Sheikh Hasina return to Bangladesh by December 31? | 24.82 | 46.97 | 71.79 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 25.32 | 60.71 | 86.04 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 25.32 | 60.65 | 85.97 |
 | Will the highest temperature in Los Angeles be between 62°F and 63°F on December | 4.41 | 107.39 | 111.80 |
 | Will Frank Ocean release a new song in 2026? | 3.33 | 155.39 | 158.73 |
 | Will Doumbe win by KO/TKO/DQ? | 16.17 | 151.61 | 167.78 |
