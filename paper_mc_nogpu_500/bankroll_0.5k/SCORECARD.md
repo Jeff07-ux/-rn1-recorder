@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 187 (161.3 h of data).
-- **Reward:** $462.68 (pessimistic $187.16, optimistic $621.61).
-- **Fill PnL** (marked to mid): $-70.95 on 1,136 fills, $23,692 traded.
-- **Net:** $391.72, pessimistic $116.20. That is about $58 per day (pessimistic $17).
-- **Hours with a positive net:** 121 of 187.
+- **Hours replayed:** 188 (162.3 h of data).
+- **Reward:** $464.23 (pessimistic $187.69, optimistic $624.02).
+- **Fill PnL** (marked to mid): $-71.60 on 1,141 fills, $23,823 traded.
+- **Net:** $392.63, pessimistic $116.09. That is about $58 per day (pessimistic $17).
+- **Hours with a positive net:** 122 of 188.
 
-- **Open inventory now:** $137.24 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $387.96, pessimistic $112.44. Inventory at liquidation $133.48 against $137.24 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +78.34% (pessimistic +23.24%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
+- **Open inventory now:** $100.88 across 11 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $388.95, pessimistic $112.41. Inventory at liquidation $97.20 against $100.88 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +78.53% (pessimistic +23.22%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $45.31 (pessimistic $18.75, optimistic $61.78).
-- **Fill PnL** (marked to mid): $-44.35 on 109 fills, $2,539 traded.
-- **Net:** $0.96, pessimistic $-25.60. That is about $1 per day (pessimistic $-30).
-- **Hours with a positive net:** 13 of 24.
+- **Hours replayed:** 24 (20.9 h of data).
+- **Reward:** $46.38 (pessimistic $19.13, optimistic $63.52).
+- **Fill PnL** (marked to mid): $-41.53 on 114 fills, $2,670 traded.
+- **Net:** $4.85, pessimistic $-22.40. That is about $6 per day (pessimistic $-26).
+- **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/06 | 11 | 6 | 1.58 | 0.15 | 1.73 | 0.69 | +0.24 | 204 |
 | 20261229/07 | 11 | 5 | 2.18 | 0.24 | 2.42 | 0.92 | +0.50 | 240 |
 | 20261229/08 | 12 | 0 | 1.05 | 0.93 | 1.98 | 1.27 | +nan | 241 |
 | 20261229/09 | 13 | 9 | 1.42 | -14.16 | -12.74 | -13.69 | +0.22 | 150 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/06 | 11 | 6 | 9.67 | 4.41 | 14.09 | 9.34 | -1.04 | 199 |
 | 20261231/07 | 12 | 5 | 6.70 | -4.98 | 1.72 | -2.22 | -0.78 | 193 |
 | 20261231/08 | 12 | 9 | 1.42 | 12.29 | 13.71 | 12.77 | +0.50 | 137 |
+| 20261231/09 | 12 | 5 | 1.55 | -0.65 | 0.91 | -0.12 | -1.85 | 101 |
 
 ## Worst and best markets since start
 
@@ -82,7 +82,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Cuba effective ceasefire continues through January 15, 2027? | 4.15 | -21.00 | -16.85 |
 | McEntee's Republican nomination odds dip to 5% by March 31? | 14.69 | -28.58 | -13.89 |
 | Will Donald Trump publicly insult Thomas Massie by January 31, 2027? | 0.95 | -14.00 | -13.05 |
-| Cuban regime falls by June 30, 2027? | 7.36 | -19.16 | -11.80 |
+| Cuban regime falls by June 30, 2027? | 7.44 | -19.16 | -11.73 |
 | O/U 5.5 Rounds | 3.73 | -13.20 | -9.46 |
 | Will PPI YoY be 5.2% or less in December? | 2.74 | -12.00 | -9.26 |
 | McEntee's Republican nomination odds hit 12% by March 31? | 5.29 | -11.40 | -6.11 |
