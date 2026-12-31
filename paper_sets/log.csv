@@ -2669,3 +2669,7 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2026-12-31T17:19:38Z,B,258,done,,6,,,0.01389,60788,1798736400
 2026-12-31T17:19:38Z,B,262,done,,15,,,0.17744,58754,1798736400
 2026-12-31T17:19:38Z,A,263,done,,5,,,0.01091,58731,1798736400
+2026-12-31T22:01:36Z,A,292,buy,"Yes Will the price of Ethereum be above $1,500 on January 1?",20,0.98218,0.99876,,2,1798822800
+2026-12-31T22:01:36Z,A,292,buy,"No Will the price of Ethereum be above $1,600 on January 1?",20,0.54248,0.52008,,2,1798822800
+2026-12-31T22:01:36Z,B,292,buy,"Yes Will the price of Ethereum be above $1,500 on January 1?",20,0.98218,0.99876,,2,1798822800
+2026-12-31T22:01:36Z,B,292,buy,"No Will the price of Ethereum be above $1,600 on January 1?",20,0.54248,0.52008,,2,1798822800
