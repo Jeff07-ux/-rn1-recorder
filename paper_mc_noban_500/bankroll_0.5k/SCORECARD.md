@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 181 (156.2 h of data).
-- **Reward:** $537.66 (pessimistic $221.38, optimistic $742.78).
-- **Fill PnL** (marked to mid): $-328.41 on 1,257 fills, $24,318 traded.
-- **Net:** $209.25, pessimistic $-107.03. That is about $32 per day (pessimistic $-16).
-- **Hours with a positive net:** 109 of 181.
+- **Hours replayed:** 182 (157.2 h of data).
+- **Reward:** $539.65 (pessimistic $222.11, optimistic $745.84).
+- **Fill PnL** (marked to mid): $-324.97 on 1,258 fills, $24,387 traded.
+- **Net:** $214.68, pessimistic $-102.86. That is about $33 per day (pessimistic $-16).
+- **Hours with a positive net:** 110 of 182.
 
-- **Open inventory now:** $181.17 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $206.69, pessimistic $-109.59. Inventory at liquidation $178.61 against $181.17 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +41.85% (pessimistic -21.41%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 8 markets with about $800 of bids.
+- **Open inventory now:** $153.61 across 6 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $212.56, pessimistic $-104.98. Inventory at liquidation $151.49 against $153.61 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +42.94% (pessimistic -20.57%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $900 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $35.81 (pessimistic $12.91, optimistic $46.83).
-- **Fill PnL** (marked to mid): $-5.68 on 106 fills, $2,429 traded.
-- **Net:** $30.13, pessimistic $7.23. That is about $36 per day (pessimistic $9).
+- **Reward:** $35.46 (pessimistic $12.79, optimistic $46.91).
+- **Fill PnL** (marked to mid): $-5.33 on 101 fills, $2,415 traded.
+- **Net:** $30.12, pessimistic $7.46. That is about $36 per day (pessimistic $9).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/00 | 9 | 3 | 2.08 | 3.72 | 5.79 | 4.58 | -2.77 | 219 |
 | 20261229/01 | 8 | 4 | 1.98 | 2.08 | 4.06 | 2.81 | -4.98 | 168 |
 | 20261229/02 | 9 | 2 | 1.43 | -0.39 | 1.04 | 0.16 | -1.50 | 173 |
 | 20261229/03 | 10 | 6 | 4.57 | -2.71 | 1.86 | -0.98 | -1.52 | 169 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/00 | 7 | 0 | 0.47 | -1.00 | -0.53 | -0.85 | +nan | 335 |
 | 20261231/01 | 7 | 2 | 0.63 | -14.72 | -14.09 | -14.52 | -5.50 | 134 |
 | 20261231/02 | 8 | 7 | 2.10 | 1.26 | 3.36 | 2.06 | +0.13 | 181 |
+| 20261231/03 | 9 | 1 | 1.99 | 3.44 | 5.43 | 4.17 | +1.00 | 154 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 14.98 | -2.84 | 12.15 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 18.54 | -3.12 | 15.42 |
 | Will Trump veto the chip export bill? | 22.45 | -1.05 | 21.40 |
-| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 11.79 | 10.74 | 22.53 |
+| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 11.89 | 9.74 | 21.63 |
 | Will Magnus Carlsen win the 2026 FIDE World Blitz Open Championship? | 4.04 | 28.85 | 32.89 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 19.62 | 18.01 | 37.63 |
 | US strike on Cuba by December 31? | 24.95 | 17.38 | 42.32 |

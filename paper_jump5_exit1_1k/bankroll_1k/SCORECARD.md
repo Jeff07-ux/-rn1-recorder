@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 286 (245.8 h of data).
-- **Reward:** $715.94 (pessimistic $312.39, optimistic $980.66).
-- **Fill PnL** (marked to mid): $-578.69 on 2,174 fills, $36,440 traded.
-- **Net:** $137.25, pessimistic $-266.30. That is about $13 per day (pessimistic $-26).
-- **Hours with a positive net:** 158 of 286.
+- **Hours replayed:** 287 (246.8 h of data).
+- **Reward:** $716.24 (pessimistic $312.53, optimistic $981.12).
+- **Fill PnL** (marked to mid): $-571.41 on 2,174 fills, $36,440 traded.
+- **Net:** $144.84, pessimistic $-258.87. That is about $14 per day (pessimistic $-25).
+- **Hours with a positive net:** 159 of 287.
 
-- **Open inventory now:** $904.11 across 51 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $72.78, pessimistic $-330.77. Inventory at liquidation $839.64 against $904.11 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +13.73% (pessimistic -26.63%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $700 of bids.
+- **Open inventory now:** $911.40 across 51 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $81.81, pessimistic $-321.90. Inventory at liquidation $848.37 against $911.40 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +14.48% (pessimistic -25.89%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $800 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $4.82 (pessimistic $1.64, optimistic $6.74).
-- **Fill PnL** (marked to mid): $-13.17 on 28 fills, $902 traded.
-- **Net:** $-8.35, pessimistic $-11.53. That is about $-10 per day (pessimistic $-14).
+- **Reward:** $4.96 (pessimistic $1.74, optimistic $7.02).
+- **Fill PnL** (marked to mid): $-6.96 on 27 fills, $850 traded.
+- **Net:** $-1.99, pessimistic $-5.22. That is about $-2 per day (pessimistic $-6).
 - **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/00 | 7 | 0 | 0.10 | 3.14 | 3.25 | 3.18 | +nan | 967 |
 | 20261229/01 | 7 | 5 | 0.16 | -0.71 | -0.55 | -0.66 | +0.52 | 965 |
 | 20261229/02 | 7 | 0 | 0.13 | -1.41 | -1.28 | -1.36 | +nan | 964 |
 | 20261229/03 | 7 | 1 | 0.16 | -1.98 | -1.82 | -1.91 | +0.50 | 961 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/00 | 6 | 0 | 0.12 | -0.77 | -0.65 | -0.72 | +nan | 904 |
 | 20261231/01 | 6 | 0 | 0.19 | 0.00 | 0.19 | 0.06 | +nan | 904 |
 | 20261231/02 | 6 | 3 | 0.19 | 1.00 | 1.19 | 1.07 | +0.75 | 904 |
+| 20261231/03 | 7 | 0 | 0.30 | 7.28 | 7.58 | 7.43 | +nan | 911 |
 
 ## Worst and best markets since start
 
@@ -82,10 +82,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 5.24 | -33.68 | -28.43 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 18.93 | -42.82 | -23.90 |
 | Will Spider-Man die in Avengers: Doomsday? | 24.51 | -47.93 | -23.42 |
-| Will David Lisnard win the most votes in the first round of the 2027 French pres | 17.30 | -40.55 | -23.25 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 9.79 | -30.93 | -21.14 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 2.92 | -24.00 | -21.08 |
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 1.78 | -21.16 | -19.38 |
+| Will Trump veto the chip export bill? | 7.94 | -25.75 | -17.81 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 3.13 | 9.14 | 12.27 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 15.52 | -3.08 | 12.44 |
 | Will the median home value in the US be less than $403,000 on December 31? | 16.34 | 1.47 | 17.81 |
