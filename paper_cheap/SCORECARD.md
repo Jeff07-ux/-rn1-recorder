@@ -2,20 +2,20 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2026-12-31T19:00Z. Minutes without a good read: 290 of 11034. Signals: 190.
+Started 24 December 2026 03:12 UTC. Last read: 2026-12-31T19:30Z. Minutes without a good read: 290 of 11065. Signals: 190.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
-| Control | $870.43 | $868.73 | -15% | 94 | 78 | -1.2 | -5.7 to +3.5 | -2.8 | -8.2 to +3.0 |
-| Main | $699.34 | $696.69 | -32% | 94 | 72 | -8.1 | -15.2 to -0.5 | -4.0 | -12.7 to +4.1 |
-| Strong | $511.45 | $507.74 | -51% | 94 | 72 | -8.2 | -15.2 to -0.5 | -4.0 | -12.7 to +4.1 |
-| Experiment | $727.46 | $724.81 | -28% | 108 | 86 | -4.7 | -9.6 to +1.1 | -0.3 | -9.1 to +5.9 |
+| Control | $872.72 | $871.1 | -15% | 94 | 78 | -1.2 | -5.7 to +3.5 | -2.7 | -8.0 to +3.0 |
+| Main | $698.62 | $696.24 | -32% | 94 | 72 | -8.1 | -15.2 to -0.5 | -4.0 | -12.7 to +4.2 |
+| Strong | $509.18 | $505.95 | -52% | 94 | 72 | -8.2 | -15.2 to -0.5 | -4.0 | -12.7 to +4.2 |
+| Experiment | $726.74 | $724.36 | -28% | 108 | 86 | -4.7 | -9.6 to +1.1 | -0.3 | -9.1 to +5.9 |
 
 ## Questions
 
 - Smart exit against 24 hours, same buys (72): -5.9 cents a share, 95% range -8.3 to -2.8.
-- Extra signal alone against random buys (20): +16.5 cents a share, 95% range +7.3 to +24.6.
-- Random buys finished: 1230 pairs; 24 hours -1.2, smart exit -2.1 cents a share.
+- Extra signal alone against random buys (20): +16.3 cents a share, 95% range +7.2 to +24.6.
+- Random buys finished: 1239 pairs; 24 hours -1.2, smart exit -2.0 cents a share.
 
 ## Prices we got
 
