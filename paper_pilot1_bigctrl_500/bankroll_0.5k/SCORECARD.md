@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/13.
 
 ## Since start
-- **Hours replayed:** 235 (202.2 h of data).
-- **Reward:** $511.01 (pessimistic $204.36, optimistic $725.14).
-- **Fill PnL** (marked to mid): $-353.76 on 1,221 fills, $25,053 traded.
-- **Net:** $157.25, pessimistic $-149.40. That is about $19 per day (pessimistic $-18).
-- **Hours with a positive net:** 140 of 235.
+- **Hours replayed:** 236 (203.2 h of data).
+- **Reward:** $511.64 (pessimistic $204.53, optimistic $725.83).
+- **Fill PnL** (marked to mid): $-364.13 on 1,227 fills, $25,155 traded.
+- **Net:** $147.51, pessimistic $-159.60. That is about $17 per day (pessimistic $-19).
+- **Hours with a positive net:** 140 of 236.
 
-- **Open inventory now:** $260.51 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $145.04, pessimistic $-161.61. Inventory at liquidation $248.30 against $260.51 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +31.45% (pessimistic -29.88%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $900 of bids.
+- **Open inventory now:** $61.29 across 8 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $146.20, pessimistic $-160.91. Inventory at liquidation $59.98 against $61.29 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +29.50% (pessimistic -31.92%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $38.04 (pessimistic $14.15, optimistic $54.05).
-- **Fill PnL** (marked to mid): $-5.19 on 118 fills, $3,044 traded.
-- **Net:** $32.85, pessimistic $8.96. That is about $39 per day (pessimistic $11).
-- **Hours with a positive net:** 19 of 24.
+- **Reward:** $36.21 (pessimistic $13.46, optimistic $51.14).
+- **Fill PnL** (marked to mid): $-18.33 on 122 fills, $3,017 traded.
+- **Net:** $17.89, pessimistic $-4.87. That is about $21 per day (pessimistic $-6).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261228/23 | 12 | 0 | 3.55 | 1.32 | 4.87 | 2.77 | +nan | 267 |
 | 20261229/00 | 11 | 8 | 0.80 | 1.48 | 2.28 | 1.79 | +0.52 | 318 |
 | 20261229/00 | 11 | 3 | 0.32 | 3.27 | 3.59 | 3.40 | -0.62 | 302 |
 | 20261229/01 | 10 | 0 | 0.24 | -1.86 | -1.62 | -1.77 | +nan | 238 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261230/20 | 10 | 8 | 1.42 | -14.00 | -12.58 | -13.42 | -2.15 | 285 |
 | 20261230/21 | 11 | 5 | 0.56 | 3.33 | 3.89 | 3.58 | +0.06 | 261 |
 | 20261231/00 | 9 | 11 | 0.58 | 4.72 | 5.30 | 4.92 | +0.97 | 261 |
+| 20261231/01 | 10 | 6 | 0.63 | -10.38 | -9.74 | -10.20 | -0.88 | 61 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 17.46 | 11.27 | 28.73 |
 | Israel x Iran ceasefire continues through January 31, 2027? | 2.87 | 26.36 | 29.23 |
 | Will 4 Jensen Huang affairs be reported by December 31? | 23.55 | 6.02 | 29.57 |
-| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 14.78 | 15.94 | 30.72 |
+| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 14.85 | 15.94 | 30.79 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 60.07 | -20.54 | 39.53 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 18.76 | 25.50 | 44.27 |
 | US strike on Cuba by December 31? | 28.13 | 17.39 | 45.52 |
