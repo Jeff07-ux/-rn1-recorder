@@ -41,12 +41,14 @@ from __future__ import annotations
 
 import asyncio
 import gzip
+import itertools
 import json
 import os
 import re
 import signal
 import threading
 import time
+import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -59,6 +61,7 @@ except ImportError:  # pragma: no cover
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from .chain_rec import ChainCollector
 from .finance import HL_COIN, STOCKS, parse_question
 from .http import DATA_API, GAMMA_API, Http
 from .paths import DATA, STATE, TARGET_WALLET
@@ -71,10 +74,14 @@ PING_S = 10.0               # the market channel expects a text PING about every
 REFRESH_S = 600.0
 RN1_POLL_S = 3.0
 FLUSH_S = 30.0
-STREAMS = ("book", "markets", "rn1", "odds", "health", "spot", "feeds")
+STREAMS = ("book", "markets", "rn1", "odds", "health", "spot", "feeds", "chain_fills", "chain_legs")
 BOOK_FLUSH_S = 300.0
 BOOK_FLUSH_ROWS = 1_000_000
-BOOK_COLS = ("rt", "ts_ms", "tok", "kind", "side", "price", "size", "best_bid", "best_ask", "seq")
+BOOK_COLS = (
+    "rt", "ts_ms", "tok", "kind", "side", "price", "size", "best_bid", "best_ask", "seq",
+    "recv_ts_ns", "recv_mono_ns", "event_ts_ns", "source_conn_id", "ingest_event_id", "tx_hash",
+    "msg_type", "size_before", "delta_size", "book_state_valid", "price_e6",
+)
 
 
 # ---------------------------------------------------------------- storage
@@ -135,6 +142,12 @@ class BookWriter:
         self.last_flush = time.time()
         self.assets_path = root / "assets.jsonl"
         self.ids: dict[str, int] = {}
+        self.seq: dict[int, int] = {}
+        self.depth: dict[int, list[dict[float, float]]] = {}
+        self.depth_known: set[int] = set()
+        self.run_id = os.environ.get("GITHUB_RUN_ID", "local")
+        self.uid_prefix = uuid.uuid4().hex[:12]
+        self.count = itertools.count().__next__
         if self.assets_path.exists():
             for line in self.assets_path.read_text(encoding="utf8").splitlines():
                 try:
@@ -153,11 +166,25 @@ class BookWriter:
                 f.write(json.dumps({"tok": i, "token_id": token_id}) + "\n")
         return i
 
-    def _add(self, rt, ts, tok, kind, side, price, size, bb, ba, seq) -> None:
+    def _add(self, rt, ts, tok, kind, side, price, size, bb, ba, seq,
+             recv_ts_ns: int, recv_mono_ns: int, source_conn_id: str, msg_type: str,
+             size_before: float, delta_size: float, book_state_valid: bool, tx_hash: str = "") -> None:
         b = self.buf
+        n = self.count()
         b["rt"].append(rt); b["ts_ms"].append(ts); b["tok"].append(tok); b["kind"].append(kind)  # noqa: E702
         b["side"].append(side); b["price"].append(price); b["size"].append(size)  # noqa: E702
         b["best_bid"].append(bb); b["best_ask"].append(ba); b["seq"].append(seq)  # noqa: E702
+        b["recv_ts_ns"].append(recv_ts_ns)
+        b["recv_mono_ns"].append(recv_mono_ns)
+        b["event_ts_ns"].append(ts * 1_000_000 if ts > 0 else -1)
+        b["source_conn_id"].append(source_conn_id)
+        b["ingest_event_id"].append(f"{self.run_id}:{self.uid_prefix}:{n}" if kind == 2 else "")
+        b["tx_hash"].append(tx_hash)
+        b["msg_type"].append(msg_type)
+        b["size_before"].append(size_before)
+        b["delta_size"].append(delta_size)
+        b["book_state_valid"].append(book_state_valid)
+        b["price_e6"].append(round(price * 1_000_000) if price == price else -1)
         self.rows += 1
 
     @staticmethod
@@ -174,26 +201,62 @@ class BookWriter:
         except (TypeError, ValueError):
             return default
 
-    def add(self, rt: float, x: dict) -> None:
+    def add(self, rt: float, x: dict, recv_ts_ns: int | None = None, recv_mono_ns: int | None = None,
+            source_conn_id: str = "unknown", msg_type: str | None = None) -> None:
         f, i = self._f, self._i
+        recv_ts_ns = int(rt * 1_000_000_000) if recv_ts_ns is None else recv_ts_ns
+        recv_mono_ns = -1 if recv_mono_ns is None else recv_mono_ns
         et = x.get("event_type")
         ts = i(x.get("timestamp"))
         if et == "price_change":
             for pc in x.get("price_changes") or []:
-                bb, ba, p = f(pc.get("best_bid")), f(pc.get("best_ask")), f(pc.get("price"))
+                t = self.tok(pc.get("asset_id", ""))
+                q = i(pc.get("seq"))
+                if q >= 0:
+                    old = self.seq.get(t)
+                    if old is not None and q > old + 1:
+                        self.depth.pop(t, None)
+                        self.depth_known.discard(t)
+                    self.seq[t] = max(q, old or 0)
+                bb, ba, p, sz = f(pc.get("best_bid")), f(pc.get("best_ask")), f(pc.get("price")), f(pc.get("size"))
+                side = 0 if pc.get("side") == "BUY" else 1
+                if p != p or sz != sz:
+                    self.depth.pop(t, None)
+                    self.depth_known.discard(t)
+                known = t in self.depth_known and p == p and sz == sz
+                levels = self.depth.setdefault(t, [{}, {}])
+                before = levels[side].get(p, 0.0) if known else float("nan")
+                delta = sz - before if known else float("nan")
+                if p == p and sz == sz:
+                    if sz > 0:
+                        levels[side][p] = sz
+                    else:
+                        levels[side].pop(p, None)
                 if self.window and bb == bb and ba == ba and abs(p - (bb + ba) / 2) > self.window:
                     self.dropped += 1
                     continue
-                self._add(rt, ts, self.tok(pc.get("asset_id", "")), 0, 0 if pc.get("side") == "BUY" else 1,
-                          p, f(pc.get("size")), bb, ba, i(pc.get("seq")))
+                self._add(rt, ts, t, 0, side, p, sz, bb, ba, q,
+                          recv_ts_ns, recv_mono_ns, source_conn_id, "DELTA", before, delta, known)
         elif et == "book":
             t = self.tok(x.get("asset_id", ""))
+            levels = [{}, {}]
             for side, key in ((0, "bids"), (1, "asks")):
                 for lv in x.get(key) or []:
-                    self._add(rt, ts, t, 1, side, f(lv.get("price")), f(lv.get("size")), float("nan"), float("nan"), -1)
+                    p, sz = f(lv.get("price")), f(lv.get("size"))
+                    if p == p and sz == sz and sz > 0:
+                        levels[side][p] = sz
+            self.depth[t] = levels
+            self.depth_known.add(t)
+            kind_name = msg_type or "SNAPSHOT"
+            for side, key in ((0, "bids"), (1, "asks")):
+                for lv in x.get(key) or []:
+                    self._add(rt, ts, t, 1, side, f(lv.get("price")), f(lv.get("size")), float("nan"), float("nan"), -1,
+                              recv_ts_ns, recv_mono_ns, source_conn_id, kind_name, float("nan"), float("nan"), True)
         elif et == "last_trade_price":
+            txh = str(x.get("transaction_hash") or x.get("transactionHash") or "")
             self._add(rt, ts, self.tok(x.get("asset_id", "")), 2, 0 if x.get("side") == "BUY" else 1,
-                      f(x.get("price")), f(x.get("size")), float("nan"), float("nan"), -1)
+                      f(x.get("price")), f(x.get("size")), float("nan"), float("nan"), -1,
+                      recv_ts_ns, recv_mono_ns, source_conn_id, "TRADE", float("nan"), float("nan"), False, txh)
         if self.rows - self._flushed_rows() >= BOOK_FLUSH_ROWS or time.time() - self.last_flush >= BOOK_FLUSH_S:
             self.flush()
 
@@ -226,7 +289,19 @@ class BookWriter:
             "tok": pa.array(buf["tok"], pa.int32()), "kind": pa.array(buf["kind"], pa.int8()),
             "side": pa.array(buf["side"], pa.int8()), "price": pa.array(buf["price"], pa.float32()),
             "size": pa.array(buf["size"], pa.float64()), "best_bid": pa.array(buf["best_bid"], pa.float32()),
-            "best_ask": pa.array(buf["best_ask"], pa.float32()), "seq": pa.array(buf["seq"], pa.int64())})
+            "best_ask": pa.array(buf["best_ask"], pa.float32()), "seq": pa.array(buf["seq"], pa.int64()),
+            "recv_ts_ns": pa.array(buf["recv_ts_ns"], pa.int64()),
+            "recv_mono_ns": pa.array(buf["recv_mono_ns"], pa.int64()),
+            "event_ts_ns": pa.array(buf["event_ts_ns"], pa.int64()),
+            "source_conn_id": pa.array(buf["source_conn_id"], pa.string()),
+            "ingest_event_id": pa.array(buf["ingest_event_id"], pa.string()),
+            "tx_hash": pa.array(buf["tx_hash"], pa.string()),
+            "msg_type": pa.array(buf["msg_type"], pa.string()),
+            "size_before": pa.array(buf["size_before"], pa.float64()),
+            "delta_size": pa.array(buf["delta_size"], pa.float64()),
+            "book_state_valid": pa.array(buf["book_state_valid"], pa.bool_()),
+            "price_e6": pa.array(buf["price_e6"], pa.int64()),
+        })
         while True:
             path = d / f"{dt:%H}_book_{self.part:05d}.parquet"
             self.part += 1
@@ -563,14 +638,18 @@ class Recorder:
         self.odds_source = odds_source
         self.stopping = asyncio.Event()
         self.snap_tokens: list[str] = []           # modes "levels" and "finance": first outcome of every recorded market
+        self.active_conditions: set[str] = set()
+        self.chain = ChainCollector()
 
     # ------------------------------------------------ websocket shard
     async def _shard(self, tokens: set[str]) -> None:
         import websockets
-        backoff = 1.0
+        backoff, generation = 1.0, 0
         toks = sorted(tokens)
         label = f"{len(toks)}t-{toks[0][-4:] if toks else '0'}"
         while not self.stopping.is_set():
+            generation += 1
+            source_conn_id = f"{self.book.run_id}:{label}:{generation}"
             try:
                 async with websockets.connect(WS_URL, ping_interval=None, max_size=None, open_timeout=20,
                                               max_queue=WS_MAX_QUEUE) as ws:
@@ -587,7 +666,9 @@ class Recorder:
                             last_ping = time.monotonic()
                         if msg is None or msg == "PONG":
                             continue
-                        rt = time.time()
+                        recv_ts_ns = time.time_ns()
+                        recv_mono_ns = time.monotonic_ns()
+                        rt = recv_ts_ns / 1_000_000_000.0
                         try:
                             data = _loads(msg)
                         except ValueError:
@@ -596,7 +677,8 @@ class Recorder:
                         for x in data if isinstance(data, list) else [data]:
                             if x.get("event_type") == "tick_size_change":
                                 self.w.write("markets", {"rt": rt, "event": "tick_size_change", **x})
-                            self.book.add(rt, x)
+                            self.book.add(rt, x, recv_ts_ns=recv_ts_ns, recv_mono_ns=recv_mono_ns,
+                                          source_conn_id=source_conn_id)
                             self.stats.msgs += 1
                             ts = x.get("timestamp")
                             if ts:
@@ -660,6 +742,7 @@ class Recorder:
                 rt = time.time()
                 for r in rows:
                     self.w.write("markets", {"rt": rt, **r})
+                self.active_conditions = {r["condition_id"].lower() for r in rows if r.get("condition_id")}
                 wanted = {t for r in rows for t in r["tokens"]}
                 if self.mode == "sports":
                     wanted |= self._rn1_wanted(rt)
@@ -833,10 +916,14 @@ class Recorder:
             if self.snap_tokens:
                 try:
                     bs = await asyncio.to_thread(self._fetch_books, list(self.snap_tokens))
-                    rt = time.time()
+                    recv_ts_ns = time.time_ns()
+                    recv_mono_ns = time.monotonic_ns()
+                    rt = recv_ts_ns / 1_000_000_000.0
                     lag = min((v[0] / v[1] for v in self.stats.shard_lag.values() if v[1]), default=0.0)
                     for b in bs:
-                        self.book.add(rt, {**b, "event_type": "book", "timestamp": int((rt - lag) * 1000)})
+                        self.book.add(rt, {**b, "event_type": "book", "timestamp": int((rt - lag) * 1000)},
+                                      recv_ts_ns=recv_ts_ns, recv_mono_ns=recv_mono_ns,
+                                      source_conn_id=f"{self.book.run_id}:rest", msg_type="RESET")
                 except Exception as e:  # noqa: BLE001
                     self.w.write("health", {"rt": time.time(), "event": "snap_error", "error": str(e)[:200]})
             await self._sleep(LEVELS_SNAP_S if self.snap_tokens else 2)
@@ -870,6 +957,25 @@ class Recorder:
                 self.w.write("health", {"rt": time.time(), "event": "feed_error", "feed": name, "error": str(e)[:200]})
             await self._sleep(backoff)
             backoff = min(backoff * 2, 300)
+
+    async def _chain_loop(self) -> None:
+        backoff = 10.0
+        while not self.stopping.is_set():
+            try:
+                active_tokens = set().union(*self.shards) if self.shards else set()
+                if active_tokens or self.active_conditions:
+                    fills, legs = await asyncio.to_thread(self.chain.poll, active_tokens, self.active_conditions)
+                    for row in fills:
+                        self.w.write("chain_fills", row)
+                    for row in legs:
+                        self.w.write("chain_legs", row)
+                    backoff = 10.0
+            except asyncio.CancelledError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                self.w.write("health", {"rt": time.time(), "event": "chain_error", "error": str(e)[:200]})
+                backoff = min(backoff * 2, 60.0)
+            await self._sleep(backoff)
 
     async def _health_loop(self) -> None:
         last_msgs, last_bytes, last_rows, last_drop = 0, 0, 0, 0
@@ -918,6 +1024,8 @@ class Recorder:
         jobs = [asyncio.create_task(j()) for j in (self._refresh_loop, self._rn1_loop, self._odds_loop, self._health_loop, self._spot_loop)]
         if self.mode == "btc":
             jobs += [asyncio.create_task(self._feed_loop(n, *x)) for n, x in BTC_FEEDS.items()]
+        if self.mode == "btc" or os.getenv("RN1_CHAIN_REC") == "1":
+            jobs.append(asyncio.create_task(self._chain_loop()))
         if self.mode == "levels":
             jobs += [asyncio.create_task(self._levels_spot_loop()), asyncio.create_task(self._snap_loop())]
         if self.mode == "finance":

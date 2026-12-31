@@ -52,6 +52,7 @@ jobs:
           MAXM: ${{ inputs.max_markets || '300' }}
           REC_TAG_PREFIX: btc
           UNTIL: "2027-01-07T00:00:00Z"   # keep the same value in watchdog.yml
+          POLYGON_RPC_URL: ${{ secrets.POLYGON_RPC_URL }}
         run: |
           end=$(( $(date -u +%s) + $(python -c "print(int(float('$HOURS') * 3600))") ))
           if [ "$CHAIN" -gt 0 ] || [ "$end" -lt "$(date -u -d "$UNTIL" +%s)" ]; then
