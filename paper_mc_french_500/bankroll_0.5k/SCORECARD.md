@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 219 (189.8 h of data).
-- **Reward:** $304.32 (pessimistic $125.01, optimistic $354.02).
+- **Hours replayed:** 220 (190.8 h of data).
+- **Reward:** $306.40 (pessimistic $126.09, optimistic $356.97).
 - **Fill PnL** (marked to mid): $-138.68 on 71 fills, $793 traded.
-- **Net:** $165.64, pessimistic $-13.68. That is about $21 per day (pessimistic $-2).
-- **Hours with a positive net:** 200 of 219.
+- **Net:** $167.71, pessimistic $-12.59. That is about $21 per day (pessimistic $-2).
+- **Hours with a positive net:** 201 of 220.
 
 - **Open inventory now:** $0.00 across 0 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $165.64, pessimistic $-13.68. Inventory at liquidation $0.00 against $0.00 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +33.13% (pessimistic -2.74%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $167.71, pessimistic $-12.59. Inventory at liquidation $0.00 against $0.00 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +33.54% (pessimistic -2.52%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.2 h of data).
-- **Reward:** $35.80 (pessimistic $14.78, optimistic $41.88).
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $37.08 (pessimistic $15.52, optimistic $43.66).
 - **Fill PnL** (marked to mid): $-8.24 on 2 fills, $76 traded.
-- **Net:** $27.57, pessimistic $6.54. That is about $33 per day (pessimistic $8).
+- **Net:** $28.84, pessimistic $7.28. That is about $33 per day (pessimistic $8).
 - **Hours with a positive net:** 23 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/16 | 0 | 0 | 0.00 | -17.80 | -17.80 | -17.80 | +nan | 0 |
 | 20261230/17 | 2 | 0 | 0.37 | 0.00 | 0.37 | 0.12 | +nan | 0 |
 | 20261230/18 | 1 | 0 | 0.56 | 0.00 | 0.56 | 0.21 | +nan | 0 |
 | 20261230/19 | 2 | 0 | 0.27 | 0.00 | 0.27 | 0.11 | +nan | 0 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/16 | 5 | 0 | 2.45 | 0.00 | 2.45 | 1.55 | +nan | 0 |
 | 20270101/17 | 4 | 0 | 1.53 | 0.00 | 1.53 | 0.76 | +nan | 0 |
 | 20270101/18 | 3 | 0 | 0.56 | 0.00 | 0.56 | 0.22 | +nan | 0 |
+| 20270101/19 | 5 | 0 | 2.07 | 0.00 | 2.07 | 1.09 | +nan | 0 |
 
 ## Worst and best markets since start
 
@@ -86,9 +86,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 4.22 | -6.91 | -2.69 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 5.79 | -7.23 | -1.45 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.00 | 0.00 | 0.00 |
-| Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 6.76 | 0.00 | 6.76 |
 | Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 9.67 | -2.61 | 7.06 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 7.29 | 0.00 | 7.29 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 7.32 | 0.00 | 7.32 |
+| Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 7.32 | 0.00 | 7.32 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 7.30 | 0.13 | 7.43 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 7.49 | 0.00 | 7.49 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 7.52 | 0.00 | 7.52 |
