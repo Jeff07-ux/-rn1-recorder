@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 288 (248.8 h of data).
-- **Reward:** $1,327.87 (pessimistic $550.87, optimistic $1,828.06).
-- **Fill PnL** (marked to mid): $-774.12 on 3,126 fills, $62,205 traded.
-- **Net:** $553.75, pessimistic $-223.25. That is about $53 per day (pessimistic $-22).
-- **Hours with a positive net:** 172 of 288.
+- **Hours replayed:** 289 (249.8 h of data).
+- **Reward:** $1,349.52 (pessimistic $559.55, optimistic $1,859.18).
+- **Fill PnL** (marked to mid): $-867.22 on 3,172 fills, $63,292 traded.
+- **Net:** $482.31, pessimistic $-307.67. That is about $46 per day (pessimistic $-30).
+- **Hours with a positive net:** 172 of 289.
 
-- **Open inventory now:** $344.27 across 24 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $539.63, pessimistic $-237.37. Inventory at liquidation $330.15 against $344.27 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +55.37% (pessimistic -22.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,500 of bids.
+- **Open inventory now:** $319.93 across 26 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $461.79, pessimistic $-328.19. Inventory at liquidation $299.41 against $319.93 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +48.23% (pessimistic -30.77%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 26 markets with about $2,600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $225.98 (pessimistic $95.46, optimistic $305.27).
-- **Fill PnL** (marked to mid): $-111.38 on 554 fills, $12,379 traded.
-- **Net:** $114.60, pessimistic $-15.92. That is about $130 per day (pessimistic $-18).
-- **Hours with a positive net:** 16 of 24.
+- **Reward:** $233.86 (pessimistic $98.65, optimistic $317.30).
+- **Fill PnL** (marked to mid): $-233.65 on 584 fills, $13,021 traded.
+- **Net:** $0.21, pessimistic $-135.00. That is about $0 per day (pessimistic $-153).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/04 | 22 | 0 | 0.17 | 0.00 | 0.17 | 0.07 | +nan | 320 |
 | 20261230/05 | 22 | 7 | 4.53 | -5.43 | -0.90 | -3.72 | -1.67 | 327 |
 | 20261230/06 | 23 | 0 | 3.81 | -1.82 | 1.99 | -0.37 | +nan | 325 |
 | 20261230/07 | 23 | 8 | 2.26 | 4.49 | 6.75 | 5.33 | -1.28 | 315 |
@@ -73,24 +72,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/21 | 23 | 9 | 1.76 | -18.85 | -17.10 | -18.18 | -2.45 | 489 |
 | 20261231/22 | 24 | 30 | 13.19 | 1.55 | 14.74 | 6.39 | -0.05 | 411 |
 | 20261231/23 | 25 | 56 | 22.93 | 9.73 | 32.65 | 19.01 | +0.68 | 344 |
+| 20270101/00 | 26 | 46 | 21.65 | -93.10 | -71.44 | -84.42 | -2.65 | 320 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | US x Iran effective ceasefire continues through January 8, 2027? | 8.55 | -63.77 | -55.22 |
+| US x Iran effective ceasefire continues through January 3, 2027? | 1.86 | -34.41 | -32.56 |
 | Will Ognjen Pribićević be the next Serbian Minister of Foreign Affairs? | 1.95 | -32.00 | -30.05 |
 | Will Doumbe win by KO/TKO/DQ? | 11.95 | -32.71 | -20.76 |
+| US x Iran effective ceasefire continues through January 2, 2027? | 4.99 | -25.66 | -20.67 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 8.45 | -28.28 | -19.83 |
 | Will the chopsticks catch the Starship for SpaceX Starship Flight Test 16? | 4.10 | -23.92 | -19.82 |
 | Will Trump veto the chip export bill? | 11.25 | -30.74 | -19.49 |
-| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 9.22 | -28.65 | -19.43 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 0.70 | -20.00 | -19.30 |
-| Israel x Iran ceasefire continues through January 1, 2027? | 19.64 | 18.41 | 38.05 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 23.79 | 17.01 | 40.80 |
-| Israel x Iran ceasefire continues through January 2, 2027? | 26.97 | 14.17 | 41.13 |
+| Israel x Iran ceasefire continues through January 1, 2027? | 22.49 | 18.86 | 41.35 |
+| Israel x Iran ceasefire continues through January 2, 2027? | 31.35 | 12.17 | 43.51 |
 | Will Jake Paul win by decision? | 6.91 | 44.96 | 51.86 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 33.49 | 19.07 | 52.57 |
 | O/U 7.5 Rounds | 27.01 | 26.71 | 53.72 |
-| Israel x Iran ceasefire continues through January 31, 2027? | 12.51 | 43.85 | 56.36 |
+| Israel x Iran ceasefire continues through January 31, 2027? | 13.35 | 44.22 | 57.57 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 51.57 | 9.91 | 61.48 |

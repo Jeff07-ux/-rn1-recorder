@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 276 (238.6 h of data).
-- **Reward:** $1,259.55 (pessimistic $524.38, optimistic $1,730.78).
-- **Fill PnL** (marked to mid): $-702.77 on 3,408 fills, $66,341 traded.
-- **Net:** $556.78, pessimistic $-178.39. That is about $56 per day (pessimistic $-18).
-- **Hours with a positive net:** 169 of 276.
+- **Hours replayed:** 277 (239.6 h of data).
+- **Reward:** $1,273.24 (pessimistic $529.49, optimistic $1,750.55).
+- **Fill PnL** (marked to mid): $-726.64 on 3,434 fills, $66,772 traded.
+- **Net:** $546.60, pessimistic $-197.15. That is about $55 per day (pessimistic $-20).
+- **Hours with a positive net:** 169 of 277.
 
-- **Open inventory now:** $316.21 across 25 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $540.59, pessimistic $-194.58. Inventory at liquidation $300.02 against $316.21 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +55.68% (pessimistic -17.84%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 26 markets with about $2,600 of bids.
+- **Open inventory now:** $352.43 across 26 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $521.91, pessimistic $-221.84. Inventory at liquidation $327.74 against $352.43 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +54.66% (pessimistic -19.71%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 27 markets with about $2,700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $206.25 (pessimistic $81.86, optimistic $271.05).
-- **Fill PnL** (marked to mid): $-13.15 on 767 fills, $16,497 traded.
-- **Net:** $193.09, pessimistic $68.71. That is about $218 per day (pessimistic $78).
+- **Reward:** $215.70 (pessimistic $85.15, optimistic $285.16).
+- **Fill PnL** (marked to mid): $-29.46 on 782 fills, $16,660 traded.
+- **Net:** $186.24, pessimistic $55.69. That is about $211 per day (pessimistic $63).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/04 | 23 | 13 | 4.98 | 9.51 | 14.49 | 11.45 | -1.29 | 388 |
 | 20261230/04 | 23 | 0 | 0.14 | 0.00 | 0.14 | 0.06 | +nan | 388 |
 | 20261230/05 | 23 | 6 | 3.37 | -4.40 | -1.04 | -3.20 | -1.67 | 396 |
 | 20261230/06 | 24 | 2 | 2.11 | -0.86 | 1.25 | -0.10 | +0.81 | 481 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/21 | 23 | 8 | 1.72 | -13.08 | -11.36 | -12.49 | -0.05 | 514 |
 | 20261231/22 | 24 | 100 | 13.88 | 10.33 | 24.21 | 15.56 | +0.54 | 361 |
 | 20261231/23 | 26 | 120 | 34.55 | 22.66 | 57.21 | 37.36 | +0.70 | 316 |
+| 20270101/00 | 27 | 26 | 13.68 | -23.87 | -10.18 | -18.76 | -0.80 | 352 |
 
 ## Worst and best markets since start
 
@@ -88,9 +88,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 6.60 | -25.54 | -18.94 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 34.93 | -0.31 | 34.62 |
 | O/U 7.5 Rounds | 25.72 | 17.75 | 43.47 |
-| Israel x Iran ceasefire continues through January 1, 2027? | 18.96 | 24.94 | 43.90 |
+| Israel x Iran ceasefire continues through January 1, 2027? | 22.23 | 22.44 | 44.67 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 21.30 | 25.45 | 46.75 |
-| Israel x Iran ceasefire continues through January 2, 2027? | 30.53 | 17.26 | 47.79 |
+| Israel x Iran ceasefire continues through January 2, 2027? | 32.76 | 15.26 | 48.02 |
 | Will Magnus Carlsen win the 2026 FIDE World Rapid Open Championship? | 7.57 | 40.83 | 48.40 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 28.79 | 26.09 | 54.88 |
-| Israel x Iran ceasefire continues through January 31, 2027? | 16.95 | 93.17 | 110.13 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 28.90 | 29.61 | 58.51 |
+| Israel x Iran ceasefire continues through January 31, 2027? | 17.96 | 93.69 | 111.65 |

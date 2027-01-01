@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 278 (239.6 h of data).
-- **Reward:** $1,923.06 (pessimistic $837.65, optimistic $2,599.88).
-- **Fill PnL** (marked to mid): $-888.40 on 4,187 fills, $70,005 traded.
-- **Net:** $1,034.66, pessimistic $-50.75. That is about $104 per day (pessimistic $-5).
-- **Hours with a positive net:** 170 of 278.
+- **Hours replayed:** 279 (240.7 h of data).
+- **Reward:** $1,928.58 (pessimistic $839.75, optimistic $2,608.03).
+- **Fill PnL** (marked to mid): $-892.96 on 4,203 fills, $70,267 traded.
+- **Net:** $1,035.61, pessimistic $-53.21. That is about $103 per day (pessimistic $-5).
+- **Hours with a positive net:** 171 of 279.
 
-- **Open inventory now:** $4,794.44 across 200 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $677.85, pessimistic $-407.56. Inventory at liquidation $4,437.63 against $4,794.44 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +20.69% (pessimistic -1.02%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 21 markets with about $2,200 of bids.
+- **Open inventory now:** $4,776.70 across 200 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $661.81, pessimistic $-427.01. Inventory at liquidation $4,402.90 against $4,776.70 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +20.71% (pessimistic -1.06%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 20 markets with about $2,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (21.2 h of data).
-- **Reward:** $61.25 (pessimistic $22.00, optimistic $83.85).
-- **Fill PnL** (marked to mid): $-101.43 on 185 fills, $3,912 traded.
-- **Net:** $-40.19, pessimistic $-79.44. That is about $-45 per day (pessimistic $-90).
+- **Reward:** $65.15 (pessimistic $23.52, optimistic $89.57).
+- **Fill PnL** (marked to mid): $-106.13 on 191 fills, $3,972 traded.
+- **Net:** $-40.98, pessimistic $-82.62. That is about $-46 per day (pessimistic $-93).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/04 | 21 | 0 | 1.72 | 4.43 | 6.16 | 5.07 | +nan | 4,636 |
 | 20261230/04 | 20 | 0 | 0.07 | -0.70 | -0.64 | -0.68 | +nan | 4,635 |
 | 20261230/05 | 22 | 12 | 1.80 | 18.43 | 20.23 | 19.03 | -0.60 | 4,674 |
 | 20261230/06 | 23 | 3 | 1.85 | -12.21 | -10.37 | -11.57 | +1.11 | 4,660 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/21 | 17 | 1 | 0.31 | -0.68 | -0.37 | -0.56 | +2.00 | 4,759 |
 | 20261231/22 | 20 | 4 | 2.21 | 14.84 | 17.06 | 15.62 | +1.04 | 4,827 |
 | 20261231/23 | 21 | 42 | 7.66 | -48.77 | -41.11 | -46.18 | +1.31 | 4,794 |
+| 20270101/00 | 20 | 16 | 5.52 | -4.57 | 0.95 | -2.46 | -0.29 | 4,777 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will "Emily in Paris: Season 6" be the top US Netflix show this week? | 3.64 | -53.91 | -50.27 |
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 3.38 | -49.54 | -46.16 |
 | Will "Avengers: Doomsday" gross at least $140M on its 2nd weekend? | 15.23 | -60.34 | -45.11 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 25.36 | 41.87 | 67.23 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 25.43 | 41.02 | 66.44 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.95 | 68.16 | 70.12 |
 | Lions vs. Vikings: O/U 46.5 | 4.13 | 75.87 | 80.00 |
 | Will the highest temperature in Singapore be 31°C on December 22? | 0.51 | 83.92 | 84.43 |
