@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 214 (211.6 h of data).
-- **Reward:** $228.03 (pessimistic $69.23, optimistic $254.30).
-- **Fill PnL** (marked to mid): $-21.93 on 488 fills, $10,389 traded.
-- **Net:** $206.10, pessimistic $47.30. That is about $23 per day (pessimistic $5).
-- **Hours with a positive net:** 163 of 214.
+- **Hours replayed:** 215 (212.6 h of data).
+- **Reward:** $229.63 (pessimistic $69.89, optimistic $256.77).
+- **Fill PnL** (marked to mid): $-19.80 on 491 fills, $10,400 traded.
+- **Net:** $209.83, pessimistic $50.10. That is about $24 per day (pessimistic $6).
+- **Hours with a positive net:** 164 of 215.
 
-- **Open inventory now:** $103.64 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $204.67, pessimistic $45.87. Inventory at liquidation $102.21 against $103.64 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +41.22% (pessimistic +9.46%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $400 of bids.
+- **Open inventory now:** $15.54 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $204.08, pessimistic $44.35. Inventory at liquidation $9.79 against $15.54 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +41.97% (pessimistic +10.02%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (22.3 h of data).
-- **Reward:** $38.95 (pessimistic $11.35, optimistic $44.47).
-- **Fill PnL** (marked to mid): $7.16 on 103 fills, $2,558 traded.
-- **Net:** $46.11, pessimistic $18.51. That is about $50 per day (pessimistic $20).
+- **Reward:** $38.73 (pessimistic $11.56, optimistic $45.32).
+- **Fill PnL** (marked to mid): $10.58 on 99 fills, $2,434 traded.
+- **Net:** $49.31, pessimistic $22.14. That is about $53 per day (pessimistic $24).
 - **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/20 | 8 | 0 | 1.25 | -0.06 | 1.19 | 0.53 | +nan | 174 |
 | 20261229/21 | 8 | 0 | 0.05 | 0.11 | 0.16 | 0.12 | +nan | 174 |
 | 20261229/22 | 8 | 0 | 0.58 | 0.18 | 0.75 | 0.31 | +nan | 174 |
 | 20261229/23 | 8 | 0 | 0.03 | -0.03 | 0.00 | -0.02 | +nan | 174 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/19 | 5 | 0 | 2.94 | 0.00 | 2.94 | 1.20 | +nan | 5 |
 | 20261231/20 | 5 | 3 | 2.80 | 8.01 | 10.81 | 9.34 | +1.76 | 96 |
 | 20261231/21 | 4 | 5 | 3.02 | -0.60 | 2.42 | 0.63 | +0.90 | 104 |
+| 20261231/22 | 3 | 3 | 1.60 | 2.13 | 3.73 | 2.80 | +4.50 | 16 |
 
 ## Worst and best markets since start
 
@@ -87,7 +87,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Pete Hegseth out as Secretary of Defense by January 31, 2027? | 0.62 | -3.50 | -2.88 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 0.90 | -3.40 | -2.50 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
-| Will StableRonaldo leave the white room by December 31, 11:55 PM ET? | 10.31 | -0.97 | 9.34 |
+| Will StableRonaldo leave the white room by December 31, 11:55 PM ET? | 11.03 | -1.38 | 9.65 |
 | Miguel Díaz-Canel out as President of Cuba by December 31? | 5.10 | 4.71 | 9.81 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
 | Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.54 | 12.34 | 16.88 |
