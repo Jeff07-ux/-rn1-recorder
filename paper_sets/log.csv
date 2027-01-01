@@ -2725,3 +2725,11 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2027-01-01T13:23:18Z,A,300,buy,"No Will the price of Ethereum be above $1,600 on January 1?",5,0.11096,0.09636,,6,1798822800
 2027-01-01T13:53:09Z,B,300,buy,"No Will the price of Ethereum be above $1,600 on January 1?",20,0.1009,0.11123,,1797,1798822800
 2027-01-01T13:53:11Z,B,300,buy,"Yes Will the price of Ethereum be above $1,500 on January 1?",20,0.99901,1.0,,1799,1798822800
+2027-01-01T14:03:16Z,B,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.89098,0.887,,2404,1798822800
+2027-01-01T14:04:56Z,B,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.89098,0.8861,,2504,1798822800
+2027-01-01T14:04:58Z,B,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.89098,0.88316,,2506,1798822800
+2027-01-01T14:09:05Z,B,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.89098,0.88022,,2753,1798822800
+2027-01-01T14:09:15Z,A,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.88106,0.87613,,2763,1798822800
+2027-01-01T14:09:35Z,A,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.88106,0.87318,,2783,1798822800
+2027-01-01T14:09:38Z,A,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.88106,0.87444,,2786,1798822800
+2027-01-01T14:09:41Z,A,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.88106,0.87704,,2789,1798822800
