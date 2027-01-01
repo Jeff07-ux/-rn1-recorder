@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 208 (179.8 h of data).
-- **Reward:** $537.00 (pessimistic $213.43, optimistic $726.52).
-- **Fill PnL** (marked to mid): $-106.27 on 1,294 fills, $27,344 traded.
-- **Net:** $430.72, pessimistic $107.16. That is about $58 per day (pessimistic $14).
-- **Hours with a positive net:** 135 of 208.
+- **Hours replayed:** 209 (179.9 h of data).
+- **Reward:** $537.53 (pessimistic $213.60, optimistic $727.28).
+- **Fill PnL** (marked to mid): $-117.64 on 1,296 fills, $27,391 traded.
+- **Net:** $419.88, pessimistic $95.96. That is about $56 per day (pessimistic $13).
+- **Hours with a positive net:** 135 of 209.
 
-- **Open inventory now:** $129.50 across 15 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $426.79, pessimistic $103.23. Inventory at liquidation $125.57 against $129.50 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +86.14% (pessimistic +21.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,600 of bids.
+- **Open inventory now:** $105.80 across 14 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $417.36, pessimistic $93.44. Inventory at liquidation $103.28 against $105.80 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +83.98% (pessimistic +19.19%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 16 markets with about $1,700 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.5 h of data).
-- **Reward:** $92.11 (pessimistic $34.43, optimistic $129.75).
-- **Fill PnL** (marked to mid): $-23.60 on 178 fills, $4,424 traded.
-- **Net:** $68.51, pessimistic $10.83. That is about $76 per day (pessimistic $12).
-- **Hours with a positive net:** 17 of 24.
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $82.97 (pessimistic $29.69, optimistic $117.78).
+- **Fill PnL** (marked to mid): $-39.38 on 174 fills, $4,180 traded.
+- **Net:** $43.59, pessimistic $-9.70. That is about $51 per day (pessimistic $-11).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/07 | 13 | 2 | 1.05 | 0.82 | 1.87 | 1.15 | +1.00 | 81 |
 | 20261230/08 | 13 | 5 | 0.96 | 0.50 | 1.46 | 0.78 | -0.41 | 117 |
 | 20261230/09 | 12 | 1 | 1.34 | -2.84 | -1.50 | -2.43 | -1.50 | 170 |
 | 20261230/10 | 12 | 0 | 0.48 | -3.47 | -2.99 | -3.31 | +nan | 167 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/01 | 15 | 12 | 5.85 | 4.56 | 10.42 | 6.57 | -1.34 | 90 |
 | 20270101/02 | 16 | 2 | 3.05 | 2.39 | 5.44 | 3.48 | -0.28 | 102 |
 | 20270101/03 | 15 | 1 | 2.11 | -1.35 | 0.76 | -0.57 | -2.00 | 130 |
+| 20270101/09 | 16 | 2 | 0.53 | -11.37 | -10.84 | -11.19 | -0.27 | 106 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 14.17 | 19.17 | 33.35 |
 | Will Frank Ocean release a new song in 2026? | 2.44 | 33.77 | 36.21 |
 | US strike on Cuba by December 31? | 27.26 | 15.84 | 43.10 |
-| Israel x Iran ceasefire continues through January 2, 2027? | 27.03 | 16.21 | 43.24 |
+| Israel x Iran ceasefire continues through January 2, 2027? | 27.03 | 16.35 | 43.38 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 15.92 | 38.48 | 54.40 |
 | O/U 7.5 Rounds | 8.30 | 83.21 | 91.50 |
