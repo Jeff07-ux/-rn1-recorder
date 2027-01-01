@@ -4,32 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 216 (213.5 h of data).
-- **Reward:** $590.09 (pessimistic $186.37, optimistic $698.38).
-- **Fill PnL** (marked to mid): $-337.08 on 1,273 fills, $27,717 traded.
-- **Net:** $253.00, pessimistic $-150.72. That is about $28 per day (pessimistic $-17).
-- **Hours with a positive net:** 143 of 216.
+- **Hours replayed:** 221 (217.8 h of data).
+- **Reward:** $609.42 (pessimistic $191.10, optimistic $715.36).
+- **Fill PnL** (marked to mid): $-343.05 on 1,288 fills, $28,141 traded.
+- **Net:** $266.37, pessimistic $-151.95. That is about $29 per day (pessimistic $-17).
+- **Hours with a positive net:** 147 of 221.
 
-- **Open inventory now:** $337.56 across 6 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $246.31, pessimistic $-157.42. Inventory at liquidation $330.86 against $337.56 at mid.
-- **Bankroll:** $2,000, fixed (profits not reinvested). Net since start = +12.65% (pessimistic -7.54%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 14 markets with about $1,500 of bids.
+- **Open inventory now:** $366.46 across 5 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $261.60, pessimistic $-156.72. Inventory at liquidation $361.69 against $366.46 at mid.
+- **Bankroll:** $2,000, fixed (profits not reinvested). Net since start = +13.32% (pessimistic -7.60%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,800 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (22.3 h of data).
-- **Reward:** $53.38 (pessimistic $16.97, optimistic $67.94).
-- **Fill PnL** (marked to mid): $-38.75 on 155 fills, $4,076 traded.
-- **Net:** $14.64, pessimistic $-21.77. That is about $16 per day (pessimistic $-23).
-- **Hours with a positive net:** 17 of 24.
+- **Hours replayed:** 24 (22.5 h of data).
+- **Reward:** $62.01 (pessimistic $19.13, optimistic $73.81).
+- **Fill PnL** (marked to mid): $-41.72 on 115 fills, $3,024 traded.
+- **Net:** $20.29, pessimistic $-22.59. That is about $22 per day (pessimistic $-24).
+- **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/21 | 19 | 4 | 3.14 | -5.71 | -2.57 | -4.43 | -0.26 | 887 |
-| 20261229/22 | 20 | 0 | 1.46 | 3.33 | 4.78 | 3.83 | +nan | 891 |
-| 20261229/23 | 20 | 10 | 2.45 | -2.45 | -0.01 | -1.39 | +0.24 | 901 |
-| 20261230/00 | 18 | 0 | 2.45 | -0.74 | 1.70 | -0.05 | +nan | 900 |
-| 20261230/01 | 21 | 2 | 1.98 | 2.08 | 4.06 | 2.57 | +0.55 | 721 |
 | 20261230/02 | 22 | 9 | 4.08 | 0.41 | 4.48 | 1.15 | -0.51 | 817 |
 | 20261230/03 | 21 | 0 | 1.56 | -2.01 | -0.45 | -1.47 | +nan | 815 |
 | 20261230/04 | 19 | 0 | 1.26 | -4.65 | -3.39 | -4.19 | +nan | 808 |
@@ -73,13 +68,18 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/20 | 17 | 3 | 3.39 | 9.87 | 13.26 | 11.34 | +1.76 | 475 |
 | 20261231/21 | 16 | 5 | 3.66 | 2.94 | 6.60 | 4.43 | +0.90 | 487 |
 | 20261231/22 | 14 | 25 | 2.52 | -37.66 | -35.14 | -36.60 | -0.79 | 338 |
+| 20261231/23 | 15 | 4 | 5.83 | -1.20 | 4.63 | 0.32 | +0.51 | 312 |
+| 20270101/00 | 16 | 2 | 5.02 | -2.00 | 3.02 | -0.66 | -5.00 | 312 |
+| 20270101/01 | 16 | 7 | 2.28 | -1.45 | 0.83 | -0.74 | -0.41 | 382 |
+| 20270101/02 | 17 | 2 | 5.02 | 0.77 | 5.80 | 1.71 | +0.00 | 380 |
+| 20270101/03 | 15 | 0 | 1.17 | -2.09 | -0.91 | -1.87 | +nan | 366 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will Anthropic's valuation hit (HIGH) $2.25T by December 31? | 13.89 | -68.18 | -54.29 |
-| Will 4 Jensen Huang affairs be reported by December 31? | 0.04 | -39.66 | -39.62 |
+| Will 4 Jensen Huang affairs be reported by December 31? | 0.04 | -38.99 | -38.95 |
 | Next Grok Model (4.8+) released by December 31, 2026? | 1.31 | -27.04 | -25.74 |
 | Will Trump sign the chip export bill from December 29 to 31? | 0.82 | -24.86 | -24.03 |
 | Will the U.S. invade Cuba in 2026? | 1.21 | -24.10 | -22.89 |

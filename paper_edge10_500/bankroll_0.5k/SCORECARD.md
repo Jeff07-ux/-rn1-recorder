@@ -4,32 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 215 (212.6 h of data).
-- **Reward:** $229.63 (pessimistic $69.89, optimistic $256.77).
-- **Fill PnL** (marked to mid): $-19.80 on 491 fills, $10,400 traded.
-- **Net:** $209.83, pessimistic $50.10. That is about $24 per day (pessimistic $6).
-- **Hours with a positive net:** 164 of 215.
+- **Hours replayed:** 220 (216.9 h of data).
+- **Reward:** $245.85 (pessimistic $73.53, optimistic $269.37).
+- **Fill PnL** (marked to mid): $-25.94 on 503 fills, $10,711 traded.
+- **Net:** $219.91, pessimistic $47.59. That is about $24 per day (pessimistic $5).
+- **Hours with a positive net:** 168 of 220.
 
-- **Open inventory now:** $15.54 across 3 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $204.08, pessimistic $44.35. Inventory at liquidation $9.79 against $15.54 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +41.97% (pessimistic +10.02%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Open inventory now:** $66.93 across 3 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $217.65, pessimistic $45.33. Inventory at liquidation $64.67 against $66.93 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +43.98% (pessimistic +9.52%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (22.3 h of data).
-- **Reward:** $38.73 (pessimistic $11.56, optimistic $45.32).
-- **Fill PnL** (marked to mid): $10.58 on 99 fills, $2,434 traded.
-- **Net:** $49.31, pessimistic $22.14. That is about $53 per day (pessimistic $24).
+- **Hours replayed:** 24 (22.5 h of data).
+- **Reward:** $47.54 (pessimistic $13.60, optimistic $50.86).
+- **Fill PnL** (marked to mid): $-4.11 on 85 fills, $1,858 traded.
+- **Net:** $43.43, pessimistic $9.49. That is about $46 per day (pessimistic $10).
 - **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261229/21 | 8 | 0 | 0.05 | 0.11 | 0.16 | 0.12 | +nan | 174 |
-| 20261229/22 | 8 | 0 | 0.58 | 0.18 | 0.75 | 0.31 | +nan | 174 |
-| 20261229/23 | 8 | 0 | 0.03 | -0.03 | 0.00 | -0.02 | +nan | 174 |
-| 20261230/00 | 7 | 0 | 0.32 | -0.06 | 0.26 | 0.04 | +nan | 174 |
-| 20261230/01 | 7 | 0 | 0.41 | -0.18 | 0.23 | -0.14 | +nan | 118 |
 | 20261230/02 | 7 | 1 | 2.26 | 0.62 | 2.88 | 0.90 | -1.00 | 208 |
 | 20261230/03 | 7 | 0 | 0.36 | -2.22 | -1.86 | -2.12 | +nan | 206 |
 | 20261230/04 | 7 | 0 | 2.13 | -2.29 | -0.16 | -2.14 | +nan | 203 |
@@ -73,6 +68,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20261231/20 | 5 | 3 | 2.80 | 8.01 | 10.81 | 9.34 | +1.76 | 96 |
 | 20261231/21 | 4 | 5 | 3.02 | -0.60 | 2.42 | 0.63 | +0.90 | 104 |
 | 20261231/22 | 3 | 3 | 1.60 | 2.13 | 3.73 | 2.80 | +4.50 | 16 |
+| 20261231/23 | 4 | 3 | 3.72 | -1.81 | 1.91 | -1.02 | -0.20 | 14 |
+| 20270101/00 | 5 | 0 | 4.54 | -2.49 | 2.05 | -1.30 | +nan | 12 |
+| 20270101/01 | 6 | 7 | 2.11 | -0.15 | 1.96 | 0.49 | -0.41 | 82 |
+| 20270101/02 | 5 | 2 | 4.78 | 0.73 | 5.51 | 1.55 | +0.00 | 81 |
+| 20270101/03 | 5 | 0 | 1.08 | -2.43 | -1.35 | -2.23 | +nan | 67 |
 
 ## Worst and best markets since start
 
@@ -86,8 +86,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the average Ornn H200 rental price in January 2027 be above $4.00? | 1.25 | -4.72 | -3.47 |
 | Pete Hegseth out as Secretary of Defense by January 31, 2027? | 0.62 | -3.50 | -2.88 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 0.90 | -3.40 | -2.50 |
+| Will the median home value in Miami be between $851,000 and $870,000 on December | 8.28 | 0.00 | 8.28 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
-| Will StableRonaldo leave the white room by December 31, 11:55 PM ET? | 11.03 | -1.38 | 9.65 |
 | Miguel Díaz-Canel out as President of Cuba by December 31? | 5.10 | 4.71 | 9.81 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
 | Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.54 | 12.34 | 16.88 |
