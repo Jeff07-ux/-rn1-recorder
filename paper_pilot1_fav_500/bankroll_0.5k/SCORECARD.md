@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 285 (246.1 h of data).
-- **Reward:** $543.00 (pessimistic $221.02, optimistic $777.33).
-- **Fill PnL** (marked to mid): $-485.70 on 1,741 fills, $35,306 traded.
-- **Net:** $57.30, pessimistic $-264.68. That is about $6 per day (pessimistic $-26).
-- **Hours with a positive net:** 172 of 285.
+- **Hours replayed:** 286 (247.1 h of data).
+- **Reward:** $548.55 (pessimistic $222.93, optimistic $785.18).
+- **Fill PnL** (marked to mid): $-479.71 on 1,749 fills, $35,568 traded.
+- **Net:** $68.85, pessimistic $-256.77. That is about $7 per day (pessimistic $-25).
+- **Hours with a positive net:** 173 of 286.
 
-- **Open inventory now:** $175.76 across 11 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $53.58, pessimistic $-268.40. Inventory at liquidation $172.04 against $175.76 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +11.46% (pessimistic -52.94%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,300 of bids.
+- **Open inventory now:** $200.85 across 11 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $62.80, pessimistic $-262.82. Inventory at liquidation $194.80 against $200.85 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.77% (pessimistic -51.35%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $61.99 (pessimistic $21.96, optimistic $86.48).
-- **Fill PnL** (marked to mid): $-68.30 on 266 fills, $5,325 traded.
-- **Net:** $-6.31, pessimistic $-46.35. That is about $-7 per day (pessimistic $-54).
-- **Hours with a positive net:** 14 of 24.
+- **Reward:** $65.30 (pessimistic $23.02, optimistic $90.59).
+- **Fill PnL** (marked to mid): $-53.78 on 267 fills, $5,427 traded.
+- **Net:** $11.52, pessimistic $-30.75. That is about $13 per day (pessimistic $-36).
+- **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/11 | 10 | 4 | 1.38 | -0.49 | 0.89 | 0.11 | -5.53 | 200 |
 | 20261230/12 | 8 | 4 | 0.85 | 2.48 | 3.33 | 2.70 | +1.01 | 195 |
 | 20261230/13 | 9 | 7 | 0.81 | -8.00 | -7.19 | -7.68 | -2.38 | 247 |
 | 20261230/14 | 10 | 0 | 0.59 | 1.63 | 2.22 | 1.84 | +nan | 248 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/11 | 11 | 8 | 1.52 | -0.48 | 1.04 | 0.01 | -0.69 | 196 |
 | 20270101/12 | 12 | 5 | 2.16 | 3.39 | 5.55 | 4.15 | +1.21 | 217 |
 | 20270101/13 | 13 | 5 | 3.33 | -4.00 | -0.67 | -2.78 | -1.70 | 176 |
+| 20270101/14 | 13 | 8 | 5.55 | 5.99 | 11.55 | 7.90 | -3.63 | 201 |
 
 ## Worst and best markets since start
 
@@ -86,9 +86,9 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US strike on Cuba by December 31? | 7.38 | -27.14 | -19.75 |
 | Will Donald Trump visit South Carolina in 2027? | 1.96 | -18.21 | -16.25 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 16.33 | -29.31 | -12.98 |
-| US x Cuba effective ceasefire continues through January 8, 2027? | 6.64 | 8.70 | 15.34 |
-| Israel x Iran ceasefire continues through January 1, 2027? | 11.81 | 4.14 | 15.95 |
+| Israel x Iran ceasefire continues through January 2, 2027? | 12.08 | 3.61 | 15.70 |
 | O/U 7.5 Rounds | 19.22 | -3.00 | 16.22 |
+| Israel x Iran ceasefire continues through January 1, 2027? | 12.24 | 9.81 | 22.05 |
 | Will Frank Ocean release a new song in 2026? | 1.93 | 21.92 | 23.85 |
 | Will Jake Paul win by decision? | 6.05 | 18.37 | 24.42 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 15.34 | 10.03 | 25.36 |
