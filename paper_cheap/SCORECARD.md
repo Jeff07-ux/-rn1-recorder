@@ -2,14 +2,14 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2027-01-01T22:30Z. Minutes without a good read: 293 of 12695. Signals: 204.
+Started 24 December 2026 03:12 UTC. Last read: 2027-01-01T23:00Z. Minutes without a good read: 293 of 12726. Signals: 205.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
-| Control | $917.22 | $916.52 | -16% | 101 | 98 | -0.8 | -5.2 to +6.2 | -2.3 | -6.7 to +3.1 |
-| Main | $738.18 | $737.33 | -34% | 101 | 97 | -8.2 | -14.3 to -0.1 | -4.2 | -9.0 to +3.3 |
-| Strong | $501.75 | $501.28 | -54% | 96 | 94 | -10.2 | -16.2 to -5.2 | -5.9 | -10.6 to +0.0 |
-| Experiment | $770.66 | $769.74 | -31% | 115 | 111 | -5.5 | -10.4 to +1.0 | -1.5 | -6.7 to +5.3 |
+| Control | $933.96 | $933.26 | -16% | 101 | 98 | -0.8 | -5.2 to +6.2 | -2.3 | -6.7 to +3.1 |
+| Main | $758.55 | $757.7 | -34% | 101 | 97 | -8.2 | -14.3 to -0.1 | -4.2 | -9.0 to +3.3 |
+| Strong | $513.14 | $512.67 | -54% | 96 | 94 | -10.2 | -16.2 to -5.2 | -5.9 | -10.6 to +0.0 |
+| Experiment | $792.65 | $791.73 | -31% | 115 | 111 | -5.5 | -10.4 to +1.0 | -1.5 | -6.7 to +5.3 |
 
 ## Questions
 
