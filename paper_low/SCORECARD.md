@@ -1,6 +1,6 @@
 # Low bids on both sides, Bitcoin 5-minute windows: paper test
 
-Updated 01 Jan 2027 12:42 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
+Updated 01 Jan 2027 13:12 UTC. No real orders. 1c on Up and 1c on Down, placed when a window appears (24 hours ahead), held through settlement.
 Both bids are kept only if at most 100 shares wait ahead on each side when our order arrives.
 
 **Queue rule holds so far (92% of windows). Money: wait for 14 settled days, now 7.**
@@ -9,28 +9,28 @@ Both bids are kept only if at most 100 shares wait ahead on each side when our o
 
 | Our order arrives | Windows | Worse side, middle value | Both sides at most 100 | Both sides at most 1,000 |
 |---|---|---|---|---|
-| **as measured (round trip + 0.05 s)** | 2156 | 0 | 92% | 98% |
-| 0.0 s after sending | 2156 | 0 | 96% | 99% |
-| 0.1 s after sending | 2156 | 0 | 92% | 98% |
-| 0.25 s after sending | 2156 | 0 | 92% | 98% |
-| 0.5 s after sending | 2156 | 0 | 90% | 98% |
-| 1.0 s after sending | 2156 | 0 | 85% | 95% |
-| 2.0 s after sending | 2156 | 100 | 50% | 57% |
-| 4.0 s after sending | 2156 | 102,119 | 2% | 2% |
+| **as measured (round trip + 0.05 s)** | 2162 | 0 | 92% | 98% |
+| 0.0 s after sending | 2162 | 0 | 96% | 99% |
+| 0.1 s after sending | 2162 | 0 | 92% | 98% |
+| 0.25 s after sending | 2162 | 0 | 92% | 98% |
+| 0.5 s after sending | 2162 | 0 | 90% | 98% |
+| 1.0 s after sending | 2162 | 0 | 85% | 95% |
+| 2.0 s after sending | 2162 | 100 | 50% | 57% |
+| 4.0 s after sending | 2162 | 102,114 | 2% | 2% |
 
 Middle values: round trip 114 ms, order sent 22.3 s after the 5-minute mark, our clock is 7 ms behind the exchange (corrected).
-Queue read from the live book in 1826 windows, from a later HTTP look in 330.
+Queue read from the live book in 1830 windows, from a later HTTP look in 332.
 
-Windows: cancelled 171, kept 1985, missed 2.
+Windows: cancelled 173, kept 1989, missed 2.
 
 ## Money (settled windows)
 
 | Account | Windows | Pairs | Single fills (won) | Spent | Profit | Return | 95% range |
 |---|---|---|---|---|---|---|---|
-| **Main: kept windows, 50 shares** | 1736 | 27 | 1701 (0) | $875.19 | $+316.79 | +36.2% | -18% to +89% |
-| Main with 5 shares | 1736 | 27 | 1701 (0) | $87.75 | $+47.25 | +53.8% | +1% to +103% |
-| Every window, real place in the queue | 1865 | 29 | 1824 (0) | $938.69 | $+353.29 | +37.6% | -18% to +93% |
-| Every window, always first (ideal, not reachable) | 1865 | 30 | 1827 (0) | $940.81 | $+362.77 | +38.6% | -17% to +93% |
+| **Main: kept windows, 50 shares** | 1742 | 27 | 1707 (0) | $878.19 | $+313.79 | +35.7% | -18% to +89% |
+| Main with 5 shares | 1742 | 27 | 1707 (0) | $88.05 | $+46.95 | +53.3% | +0% to +103% |
+| Every window, real place in the queue | 1871 | 29 | 1830 (0) | $941.69 | $+350.29 | +37.2% | -18% to +93% |
+| Every window, always first (ideal, not reachable) | 1871 | 30 | 1833 (0) | $943.81 | $+359.77 | +38.1% | -18% to +93% |
 
 Backtest for comparison, 1c always first: September +29% (117 pairs in 30 days), 1-24 December +26% (88 pairs in 24 days).
 A paper test cannot prove the place in the queue. Orders ahead of us that get cancelled are not counted in our favour.
