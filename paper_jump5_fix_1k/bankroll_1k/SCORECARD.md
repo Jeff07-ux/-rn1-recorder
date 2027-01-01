@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 302 (260.3 h of data).
-- **Reward:** $1,432.18 (pessimistic $590.28, optimistic $1,978.55).
-- **Fill PnL** (marked to mid): $-813.98 on 3,367 fills, $68,925 traded.
-- **Net:** $618.20, pessimistic $-223.70. That is about $57 per day (pessimistic $-21).
-- **Hours with a positive net:** 183 of 302.
+- **Hours replayed:** 303 (261.3 h of data).
+- **Reward:** $1,445.23 (pessimistic $595.30, optimistic $1,997.63).
+- **Fill PnL** (marked to mid): $-812.01 on 3,466 fills, $71,448 traded.
+- **Net:** $633.22, pessimistic $-216.71. That is about $58 per day (pessimistic $-20).
+- **Hours with a positive net:** 184 of 303.
 
-- **Open inventory now:** $321.46 across 23 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $609.41, pessimistic $-232.49. Inventory at liquidation $312.67 against $321.46 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +61.82% (pessimistic -22.37%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 24 markets with about $2,400 of bids.
+- **Open inventory now:** $445.70 across 23 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $627.79, pessimistic $-222.14. Inventory at liquidation $440.27 against $445.70 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +63.32% (pessimistic -21.67%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 25 markets with about $2,500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (19.7 h of data).
-- **Reward:** $210.82 (pessimistic $83.27, optimistic $294.69).
-- **Fill PnL** (marked to mid): $-129.88 on 536 fills, $12,363 traded.
-- **Net:** $80.94, pessimistic $-46.61. That is about $98 per day (pessimistic $-57).
-- **Hours with a positive net:** 18 of 24.
+- **Hours replayed:** 24 (20.2 h of data).
+- **Reward:** $221.46 (pessimistic $87.28, optimistic $310.57).
+- **Fill PnL** (marked to mid): $-102.42 on 621 fills, $14,479 traded.
+- **Net:** $119.04, pessimistic $-15.14. That is about $141 per day (pessimistic $-18).
+- **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/16 | 22 | 23 | 4.99 | -23.18 | -18.19 | -20.85 | -1.26 | 473 |
 | 20261230/17 | 23 | 25 | 7.10 | -21.21 | -14.11 | -17.84 | -1.59 | 468 |
 | 20261230/18 | 21 | 10 | 4.14 | -2.53 | 1.62 | -1.06 | -0.21 | 476 |
 | 20261230/19 | 21 | 3 | 4.02 | 1.22 | 5.24 | 2.82 | +2.35 | 519 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/15 | 23 | 8 | 4.86 | 2.10 | 6.96 | 3.79 | +0.15 | 352 |
 | 20270101/16 | 26 | 29 | 11.76 | 9.61 | 21.37 | 14.33 | +0.49 | 417 |
 | 20270101/17 | 24 | 31 | 10.03 | 0.41 | 10.44 | 4.24 | -0.08 | 321 |
+| 20270101/18 | 25 | 99 | 13.05 | 1.97 | 15.02 | 6.99 | +0.15 | 446 |
 
 ## Worst and best markets since start
 
@@ -87,10 +87,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Iran effective ceasefire continues through January 2, 2027? | 5.04 | -24.80 | -19.76 |
 | Will Trump veto the chip export bill? | 11.25 | -30.74 | -19.49 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 23.79 | 17.01 | 40.80 |
-| Israel x Iran ceasefire continues through January 1, 2027? | 27.24 | 22.66 | 49.89 |
 | Will Jake Paul win by decision? | 6.91 | 44.96 | 51.86 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 33.49 | 19.07 | 52.57 |
-| Israel x Iran ceasefire continues through January 2, 2027? | 39.91 | 12.75 | 52.67 |
+| Israel x Iran ceasefire continues through January 1, 2027? | 27.55 | 25.77 | 53.31 |
 | O/U 7.5 Rounds | 27.01 | 26.71 | 53.72 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 51.57 | 9.91 | 61.48 |
-| Israel x Iran ceasefire continues through January 31, 2027? | 19.64 | 63.89 | 83.53 |
+| Israel x Iran ceasefire continues through January 2, 2027? | 41.46 | 23.62 | 65.09 |
+| Israel x Iran ceasefire continues through January 31, 2027? | 21.05 | 65.01 | 86.05 |
