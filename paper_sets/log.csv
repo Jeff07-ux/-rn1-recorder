@@ -2734,3 +2734,26 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2027-01-01T14:09:38Z,A,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.88106,0.87444,,2786,1798822800
 2027-01-01T14:09:41Z,A,300,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",5,0.88106,0.87704,,2789,1798822800
 2027-01-01T14:17:55Z,B,299,buy,"Yes Will the price of Bitcoin be above $50,000 on January 1?",20,0.09082,0.07762,,5429,1798822800
+2027-01-01T14:33:47Z,A,301,buy,"Yes Will the price of Ethereum be above $1,700 on January 1?",20,0.00404,0.0,,5,1798822800
+2027-01-01T14:33:49Z,A,301,buy,"Yes Will the price of Ethereum be between $1,600 and $1,700 on January 1?",20,0.73197,0.71021,,7,1798822800
+2027-01-01T14:33:55Z,A,301,buy,"No Will the price of Ethereum be above $1,600 on January 1?",20,0.26192,0.29548,,13,1798822800
+2027-01-01T14:33:55Z,B,301,buy,"No Will the price of Ethereum be above $1,600 on January 1?",20,0.26192,0.29548,,13,1798822800
+2027-01-01T14:33:55Z,B,301,buy,"Yes Will the price of Ethereum be above $1,700 on January 1?",20,0.00404,0.0,,13,1798822800
+2027-01-01T14:34:10Z,B,301,buy,"Yes Will the price of Ethereum be between $1,600 and $1,700 on January 1?",20,0.71455,0.69217,,28,1798822800
+2027-01-01T14:35:14Z,A,302,buy,"Yes Will the price of Ethereum be above $1,500 on January 1?",20,0.99901,1.0,,2,1798822800
+2027-01-01T14:35:14Z,A,302,buy,"No Will the price of Ethereum be above $1,600 on January 1?",20,0.4024,0.42152,,2,1798822800
+2027-01-01T14:35:16Z,B,302,buy,"No Will the price of Ethereum be above $1,600 on January 1?",20,0.38236,0.42944,,4,1798822800
+2027-01-01T14:35:18Z,B,302,buy,"Yes Will the price of Ethereum be above $1,500 on January 1?",20,0.99901,1.0,,6,1798822800
+2027-01-01T14:35:43Z,B,302,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",20,0.60988,0.53945,,31,1798822800
+2027-01-01T14:35:45Z,A,302,buy,"No Will the price of Ethereum be between $1,500 and $1,600 on January 1?",20,0.57245,0.53945,,33,1798822800
+2027-01-01T14:36:57Z,A,303,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on January 1?",20,0.91082,0.92087,,43,1798822800
+2027-01-01T14:36:57Z,A,303,buy,"Yes Will the price of Bitcoin be above $50,000 on January 1?",20,0.02322,0.01246,,43,1798822800
+2027-01-01T14:36:57Z,B,303,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on January 1?",20,0.91082,0.92087,,43,1798822800
+2027-01-01T14:36:57Z,B,303,buy,"Yes Will the price of Bitcoin be above $50,000 on January 1?",20,0.02322,0.01246,,43,1798822800
+2027-01-01T14:38:41Z,A,303,buy,"No Will the price of Bitcoin be above $48,000 on January 1?",15,0.06325,0.05117,,147,1798822800
+2027-01-01T14:38:41Z,B,303,buy,"No Will the price of Bitcoin be above $48,000 on January 1?",15,0.06325,0.05117,,147,1798822800
+2027-01-01T14:38:45Z,A,303,buy,"No Will the price of Bitcoin be above $48,000 on January 1?",5,0.06359,0.048,,151,1798822800
+2027-01-01T14:38:45Z,B,303,buy,"No Will the price of Bitcoin be above $48,000 on January 1?",5,0.06359,0.048,,151,1798822800
+2027-01-01T14:40:50Z,A,304,buy,"Yes Will the price of Bitcoin be above $46,000 on January 1?",20,0.99901,1.0,,2,1798822800
+2027-01-01T14:40:50Z,A,304,buy,"No Will the price of Bitcoin be above $48,000 on January 1?",20,0.04139,0.03307,,2,1798822800
+2027-01-01T14:46:17Z,A,304,buy,"No Will the price of Bitcoin be between $46,000 and $48,000 on January 1?",20,0.95642,0.95291,,329,1798822800
