@@ -2881,3 +2881,7 @@ t,account,set,what,bet,shares,price,fair,profit,waited,end
 2027-01-01T23:07:56Z,A,321,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on January 2?",20,0.28202,0.29804,,1459,1798909200
 2027-01-01T23:14:39Z,B,321,buy,"Yes Will the price of Bitcoin be between $48,000 and $50,000 on January 2?",13,0.26192,0.27242,,1862,1798909200
 2027-01-01T23:14:39Z,B,321,buy,"Yes Will the price of Bitcoin be above $50,000 on January 2?",13,0.0313,0.01568,,1862,1798909200
+2027-01-01T23:19:30Z,B,321,buy,"No Will the price of Bitcoin be above $48,000 on January 2?",13,0.7021,0.69067,,2153,1798909200
+2027-01-01T23:29:30Z,A,322,buy,"Yes Will the price of Bitcoin be above $48,000 on January 2?",9,0.24182,0.22634,,67,1798909200
+2027-01-01T23:29:30Z,A,322,buy,"No Will the price of Bitcoin be above $50,000 on January 2?",9,0.97921,0.99159,,67,1798909200
+2027-01-01T23:34:46Z,A,322,buy,"No Will the price of Bitcoin be between $48,000 and $50,000 on January 2?",9,0.77177,0.75461,,383,1798909200
