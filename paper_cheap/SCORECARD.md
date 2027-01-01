@@ -2,7 +2,7 @@
 
 Four paper accounts of $1,000. No real money. Rule and decision dates are fixed in the design of 24 December 2026.
 
-Started 24 December 2026 03:12 UTC. Last read: 2027-01-01T21:30Z. Minutes without a good read: 293 of 12629. Signals: 202.
+Started 24 December 2026 03:12 UTC. Last read: 2027-01-01T21:30Z. Minutes without a good read: 293 of 12635. Signals: 202.
 
 | Account | Value (middle price) | If sold now | Worst fall | Buys | Finished | Cents per share, after costs | 95% range | Over random buys | 95% range |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ Cents a share, plus means worse for us. A real trade counts when it is on the sa
 
 | | Trades | Worse than middle price | With a real trade | Worse than that trade | Middle price one minute later, minus before |
 |---|---|---|---|---|---|
-| buy | 120 | +0.6 | 49 | +0.6 | +0.1 |
+| buy | 121 | +0.6 | 49 | +0.6 | +0.1 |
 | sell | 364 | +0.4 | 27 | +0.1 | +0.0 |
 
 Seconds from reading the books to the paper buy: 0.1 (middle value).
