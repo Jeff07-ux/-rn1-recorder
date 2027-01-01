@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 225 (221.1 h of data).
-- **Reward:** $249.45 (pessimistic $74.34, optimistic $272.73).
-- **Fill PnL** (marked to mid): $-25.45 on 515 fills, $10,913 traded.
-- **Net:** $224.00, pessimistic $48.89. That is about $24 per day (pessimistic $5).
-- **Hours with a positive net:** 172 of 225.
+- **Hours replayed:** 227 (222.8 h of data).
+- **Reward:** $251.24 (pessimistic $74.89, optimistic $275.14).
+- **Fill PnL** (marked to mid): $-21.83 on 520 fills, $11,104 traded.
+- **Net:** $229.41, pessimistic $53.06. That is about $25 per day (pessimistic $6).
+- **Hours with a positive net:** 174 of 227.
 
-- **Open inventory now:** $68.78 across 4 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $223.30, pessimistic $48.19. Inventory at liquidation $68.08 against $68.78 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +44.80% (pessimistic +9.78%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
+- **Open inventory now:** $168.08 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $227.19, pessimistic $50.84. Inventory at liquidation $165.86 against $168.08 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +45.88% (pessimistic +10.61%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (22.0 h of data).
-- **Reward:** $43.05 (pessimistic $12.58, optimistic $47.03).
-- **Fill PnL** (marked to mid): $6.84 on 73 fills, $1,528 traded.
-- **Net:** $49.89, pessimistic $19.42. That is about $54 per day (pessimistic $21).
+- **Hours replayed:** 24 (21.7 h of data).
+- **Reward:** $43.68 (pessimistic $12.73, optimistic $47.60).
+- **Fill PnL** (marked to mid): $3.18 on 60 fills, $1,256 traded.
+- **Net:** $46.87, pessimistic $15.91. That is about $52 per day (pessimistic $18).
 - **Hours with a positive net:** 21 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/07 | 6 | 0 | 0.08 | -1.46 | -1.39 | -1.45 | +nan | 119 |
-| 20261230/08 | 7 | 1 | 2.57 | -0.48 | 2.09 | 0.58 | +0.65 | 210 |
 | 20261230/09 | 6 | 0 | 0.30 | -0.51 | -0.21 | -0.42 | +nan | 210 |
 | 20261230/10 | 7 | 0 | 0.20 | 0.25 | 0.45 | 0.28 | +nan | 210 |
 | 20261230/11 | 7 | 2 | 0.71 | -8.28 | -7.57 | -8.12 | -2.25 | 292 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/11 | 5 | 3 | 0.45 | -0.47 | -0.01 | -0.31 | +0.69 | 74 |
 | 20270101/12 | 6 | 1 | 1.31 | 1.43 | 2.74 | 1.69 | +0.75 | 69 |
 | 20270101/13 | 6 | 0 | 1.10 | -0.02 | 1.08 | 0.20 | +nan | 69 |
+| 20270101/14 | 7 | 3 | 0.52 | 2.35 | 2.86 | 2.50 | +0.04 | 121 |
+| 20270101/15 | 5 | 2 | 1.28 | 1.27 | 2.55 | 1.66 | +0.50 | 168 |
 
 ## Worst and best markets since start
 
@@ -86,8 +86,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the average Ornn H200 rental price in January 2027 be above $4.00? | 1.25 | -4.72 | -3.47 |
 | Pete Hegseth out as Secretary of Defense by January 31, 2027? | 0.62 | -3.50 | -2.88 |
 | Will the average Ornn H200 rental price in December 2026 be above $5.50? | 0.90 | -3.40 | -2.50 |
-| Will the median home value in Miami be between $851,000 and $870,000 on December | 8.28 | 0.00 | 8.28 |
 | Will the US national average gas price be between $3.3500 and $3.3599 on Decembe | 8.62 | 0.00 | 8.62 |
+| Israel x Iran ceasefire continues through January 1, 2027? | 3.98 | 5.50 | 9.48 |
 | Miguel Díaz-Canel out as President of Cuba by December 31? | 5.10 | 4.71 | 9.81 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
 | Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.54 | 12.34 | 16.88 |
