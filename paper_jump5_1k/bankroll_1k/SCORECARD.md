@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 323 (277.6 h of data).
-- **Reward:** $407.78 (pessimistic $169.78, optimistic $563.03).
+- **Hours replayed:** 324 (278.6 h of data).
+- **Reward:** $407.87 (pessimistic $169.80, optimistic $563.13).
 - **Fill PnL** (marked to mid): $-255.30 on 998 fills, $17,905 traded.
-- **Net:** $152.49, pessimistic $-85.52. That is about $13 per day (pessimistic $-7).
-- **Hours with a positive net:** 190 of 323.
+- **Net:** $152.57, pessimistic $-85.49. That is about $13 per day (pessimistic $-7).
+- **Hours with a positive net:** 191 of 324.
 
 - **Open inventory now:** $944.81 across 39 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $129.03, pessimistic $-108.98. Inventory at liquidation $921.35 against $944.81 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.25% (pessimistic -8.55%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $400 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $129.11, pessimistic $-108.95. Inventory at liquidation $921.35 against $944.81 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.26% (pessimistic -8.55%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (19.7 h of data).
-- **Reward:** $2.86 (pessimistic $1.02, optimistic $4.59).
-- **Fill PnL** (marked to mid): $0.46 on 4 fills, $149 traded.
-- **Net:** $3.32, pessimistic $1.48. That is about $4 per day (pessimistic $2).
+- **Reward:** $2.74 (pessimistic $0.97, optimistic $4.34).
+- **Fill PnL** (marked to mid): $-0.30 on 4 fills, $149 traded.
+- **Net:** $2.44, pessimistic $0.67. That is about $3 per day (pessimistic $1).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/14 | 6 | 1 | 0.14 | 0.50 | 0.64 | 0.55 | +0.50 | 933 |
 | 20261230/15 | 5 | 4 | 0.14 | -0.03 | 0.11 | 0.02 | -0.19 | 960 |
 | 20261230/15 | 5 | 0 | 0.05 | -6.67 | -6.63 | -6.66 | +nan | 953 |
 | 20261230/16 | 5 | 1 | 0.22 | 3.35 | 3.56 | 3.42 | +0.00 | 918 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/14 | 4 | 0 | 0.10 | 0.51 | 0.61 | 0.54 | +nan | 945 |
 | 20270101/15 | 3 | 0 | 0.02 | -0.00 | 0.02 | 0.01 | +nan | 945 |
 | 20270101/15 | 3 | 0 | 0.12 | -0.46 | -0.34 | -0.42 | +nan | 945 |
+| 20270101/16 | 3 | 0 | 0.08 | 0.00 | 0.08 | 0.03 | +nan | 945 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 4.97 | -21.21 | -16.24 |
 | Will PPI YoY be 5.2% or less in December? | 9.75 | -24.06 | -14.31 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 6.33 | -16.91 | -10.58 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 17.76 | 2.29 | 20.06 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 17.84 | 2.29 | 20.14 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 24.73 | -2.05 | 22.69 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |
