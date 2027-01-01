@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 351 (301.9 h of data).
-- **Reward:** $1,909.48 (pessimistic $804.46, optimistic $2,800.18).
-- **Fill PnL** (marked to mid): $-844.57 on 3,183 fills, $59,554 traded.
-- **Net:** $1,064.91, pessimistic $-40.11. That is about $85 per day (pessimistic $-3).
-- **Hours with a positive net:** 206 of 351.
+- **Hours replayed:** 352 (302.9 h of data).
+- **Reward:** $1,913.13 (pessimistic $805.70, optimistic $2,804.97).
+- **Fill PnL** (marked to mid): $-877.01 on 3,209 fills, $60,185 traded.
+- **Net:** $1,036.12, pessimistic $-71.31. That is about $82 per day (pessimistic $-6).
+- **Hours with a positive net:** 206 of 352.
 
-- **Open inventory now:** $4,653.41 across 177 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $768.27, pessimistic $-336.75. Inventory at liquidation $4,356.77 against $4,653.41 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +21.30% (pessimistic -0.80%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 34 markets with about $3,700 of bids.
+- **Open inventory now:** $4,565.47 across 177 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $756.37, pessimistic $-351.06. Inventory at liquidation $4,285.72 against $4,565.47 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +20.72% (pessimistic -1.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 34 markets with about $3,700 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (19.7 h of data).
-- **Reward:** $91.80 (pessimistic $33.11, optimistic $134.18).
-- **Fill PnL** (marked to mid): $-75.01 on 252 fills, $6,494 traded.
-- **Net:** $16.79, pessimistic $-41.90. That is about $20 per day (pessimistic $-51).
-- **Hours with a positive net:** 13 of 24.
+- **Reward:** $91.42 (pessimistic $32.92, optimistic $133.48).
+- **Fill PnL** (marked to mid): $-169.00 on 272 fills, $7,004 traded.
+- **Net:** $-77.59, pessimistic $-136.09. That is about $-94 per day (pessimistic $-165).
+- **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/20 | 31 | 9 | 1.51 | -6.48 | -4.97 | -5.99 | -1.25 | 4,549 |
 | 20261230/21 | 29 | 2 | 0.70 | 2.39 | 3.08 | 2.67 | -0.31 | 4,571 |
 | 20261231/00 | 35 | 17 | 1.72 | -1.04 | 0.67 | -0.46 | +0.58 | 4,517 |
 | 20261231/01 | 34 | 7 | 3.25 | 39.47 | 42.72 | 40.90 | -1.69 | 4,497 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/20 | 34 | 15 | 3.98 | -12.42 | -8.43 | -10.98 | -0.27 | 4,549 |
 | 20270101/20 | 35 | 24 | 3.92 | -17.85 | -13.93 | -16.47 | -0.32 | 4,570 |
 | 20270101/21 | 34 | 62 | 10.29 | 28.26 | 38.55 | 32.31 | -0.30 | 4,653 |
+| 20270101/22 | 34 | 26 | 3.64 | -32.44 | -28.79 | -31.20 | -0.32 | 4,565 |
 
 ## Worst and best markets since start
 
@@ -88,8 +88,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Cuba effective ceasefire continues through January 15, 2027? | 12.07 | -31.93 | -19.86 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 1.45 | 35.16 | 36.61 |
 | Will Argentina's monthly inflation in December 2026 be between 1.4% and 1.6%? | 38.61 | -1.61 | 37.00 |
-| Israel x Iran ceasefire continues through January 2, 2027? | 16.34 | 20.71 | 37.05 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 48.57 | -7.26 | 41.32 |
+| Israel x Iran ceasefire continues through January 2, 2027? | 16.43 | 26.01 | 42.44 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 14.72 | 30.94 | 45.66 |
 | Will the US national average gas price be between $3.3300 and $3.3399 on Decembe | 1.07 | 49.36 | 50.44 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 16.07 | 34.75 | 50.82 |

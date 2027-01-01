@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 298 (256.3 h of data).
-- **Reward:** $584.05 (pessimistic $225.74, optimistic $820.97).
-- **Fill PnL** (marked to mid): $-79.86 on 1,794 fills, $48,461 traded.
-- **Net:** $504.18, pessimistic $145.87. That is about $47 per day (pessimistic $14).
-- **Hours with a positive net:** 203 of 298.
+- **Hours replayed:** 299 (257.3 h of data).
+- **Reward:** $590.63 (pessimistic $228.13, optimistic $830.35).
+- **Fill PnL** (marked to mid): $-110.59 on 1,971 fills, $52,110 traded.
+- **Net:** $480.04, pessimistic $117.54. That is about $45 per day (pessimistic $11).
+- **Hours with a positive net:** 203 of 299.
 
-- **Open inventory now:** $238.55 across 19 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $499.74, pessimistic $141.43. Inventory at liquidation $234.11 against $238.55 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +100.84% (pessimistic +29.17%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 19 markets with about $2,100 of bids.
+- **Open inventory now:** $1.79 across 19 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $478.48, pessimistic $115.98. Inventory at liquidation $0.23 against $1.79 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +96.01% (pessimistic +23.51%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 18 markets with about $2,000 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (19.7 h of data).
-- **Reward:** $179.31 (pessimistic $64.36, optimistic $257.32).
-- **Fill PnL** (marked to mid): $80.38 on 808 fills, $22,036 traded.
-- **Net:** $259.69, pessimistic $144.74. That is about $316 per day (pessimistic $176).
-- **Hours with a positive net:** 18 of 24.
+- **Reward:** $174.19 (pessimistic $62.57, optimistic $248.99).
+- **Fill PnL** (marked to mid): $43.35 on 948 fills, $24,725 traded.
+- **Net:** $217.54, pessimistic $105.92. That is about $264 per day (pessimistic $129).
+- **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/20 | 13 | 13 | 1.90 | 3.41 | 5.31 | 4.02 | -0.57 | 138 |
 | 20261230/21 | 13 | 1 | 0.39 | -0.72 | -0.33 | -0.58 | +0.00 | 193 |
 | 20261231/00 | 13 | 24 | 1.43 | 7.06 | 8.49 | 7.53 | +0.11 | 218 |
 | 20261231/01 | 12 | 16 | 2.05 | 3.73 | 5.78 | 4.38 | -0.29 | 184 |
@@ -73,24 +72,25 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/20 | 18 | 93 | 4.95 | -26.01 | -21.07 | -24.30 | -0.21 | 181 |
 | 20270101/20 | 18 | 63 | 2.93 | -16.52 | -13.59 | -15.50 | +0.21 | 140 |
 | 20270101/21 | 19 | 139 | 9.57 | 101.86 | 111.44 | 105.31 | +0.27 | 239 |
+| 20270101/22 | 18 | 177 | 6.59 | -30.73 | -24.15 | -28.34 | -0.45 | 2 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 30.51 | -103.72 | -73.21 |
-| US x Iran effective ceasefire continues through January 3, 2027? | 5.52 | -24.00 | -18.48 |
+| Israel x Iran ceasefire continues through January 8, 2027? | 1.09 | -35.65 | -34.56 |
+| US x Iran effective ceasefire continues through January 3, 2027? | 5.52 | -23.99 | -18.48 |
 | Cuban regime falls by December 31, 2027? | 14.50 | -28.49 | -13.98 |
-| Israel x Iran ceasefire continues through February 28, 2027? | 5.18 | -18.71 | -13.53 |
-| US x Iran effective ceasefire continues through January 4, 2027? | 5.02 | -18.47 | -13.44 |
+| US x Iran effective ceasefire continues through January 4, 2027? | 5.02 | -18.47 | -13.45 |
 | US x Cuba effective ceasefire continues through January 31, 2027? | 23.07 | -34.42 | -11.35 |
 | Cuban regime falls by June 30, 2027? | 4.43 | -13.42 | -8.99 |
 | US x Cuba effective ceasefire continues through January 15, 2027? | 21.49 | -30.03 | -8.54 |
 | US x Cuba effective ceasefire continues through January 5, 2027? | 9.09 | 16.40 | 25.49 |
-| US x Iran effective ceasefire continues through January 2, 2027? | 22.52 | 15.78 | 38.30 |
+| US x Iran effective ceasefire continues through January 2, 2027? | 22.52 | 15.77 | 38.30 |
 | Israel x Iran ceasefire continues through January 1, 2027? | 23.22 | 28.18 | 51.40 |
 | US x Iran effective ceasefire continues through December 31, 2026? | 18.32 | 41.94 | 60.25 |
-| Israel x Iran ceasefire continues through January 31, 2027? | 25.82 | 49.24 | 75.06 |
-| Israel x Iran ceasefire continues through January 3, 2027? | 28.44 | 47.29 | 75.73 |
-| Israel x Iran ceasefire continues through January 4, 2027? | 27.08 | 63.82 | 90.90 |
-| Israel x Iran ceasefire continues through January 2, 2027? | 47.66 | 62.91 | 110.57 |
+| Israel x Iran ceasefire continues through January 31, 2027? | 27.29 | 33.51 | 60.80 |
+| Israel x Iran ceasefire continues through January 3, 2027? | 29.13 | 56.21 | 85.34 |
+| Israel x Iran ceasefire continues through January 4, 2027? | 27.70 | 63.26 | 90.96 |
+| Israel x Iran ceasefire continues through January 2, 2027? | 49.23 | 64.93 | 114.16 |
