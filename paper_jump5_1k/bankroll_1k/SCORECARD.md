@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 317 (272.5 h of data).
-- **Reward:** $406.77 (pessimistic $169.46, optimistic $561.73).
-- **Fill PnL** (marked to mid): $-252.09 on 997 fills, $17,865 traded.
-- **Net:** $154.67, pessimistic $-82.63. That is about $14 per day (pessimistic $-7).
-- **Hours with a positive net:** 186 of 317.
+- **Hours replayed:** 318 (273.5 h of data).
+- **Reward:** $407.11 (pessimistic $169.57, optimistic $562.20).
+- **Fill PnL** (marked to mid): $-252.14 on 998 fills, $17,905 traded.
+- **Net:** $154.97, pessimistic $-82.56. That is about $14 per day (pessimistic $-7).
+- **Hours with a positive net:** 187 of 318.
 
-- **Open inventory now:** $916.25 across 39 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $131.62, pessimistic $-105.68. Inventory at liquidation $893.20 against $916.25 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.47% (pessimistic -8.26%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $400 of bids.
+- **Open inventory now:** $947.97 across 39 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $131.04, pessimistic $-106.49. Inventory at liquidation $924.04 against $947.97 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +15.50% (pessimistic -8.26%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $400 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $2.81 (pessimistic $1.03, optimistic $4.80).
-- **Fill PnL** (marked to mid): $9.95 on 16 fills, $380 traded.
-- **Net:** $12.76, pessimistic $10.98. That is about $15 per day (pessimistic $13).
+- **Reward:** $2.94 (pessimistic $1.07, optimistic $4.95).
+- **Fill PnL** (marked to mid): $2.87 on 16 fills, $411 traded.
+- **Net:** $5.81, pessimistic $3.94. That is about $7 per day (pessimistic $5).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/09 | 6 | 0 | 0.21 | -3.55 | -3.33 | -3.48 | +nan | 982 |
 | 20261230/10 | 6 | 0 | 0.09 | -5.24 | -5.15 | -5.21 | +nan | 977 |
 | 20261230/10 | 6 | 0 | 0.09 | 0.00 | 0.09 | 0.03 | +nan | 977 |
 | 20261230/11 | 7 | 0 | 0.13 | -5.12 | -4.99 | -5.08 | +nan | 972 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/03 | 3 | 0 | 0.03 | -0.78 | -0.74 | -0.76 | +nan | 934 |
 | 20270101/09 | 3 | 0 | 0.01 | 1.55 | 1.56 | 1.55 | +nan | 935 |
 | 20270101/10 | 3 | 3 | 0.12 | 2.60 | 2.72 | 2.64 | -2.02 | 916 |
+| 20270101/11 | 3 | 1 | 0.34 | -0.04 | 0.30 | 0.07 | +0.50 | 948 |
 
 ## Worst and best markets since start
 
@@ -87,7 +87,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will PPI YoY be 5.2% or less in December? | 9.75 | -24.06 | -14.31 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 6.33 | -16.91 | -10.58 |
 | Will "TCG Card Shop Simulator" win This Is My Job Now at the 2026 Steam Awards? | 2.52 | 18.48 | 21.01 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 16.82 | 5.55 | 22.36 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 17.15 | 5.50 | 22.65 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 24.73 | -2.05 | 22.69 |
 | Will the median home value in the US be between $403,000 and $407,000 on Decembe | 9.06 | 16.58 | 25.64 |
 | O/U 7.5 Rounds | 12.56 | 17.10 | 29.65 |
