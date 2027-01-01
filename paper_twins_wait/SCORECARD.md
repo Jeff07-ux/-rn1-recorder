@@ -1,10 +1,10 @@
 # Twin markets: does waiting 1 second help? Three paper accounts of $500
 
-No real orders. Hours 2026122512 to 2027010117 UTC, new hours only. Rules fixed on 2026-12-25 (paper_twins_wait.py). L is the comparison: the live rules, started at the same time.
+No real orders. Hours 2026122512 to 2027010122 UTC, new hours only. Rules fixed on 2026-12-25 (paper_twins_wait.py). L is the comparison: the live rules, started at the same time.
 
 | | L: live rules | A: gap at least 1 s old | B: 1 s old, one side first |
 |---|---|---|---|
-| Hours | 173.3 | 173.3 | 173.3 |
+| Hours | 178.3 | 178.3 | 178.3 |
 | Attempts / missed | 80 / 9 | 18 / 0 | 18 / 1 |
 | Pairs bought / sold | 27 / 40 | 8 / 7 | 6 / 7 |
 | Only one side filled (cost $) | 41 (-5.76) | 8 (-2.97) | 6 (-1.80) |
