@@ -4,28 +4,27 @@ Strategy (frozen): `paper_rw_1back_jump`. Size 100 shares a side (or the market'
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 281 (242.7 h of data).
-- **Reward:** $1,932.13 (pessimistic $841.00, optimistic $2,612.94).
-- **Fill PnL** (marked to mid): $-932.10 on 4,225 fills, $70,593 traded.
-- **Net:** $1,000.04, pessimistic $-91.10. That is about $99 per day (pessimistic $-9).
-- **Hours with a positive net:** 172 of 281.
+- **Hours replayed:** 282 (243.0 h of data).
+- **Reward:** $1,933.24 (pessimistic $841.41, optimistic $2,614.46).
+- **Fill PnL** (marked to mid): $-931.22 on 4,228 fills, $70,693 traded.
+- **Net:** $1,002.02, pessimistic $-89.81. That is about $99 per day (pessimistic $-9).
+- **Hours with a positive net:** 173 of 282.
 
-- **Open inventory now:** $4,698.87 across 200 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $666.33, pessimistic $-424.81. Inventory at liquidation $4,365.16 against $4,698.87 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +20.00% (pessimistic -1.82%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,300 of bids.
+- **Open inventory now:** $4,699.75 across 200 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $666.23, pessimistic $-425.60. Inventory at liquidation $4,363.96 against $4,699.75 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +20.04% (pessimistic -1.80%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 20 markets with about $2,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.6 h of data).
-- **Reward:** $59.99 (pessimistic $21.50, optimistic $82.41).
-- **Fill PnL** (marked to mid): $-159.92 on 188 fills, $3,528 traded.
-- **Net:** $-99.93, pessimistic $-138.42. That is about $-111 per day (pessimistic $-154).
+- **Hours replayed:** 24 (21.5 h of data).
+- **Reward:** $56.99 (pessimistic $20.38, optimistic $78.78).
+- **Fill PnL** (marked to mid): $-155.89 on 183 fills, $3,546 traded.
+- **Net:** $-98.89, pessimistic $-135.51. That is about $-110 per day (pessimistic $-151).
 - **Hours with a positive net:** 11 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/06 | 23 | 3 | 1.85 | -12.21 | -10.37 | -11.57 | +1.11 | 4,660 |
 | 20261230/07 | 22 | 8 | 2.52 | 1.28 | 3.80 | 2.00 | +0.51 | 4,550 |
 | 20261230/08 | 22 | 5 | 1.38 | -9.72 | -8.35 | -9.22 | -0.41 | 4,528 |
 | 20261230/09 | 19 | 3 | 1.54 | -8.99 | -7.46 | -8.49 | -2.75 | 4,582 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/00 | 20 | 16 | 5.52 | -4.57 | 0.95 | -2.46 | -0.29 | 4,777 |
 | 20270101/01 | 19 | 7 | 2.25 | 6.15 | 8.39 | 6.92 | +0.21 | 4,748 |
 | 20270101/02 | 22 | 15 | 1.31 | -45.28 | -43.97 | -44.81 | -1.26 | 4,699 |
+| 20270101/03 | 20 | 3 | 1.10 | 0.88 | 1.98 | 1.29 | -2.50 | 4,700 |
 
 ## Worst and best markets since start
 
@@ -84,7 +84,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the highest temperature in Tokyo be 5°C on December 21? | 0.63 | -57.01 | -56.38 |
 | Will "Avengers: Doomsday" Opening Weekend Box Office be between 365m and 375m? | 21.29 | -74.98 | -53.69 |
 | Will "Emily in Paris: Season 6" be the top US Netflix show this week? | 3.64 | -53.91 | -50.27 |
-| Will the Ornn RTX 6000 Index be between $1.25 and $1.50 on December 31, 2026? | 12.94 | -59.96 | -47.02 |
+| Will the Ornn RTX 6000 Index be between $1.25 and $1.50 on December 31, 2026? | 13.50 | -60.83 | -47.33 |
 | Will Donald Trump post 60-79 Truth Social posts from December 15 to December 22, | 3.38 | -49.54 | -46.16 |
 | Will the highest temperature in London be 9°C on December 21? | 7.41 | 56.17 | 63.59 |
 | Will the highest temperature in Shanghai be 13°C on December 22? | 1.95 | 68.16 | 70.12 |
