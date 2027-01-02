@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 235 (203.0 h of data).
-- **Reward:** $324.31 (pessimistic $136.07, optimistic $380.47).
+- **Hours replayed:** 236 (204.0 h of data).
+- **Reward:** $324.92 (pessimistic $136.45, optimistic $381.49).
 - **Fill PnL** (marked to mid): $-138.68 on 71 fills, $793 traded.
-- **Net:** $185.62, pessimistic $-2.61. That is about $22 per day (pessimistic $-0).
-- **Hours with a positive net:** 216 of 235.
+- **Net:** $186.24, pessimistic $-2.24. That is about $22 per day (pessimistic $-0).
+- **Hours with a positive net:** 217 of 236.
 
 - **Open inventory now:** $0.00 across 0 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $185.62, pessimistic $-2.61. Inventory at liquidation $0.00 against $0.00 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +37.12% (pessimistic -0.52%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $186.24, pessimistic $-2.24. Inventory at liquidation $0.00 against $0.00 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +37.25% (pessimistic -0.45%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 3 markets with about $300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $30.16 (pessimistic $16.17, optimistic $40.35).
+- **Reward:** $28.19 (pessimistic $15.40, optimistic $37.90).
 - **Fill PnL** (marked to mid): $0.00 on 0 fills, $0 traded.
-- **Net:** $30.16, pessimistic $16.17. That is about $36 per day (pessimistic $19).
+- **Net:** $28.19, pessimistic $15.40. That is about $33 per day (pessimistic $18).
 - **Hours with a positive net:** 24 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/09 | 5 | 4 | 1.94 | -5.53 | -3.59 | -4.62 | -6.50 | 17 |
 | 20261231/10 | 5 | 0 | 1.65 | 2.32 | 3.97 | 3.27 | +nan | 19 |
 | 20261231/11 | 4 | 0 | 2.27 | 0.00 | 2.27 | 1.55 | +nan | 19 |
 | 20261231/12 | 4 | 0 | 1.34 | -0.58 | 0.76 | 0.17 | +nan | 0 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/06 | 5 | 0 | 2.02 | 0.00 | 2.02 | 1.37 | +nan | 0 |
 | 20270102/07 | 5 | 0 | 1.47 | 0.00 | 1.47 | 0.84 | +nan | 0 |
 | 20270102/07 | 3 | 0 | 0.12 | 0.00 | 0.12 | 0.06 | +nan | 0 |
+| 20270102/08 | 3 | 0 | 0.62 | 0.00 | 0.62 | 0.37 | +nan | 0 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 8.10 | 0.00 | 8.10 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 8.67 | 0.00 | 8.67 |
 | Will David Lisnard win the most votes in the first round of the 2027 French pres | 8.85 | 0.00 | 8.85 |
-| Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 10.36 | 0.00 | 10.36 |
-| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 10.99 | 0.00 | 10.99 |
+| Will Jean-Luc Mélenchon win the most votes in the first round of the 2027 French | 10.87 | 0.00 | 10.87 |
+| Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 11.05 | 0.00 | 11.05 |
 | Will Marine Le Pen win the most votes in the first round of the 2027 French pres | 39.68 | 9.37 | 49.06 |

@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261218/20.
 
 ## Since start
-- **Hours replayed:** 363 (312.1 h of data).
-- **Reward:** $1,931.14 (pessimistic $813.74, optimistic $2,830.07).
-- **Fill PnL** (marked to mid): $-944.94 on 3,250 fills, $61,259 traded.
-- **Net:** $986.20, pessimistic $-131.20. That is about $76 per day (pessimistic $-10).
-- **Hours with a positive net:** 211 of 363.
+- **Hours replayed:** 364 (313.1 h of data).
+- **Reward:** $1,933.50 (pessimistic $814.73, optimistic $2,833.79).
+- **Fill PnL** (marked to mid): $-938.99 on 3,262 fills, $61,558 traded.
+- **Net:** $994.51, pessimistic $-124.26. That is about $76 per day (pessimistic $-10).
+- **Hours with a positive net:** 212 of 364.
 
-- **Open inventory now:** $4,617.84 across 180 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $731.10, pessimistic $-386.30. Inventory at liquidation $4,362.74 against $4,617.84 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.72% (pessimistic -2.62%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 28 markets with about $3,000 of bids.
+- **Open inventory now:** $4,674.79 across 181 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $744.70, pessimistic $-374.07. Inventory at liquidation $4,424.98 against $4,674.79 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +19.89% (pessimistic -2.49%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 31 markets with about $3,300 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $78.02 (pessimistic $30.19, optimistic $116.25).
-- **Fill PnL** (marked to mid): $-141.34 on 243 fills, $6,366 traded.
-- **Net:** $-63.33, pessimistic $-111.16. That is about $-75 per day (pessimistic $-131).
+- **Reward:** $78.45 (pessimistic $30.47, optimistic $116.81).
+- **Fill PnL** (marked to mid): $-137.08 on 252 fills, $6,530 traded.
+- **Net:** $-58.63, pessimistic $-106.61. That is about $-69 per day (pessimistic $-126).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/09 | 38 | 15 | 3.79 | -1.43 | 2.36 | -0.19 | -0.53 | 4,672 |
 | 20261231/10 | 38 | 5 | 2.79 | 0.02 | 2.82 | 1.01 | -0.84 | 4,661 |
 | 20261231/11 | 39 | 2 | 2.55 | -42.30 | -39.75 | -41.35 | -2.32 | 4,594 |
 | 20261231/12 | 39 | 9 | 2.67 | -5.24 | -2.57 | -4.18 | -0.73 | 4,685 |
@@ -73,13 +72,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/06 | 29 | 6 | 3.34 | 1.90 | 5.24 | 3.62 | +0.41 | 4,701 |
 | 20270102/07 | 25 | 4 | 1.34 | 11.60 | 12.94 | 12.21 | -0.59 | 4,614 |
 | 20270102/07 | 28 | 1 | 1.40 | -0.90 | 0.50 | -0.36 | -0.50 | 4,618 |
+| 20270102/08 | 31 | 12 | 2.36 | 5.95 | 8.31 | 6.94 | +0.32 | 4,675 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will the median home value in the US be less than $403,000 on December 31? | 15.09 | -77.90 | -62.81 |
-| Will Tesla deliver between 500000 and 525000 vehicles in Q4 2026 | 2.22 | -44.37 | -42.15 |
+| Will Tesla deliver between 500000 and 525000 vehicles in Q4 2026 | 2.22 | -42.54 | -40.31 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 9.95 | -47.63 | -37.67 |
 | Will the Ornn RTX 6000 Index be between $1.25 and $1.50 on December 31, 2026? | 12.02 | -46.24 | -34.22 |
 | Taylor Swift pregnant by June 30, 2027? | 7.48 | -37.30 | -29.82 |
