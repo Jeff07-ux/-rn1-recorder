@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 334 (287.7 h of data).
-- **Reward:** $239.24 (pessimistic $87.72, optimistic $367.20).
-- **Fill PnL** (marked to mid): $-208.01 on 759 fills, $18,131 traded.
-- **Net:** $31.23, pessimistic $-120.30. That is about $3 per day (pessimistic $-10).
-- **Hours with a positive net:** 221 of 334.
+- **Hours replayed:** 336 (288.8 h of data).
+- **Reward:** $239.83 (pessimistic $87.92, optimistic $368.03).
+- **Fill PnL** (marked to mid): $-206.14 on 761 fills, $18,229 traded.
+- **Net:** $33.69, pessimistic $-118.23. That is about $3 per day (pessimistic $-10).
+- **Hours with a positive net:** 222 of 336.
 
-- **Open inventory now:** $393.57 across 30 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $18.31, pessimistic $-133.22. Inventory at liquidation $380.65 against $393.57 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.25% (pessimistic -24.06%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
+- **Open inventory now:** $393.44 across 30 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $21.99, pessimistic $-129.93. Inventory at liquidation $381.74 against $393.44 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +6.74% (pessimistic -23.65%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 5 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.3 h of data).
-- **Reward:** $32.29 (pessimistic $10.93, optimistic $47.19).
-- **Fill PnL** (marked to mid): $-24.85 on 142 fills, $4,319 traded.
-- **Net:** $7.44, pessimistic $-13.92. That is about $8 per day (pessimistic $-16).
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $30.02 (pessimistic $10.29, optimistic $44.56).
+- **Fill PnL** (marked to mid): $-23.18 on 128 fills, $4,116 traded.
+- **Net:** $6.84, pessimistic $-12.88. That is about $8 per day (pessimistic $-15).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/07 | 10 | 1 | 2.69 | 0.97 | 3.66 | 2.06 | +1.00 | 273 |
-| 20261231/08 | 10 | 5 | 1.50 | -4.30 | -2.80 | -3.77 | -0.76 | 269 |
 | 20261231/09 | 10 | 5 | 4.21 | -12.99 | -8.78 | -11.49 | -1.23 | 401 |
 | 20261231/10 | 10 | 2 | 1.66 | -6.80 | -5.14 | -6.20 | -1.46 | 344 |
 | 20261231/11 | 10 | 1 | 1.41 | -0.23 | 1.18 | 0.22 | -2.00 | 299 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/04 | 5 | 0 | 0.54 | 2.49 | 3.03 | 2.69 | +nan | 406 |
 | 20270102/05 | 5 | 1 | 0.49 | 1.15 | 1.64 | 1.31 | +0.50 | 394 |
 | 20270102/06 | 6 | 0 | 0.44 | -0.34 | 0.11 | -0.18 | +nan | 394 |
+| 20270102/07 | 6 | 1 | 0.33 | -8.10 | -7.78 | -7.99 | +1.00 | 423 |
+| 20270102/07 | 5 | 1 | 0.26 | 9.97 | 10.23 | 10.05 | -1.50 | 393 |
 
 ## Worst and best markets since start
 
@@ -86,10 +86,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's annual inflation increase by ≤2.2% in December? | 3.46 | -20.72 | -17.26 |
 | US x Iran effective ceasefire continues through January 3, 2027? | 0.31 | -15.14 | -14.84 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 4.31 | -16.85 | -12.54 |
-| Anthropic announces its own chip before 2028? | 15.73 | -4.67 | 11.06 |
+| US x Cuba effective ceasefire continues through January 31, 2027? | 18.64 | -8.24 | 10.40 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 6.04 | 5.72 | 11.75 |
 | Will Trump veto the chip export bill? | 5.33 | 6.62 | 11.95 |
-| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 16.22 | 1.40 | 17.62 |
+| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 16.25 | 1.40 | 17.65 |
 | Will 4 Jensen Huang affairs be reported by December 31? | 19.89 | 2.55 | 22.44 |
 | Israel x Iran ceasefire continues through January 1, 2027? | 10.24 | 12.82 | 23.06 |
 | Will Jake Paul win by decision? | 1.85 | 36.63 | 38.48 |

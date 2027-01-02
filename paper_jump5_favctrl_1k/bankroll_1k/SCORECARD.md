@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 305 (263.3 h of data).
-- **Reward:** $1,518.99 (pessimistic $624.26, optimistic $2,111.20).
-- **Fill PnL** (marked to mid): $-964.85 on 4,658 fills, $95,952 traded.
-- **Net:** $554.14, pessimistic $-340.58. That is about $51 per day (pessimistic $-31).
-- **Hours with a positive net:** 183 of 305.
+- **Hours replayed:** 307 (264.4 h of data).
+- **Reward:** $1,524.28 (pessimistic $626.17, optimistic $2,118.17).
+- **Fill PnL** (marked to mid): $-956.74 on 4,664 fills, $96,062 traded.
+- **Net:** $567.54, pessimistic $-330.57. That is about $52 per day (pessimistic $-30).
+- **Hours with a positive net:** 185 of 307.
 
-- **Open inventory now:** $427.48 across 17 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $540.81, pessimistic $-353.91. Inventory at liquidation $414.15 against $427.48 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +55.41% (pessimistic -34.06%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,300 of bids.
+- **Open inventory now:** $267.46 across 17 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $552.56, pessimistic $-345.55. Inventory at liquidation $252.48 against $267.46 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +56.75% (pessimistic -33.06%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.3 h of data).
-- **Reward:** $215.08 (pessimistic $83.07, optimistic $318.32).
-- **Fill PnL** (marked to mid): $-189.53 on 1,145 fills, $27,403 traded.
-- **Net:** $25.55, pessimistic $-106.47. That is about $29 per day (pessimistic $-120).
-- **Hours with a positive net:** 12 of 24.
+- **Hours replayed:** 24 (20.3 h of data).
+- **Reward:** $205.93 (pessimistic $80.08, optimistic $304.05).
+- **Fill PnL** (marked to mid): $-181.04 on 1,092 fills, $26,261 traded.
+- **Net:** $24.89, pessimistic $-100.96. That is about $29 per day (pessimistic $-119).
+- **Hours with a positive net:** 13 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/07 | 26 | 23 | 6.29 | -23.98 | -17.69 | -21.62 | +0.07 | 460 |
-| 20261231/08 | 27 | 30 | 5.74 | 11.00 | 16.74 | 13.10 | -0.19 | 318 |
 | 20261231/09 | 27 | 25 | 6.00 | 30.22 | 36.22 | 32.42 | -0.34 | 460 |
 | 20261231/10 | 27 | 49 | 4.15 | -19.44 | -15.29 | -18.07 | -0.78 | 223 |
 | 20261231/11 | 28 | 14 | 6.71 | 2.68 | 9.40 | 5.42 | -0.32 | 311 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/04 | 21 | 7 | 3.72 | 16.60 | 20.32 | 18.18 | -0.42 | 261 |
 | 20270102/05 | 22 | 10 | 4.83 | -11.79 | -6.96 | -9.66 | -0.15 | 438 |
 | 20270102/06 | 22 | 24 | 4.96 | 10.54 | 15.50 | 12.64 | -0.01 | 427 |
+| 20270102/07 | 20 | 5 | 2.50 | 6.98 | 9.48 | 7.97 | -0.55 | 302 |
+| 20270102/07 | 22 | 1 | 2.79 | 1.13 | 3.92 | 2.04 | -1.50 | 267 |
 
 ## Worst and best markets since start
 
@@ -85,7 +85,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Next Grok Model (4.8+) released by January 7, 2027? | 8.25 | -32.38 | -24.13 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 4.27 | -28.28 | -24.01 |
 | Israel x Iran ceasefire continues through January 15, 2027? | 19.84 | -40.93 | -21.09 |
-| Democratic 2028 presidential odds up or down this week? | 9.51 | -30.32 | -20.82 |
+| Will Mexico’s November unemployment rate be less than or equal to 2.8%? | 8.80 | -28.65 | -19.85 |
 | US x Cuba military clash in 2026? | 9.58 | 24.42 | 34.00 |
 | Will no company have an AI model hit 1550 on Chatbot Arena in 2026? | 34.93 | -0.31 | 34.62 |
 | O/U 7.5 Rounds | 25.72 | 17.75 | 43.47 |
