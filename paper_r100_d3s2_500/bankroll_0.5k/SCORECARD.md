@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/19.
 
 ## Since start
-- **Hours replayed:** 338 (290.8 h of data).
-- **Reward:** $240.72 (pessimistic $88.21, optimistic $369.31).
+- **Hours replayed:** 339 (291.8 h of data).
+- **Reward:** $241.14 (pessimistic $88.35, optimistic $369.90).
 - **Fill PnL** (marked to mid): $-211.94 on 761 fills, $18,229 traded.
-- **Net:** $28.79, pessimistic $-123.73. That is about $2 per day (pessimistic $-10).
-- **Hours with a positive net:** 223 of 338.
+- **Net:** $29.20, pessimistic $-123.59. That is about $2 per day (pessimistic $-10).
+- **Hours with a positive net:** 224 of 339.
 
 - **Open inventory now:** $387.65 across 30 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $17.23, pessimistic $-135.29. Inventory at liquidation $376.09 against $387.65 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.76% (pessimistic -24.75%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $17.64, pessimistic $-135.15. Inventory at liquidation $376.09 against $387.65 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +5.84% (pessimistic -24.72%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $28.80 (pessimistic $9.96, optimistic $43.26).
-- **Fill PnL** (marked to mid): $-29.83 on 123 fills, $3,823 traded.
-- **Net:** $-1.03, pessimistic $-19.87. That is about $-1 per day (pessimistic $-23).
-- **Hours with a positive net:** 15 of 24.
+- **Reward:** $28.54 (pessimistic $9.87, optimistic $42.86).
+- **Fill PnL** (marked to mid): $-19.51 on 123 fills, $3,823 traded.
+- **Net:** $9.03, pessimistic $-9.64. That is about $11 per day (pessimistic $-11).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/11 | 10 | 1 | 1.41 | -0.23 | 1.18 | 0.22 | -2.00 | 299 |
 | 20261231/12 | 10 | 7 | 1.31 | 1.20 | 2.52 | 1.62 | -0.61 | 363 |
 | 20261231/13 | 11 | 3 | 0.80 | 2.17 | 2.97 | 2.41 | -1.90 | 319 |
 | 20261231/14 | 10 | 0 | 0.69 | -0.87 | -0.18 | -0.71 | +nan | 318 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/07 | 5 | 1 | 0.26 | 9.97 | 10.23 | 10.05 | -1.50 | 393 |
 | 20270102/08 | 6 | 0 | 0.36 | -5.65 | -5.29 | -5.52 | +nan | 388 |
 | 20270102/09 | 7 | 0 | 0.53 | -0.14 | 0.39 | 0.02 | +nan | 388 |
+| 20270102/10 | 6 | 0 | 0.41 | 0.00 | 0.41 | 0.14 | +nan | 388 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Canada's annual inflation increase by ≤2.2% in December? | 3.46 | -20.72 | -17.26 |
 | US x Iran effective ceasefire continues through January 3, 2027? | 0.31 | -15.14 | -14.84 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 4.31 | -16.85 | -12.54 |
-| Anthropic announces its own chip before 2028? | 15.77 | -5.75 | 10.02 |
+| Anthropic announces its own chip before 2028? | 15.81 | -5.75 | 10.06 |
 | Will the average Ornn B200 rental price in December 2026 be above $8.40? | 6.04 | 5.72 | 11.75 |
 | Will Trump veto the chip export bill? | 5.33 | 6.62 | 11.95 |
 | Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 16.25 | 1.40 | 17.65 |

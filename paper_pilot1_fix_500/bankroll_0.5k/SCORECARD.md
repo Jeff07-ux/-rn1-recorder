@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/12.
 
 ## Since start
-- **Hours replayed:** 319 (274.6 h of data).
-- **Reward:** $716.72 (pessimistic $278.66, optimistic $1,010.87).
-- **Fill PnL** (marked to mid): $-394.94 on 2,251 fills, $45,853 traded.
-- **Net:** $321.78, pessimistic $-116.28. That is about $28 per day (pessimistic $-10).
-- **Hours with a positive net:** 201 of 319.
+- **Hours replayed:** 320 (275.6 h of data).
+- **Reward:** $719.19 (pessimistic $279.48, optimistic $1,014.09).
+- **Fill PnL** (marked to mid): $-425.49 on 2,313 fills, $47,460 traded.
+- **Net:** $293.69, pessimistic $-146.02. That is about $26 per day (pessimistic $-13).
+- **Hours with a positive net:** 201 of 320.
 
-- **Open inventory now:** $206.69 across 12 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $318.75, pessimistic $-119.31. Inventory at liquidation $203.66 against $206.69 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +64.36% (pessimistic -23.26%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 14 markets with about $1,500 of bids.
+- **Open inventory now:** $152.33 across 12 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $291.12, pessimistic $-148.59. Inventory at liquidation $149.76 against $152.33 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +58.74% (pessimistic -29.20%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 14 markets with about $1,500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $73.29 (pessimistic $27.28, optimistic $112.22).
-- **Fill PnL** (marked to mid): $-109.79 on 420 fills, $10,267 traded.
-- **Net:** $-36.50, pessimistic $-82.51. That is about $-43 per day (pessimistic $-97).
+- **Reward:** $71.49 (pessimistic $26.64, optimistic $108.90).
+- **Fill PnL** (marked to mid): $-130.12 on 475 fills, $11,635 traded.
+- **Net:** $-58.63, pessimistic $-103.48. That is about $-69 per day (pessimistic $-122).
 - **Hours with a positive net:** 17 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/11 | 12 | 21 | 3.68 | -5.59 | -1.91 | -4.23 | -0.18 | 210 |
 | 20261231/12 | 12 | 4 | 2.00 | -0.53 | 1.47 | 0.21 | +0.66 | 256 |
 | 20261231/13 | 12 | 17 | 1.28 | 4.13 | 5.41 | 4.56 | -1.39 | 147 |
 | 20261231/14 | 12 | 0 | 0.93 | 1.00 | 1.93 | 1.27 | +nan | 148 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/07 | 13 | 0 | 2.57 | 0.00 | 2.57 | 0.85 | +nan | 56 |
 | 20270102/08 | 13 | 16 | 2.42 | -1.70 | 0.72 | -0.85 | +0.09 | 134 |
 | 20270102/09 | 14 | 7 | 2.04 | 2.47 | 4.51 | 3.22 | -0.11 | 207 |
+| 20270102/10 | 14 | 62 | 2.47 | -30.56 | -28.09 | -29.74 | -0.71 | 152 |
 
 ## Worst and best markets since start
 
@@ -82,10 +82,10 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Iran effective ceasefire continues through January 8, 2027? | 2.38 | -26.75 | -24.37 |
 | Will Paul win by KO/TKO/DQ? | 5.26 | -29.11 | -23.85 |
 | US x Iran effective ceasefire continues through January 4, 2027? | 5.41 | -27.62 | -22.21 |
+| Iran leadership change by January 31, 2027? | 4.39 | -26.15 | -21.76 |
 | Will the average Ornn B300 rental price in December 2026 be above $10.50? | 5.55 | -26.27 | -20.72 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >40-50% on D | 8.35 | -23.92 | -15.57 |
 | Will between 186 and 187 Deputies vote “Yes” in Feijóo’s first investiture vote? | 2.03 | -15.60 | -13.57 |
-| Italy Election: PD & M5S Run in Same Coalition? | 0.75 | -14.20 | -13.45 |
 | US strike on Cuba by December 31? | 16.80 | 8.20 | 24.99 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 18.42 | 6.84 | 25.26 |
 | Will voter turnout in the first round of the 2026 Serbia presidential election b | 27.28 | 2.32 | 29.60 |
