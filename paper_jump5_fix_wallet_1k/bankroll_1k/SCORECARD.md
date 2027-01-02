@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 306 (263.4 h of data).
-- **Reward:** $1,407.14 (pessimistic $566.61, optimistic $1,980.93).
-- **Fill PnL** (marked to mid): $-723.37 on 4,231 fills, $87,744 traded.
-- **Net:** $683.77, pessimistic $-156.76. That is about $62 per day (pessimistic $-14).
-- **Hours with a positive net:** 186 of 306.
+- **Hours replayed:** 307 (264.4 h of data).
+- **Reward:** $1,410.77 (pessimistic $568.36, optimistic $1,986.25).
+- **Fill PnL** (marked to mid): $-745.08 on 4,234 fills, $87,986 traded.
+- **Net:** $665.68, pessimistic $-176.73. That is about $60 per day (pessimistic $-16).
+- **Hours with a positive net:** 186 of 307.
 
-- **Open inventory now:** $370.86 across 16 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $653.63, pessimistic $-186.90. Inventory at liquidation $340.72 against $370.86 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +68.38% (pessimistic -15.68%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 21 markets with about $2,200 of bids.
+- **Open inventory now:** $550.03 across 16 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $646.21, pessimistic $-196.20. Inventory at liquidation $530.56 against $550.03 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +66.57% (pessimistic -17.67%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (19.7 h of data).
-- **Reward:** $169.53 (pessimistic $63.62, optimistic $246.11).
-- **Fill PnL** (marked to mid): $-53.72 on 1,024 fills, $24,073 traded.
-- **Net:** $115.81, pessimistic $9.90. That is about $141 per day (pessimistic $12).
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $168.95 (pessimistic $63.83, optimistic $245.43).
+- **Fill PnL** (marked to mid): $-66.39 on 1,020 fills, $24,092 traded.
+- **Net:** $102.56, pessimistic $-2.56. That is about $121 per day (pessimistic $-3).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/05 | 22 | 25 | 11.07 | -2.91 | 8.16 | 1.95 | +1.05 | 352 |
 | 20261231/06 | 22 | 25 | 20.73 | 22.42 | 43.15 | 31.78 | -0.64 | 298 |
 | 20261231/07 | 23 | 26 | 12.45 | -17.30 | -4.85 | -12.56 | -0.45 | 434 |
 | 20261231/08 | 23 | 20 | 4.59 | 0.35 | 4.94 | 1.98 | -0.35 | 452 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/02 | 18 | 12 | 1.65 | -12.92 | -11.27 | -12.22 | -1.09 | 337 |
 | 20270102/03 | 21 | 9 | 2.63 | -29.20 | -26.57 | -28.13 | -1.68 | 322 |
 | 20270102/04 | 21 | 5 | 2.41 | 20.05 | 22.46 | 21.13 | +0.27 | 371 |
+| 20270102/05 | 22 | 3 | 3.63 | -21.71 | -18.09 | -19.96 | -0.12 | 550 |
 
 ## Worst and best markets since start
 
@@ -80,8 +80,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 |---|---|---|---|
 | Will Trump veto the chip export bill? | 1.23 | -35.88 | -34.65 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 12.87 | -46.86 | -33.99 |
+| Democratic 2028 presidential odds up or down this week? | 13.25 | -43.00 | -29.75 |
 | Next Grok Model (4.8+) released by January 7, 2027? | 8.27 | -32.67 | -24.40 |
-| Democratic 2028 presidential odds up or down this week? | 12.64 | -37.00 | -24.36 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 3.93 | -28.28 | -24.35 |
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 7.57 | -31.68 | -24.11 |
 | US x Iran effective ceasefire continues through January 4, 2027? | 7.04 | -29.81 | -22.76 |

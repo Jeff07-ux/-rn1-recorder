@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 303 (261.3 h of data).
-- **Reward:** $1,509.19 (pessimistic $620.02, optimistic $2,096.73).
-- **Fill PnL** (marked to mid): $-963.59 on 4,624 fills, $94,930 traded.
-- **Net:** $545.60, pessimistic $-343.57. That is about $50 per day (pessimistic $-32).
-- **Hours with a positive net:** 182 of 303.
+- **Hours replayed:** 304 (262.3 h of data).
+- **Reward:** $1,514.02 (pessimistic $622.16, optimistic $2,103.98).
+- **Fill PnL** (marked to mid): $-975.38 on 4,634 fills, $95,382 traded.
+- **Net:** $538.64, pessimistic $-353.23. That is about $49 per day (pessimistic $-32).
+- **Hours with a positive net:** 182 of 304.
 
-- **Open inventory now:** $261.18 across 16 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $517.25, pessimistic $-371.92. Inventory at liquidation $232.83 against $261.18 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +54.56% (pessimistic -34.36%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 21 markets with about $2,200 of bids.
+- **Open inventory now:** $438.12 across 17 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $515.16, pessimistic $-376.71. Inventory at liquidation $414.64 against $438.12 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +53.86% (pessimistic -35.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (19.7 h of data).
-- **Reward:** $209.90 (pessimistic $80.48, optimistic $310.69).
-- **Fill PnL** (marked to mid): $-194.04 on 1,122 fills, $26,793 traded.
-- **Net:** $15.86, pessimistic $-113.57. That is about $19 per day (pessimistic $-138).
+- **Hours replayed:** 24 (20.4 h of data).
+- **Reward:** $211.17 (pessimistic $81.30, optimistic $312.48).
+- **Fill PnL** (marked to mid): $-199.07 on 1,128 fills, $27,080 traded.
+- **Net:** $12.10, pessimistic $-117.77. That is about $14 per day (pessimistic $-139).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/05 | 22 | 15 | 13.94 | -7.94 | 6.00 | -1.62 | +0.78 | 376 |
 | 20261231/06 | 26 | 13 | 5.29 | 0.67 | 5.96 | 2.70 | -1.51 | 329 |
 | 20261231/07 | 26 | 23 | 6.29 | -23.98 | -17.69 | -21.62 | +0.07 | 460 |
 | 20261231/08 | 27 | 30 | 5.74 | 11.00 | 16.74 | 13.10 | -0.19 | 318 |
@@ -73,13 +72,14 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/02 | 19 | 8 | 2.23 | -15.67 | -13.43 | -14.75 | -0.57 | 293 |
 | 20270102/03 | 22 | 11 | 3.24 | -24.33 | -21.10 | -23.07 | -1.14 | 343 |
 | 20270102/04 | 21 | 7 | 3.72 | 16.60 | 20.32 | 18.18 | -0.42 | 261 |
+| 20270102/05 | 22 | 10 | 4.83 | -11.79 | -6.96 | -9.66 | -0.15 | 438 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
 | Will the Ornn H200 Index be between $4.50 and $5.00 on December 31, 2026? | 7.11 | -47.91 | -40.80 |
-| Democratic 2028 presidential odds up or down this week? | 8.36 | -37.20 | -28.84 |
+| Democratic 2028 presidential odds up or down this week? | 8.97 | -43.22 | -34.25 |
 | Will Ognjen Pribićević be the next Serbian Minister of Foreign Affairs? | 3.33 | -32.00 | -28.67 |
 | Will Spider-Man die in Avengers: Doomsday? | 2.62 | -27.50 | -24.88 |
 | McEntee's Republican nomination odds hit 12% by March 31? | 4.25 | -28.40 | -24.15 |
