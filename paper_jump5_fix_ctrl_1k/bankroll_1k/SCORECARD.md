@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/22.
 
 ## Since start
-- **Hours replayed:** 313 (269.5 h of data).
-- **Reward:** $1,503.47 (pessimistic $611.16, optimistic $2,109.03).
-- **Fill PnL** (marked to mid): $-822.77 on 4,458 fills, $92,188 traded.
-- **Net:** $680.70, pessimistic $-211.61. That is about $61 per day (pessimistic $-19).
-- **Hours with a positive net:** 194 of 313.
+- **Hours replayed:** 314 (270.5 h of data).
+- **Reward:** $1,508.87 (pessimistic $613.18, optimistic $2,115.83).
+- **Fill PnL** (marked to mid): $-826.92 on 4,464 fills, $92,391 traded.
+- **Net:** $681.95, pessimistic $-213.74. That is about $61 per day (pessimistic $-19).
+- **Hours with a positive net:** 195 of 314.
 
-- **Open inventory now:** $431.28 across 19 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $664.23, pessimistic $-228.08. Inventory at liquidation $414.81 against $431.28 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +68.07% (pessimistic -21.16%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,300 of bids.
+- **Open inventory now:** $414.31 across 18 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $664.00, pessimistic $-231.69. Inventory at liquidation $396.36 against $414.31 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +68.19% (pessimistic -21.37%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 20 markets with about $2,100 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.3 h of data).
-- **Reward:** $195.68 (pessimistic $74.40, optimistic $288.34).
-- **Fill PnL** (marked to mid): $-155.82 on 1,066 fills, $25,434 traded.
-- **Net:** $39.86, pessimistic $-81.42. That is about $47 per day (pessimistic $-96).
+- **Reward:** $192.97 (pessimistic $73.65, optimistic $284.14).
+- **Fill PnL** (marked to mid): $-158.38 on 1,052 fills, $25,070 traded.
+- **Net:** $34.58, pessimistic $-84.74. That is about $41 per day (pessimistic $-100).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/11 | 0 | 0 | 0.00 | -0.24 | -0.24 | -0.24 | +nan | 315 |
 | 20261231/11 | 26 | 19 | 5.77 | -7.54 | -1.77 | -5.32 | -1.48 | 384 |
 | 20261231/12 | 26 | 32 | 3.51 | -11.92 | -8.42 | -10.48 | -0.70 | 264 |
 | 20261231/13 | 28 | 17 | 4.69 | 3.45 | 8.15 | 5.14 | -0.16 | 280 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/07 | 20 | 2 | 3.12 | -2.94 | 0.18 | -1.76 | -0.70 | 399 |
 | 20270102/07 | 22 | 1 | 2.63 | -0.25 | 2.38 | 0.60 | -1.50 | 364 |
 | 20270102/08 | 22 | 17 | 5.15 | -20.96 | -15.81 | -18.90 | -0.70 | 431 |
+| 20270102/09 | 20 | 6 | 5.40 | -4.15 | 1.25 | -2.14 | -0.57 | 414 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Iran effective ceasefire continues through January 3, 2027? | 8.61 | -33.48 | -24.88 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 22.89 | -47.57 | -24.69 |
 | Israel x Iran ceasefire continues through January 5, 2027? | 22.26 | -44.85 | -22.59 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 28.73 | 14.85 | 43.57 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 28.89 | 14.85 | 43.74 |
 | O/U 7.5 Rounds | 27.83 | 17.40 | 45.23 |
 | Israel x Iran ceasefire continues through January 3, 2027? | 20.41 | 31.13 | 51.53 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 19.46 | 44.16 | 63.61 |
