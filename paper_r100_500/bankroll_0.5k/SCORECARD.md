@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 316 (272.8 h of data).
-- **Reward:** $138.49 (pessimistic $59.40, optimistic $195.43).
-- **Fill PnL** (marked to mid): $-71.00 on 442 fills, $8,604 traded.
-- **Net:** $67.49, pessimistic $-11.60. That is about $6 per day (pessimistic $-1).
-- **Hours with a positive net:** 193 of 316.
+- **Hours replayed:** 317 (273.8 h of data).
+- **Reward:** $138.50 (pessimistic $59.40, optimistic $195.43).
+- **Fill PnL** (marked to mid): $-70.73 on 443 fills, $8,607 traded.
+- **Net:** $67.77, pessimistic $-11.33. That is about $6 per day (pessimistic $-1).
+- **Hours with a positive net:** 194 of 317.
 
-- **Open inventory now:** $490.74 across 17 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $59.67, pessimistic $-19.42. Inventory at liquidation $482.92 against $490.74 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.50% (pessimistic -2.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
+- **Open inventory now:** $484.26 across 17 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $59.88, pessimistic $-19.22. Inventory at liquidation $476.37 against $484.26 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.55% (pessimistic -2.27%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
 - **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $0.46 (pessimistic $0.17, optimistic $0.76).
-- **Fill PnL** (marked to mid): $-4.57 on 8 fills, $165 traded.
-- **Net:** $-4.11, pessimistic $-4.40. That is about $-5 per day (pessimistic $-5).
+- **Reward:** $0.31 (pessimistic $0.10, optimistic $0.40).
+- **Fill PnL** (marked to mid): $-4.29 on 9 fills, $169 traded.
+- **Net:** $-3.99, pessimistic $-4.20. That is about $-5 per day (pessimistic $-5).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/01 | 4 | 0 | 0.04 | -0.00 | 0.04 | 0.01 | +nan | 444 |
 | 20261231/02 | 4 | 0 | 0.03 | -0.00 | 0.03 | 0.01 | +nan | 444 |
 | 20261231/03 | 4 | 0 | 0.04 | 0.00 | 0.04 | 0.01 | +nan | 444 |
 | 20261231/04 | 4 | 0 | 0.04 | 0.37 | 0.41 | 0.38 | +nan | 445 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/22 | 4 | 0 | 0.03 | -1.07 | -1.04 | -1.06 | +nan | 488 |
 | 20270101/23 | 4 | 1 | 0.00 | 0.72 | 0.72 | 0.72 | +1.00 | 484 |
 | 20270102/00 | 4 | 1 | 0.09 | 0.20 | 0.28 | 0.22 | +0.50 | 491 |
+| 20270102/01 | 4 | 1 | 0.01 | 0.28 | 0.28 | 0.28 | -0.00 | 484 |
 
 ## Worst and best markets since start
 
@@ -86,7 +86,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Teyonah Parris as Monica Rambeau? | 2.27 | -8.06 | -5.78 |
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >20-40% on D | 4.07 | -8.07 | -4.00 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.89 | -7.60 | -3.70 |
-| Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
+| Miguel Díaz-Canel out as leader of Cuba by January 31, 2027? | 6.41 | -3.17 | 3.25 |
 | Will no Fed rate cuts happen in 2027? | 4.62 | 0.28 | 4.90 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 7.70 | -1.23 | 6.47 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
