@@ -4,32 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 233 (228.5 h of data).
-- **Reward:** $631.34 (pessimistic $197.39, optimistic $741.80).
-- **Fill PnL** (marked to mid): $-325.89 on 1,363 fills, $30,339 traded.
-- **Net:** $305.44, pessimistic $-128.51. That is about $32 per day (pessimistic $-13).
-- **Hours with a positive net:** 157 of 233.
+- **Hours replayed:** 238 (233.5 h of data).
+- **Reward:** $643.17 (pessimistic $200.84, optimistic $755.50).
+- **Fill PnL** (marked to mid): $-335.24 on 1,418 fills, $31,520 traded.
+- **Net:** $307.93, pessimistic $-134.39. That is about $32 per day (pessimistic $-14).
+- **Hours with a positive net:** 160 of 238.
 
-- **Open inventory now:** $766.50 across 8 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $300.62, pessimistic $-133.33. Inventory at liquidation $761.68 against $766.50 at mid.
-- **Bankroll:** $2,000, fixed (profits not reinvested). Net since start = +15.27% (pessimistic -6.43%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,100 of bids.
+- **Open inventory now:** $679.39 across 7 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $301.16, pessimistic $-141.16. Inventory at liquidation $672.62 against $679.39 at mid.
+- **Bankroll:** $2,000, fixed (profits not reinvested). Net since start = +15.40% (pessimistic -6.72%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 13 markets with about $1,400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.5 h of data).
-- **Reward:** $59.94 (pessimistic $18.79, optimistic $73.28).
-- **Fill PnL** (marked to mid): $-7.55 on 125 fills, $3,539 traded.
-- **Net:** $52.39, pessimistic $11.24. That is about $58 per day (pessimistic $13).
-- **Hours with a positive net:** 19 of 24.
+- **Hours replayed:** 24 (22.0 h of data).
+- **Reward:** $59.26 (pessimistic $17.02, optimistic $66.75).
+- **Fill PnL** (marked to mid): $-32.87 on 175 fills, $4,438 traded.
+- **Net:** $26.38, pessimistic $-15.85. That is about $29 per day (pessimistic $-17).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/14 | 20 | 4 | 3.79 | 1.60 | 5.39 | 2.45 | +0.67 | 1,083 |
-| 20261230/15 | 17 | 28 | 2.30 | 6.95 | 9.25 | 7.61 | -1.16 | 1,233 |
-| 20261230/16 | 19 | 22 | 2.74 | -6.28 | -3.54 | -5.32 | -0.71 | 841 |
-| 20261230/17 | 22 | 10 | 4.97 | 2.05 | 7.03 | 3.54 | -0.55 | 1,032 |
-| 20261230/18 | 20 | 6 | 4.73 | 0.08 | 4.81 | 1.13 | +0.08 | 795 |
 | 20261230/19 | 22 | 5 | 2.46 | 1.48 | 3.94 | 2.24 | -0.41 | 917 |
 | 20261230/20 | 20 | 10 | 2.84 | -1.81 | 1.03 | -1.05 | -0.19 | 993 |
 | 20261230/21 | 17 | 1 | 0.51 | -1.69 | -1.18 | -1.53 | +0.50 | 991 |
@@ -73,6 +68,11 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/18 | 13 | 15 | 1.46 | 4.17 | 5.63 | 4.65 | +0.81 | 772 |
 | 20270101/19 | 13 | 5 | 1.13 | -2.17 | -1.04 | -1.74 | +0.68 | 958 |
 | 20270101/20 | 11 | 13 | 0.65 | 3.58 | 4.23 | 3.67 | -0.01 | 766 |
+| 20270101/21 | 12 | 34 | 1.80 | -10.44 | -8.64 | -9.78 | -1.34 | 1,020 |
+| 20270101/22 | 13 | 9 | 3.26 | -0.19 | 3.07 | 1.00 | -0.20 | 740 |
+| 20270101/23 | 13 | 7 | 3.77 | -0.70 | 3.06 | -0.07 | -1.54 | 844 |
+| 20270102/00 | 13 | 4 | 1.10 | -5.36 | -4.26 | -5.08 | +0.68 | 843 |
+| 20270102/01 | 13 | 1 | 1.90 | 7.36 | 9.25 | 8.05 | -0.00 | 679 |
 
 ## Worst and best markets since start
 
@@ -91,6 +91,6 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will OpenAI have the best AI model at the end of December 2026? | 3.64 | 22.64 | 26.28 |
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 19.52 | 8.45 | 27.97 |
 | Miguel Díaz-Canel out as President of Cuba by December 31? | 11.86 | 16.96 | 28.82 |
-| Israel x Iran ceasefire continues through January 1, 2027? | 10.71 | 23.19 | 33.90 |
 | US x Cuba effective ceasefire continues through December 29, 2026? | 20.30 | 14.38 | 34.68 |
+| Israel x Iran ceasefire continues through January 1, 2027? | 10.71 | 27.33 | 38.04 |
 | US x Iran effective ceasefire continues through December 31, 2026? | 5.55 | 35.43 | 40.98 |
