@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261222/03.
 
 ## Since start
-- **Hours replayed:** 230 (225.8 h of data).
-- **Reward:** $257.04 (pessimistic $76.59, optimistic $282.72).
-- **Fill PnL** (marked to mid): $-17.04 on 543 fills, $11,734 traded.
-- **Net:** $240.00, pessimistic $59.55. That is about $26 per day (pessimistic $6).
-- **Hours with a positive net:** 177 of 230.
+- **Hours replayed:** 232 (227.6 h of data).
+- **Reward:** $258.09 (pessimistic $76.87, optimistic $283.96).
+- **Fill PnL** (marked to mid): $-15.96 on 548 fills, $11,940 traded.
+- **Net:** $242.12, pessimistic $60.91. That is about $26 per day (pessimistic $6).
+- **Hours with a positive net:** 178 of 232.
 
-- **Open inventory now:** $119.35 across 5 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $238.45, pessimistic $58.00. Inventory at liquidation $117.80 against $119.35 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +48.00% (pessimistic +11.91%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 7 markets with about $700 of bids.
+- **Open inventory now:** $106.53 across 4 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $239.80, pessimistic $58.59. Inventory at liquidation $104.21 against $106.53 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +48.42% (pessimistic +12.18%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 6 markets with about $600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (21.7 h of data).
-- **Reward:** $44.38 (pessimistic $13.24, optimistic $50.56).
-- **Fill PnL** (marked to mid): $11.55 on 65 fills, $1,636 traded.
-- **Net:** $55.93, pessimistic $24.79. That is about $62 per day (pessimistic $27).
-- **Hours with a positive net:** 22 of 24.
+- **Hours replayed:** 24 (21.5 h of data).
+- **Reward:** $43.63 (pessimistic $13.13, optimistic $50.16).
+- **Fill PnL** (marked to mid): $12.21 on 68 fills, $1,744 traded.
+- **Net:** $55.84, pessimistic $25.34. That is about $62 per day (pessimistic $28).
+- **Hours with a positive net:** 21 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/12 | 7 | 5 | 0.58 | 1.24 | 1.81 | 1.38 | -0.47 | 317 |
-| 20261230/13 | 7 | 0 | 0.17 | -0.91 | -0.75 | -0.84 | +nan | 316 |
 | 20261230/14 | 7 | 0 | 0.93 | -1.65 | -0.71 | -1.36 | +nan | 314 |
 | 20261230/15 | 7 | 4 | 1.40 | 3.54 | 4.94 | 3.76 | +0.77 | 340 |
 | 20261230/16 | 7 | 3 | 0.41 | 2.59 | 3.01 | 2.65 | -0.11 | 118 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/16 | 6 | 12 | 3.15 | -0.33 | 2.82 | 0.57 | -0.20 | 97 |
 | 20270101/17 | 7 | 4 | 1.59 | -0.98 | 0.61 | -0.54 | -0.98 | 100 |
 | 20270101/18 | 7 | 7 | 1.06 | 6.10 | 7.16 | 6.46 | +0.73 | 119 |
+| 20270101/19 | 6 | 1 | 0.44 | -0.67 | -0.23 | -0.49 | +0.25 | 100 |
+| 20270101/20 | 6 | 4 | 0.61 | 1.74 | 2.35 | 1.85 | +0.69 | 107 |
 
 ## Worst and best markets since start
 
@@ -90,7 +90,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Miguel Díaz-Canel out as President of Cuba by December 31? | 5.10 | 4.71 | 9.81 |
 | Will Paul vs. Doumbe end in a draw or No Contest? | 11.69 | 0.54 | 12.23 |
 | Cuba leader Miguel Diaz-Canel in US custody by December 31? | 4.54 | 12.34 | 16.88 |
-| Israel x Iran ceasefire continues through January 1, 2027? | 7.20 | 9.71 | 16.91 |
+| Israel x Iran ceasefire continues through January 1, 2027? | 7.24 | 10.28 | 17.53 |
 | Will the U.S. invade Cuba in 2026? | 3.18 | 22.65 | 25.83 |
 | US x Iran effective ceasefire continues through December 31, 2026? | 1.27 | 28.37 | 29.64 |
 | US x Cuba effective ceasefire continues through December 29, 2026? | 14.77 | 17.87 | 32.65 |
