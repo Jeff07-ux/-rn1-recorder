@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 300 (258.3 h of data).
-- **Reward:** $592.61 (pessimistic $229.27, optimistic $832.75).
+- **Hours replayed:** 301 (259.3 h of data).
+- **Reward:** $593.49 (pessimistic $229.70, optimistic $833.95).
 - **Fill PnL** (marked to mid): $-106.54 on 1,975 fills, $52,306 traded.
-- **Net:** $486.06, pessimistic $122.73. That is about $45 per day (pessimistic $11).
-- **Hours with a positive net:** 204 of 300.
+- **Net:** $486.94, pessimistic $123.15. That is about $45 per day (pessimistic $11).
+- **Hours with a positive net:** 205 of 301.
 
 - **Open inventory now:** $101.64 across 19 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $484.55, pessimistic $121.22. Inventory at liquidation $100.13 against $101.64 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +97.21% (pessimistic +24.55%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,300 of bids.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $485.43, pessimistic $121.64. Inventory at liquidation $100.13 against $101.64 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +97.39% (pessimistic +24.63%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 9 markets with about $1,100 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (19.8 h of data).
-- **Reward:** $169.34 (pessimistic $61.43, optimistic $242.36).
-- **Fill PnL** (marked to mid): $49.54 on 936 fills, $24,487 traded.
-- **Net:** $218.88, pessimistic $110.97. That is about $265 per day (pessimistic $134).
-- **Hours with a positive net:** 17 of 24.
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $168.53 (pessimistic $61.25, optimistic $240.99).
+- **Fill PnL** (marked to mid): $52.35 on 933 fills, $24,444 traded.
+- **Net:** $220.88, pessimistic $113.60. That is about $256 per day (pessimistic $132).
+- **Hours with a positive net:** 18 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/00 | 13 | 24 | 1.43 | 7.06 | 8.49 | 7.53 | +0.11 | 218 |
 | 20261231/01 | 12 | 16 | 2.05 | 3.73 | 5.78 | 4.38 | -0.29 | 184 |
 | 20261231/02 | 12 | 10 | 1.85 | 12.46 | 14.31 | 13.10 | +0.26 | 217 |
 | 20261231/03 | 12 | 26 | 2.62 | 8.38 | 10.99 | 9.33 | +0.04 | 250 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/21 | 19 | 139 | 9.57 | 101.86 | 111.44 | 105.31 | +0.27 | 239 |
 | 20270101/22 | 18 | 177 | 6.59 | -30.73 | -24.15 | -28.34 | -0.45 | 2 |
 | 20270101/23 | 11 | 4 | 1.97 | 4.05 | 6.02 | 5.19 | -1.03 | 102 |
+| 20270102/00 | 9 | 0 | 0.88 | -0.00 | 0.88 | 0.42 | +nan | 102 |
 
 ## Worst and best markets since start
 
@@ -85,7 +85,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Iran effective ceasefire continues through January 4, 2027? | 5.02 | -18.47 | -13.45 |
 | US x Cuba effective ceasefire continues through January 31, 2027? | 23.07 | -34.42 | -11.36 |
 | Cuban regime falls by June 30, 2027? | 4.43 | -13.42 | -8.99 |
-| US x Cuba effective ceasefire continues through January 15, 2027? | 21.49 | -30.02 | -8.54 |
+| US x Cuba effective ceasefire continues through January 15, 2027? | 21.49 | -30.03 | -8.54 |
 | US x Cuba effective ceasefire continues through January 5, 2027? | 9.09 | 16.40 | 25.49 |
 | US x Iran effective ceasefire continues through January 2, 2027? | 22.58 | 19.82 | 42.41 |
 | Israel x Iran ceasefire continues through January 1, 2027? | 23.22 | 28.18 | 51.40 |

@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/15.
 
 ## Since start
-- **Hours replayed:** 331 (284.7 h of data).
-- **Reward:** $2,074.06 (pessimistic $826.91, optimistic $3,045.93).
-- **Fill PnL** (marked to mid): $-882.44 on 5,391 fills, $124,635 traded.
-- **Net:** $1,191.62, pessimistic $-55.53. That is about $100 per day (pessimistic $-5).
-- **Hours with a positive net:** 206 of 331.
+- **Hours replayed:** 332 (285.7 h of data).
+- **Reward:** $2,080.29 (pessimistic $830.75, optimistic $3,054.09).
+- **Fill PnL** (marked to mid): $-865.28 on 5,401 fills, $124,919 traded.
+- **Net:** $1,215.01, pessimistic $-34.53. That is about $102 per day (pessimistic $-3).
+- **Hours with a positive net:** 207 of 332.
 
-- **Open inventory now:** $4,118.65 across 190 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $988.48, pessimistic $-258.67. Inventory at liquidation $3,915.51 against $4,118.65 at mid.
-- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +23.83% (pessimistic -1.11%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 44 markets with about $5,200 of bids.
+- **Open inventory now:** $4,038.22 across 190 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $1,013.31, pessimistic $-236.23. Inventory at liquidation $3,836.52 against $4,038.22 at mid.
+- **Bankroll:** $5,000, fixed (profits not reinvested). Net since start = +24.30% (pessimistic -0.69%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 45 markets with about $5,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (19.8 h of data).
-- **Reward:** $196.52 (pessimistic $74.42, optimistic $284.83).
-- **Fill PnL** (marked to mid): $-162.37 on 998 fills, $23,991 traded.
-- **Net:** $34.15, pessimistic $-87.95. That is about $41 per day (pessimistic $-107).
-- **Hours with a positive net:** 15 of 24.
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $201.38 (pessimistic $77.79, optimistic $291.10).
+- **Fill PnL** (marked to mid): $-140.69 on 1,001 fills, $24,136 traded.
+- **Net:** $60.68, pessimistic $-62.90. That is about $70 per day (pessimistic $-73).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/00 | 53 | 7 | 1.78 | -2.61 | -0.83 | -2.00 | +1.77 | 4,094 |
 | 20261231/01 | 52 | 3 | 3.44 | -4.42 | -0.98 | -3.18 | +0.50 | 4,178 |
 | 20261231/02 | 55 | 9 | 3.80 | -19.57 | -15.77 | -18.14 | -0.27 | 4,110 |
 | 20261231/03 | 51 | 16 | 4.22 | -9.95 | -5.73 | -8.24 | -0.90 | 4,223 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/21 | 51 | 139 | 20.93 | 34.45 | 55.38 | 42.61 | +0.12 | 4,544 |
 | 20270101/22 | 49 | 322 | 18.23 | -136.68 | -118.45 | -129.82 | -0.30 | 4,065 |
 | 20270101/23 | 44 | 10 | 2.70 | 0.06 | 2.76 | 1.07 | -2.90 | 4,119 |
+| 20270102/00 | 45 | 10 | 6.23 | 17.16 | 23.38 | 21.00 | -0.95 | 4,038 |
 
 ## Worst and best markets since start
 
@@ -82,13 +82,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the median home value in the US be less than $403,000 on December 31? | 9.49 | -62.47 | -52.98 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 10.88 | -62.43 | -51.55 |
 | Israel x Iran ceasefire continues through January 5, 2027? | 14.64 | -57.50 | -42.86 |
-| Will the Fed increase interest rates by 25 bps after the June 2027 meeting? | 4.46 | -47.26 | -42.80 |
+| Will the Fed increase interest rates by 25 bps after the June 2027 meeting? | 4.47 | -47.26 | -42.79 |
 | Will the median home value in Miami be between $851,000 and $870,000 on December | 5.24 | -47.93 | -42.69 |
 | Will Spider-Man die in Avengers: Doomsday? | 19.76 | -58.83 | -39.07 |
 | Will Trump veto the chip export bill? | 17.06 | -56.13 | -39.07 |
 | Will Mexico’s 2026 Annual Inflation be between 4.00% and 4.49%? | 2.86 | 51.30 | 54.16 |
-| Cuba leader Miguel Diaz-Canel in US custody by June 30, 2027? | 24.01 | 31.80 | 55.81 |
 | US x Iran effective ceasefire continues through January 2, 2027? | 29.00 | 27.20 | 56.20 |
+| Cuba leader Miguel Diaz-Canel in US custody by June 30, 2027? | 24.12 | 32.11 | 56.23 |
 | Israel x Iran ceasefire continues through January 31, 2027? | 21.42 | 38.92 | 60.34 |
 | Will Sheikh Hasina return to Bangladesh by December 31? | 27.62 | 48.91 | 76.53 |
 | Will 4 Jensen Huang affairs be reported by December 31? | 34.19 | 44.94 | 79.13 |

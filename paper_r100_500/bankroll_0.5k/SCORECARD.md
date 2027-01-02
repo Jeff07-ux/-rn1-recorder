@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261219/14.
 
 ## Since start
-- **Hours replayed:** 315 (271.8 h of data).
-- **Reward:** $138.41 (pessimistic $59.37, optimistic $195.34).
-- **Fill PnL** (marked to mid): $-71.20 on 441 fills, $8,573 traded.
-- **Net:** $67.21, pessimistic $-11.83. That is about $6 per day (pessimistic $-1).
-- **Hours with a positive net:** 192 of 315.
+- **Hours replayed:** 316 (272.8 h of data).
+- **Reward:** $138.49 (pessimistic $59.40, optimistic $195.43).
+- **Fill PnL** (marked to mid): $-71.00 on 442 fills, $8,604 traded.
+- **Net:** $67.49, pessimistic $-11.60. That is about $6 per day (pessimistic $-1).
+- **Hours with a positive net:** 193 of 316.
 
-- **Open inventory now:** $483.79 across 17 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $59.31, pessimistic $-19.73. Inventory at liquidation $475.89 against $483.79 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.44% (pessimistic -2.37%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
+- **Open inventory now:** $490.74 across 17 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $59.67, pessimistic $-19.42. Inventory at liquidation $482.92 against $490.74 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +13.50% (pessimistic -2.32%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 4 markets with about $500 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (19.8 h of data).
-- **Reward:** $0.38 (pessimistic $0.15, optimistic $0.70).
-- **Fill PnL** (marked to mid): $-4.77 on 7 fills, $134 traded.
-- **Net:** $-4.38, pessimistic $-4.62. That is about $-5 per day (pessimistic $-6).
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $0.46 (pessimistic $0.17, optimistic $0.76).
+- **Fill PnL** (marked to mid): $-4.57 on 8 fills, $165 traded.
+- **Net:** $-4.11, pessimistic $-4.40. That is about $-5 per day (pessimistic $-5).
 - **Hours with a positive net:** 14 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/00 | 4 | 0 | 0.02 | 0.00 | 0.02 | 0.01 | +nan | 444 |
 | 20261231/01 | 4 | 0 | 0.04 | -0.00 | 0.04 | 0.01 | +nan | 444 |
 | 20261231/02 | 4 | 0 | 0.03 | -0.00 | 0.03 | 0.01 | +nan | 444 |
 | 20261231/03 | 4 | 0 | 0.04 | 0.00 | 0.04 | 0.01 | +nan | 444 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/21 | 4 | 3 | 0.11 | -2.07 | -1.96 | -2.04 | -2.00 | 489 |
 | 20270101/22 | 4 | 0 | 0.03 | -1.07 | -1.04 | -1.06 | +nan | 488 |
 | 20270101/23 | 4 | 1 | 0.00 | 0.72 | 0.72 | 0.72 | +1.00 | 484 |
+| 20270102/00 | 4 | 1 | 0.09 | 0.20 | 0.28 | 0.22 | +0.50 | 491 |
 
 ## Worst and best markets since start
 
@@ -87,7 +87,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will the US Section 232 tariff rate on Canadian primary aluminum be >20-40% on D | 4.07 | -8.07 | -4.00 |
 | Will Germany GDP growth in Q4 2026 be at least 1.9%? | 3.89 | -7.60 | -3.70 |
 | Will Jordan Bardella win the most votes in the first round of the 2027 French pr | 3.03 | 0.00 | 3.03 |
-| Will no Fed rate cuts happen in 2027? | 4.61 | 0.28 | 4.89 |
+| Will no Fed rate cuts happen in 2027? | 4.62 | 0.28 | 4.90 |
 | Will Canada's annual inflation increase by ≤2.2% in December? | 7.70 | -1.23 | 6.47 |
 | Will Anthropic's valuation hit (HIGH) $2.5T by December 31? | 0.85 | 9.00 | 9.85 |
 | Miguel Díaz-Canel out as leader of Cuba by December 31? | 7.33 | 9.91 | 17.24 |

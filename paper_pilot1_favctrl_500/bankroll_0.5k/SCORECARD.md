@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 297 (256.2 h of data).
-- **Reward:** $687.13 (pessimistic $267.34, optimistic $979.43).
-- **Fill PnL** (marked to mid): $-560.67 on 2,083 fills, $44,076 traded.
-- **Net:** $126.46, pessimistic $-293.33. That is about $12 per day (pessimistic $-27).
-- **Hours with a positive net:** 173 of 297.
+- **Hours replayed:** 298 (257.2 h of data).
+- **Reward:** $687.83 (pessimistic $267.58, optimistic $980.43).
+- **Fill PnL** (marked to mid): $-562.37 on 2,087 fills, $44,242 traded.
+- **Net:** $125.46, pessimistic $-294.79. That is about $12 per day (pessimistic $-28).
+- **Hours with a positive net:** 173 of 298.
 
-- **Open inventory now:** $87.86 across 20 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $124.01, pessimistic $-295.78. Inventory at liquidation $85.41 against $87.86 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +25.29% (pessimistic -58.67%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 11 markets with about $1,100 of bids.
+- **Open inventory now:** $200.07 across 20 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $121.79, pessimistic $-298.46. Inventory at liquidation $196.40 against $200.07 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +25.09% (pessimistic -58.96%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 10 markets with about $1,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (19.8 h of data).
-- **Reward:** $109.80 (pessimistic $38.83, optimistic $160.66).
-- **Fill PnL** (marked to mid): $-94.83 on 478 fills, $11,586 traded.
-- **Net:** $14.96, pessimistic $-56.00. That is about $18 per day (pessimistic $-68).
+- **Hours replayed:** 24 (20.7 h of data).
+- **Reward:** $109.52 (pessimistic $38.73, optimistic $160.23).
+- **Fill PnL** (marked to mid): $-90.42 on 480 fills, $11,736 traded.
+- **Net:** $19.10, pessimistic $-51.69. That is about $22 per day (pessimistic $-60).
 - **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/00 | 11 | 29 | 0.75 | -17.59 | -16.84 | -17.34 | +0.84 | 219 |
 | 20261231/01 | 12 | 15 | 1.14 | -8.16 | -7.01 | -7.80 | -1.45 | 180 |
 | 20261231/02 | 13 | 7 | 1.41 | 1.20 | 2.61 | 1.70 | +0.81 | 225 |
 | 20261231/03 | 12 | 0 | 1.32 | 5.88 | 7.21 | 6.39 | +nan | 231 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/21 | 19 | 85 | 5.38 | 6.26 | 11.64 | 8.27 | +0.03 | 165 |
 | 20270101/22 | 19 | 86 | 3.23 | -44.82 | -41.59 | -43.67 | -0.40 | 74 |
 | 20270101/23 | 11 | 2 | 0.95 | -2.14 | -1.18 | -1.83 | -0.08 | 88 |
+| 20270102/00 | 10 | 4 | 0.70 | -1.70 | -1.00 | -1.46 | -0.87 | 200 |
 
 ## Worst and best markets since start
 
@@ -88,7 +88,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | Will Spider-Man: Brand New Day have the best domestic opening week in 2026? | 8.55 | -26.28 | -17.73 |
 | US x Iran effective ceasefire continues through January 2, 2027? | 16.72 | 8.11 | 24.83 |
 | Israel x Iran ceasefire continues through January 31, 2027? | 16.46 | 12.42 | 28.88 |
-| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 17.90 | 16.15 | 34.04 |
+| Will the average Ornn H200 rental price in January 2027 be above $5.00? | 17.90 | 16.15 | 34.05 |
 | Israel x Iran ceasefire continues through January 1, 2027? | 18.07 | 18.87 | 36.94 |
 | Will the average Ornn H100 rental price in December 2026 be above $2.80? | 59.51 | -20.58 | 38.92 |
 | Israel x Iran ceasefire continues through January 2, 2027? | 29.06 | 11.89 | 40.95 |
