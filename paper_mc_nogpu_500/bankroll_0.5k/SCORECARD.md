@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261223/16.
 
 ## Since start
-- **Hours replayed:** 224 (193.1 h of data).
-- **Reward:** $595.71 (pessimistic $234.42, optimistic $815.47).
-- **Fill PnL** (marked to mid): $-259.85 on 1,529 fills, $33,788 traded.
-- **Net:** $335.86, pessimistic $-25.44. That is about $42 per day (pessimistic $-3).
-- **Hours with a positive net:** 143 of 224.
+- **Hours replayed:** 225 (194.1 h of data).
+- **Reward:** $596.58 (pessimistic $234.76, optimistic $816.96).
+- **Fill PnL** (marked to mid): $-258.01 on 1,532 fills, $33,931 traded.
+- **Net:** $338.57, pessimistic $-23.26. That is about $42 per day (pessimistic $-3).
+- **Hours with a positive net:** 144 of 225.
 
-- **Open inventory now:** $95.63 across 17 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $332.42, pessimistic $-28.88. Inventory at liquidation $92.19 against $95.63 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +67.17% (pessimistic -5.09%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 16 markets with about $1,700 of bids.
+- **Open inventory now:** $85.07 across 17 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $336.00, pessimistic $-25.83. Inventory at liquidation $82.50 against $85.07 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +67.71% (pessimistic -4.65%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 15 markets with about $1,600 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (19.7 h of data).
-- **Reward:** $107.92 (pessimistic $38.49, optimistic $157.36).
-- **Fill PnL** (marked to mid): $-150.02 on 319 fills, $8,493 traded.
-- **Net:** $-42.10, pessimistic $-111.53. That is about $-51 per day (pessimistic $-136).
+- **Hours replayed:** 24 (19.8 h of data).
+- **Reward:** $104.63 (pessimistic $37.32, optimistic $152.64).
+- **Fill PnL** (marked to mid): $-151.40 on 316 fills, $8,518 traded.
+- **Net:** $-46.78, pessimistic $-114.08. That is about $-57 per day (pessimistic $-138).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261230/21 | 11 | 4 | 0.65 | 1.10 | 1.75 | 1.38 | -0.17 | 272 |
 | 20261231/00 | 9 | 25 | 0.30 | -15.86 | -15.56 | -15.75 | +0.78 | 277 |
 | 20261231/01 | 10 | 7 | 0.65 | -1.89 | -1.24 | -1.68 | -0.59 | 86 |
 | 20261231/02 | 12 | 3 | 0.90 | -0.99 | -0.08 | -0.64 | +0.00 | 130 |
@@ -73,12 +72,13 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/20 | 18 | 13 | 2.93 | -12.51 | -9.58 | -11.50 | -0.68 | 149 |
 | 20270101/21 | 19 | 37 | 4.58 | -1.79 | 2.79 | -0.16 | -1.36 | 56 |
 | 20270101/22 | 16 | 50 | 2.78 | -71.73 | -68.96 | -70.85 | -0.71 | 96 |
+| 20270101/23 | 15 | 3 | 0.87 | 1.84 | 2.71 | 2.18 | +0.85 | 85 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| US x Iran effective ceasefire continues through January 3, 2027? | 10.09 | -61.33 | -51.24 |
+| US x Iran effective ceasefire continues through January 3, 2027? | 10.09 | -63.07 | -52.98 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 5.19 | -45.11 | -39.93 |
 | US x Iran effective ceasefire continues through January 8, 2027? | 5.28 | -26.63 | -21.35 |
 | US x Cuba effective ceasefire continues through January 15, 2027? | 4.15 | -21.00 | -16.85 |
