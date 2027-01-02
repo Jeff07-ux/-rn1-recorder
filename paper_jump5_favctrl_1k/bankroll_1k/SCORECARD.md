@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 299 (258.2 h of data).
-- **Reward:** $1,499.42 (pessimistic $616.03, optimistic $2,081.59).
-- **Fill PnL** (marked to mid): $-961.28 on 4,596 fills, $94,244 traded.
-- **Net:** $538.13, pessimistic $-345.25. That is about $50 per day (pessimistic $-32).
-- **Hours with a positive net:** 180 of 299.
+- **Hours replayed:** 301 (259.3 h of data).
+- **Reward:** $1,502.24 (pessimistic $617.19, optimistic $2,086.08).
+- **Fill PnL** (marked to mid): $-955.86 on 4,606 fills, $94,471 traded.
+- **Net:** $546.38, pessimistic $-338.68. That is about $51 per day (pessimistic $-31).
+- **Hours with a positive net:** 181 of 301.
 
-- **Open inventory now:** $270.32 across 29 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $519.47, pessimistic $-363.91. Inventory at liquidation $251.66 against $270.32 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +53.81% (pessimistic -34.53%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 17 markets with about $1,700 of bids.
+- **Open inventory now:** $293.44 across 16 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $533.25, pessimistic $-351.81. Inventory at liquidation $280.31 against $293.44 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +54.64% (pessimistic -33.87%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 19 markets with about $2,000 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $274.42 (pessimistic $106.35, optimistic $392.02).
-- **Fill PnL** (marked to mid): $-235.86 on 1,308 fills, $29,797 traded.
-- **Net:** $38.56, pessimistic $-129.51. That is about $45 per day (pessimistic $-150).
+- **Hours replayed:** 24 (19.8 h of data).
+- **Reward:** $229.00 (pessimistic $87.70, optimistic $335.52).
+- **Fill PnL** (marked to mid): $-229.23 on 1,172 fills, $27,698 traded.
+- **Net:** $-0.22, pessimistic $-141.53. That is about $-0 per day (pessimistic $-172).
 - **Hours with a positive net:** 12 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/02 | 23 | 13 | 4.00 | 0.76 | 4.76 | 2.45 | -0.22 | 131 |
-| 20261231/03 | 22 | 11 | 4.23 | -7.56 | -3.33 | -5.74 | +0.20 | 276 |
 | 20261231/04 | 22 | 16 | 8.16 | 9.67 | 17.83 | 12.82 | +0.14 | 369 |
 | 20261231/05 | 21 | 41 | 13.14 | -7.25 | 5.90 | -1.59 | -1.60 | 494 |
 | 20261231/05 | 22 | 15 | 13.94 | -7.94 | 6.00 | -1.62 | +0.78 | 376 |
@@ -73,15 +71,17 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/23 | 16 | 16 | 12.72 | -50.48 | -37.76 | -45.73 | -1.29 | 449 |
 | 20270102/00 | 18 | 20 | 5.15 | -17.07 | -11.92 | -14.98 | -1.63 | 364 |
 | 20270102/01 | 17 | 9 | 4.88 | -30.68 | -25.79 | -28.50 | -2.04 | 270 |
+| 20270102/02 | 20 | 2 | 0.59 | 21.09 | 21.68 | 21.33 | +2.70 | 308 |
+| 20270102/02 | 19 | 8 | 2.23 | -15.67 | -13.43 | -14.75 | -0.57 | 293 |
 
 ## Worst and best markets since start
 
 | Market | Reward $ | Fill PnL $ | Net $ |
 |---|---|---|---|
-| Democratic 2028 presidential odds up or down this week? | 7.19 | -49.24 | -42.05 |
 | Will the Ornn H200 Index be between $4.50 and $5.00 on December 31, 2026? | 7.11 | -47.91 | -40.80 |
 | Will Ognjen Pribićević be the next Serbian Minister of Foreign Affairs? | 3.33 | -32.00 | -28.67 |
 | Will Spider-Man die in Avengers: Doomsday? | 2.62 | -27.50 | -24.88 |
+| Democratic 2028 presidential odds up or down this week? | 7.36 | -32.18 | -24.83 |
 | McEntee's Republican nomination odds hit 12% by March 31? | 4.25 | -28.40 | -24.15 |
 | Next Grok Model (4.8+) released by January 7, 2027? | 8.25 | -32.38 | -24.13 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 4.27 | -28.28 | -24.01 |

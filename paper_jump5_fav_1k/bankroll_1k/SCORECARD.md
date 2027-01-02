@@ -4,29 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 300 (259.2 h of data).
-- **Reward:** $1,231.94 (pessimistic $500.89, optimistic $1,741.32).
-- **Fill PnL** (marked to mid): $-892.84 on 4,033 fills, $81,815 traded.
-- **Net:** $339.10, pessimistic $-391.95. That is about $31 per day (pessimistic $-36).
-- **Hours with a positive net:** 181 of 300.
+- **Hours replayed:** 302 (260.3 h of data).
+- **Reward:** $1,234.32 (pessimistic $501.84, optimistic $1,745.19).
+- **Fill PnL** (marked to mid): $-903.72 on 4,048 fills, $82,069 traded.
+- **Net:** $330.60, pessimistic $-401.87. That is about $30 per day (pessimistic $-37).
+- **Hours with a positive net:** 182 of 302.
 
-- **Open inventory now:** $352.35 across 33 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $320.67, pessimistic $-410.38. Inventory at liquidation $333.92 against $352.35 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +33.91% (pessimistic -39.19%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 20 markets with about $2,000 of bids.
+- **Open inventory now:** $358.16 across 19 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $320.46, pessimistic $-412.01. Inventory at liquidation $348.02 against $358.16 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +33.06% (pessimistic -40.19%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 22 markets with about $2,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.7 h of data).
-- **Reward:** $197.19 (pessimistic $74.44, optimistic $285.08).
-- **Fill PnL** (marked to mid): $-135.03 on 1,160 fills, $25,625 traded.
-- **Net:** $62.16, pessimistic $-60.59. That is about $72 per day (pessimistic $-70).
+- **Hours replayed:** 24 (19.8 h of data).
+- **Reward:** $170.24 (pessimistic $64.07, optimistic $248.16).
+- **Fill PnL** (marked to mid): $-157.80 on 1,074 fills, $23,880 traded.
+- **Net:** $12.44, pessimistic $-93.73. That is about $15 per day (pessimistic $-114).
 - **Hours with a positive net:** 15 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/02 | 21 | 17 | 3.57 | 2.67 | 6.24 | 4.30 | +0.15 | 241 |
-| 20261231/03 | 21 | 8 | 4.66 | 5.89 | 10.56 | 7.99 | +0.39 | 260 |
 | 20261231/04 | 22 | 20 | 13.47 | 11.47 | 24.93 | 16.95 | -0.04 | 289 |
 | 20261231/05 | 21 | 42 | 9.50 | -1.30 | 8.20 | 2.80 | +0.25 | 394 |
 | 20261231/05 | 21 | 13 | 14.85 | 5.29 | 20.15 | 12.31 | +0.50 | 373 |
@@ -73,6 +71,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270101/23 | 22 | 4 | 3.60 | -1.17 | 2.43 | 0.38 | +0.48 | 202 |
 | 20270102/00 | 19 | 14 | 1.91 | -14.58 | -12.68 | -13.84 | -3.21 | 385 |
 | 20270102/01 | 20 | 5 | 3.43 | -21.91 | -18.48 | -20.41 | -0.94 | 352 |
+| 20270102/02 | 21 | 1 | 0.42 | 8.13 | 8.55 | 8.30 | +1.50 | 378 |
+| 20270102/02 | 22 | 14 | 1.96 | -19.01 | -17.05 | -18.23 | -1.28 | 358 |
 
 ## Worst and best markets since start
 
@@ -85,8 +85,8 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Iran effective ceasefire continues through January 31, 2027? | 12.05 | -38.17 | -26.12 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 3.38 | -28.28 | -24.90 |
 | US x Iran effective ceasefire continues through January 3, 2027? | 4.56 | -28.40 | -23.83 |
-| Democratic 2028 presidential odds up or down this week? | 9.88 | -33.00 | -23.12 |
-| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 13.89 | 20.18 | 34.07 |
+| Will Spider-Man die in Avengers: Doomsday? | 2.41 | -25.17 | -22.76 |
+| Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027? | 13.89 | 19.80 | 33.69 |
 | Cloudflare warning revealed as an elliptic-curve weakness by March 31? | 4.58 | 32.14 | 36.73 |
 | Israel x Iran ceasefire continues through January 1, 2027? | 12.02 | 26.67 | 38.69 |
 | O/U 7.5 Rounds | 26.34 | 17.40 | 43.74 |
