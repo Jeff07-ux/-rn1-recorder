@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261220/21.
 
 ## Since start
-- **Hours replayed:** 308 (265.4 h of data).
-- **Reward:** $691.66 (pessimistic $276.64, optimistic $998.13).
-- **Fill PnL** (marked to mid): $-334.63 on 2,063 fills, $46,645 traded.
-- **Net:** $357.03, pessimistic $-57.99. That is about $32 per day (pessimistic $-5).
-- **Hours with a positive net:** 197 of 308.
+- **Hours replayed:** 309 (266.4 h of data).
+- **Reward:** $694.24 (pessimistic $277.63, optimistic $1,001.95).
+- **Fill PnL** (marked to mid): $-322.46 on 2,075 fills, $47,028 traded.
+- **Net:** $371.78, pessimistic $-44.83. That is about $33 per day (pessimistic $-4).
+- **Hours with a positive net:** 198 of 309.
 
-- **Open inventory now:** $207.51 across 10 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $348.06, pessimistic $-66.96. Inventory at liquidation $198.54 against $207.51 at mid.
-- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +71.41% (pessimistic -11.60%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
+- **Open inventory now:** $245.82 across 10 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $367.60, pessimistic $-49.01. Inventory at liquidation $241.64 against $245.82 at mid.
+- **Bankroll:** $500, fixed (profits not reinvested). Net since start = +74.36% (pessimistic -8.97%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 12 markets with about $1,300 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $86.70 (pessimistic $31.93, optimistic $131.41).
-- **Fill PnL** (marked to mid): $-5.19 on 433 fills, $10,826 traded.
-- **Net:** $81.51, pessimistic $26.74. That is about $96 per day (pessimistic $31).
-- **Hours with a positive net:** 18 of 24.
+- **Hours replayed:** 24 (21.3 h of data).
+- **Reward:** $89.05 (pessimistic $32.84, optimistic $134.89).
+- **Fill PnL** (marked to mid): $16.01 on 441 fills, $11,086 traded.
+- **Net:** $105.06, pessimistic $48.84. That is about $119 per day (pessimistic $55).
+- **Hours with a positive net:** 19 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/06 | 11 | 13 | 9.90 | 9.93 | 19.84 | 14.84 | -0.62 | 192 |
 | 20261231/07 | 12 | 10 | 7.99 | -20.94 | -12.95 | -17.63 | -0.12 | 215 |
 | 20261231/08 | 13 | 12 | 2.86 | 5.52 | 8.37 | 6.48 | -0.12 | 191 |
 | 20261231/09 | 13 | 11 | 5.12 | -6.97 | -1.85 | -5.08 | -0.60 | 274 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/03 | 11 | 4 | 1.55 | -4.92 | -3.37 | -4.34 | -0.85 | 226 |
 | 20270102/04 | 10 | 5 | 1.28 | 2.60 | 3.88 | 3.13 | +0.73 | 241 |
 | 20270102/05 | 12 | 2 | 1.78 | -2.16 | -0.38 | -1.43 | +0.60 | 208 |
+| 20270102/06 | 12 | 12 | 2.58 | 12.17 | 14.75 | 13.15 | +0.71 | 246 |
 
 ## Worst and best markets since start
 
@@ -83,7 +83,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | US x Iran effective ceasefire continues through January 2, 2027? | 2.93 | -22.60 | -19.67 |
 | US x Iran effective ceasefire continues through January 8, 2027? | 6.52 | -25.07 | -18.55 |
 | Will the Houthis successfully target shipping by December 31, 2026? | 4.55 | -23.00 | -18.45 |
-| Cuban regime falls by June 30, 2027? | 5.60 | -20.67 | -15.07 |
+| Cuban regime falls by June 30, 2027? | 5.61 | -20.67 | -15.07 |
 | Will Dejan Šoškić be the next Prime Minister of Serbia? | 13.73 | -27.38 | -13.65 |
 | Will Donald Trump publicly insult Thomas Massie by January 31, 2027? | 1.00 | -14.00 | -13.00 |
 | O/U 7.5 Rounds | 19.92 | 3.38 | 23.29 |

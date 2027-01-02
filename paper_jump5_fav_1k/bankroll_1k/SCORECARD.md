@@ -4,28 +4,27 @@ Strategy: `paper_rw_1back_jump_evcap300_cl400_safe`. Size 100 shares a side (or 
 No real orders. Fills come from the calibrated queue model; rewards from the official formula. Started 20261221/00.
 
 ## Since start
-- **Hours replayed:** 305 (263.3 h of data).
-- **Reward:** $1,244.03 (pessimistic $506.01, optimistic $1,759.58).
-- **Fill PnL** (marked to mid): $-904.92 on 4,068 fills, $82,686 traded.
-- **Net:** $339.12, pessimistic $-398.90. That is about $31 per day (pessimistic $-36).
-- **Hours with a positive net:** 184 of 305.
+- **Hours replayed:** 306 (264.3 h of data).
+- **Reward:** $1,247.47 (pessimistic $507.37, optimistic $1,764.10).
+- **Fill PnL** (marked to mid): $-901.21 on 4,078 fills, $82,836 traded.
+- **Net:** $346.26, pessimistic $-393.84. That is about $31 per day (pessimistic $-36).
+- **Hours with a positive net:** 185 of 306.
 
-- **Open inventory now:** $511.04 across 19 tokens. Its marks are included in the fill PnL.
-- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $319.58, pessimistic $-418.44. Inventory at liquidation $491.50 against $511.04 at mid.
-- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +33.91% (pessimistic -39.89%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,400 of bids.
+- **Open inventory now:** $309.56 across 18 tokens. Its marks are included in the fill PnL.
+- **Net if everything were sold now** (liquidation value: pairs merged at $1, the rest sold into the recorded book, unsold shares at $0): $341.74, pessimistic $-398.36. Inventory at liquidation $305.04 against $309.56 at mid.
+- **Bankroll:** $1,000, fixed (profits not reinvested). Net since start = +34.63% (pessimistic -39.38%). Markets are chosen each hour by the previous hour's reward per $; last hour quoted 23 markets with about $2,400 of bids.
 
 ## Last 24 hours replayed
-- **Hours replayed:** 24 (20.4 h of data).
-- **Reward:** $151.11 (pessimistic $57.07, optimistic $220.96).
-- **Fill PnL** (marked to mid): $-152.43 on 1,052 fills, $23,547 traded.
-- **Net:** $-1.32, pessimistic $-95.37. That is about $-2 per day (pessimistic $-112).
-- **Hours with a positive net:** 15 of 24.
+- **Hours replayed:** 24 (21.3 h of data).
+- **Reward:** $153.63 (pessimistic $58.12, optimistic $224.19).
+- **Fill PnL** (marked to mid): $-118.36 on 1,057 fills, $23,544 traded.
+- **Net:** $35.27, pessimistic $-60.24. That is about $40 per day (pessimistic $-68).
+- **Hours with a positive net:** 16 of 24.
 
 ## By hour
 
 | Hour (UTC) | Markets | Fills | Reward $ | Fill PnL $ | Net $ | Net, pessimistic $ | Mark-out 60 s (c) | Inventory $ |
 |---|---|---|---|---|---|---|---|---|
-| 20261231/06 | 20 | 25 | 21.06 | 22.00 | 43.07 | 31.59 | -0.60 | 486 |
 | 20261231/07 | 20 | 26 | 11.36 | -25.93 | -14.57 | -21.50 | -1.38 | 486 |
 | 20261231/08 | 21 | 17 | 3.63 | 3.81 | 7.44 | 5.11 | -0.59 | 435 |
 | 20261231/09 | 21 | 28 | 7.11 | 15.03 | 22.14 | 17.60 | +0.47 | 434 |
@@ -73,6 +72,7 @@ No real orders. Fills come from the calibrated queue model; rewards from the off
 | 20270102/03 | 24 | 5 | 3.17 | -2.77 | 0.40 | -1.50 | -1.72 | 350 |
 | 20270102/04 | 22 | 6 | 2.59 | 6.75 | 9.34 | 7.90 | -1.51 | 259 |
 | 20270102/05 | 23 | 9 | 3.96 | -5.18 | -1.22 | -3.43 | +0.10 | 511 |
+| 20270102/06 | 23 | 10 | 3.44 | 3.71 | 7.15 | 5.06 | -0.82 | 310 |
 
 ## Worst and best markets since start
 
